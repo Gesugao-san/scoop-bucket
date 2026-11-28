@@ -101,5 +101,11 @@ Without Windows, do steps 1 to 6 by hand as far as possible: parse the JSON, req
 ## 5. Finishing
 
 - Write the package page `docs/packages/<app-id>.md` (manifest, upstream, install command, then the notes; follow an existing page), add a row with a short *About* to the table of the package's category (or subcategory, as under *Games*) in the README's *Packages* section and its install line to that category's code block (one category per package, under what it is rather than what it serves: every driver goes to *Drivers* and every database to *Databases*, whatever they are for; a new category only when no existing one fits, also added to the README's *Contents*), and add new mirrors to `mirrors.psd1` (see [Installing from a mirror](https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/mirrors.md)).
-- Commit according to the user's own rules; never push without their explicit consent.
+- **Commits:** titles in the format of ScoopInstaller's Main bucket (see [Commits](https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/conventions.md#commits)), with `<app>` the manifest's name:
+  - new manifest: `<app>: Add version <version>` (`Nmap: Add version 7.993`);
+  - change to one manifest: `<app>(@<version>): <short description>` (`Nmap@7.993: Use gesu/Npcap`);
+  - several related manifests: `<app(*)>: <short description>`;
+  - maintenance not tied to one manifest: `(chore): <short description>`.
+
+  One manifest per commit, with its package page, README row, icon and scripts. The body stays detailed: what changed and why, the choices made and what was checked, wrapped at about 72 characters, then the attribution lines. Otherwise follow the user's own rules for commits; never push without their explicit consent.
 - Summarise: what was added, which choices were made, what the user should check on Windows, and whether an icon pull request is pending.

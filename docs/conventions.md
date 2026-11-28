@@ -65,3 +65,16 @@ reg import "%USERPROFILE%\scoop\apps\NBT-Studio\current\install-associations.reg
 This makes NBT Studio the default app for `.nbt` and adds it to "Open with" for `.snbt`, `.dat`, `.dat_old`, `.mca`, `.mcr`, `.mcc`, `.mcstructure` and `.schematic` without changing their defaults. Paths point to `current`, so they survive updates. `scoop uninstall` imports [`uninstall-associations.reg`](../scripts/nbt-studio/uninstall-associations.reg) and removes the entries.
 
 `Gale` does the same for `.r2z` profile files ([templates](../scripts/gale)), as its upstream MSI would: `reg import "%USERPROFILE%\scoop\apps\Gale\current\install-associations.reg"`.
+
+## Commits
+
+Commit titles follow the format of ScoopInstaller's Main bucket ([Contribution Guidelines](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md#for-scoop-buckets), checked there with [this regular expression](https://regex101.com/r/cn45r4/1)), which Excavator's `<app>: Update to version <version>` already matches. `<app>` is the manifest's name as in `bucket/` (`Bambu-Studio`, `x64dbg`).
+
+| Change | Title | Example |
+|---|---|---|
+| New manifest | `<app>: Add version <version>` | `Nmap: Add version 7.993` |
+| Change to one manifest | `<app>(@<version>): <short description>` | `Nmap@7.993: Use gesu/Npcap`, `Wireshark: Update to version 4.6.11` |
+| Several related manifests | `<app(*)>: <short description>` | `zapret(*): Fix shims` |
+| Maintenance (docs, scripts, workflows, not one manifest) | `(chore): <short description>` | `(chore): Add commit format to conventions` |
+
+One manifest per commit, together with its package page, README row, icon and scripts; a README section or shared helper that several new packages need goes in with the first of them. Unlike Main, where the body is usually empty, the body here is detailed: what changed and why, the choices made and what was checked, wrapped at about 72 characters, then the attribution lines. Commits made before 28 November 2026 use older titles (`Add <App> (...)`, `<App>: <change>`).
