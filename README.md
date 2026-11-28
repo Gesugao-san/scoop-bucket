@@ -25,6 +25,7 @@ Personal [Scoop](https://scoop.sh) bucket by [Gesugao-san](https://github.com/Ge
     - [Services](#services)
     - [Terminals](#terminals)
     - [CLI](#cli)
+    - [Scanning](#scanning)
   - [OS maintenance](#os-maintenance)
   - [Hardware tools](#hardware-tools)
   - [3D printing](#3d-printing)
@@ -302,6 +303,16 @@ scoop install gesu/doggo
 scoop install gesu/dnslookup
 scoop install gesu/q-DNS           # command qdns, not q
 scoop install gesu/OpenSSL-Light   # conflicts with main/openssl*
+```
+
+#### Scanning
+
+| Package | Upstream | About |
+|---|---|---|
+| [`Nmap`](docs/packages/nmap.md) | [nmap.org](https://nmap.org) | Network scanner with the Zenmap GUI, Ncat, Nping and Ndiff |
+
+```powershell
+scoop install gesu/Nmap   # conflicts with main/nmap; Npcap is installed separately
 ```
 
 ### OS maintenance

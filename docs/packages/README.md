@@ -44,6 +44,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`NBT-Studio`](nbt-studio.md)
 - [`NetFx-4`](netfx-4.md)
 - [`NetTime`](nettime.md)
+- [`Nmap`](nmap.md)
 - [`OCCT`](occt.md)
 - [`OpenSSL-Light`](openssl-light.md)
 - [`OrcaSlicer`](orcaslicer.md)

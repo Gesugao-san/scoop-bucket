@@ -1,0 +1,87 @@
+{
+    "version": "7.993",
+    "description": "Network scanner and security auditing tool, with the Zenmap GUI, Ncat, Nping and Ndiff.",
+    "homepage": "https://nmap.org",
+    "license": {
+        "identifier": "LicenseRef-NPSL",
+        "url": "https://github.com/nmap/nmap/blob/master/LICENSE"
+    },
+    "notes": [
+        "Nmap needs Npcap for raw packets (SYN scans, OS detection, Nping). Its free edition cannot be",
+        "installed silently, so run 'Install Npcap' from Scoop Apps once (it asks for administrator rights).",
+        "Npcap is then a normal program in Settings > Apps; 'scoop uninstall Nmap' does not remove it.",
+        "",
+        "Optional, administrator rights: the TCP/IP tweaks upstream's installer applies:",
+        "regedit /s \"%USERPROFILE%\\scoop\\apps\\Nmap\\current\\nmap_performance.reg\"   (cmd)",
+        "regedit /s \"$env:USERPROFILE\\scoop\\apps\\Nmap\\current\\nmap_performance.reg\"   (PowerShell)",
+        "",
+        "Zenmap keeps its settings and scan history in %USERPROFILE%\\.zenmap; Scoop does not touch it."
+    ],
+    "suggest": {
+        "Microsoft Visual C++ Redistributables": "extras/vcredist2022"
+    },
+    "url": "https://nmap.org/dist/nmap-7.993-setup.exe#/dl.7z",
+    "hash": "22e5928d1738a1b94ffd3643014f52cb87d467dbec4cff9e5f721fe0b3782f1b",
+    "pre_install": [
+        "# Upstream's installer puts Nmap in Program Files and on the system PATH, which comes before Scoop's shims.",
+        "$roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "$setupCopy = Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'Nmap *' } | Select-Object -First 1",
+        "if ($setupCopy -and ($cmd -eq 'install')) {",
+        "  if ($env:GESU_ALLOW_EXISTING -ne '1') {",
+        "    error \"$($setupCopy.DisplayName) is already installed with upstream's installer (in %ProgramFiles(x86)%\\Nmap by default), and its nmap.exe on the system PATH would win over Scoop's. Uninstall it first in Settings > Apps (keep Npcap, this package uses it too), or run `$env:GESU_ALLOW_EXISTING = '1' and install again to keep both copies. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "    break",
+        "  }",
+        "  warn \"$($setupCopy.DisplayName) from upstream's installer stays installed too; 'nmap' in a new console will start that copy, not Scoop's.\"",
+        "}",
+        "",
+        "# The setup.exe is NSIS: keep the bundled Npcap installer, drop the installer's own files.",
+        "Get-ChildItem \"$dir\\`$PLUGINSDIR\\npcap-*.exe\" | Select-Object -First 1 | Move-Item -Destination \"$dir\\npcap.exe\" -Force",
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "",
+        "# Micro-launcher for the Scoop Apps shortcut: what Nmap is, its usage, and the window stays open.",
+        "$lines = @(",
+        "  '@ECHO OFF',",
+        "  ':: Nmap: network scanner. Shows the usage and leaves the window open.',",
+        "  'ECHO Nmap, Ncat, Nping and Ndiff are on the PATH: run them from any console.',",
+        "  'ECHO Raw-packet scans need Npcap: run \"Install Npcap\" from Scoop Apps once.',",
+        "  'ECHO.',",
+        "  'CALL \"%~dp0nmap.exe\" -h',",
+        "  'PAUSE'",
+        ")",
+        "[IO.File]::WriteAllText(\"$dir\\Nmap.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+    ],
+    "post_install": [
+        "if (!(Get-Service -Name npcap -ErrorAction SilentlyContinue)) { warn \"Npcap is not installed: run 'Install Npcap' from Scoop Apps (administrator rights), or Nmap's raw-packet scans will not work.\" }"
+    ],
+    "bin": [
+        "nmap.exe",
+        "ncat.exe",
+        "nping.exe",
+        "ndiff.bat"
+    ],
+    "shortcuts": [
+        [
+            "zenmap\\bin\\pythonw.exe",
+            "Zenmap",
+            "-c \"from zenmapGUI.App import run;run()\"",
+            "nmap.exe"
+        ],
+        [
+            "Nmap.cmd",
+            "Nmap",
+            "",
+            "nmap.exe"
+        ],
+        [
+            "npcap.exe",
+            "Install Npcap"
+        ]
+    ],
+    "checkver": {
+        "url": "https://nmap.org/download.html",
+        "regex": "nmap-([\\d.]+)-setup\\.exe"
+    },
+    "autoupdate": {
+        "url": "https://nmap.org/dist/nmap-$version-setup.exe#/dl.7z"
+    }
+}
