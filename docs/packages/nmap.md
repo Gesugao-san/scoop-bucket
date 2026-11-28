@@ -16,13 +16,12 @@ The license is the Nmap Public Source License, which is based on the GPL 2 but a
 
 - **Zenmap** starts the GUI with the Python bundled in `zenmap\bin`; it finds `nmap` through Scoop's shim on the PATH.
 - **Nmap** opens a console with Nmap's usage (`Nmap.cmd`, written at install time) and stays open. `nmap`, `ncat`, `nping` and `ndiff` work from any console.
-- **Install Npcap** runs the Npcap installer bundled with Nmap.
 
 ## Npcap
 
-Nmap needs [Npcap](https://npcap.com) for anything that sends raw packets: SYN scans (`-sS`, the default when elevated), OS detection (`-O`), Nping, ARP discovery on the local network. Without it, Nmap is limited to unprivileged connect scans (`-sT --unprivileged`).
+Nmap needs [Npcap](npcap.md) for anything that sends raw packets: SYN scans (`-sS`, the default when elevated), OS detection (`-O`), Nping, ARP discovery on the local network. Without it, Nmap is limited to unprivileged connect scans (`-sT --unprivileged`).
 
-The free edition of Npcap cannot be installed silently (only the paid OEM edition can), and it installs a driver, so the package does not install it: run **Install Npcap** from Scoop Apps once and confirm the UAC prompt. After installing, the package warns if the `npcap` service is missing. Npcap is then an ordinary program in Settings > Apps: `scoop uninstall Nmap` leaves it, and Npcap updates are done by running a newer installer (a newer Nmap brings one with it).
+Npcap is a separate, global package: `scoop install -g gesu/Npcap` from an elevated shell. The Nmap manifest suggests it, and after installing warns while the `npcap` service is missing. The Npcap installer bundled in Nmap's setup.exe is removed, together with the rest of the installer's own files. A Npcap installed some other way (by upstream's Nmap or Wireshark installer, say) works just as well.
 
 ## Other notes
 
@@ -42,7 +41,7 @@ The free edition of Npcap cannot be installed silently (only the paid OEM editio
 
 ## Copies installed without Scoop
 
-Upstream's installer puts Nmap in `%ProgramFiles(x86)%\Nmap` and on the system PATH, which comes before Scoop's shims, so `nmap` would keep starting that copy. A fresh install stops if it finds one (an Uninstall entry named `Nmap <version>`): uninstall it in Settings > Apps and keep Npcap, which this package uses too. To keep both copies anyway, run `$env:GESU_ALLOW_EXISTING = '1'` and install again ([Programs installed outside Scoop](../conventions.md#programs-installed-outside-scoop)). When the install stops, Scoop has already downloaded and unpacked Nmap: `scoop uninstall Nmap`, or the next `scoop install`, cleans that up.
+Upstream's installer puts Nmap in `%ProgramFiles(x86)%\Nmap` and on the system PATH, which comes before Scoop's shims, so `nmap` would keep starting that copy. A fresh install stops if it finds one (an Uninstall entry named `Nmap` or `Nmap <version>`): uninstall it in Settings > Apps and keep Npcap, which this package uses too. To keep both copies anyway, run `$env:GESU_ALLOW_EXISTING = '1'` and install again ([Programs installed outside Scoop](../conventions.md#programs-installed-outside-scoop)). When the install stops, Scoop has already downloaded and unpacked Nmap: `scoop uninstall Nmap`, or the next `scoop install`, cleans that up.
 
 The [Main](https://github.com/ScoopInstaller/Main) bucket's [`nmap`](https://github.com/ScoopInstaller/Main/blob/master/bucket/nmap.json) (7.993 as of November 2026) unpacks the same installer; this package adds the Nmap and Npcap shortcuts and the checks. Both use the app folder `nmap`: `scoop uninstall nmap` first, then `scoop install gesu/Nmap`.
 

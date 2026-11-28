@@ -7,9 +7,8 @@
         "url": "https://github.com/nmap/nmap/blob/master/LICENSE"
     },
     "notes": [
-        "Nmap needs Npcap for raw packets (SYN scans, OS detection, Nping). Its free edition cannot be",
-        "installed silently, so run 'Install Npcap' from Scoop Apps once (it asks for administrator rights).",
-        "Npcap is then a normal program in Settings > Apps; 'scoop uninstall Nmap' does not remove it.",
+        "Nmap needs Npcap for raw packets (SYN scans, OS detection, Nping). It is a separate package",
+        "(global, elevated shell): scoop install -g gesu/Npcap",
         "",
         "Optional, administrator rights: the TCP/IP tweaks upstream's installer applies:",
         "regedit /s \"%USERPROFILE%\\scoop\\apps\\Nmap\\current\\nmap_performance.reg\"   (cmd)",
@@ -18,6 +17,7 @@
         "Zenmap keeps its settings and scan history in %USERPROFILE%\\.zenmap; Scoop does not touch it."
     ],
     "suggest": {
+        "Npcap": "gesu/Npcap",
         "Microsoft Visual C++ Redistributables": "extras/vcredist2022"
     },
     "url": "https://nmap.org/dist/nmap-7.993-setup.exe#/dl.7z",
@@ -25,7 +25,7 @@
     "pre_install": [
         "# Upstream's installer puts Nmap in Program Files and on the system PATH, which comes before Scoop's shims.",
         "$roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
-        "$setupCopy = Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'Nmap *' } | Select-Object -First 1",
+        "$setupCopy = Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^Nmap( |$)' } | Select-Object -First 1",
         "if ($setupCopy -and ($cmd -eq 'install')) {",
         "  if ($env:GESU_ALLOW_EXISTING -ne '1') {",
         "    error \"$($setupCopy.DisplayName) is already installed with upstream's installer (in %ProgramFiles(x86)%\\Nmap by default), and its nmap.exe on the system PATH would win over Scoop's. Uninstall it first in Settings > Apps (keep Npcap, this package uses it too), or run `$env:GESU_ALLOW_EXISTING = '1' and install again to keep both copies. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
@@ -34,8 +34,7 @@
         "  warn \"$($setupCopy.DisplayName) from upstream's installer stays installed too; 'nmap' in a new console will start that copy, not Scoop's.\"",
         "}",
         "",
-        "# The setup.exe is NSIS: keep the bundled Npcap installer, drop the installer's own files.",
-        "Get-ChildItem \"$dir\\`$PLUGINSDIR\\npcap-*.exe\" | Select-Object -First 1 | Move-Item -Destination \"$dir\\npcap.exe\" -Force",
+        "# The setup.exe is NSIS: drop the installer's own files, the bundled Npcap installer with them (Npcap is gesu/Npcap).",
         "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
         "",
         "# Micro-launcher for the Scoop Apps shortcut: what Nmap is, its usage, and the window stays open.",
@@ -43,7 +42,7 @@
         "  '@ECHO OFF',",
         "  ':: Nmap: network scanner. Shows the usage and leaves the window open.',",
         "  'ECHO Nmap, Ncat, Nping and Ndiff are on the PATH: run them from any console.',",
-        "  'ECHO Raw-packet scans need Npcap: run \"Install Npcap\" from Scoop Apps once.',",
+        "  'ECHO Raw-packet scans need Npcap: scoop install -g gesu/Npcap (elevated shell).',",
         "  'ECHO.',",
         "  'CALL \"%~dp0nmap.exe\" -h',",
         "  'PAUSE'",
@@ -51,7 +50,7 @@
         "[IO.File]::WriteAllText(\"$dir\\Nmap.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
     ],
     "post_install": [
-        "if (!(Get-Service -Name npcap -ErrorAction SilentlyContinue)) { warn \"Npcap is not installed: run 'Install Npcap' from Scoop Apps (administrator rights), or Nmap's raw-packet scans will not work.\" }"
+        "if (!(Get-Service -Name npcap -ErrorAction SilentlyContinue)) { warn \"Npcap is not installed, so Nmap's raw-packet scans will not work: run 'scoop install -g gesu/Npcap' from an elevated shell.\" }"
     ],
     "bin": [
         "nmap.exe",
@@ -71,10 +70,6 @@
             "Nmap",
             "",
             "nmap.exe"
-        ],
-        [
-            "npcap.exe",
-            "Install Npcap"
         ]
     ],
     "checkver": {

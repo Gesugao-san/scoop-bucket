@@ -313,7 +313,7 @@ scoop install gesu/OpenSSL-Light   # conflicts with main/openssl*
 | [`Wireshark`](docs/packages/wireshark.md) | [wireshark.org](https://www.wireshark.org) | Protocol analyzer with TShark and the other command-line tools; settings in persist |
 
 ```powershell
-scoop install gesu/Nmap        # conflicts with main/nmap; Npcap is installed separately
+scoop install gesu/Nmap        # conflicts with main/nmap; capturing needs gesu/Npcap
 scoop install gesu/Wireshark   # conflicts with extras/wireshark; capturing needs gesu/Npcap
 ```
 
