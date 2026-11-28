@@ -1,0 +1,99 @@
+{
+    "version": "4.6.10",
+    "description": "Network protocol analyzer: captures packets and decodes thousands of protocols, with TShark and the other command-line tools.",
+    "homepage": "https://www.wireshark.org",
+    "license": "GPL-2.0-or-later",
+    "notes": [
+        "Capturing needs Npcap, which is a separate package (global, elevated shell): scoop install -g gesu/Npcap",
+        "Opening and analysing saved captures works without it.",
+        "",
+        "Profiles, preferences, colouring rules and recent files live in",
+        "%USERPROFILE%\\scoop\\persist\\Wireshark\\Data: the package sets WIRESHARK_CONFIG_DIR there for your user,",
+        "so %APPDATA%\\Wireshark is not used. They survive updates; 'scoop uninstall -p' deletes them.",
+        "Wireshark's own update check is turned off in new profiles; update with 'scoop update Wireshark'.",
+        "",
+        "To bring over the settings of a copy installed without Scoop, close Wireshark and run:",
+        "robocopy \"%APPDATA%\\Wireshark\" \"%USERPROFILE%\\scoop\\persist\\Wireshark\\Data\" /E   (cmd)",
+        "robocopy \"$env:APPDATA\\Wireshark\" \"$env:USERPROFILE\\scoop\\persist\\Wireshark\\Data\" /E   (PowerShell)",
+        "",
+        "USB capture (USBPcap) is not included."
+    ],
+    "suggest": {
+        "Npcap": "gesu/Npcap",
+        "Microsoft Visual C++ Redistributables": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://www.wireshark.org/download/win64/Wireshark-4.6.10-x64.exe#/dl.7z",
+            "hash": "c3bd915305aef0cfaffb29981790623f97b8aa673fb5c790b1c64a3fd85c1e94"
+        },
+        "arm64": {
+            "url": "https://www.wireshark.org/download/win64/Wireshark-4.6.10-arm64.exe#/dl.7z",
+            "hash": "4de19eef05ce5904cb0fe5d0bdd49490ea16d4f70435417d7bb106597e8bb138"
+        }
+    },
+    "pre_install": [
+        "# Upstream's installer: its copy would also read WIRESHARK_CONFIG_DIR, so both would share this package's settings.",
+        "$roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "$setupCopy = Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'Wireshark*' } | Select-Object -First 1",
+        "if ($setupCopy -and ($cmd -eq 'install')) {",
+        "  if ($env:GESU_ALLOW_EXISTING -ne '1') {",
+        "    error \"$($setupCopy.DisplayName) is already installed with upstream's installer (in %ProgramFiles%\\Wireshark by default). Uninstall it first in Settings > Apps (keep Npcap; your settings in %APPDATA%\\Wireshark stay and can be copied over, see 'scoop info $app'), or run `$env:GESU_ALLOW_EXISTING = '1' and install again to keep both copies, which will then share this package's settings. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "    break",
+        "  }",
+        "  warn \"$($setupCopy.DisplayName) from upstream's installer stays installed too, and will use this package's settings.\"",
+        "}",
+        "",
+        "# The setup.exe is NSIS: drop the installer's own files and the bundled installers (Npcap is gesu/Npcap; VC++ and USBPcap are left out).",
+        "'$PLUGINSDIR', 'uninstall-wireshark.exe', 'vc_redist*', 'npcap-*.exe', 'USBPcapSetup-*.exe' | ForEach-Object { Remove-Item \"$dir\\$_\" -Recurse -Force -ErrorAction SilentlyContinue }",
+        "",
+        "# New profiles start with Wireshark's own update check off: Scoop updates it.",
+        "$preferences = \"$persist_dir\\Data\\preferences\"",
+        "if (!(Test-Path $preferences)) {",
+        "  New-Item -ItemType Directory -Path \"$persist_dir\\Data\" -Force | Out-Null",
+        "  [IO.File]::WriteAllText($preferences, \"gui.update.enabled: FALSE`r`n\")",
+        "}"
+    ],
+    "post_install": [
+        "if (!(Get-Service -Name npcap -ErrorAction SilentlyContinue)) { warn \"Npcap is not installed, so Wireshark can open captures but not capture: run 'scoop install -g gesu/Npcap' from an elevated shell.\" }"
+    ],
+    "bin": [
+        "tshark.exe",
+        "dumpcap.exe",
+        "capinfos.exe",
+        "editcap.exe",
+        "mergecap.exe",
+        "randpkt.exe",
+        "rawshark.exe",
+        "reordercap.exe",
+        "text2pcap.exe"
+    ],
+    "shortcuts": [
+        [
+            "Wireshark.exe",
+            "Wireshark"
+        ]
+    ],
+    "env_set": {
+        "WIRESHARK_CONFIG_DIR": "$dir\\Data"
+    },
+    "persist": "Data",
+    "checkver": {
+        "url": "https://www.wireshark.org/update/0/Wireshark/0.0.0/Windows/x86-64/en-US/stable.xml",
+        "regex": "Version ([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://www.wireshark.org/download/win64/Wireshark-$version-x64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://www.wireshark.org/download/win64/Wireshark-$version-arm64.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "https://www.wireshark.org/download/SIGNATURES-$version.txt",
+            "regex": "SHA256\\($basename\\)=$sha256"
+        }
+    }
+}
