@@ -1,0 +1,62 @@
+{
+    "version": "2.5.2",
+    "description": "Slicer for FDM 3D printers (Bambu Lab, Prusa, Voron, Creality and more) with built-in calibration tests. A Bambu Studio fork.",
+    "homepage": "https://www.orcaslicer.com",
+    "license": {
+        "identifier": "AGPL-3.0-only",
+        "url": "https://github.com/OrcaSlicer/OrcaSlicer/blob/HEAD/LICENSE.txt"
+    },
+    "notes": [
+        "Portable: profiles, presets, settings, logs and the optional Bambu networking plugin live in",
+        "%USERPROFILE%\\scoop\\persist\\OrcaSlicer\\data_dir (OrcaSlicer's own portable mode).",
+        "They survive updates; 'scoop uninstall -p' deletes them. %APPDATA%\\OrcaSlicer is not used.",
+        "",
+        "To bring over the settings of a copy installed without Scoop, close OrcaSlicer and run:",
+        "robocopy \"%APPDATA%\\OrcaSlicer\" \"%USERPROFILE%\\scoop\\persist\\OrcaSlicer\\data_dir\" /E /XD log   (cmd)",
+        "robocopy \"$env:APPDATA\\OrcaSlicer\" \"$env:USERPROFILE\\scoop\\persist\\OrcaSlicer\\data_dir\" /E /XD log   (PowerShell)",
+        "",
+        "Needs the Microsoft Edge WebView2 Runtime, which Windows 10 and 11 normally have.",
+        "Scoop does not register file associations (.3mf, .stl) or the links behind",
+        "'Open in OrcaSlicer' on model sites: the upstream installer would."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Windows_V2.5.2_x64_portable.zip",
+            "hash": "730892ef174b0197e896234b8ade9df184966d2bec80cc83c8522715a25df54f"
+        },
+        "arm64": {
+            "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Windows_V2.5.2_arm64_portable.zip",
+            "hash": "af17953d1735f8081abf8f65feb14a0439f97f4b6a63bc9f68b40b1ac3efd6cd"
+        }
+    },
+    "pre_install": [
+        "# Upstream's installer puts a second copy in Program Files, with its data in %APPDATA%\\OrcaSlicer.",
+        "# The two copies do not share data or files, so this only tells the user.",
+        "$roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "$other = Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'OrcaSlicer*' } | Select-Object -First 1",
+        "if ($other -and ($cmd -eq 'install')) { warn \"OrcaSlicer $($other.DisplayVersion) is also installed without Scoop ($(($other.InstallLocation) -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')). The Scoop copy is portable and keeps its own settings; see 'scoop info $app' to copy them over.\" }",
+        "",
+        "# A 'data_dir' folder next to the exe turns on portable mode. Scoop moves it into persist on the first install.",
+        "New-Item -ItemType Directory -Path \"$dir\\data_dir\\log\" -Force | Out-Null"
+    ],
+    "shortcuts": [
+        [
+            "orca-slicer.exe",
+            "OrcaSlicer"
+        ]
+    ],
+    "persist": "data_dir",
+    "checkver": {
+        "github": "https://github.com/OrcaSlicer/OrcaSlicer"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v$version/OrcaSlicer_Windows_V$version_x64_portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v$version/OrcaSlicer_Windows_V$version_arm64_portable.zip"
+            }
+        }
+    }
+}

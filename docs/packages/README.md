@@ -46,6 +46,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`NetTime`](nettime.md)
 - [`OCCT`](occt.md)
 - [`OpenSSL-Light`](openssl-light.md)
+- [`OrcaSlicer`](orcaslicer.md)
 - [`PlanetSide-2-LaunchPad`](planetside-2-launchpad.md)
 - [`PlanetSide-2`](planetside-2.md)
 - [`Pomme`](pomme.md)
