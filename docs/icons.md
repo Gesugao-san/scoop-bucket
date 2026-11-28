@@ -52,6 +52,7 @@
 | [`cygwin-runtime-alt.svg`](../icons/cygwin-runtime-alt.svg) | vector | Original icon, not Cygwin's logo (which belongs to the Cygwin project): a green library tile with a terminal prompt |
 | [`cygwin-runtime-alt.png`](../icons/cygwin-runtime-alt.png) | 192×192 | PNG render of `cygwin-runtime-alt.svg`, used for UniGetUI. UniGetUI's icon under `cygwin` (Chocolatey's ID) is for the installer, a different package |
 | [`tg-ws-proxy-192.png`](../icons/tg-ws-proxy-192.png) | 192×192 | Upstream icon, the 192×192 frame of [`icon.ico`](https://github.com/Flowseal/tg-ws-proxy/blob/2085861957070eeea07990a522b29f42e5230210/icon.ico) (the exe's own icon; part of TG WS Proxy, MIT), unchanged |
+| [`bambu-studio-192.png`](../icons/bambu-studio-192.png) | 192×192 | Upstream icon, unchanged copy of [`BambuStudio_192px.png`](https://github.com/bambulab/BambuStudio/blob/23a33758933e712c6041e1f8f135f7d6b50004aa/resources/images/BambuStudio_192px.png) from Bambu Studio 2.9.2.62 (its AGPL-3.0 repository). The Bambu Lab logo is Bambu Lab's trademark; this bucket is not affiliated with Bambu Lab. UniGetUI has an icon under `bambustudio` (another source's ID), not `bambu-studio`. |
 
 File names: `<package>[-<variant>][-<size>].<ext>`. Upstream-based icons carry their size; `alt` is the redrawn one.
 

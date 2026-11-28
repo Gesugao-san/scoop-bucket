@@ -5,6 +5,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`3X-UI`](3x-ui.md)
 - [`Apple-Mobile-Device-Support`](apple-mobile-device-support.md)
 - [`Apple-Mobile-Drivers-Installer`](apple-mobile-drivers-installer.md)
+- [`Bambu-Studio`](bambu-studio.md)
 - [`Bulk-Crap-Uninstaller`](bulk-crap-uninstaller.md)
 - [`Chocolate4U-Iran-v2ray-rules`](chocolate4u-iran-v2ray-rules.md)
 - [`CKAN-NetFx`](ckan-netfx.md)

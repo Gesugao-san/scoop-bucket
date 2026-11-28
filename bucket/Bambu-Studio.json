@@ -1,0 +1,62 @@
+{
+    "version": "02.09.02.62",
+    "description": "Slicer for Bambu Lab and other FDM 3D printers: multi-plate projects, AMS multi-material, printer control over LAN and cloud. A PrusaSlicer fork.",
+    "homepage": "https://bambulab.com/en/download/studio",
+    "license": {
+        "identifier": "AGPL-3.0-only",
+        "url": "https://github.com/bambulab/BambuStudio/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Portable: profiles, presets, settings, logs and the Bambu networking plugin live in",
+        "%USERPROFILE%\\scoop\\persist\\Bambu-Studio\\configuration (Bambu Studio's own portable mode).",
+        "They survive updates; 'scoop uninstall -p' deletes them. %APPDATA%\\BambuStudio is not used.",
+        "",
+        "To bring over the settings of a copy installed without Scoop, close Bambu Studio and run:",
+        "robocopy \"%APPDATA%\\BambuStudio\" \"%USERPROFILE%\\scoop\\persist\\Bambu-Studio\\configuration\" /E /XD log   (cmd)",
+        "robocopy \"$env:APPDATA\\BambuStudio\" \"$env:USERPROFILE\\scoop\\persist\\Bambu-Studio\\configuration\" /E /XD log   (PowerShell)",
+        "",
+        "Needs the Microsoft Visual C++ 2015-2022 x64 runtime (scoop install extras/vcredist2022)",
+        "and the Microsoft Edge WebView2 Runtime, which Windows 10 and 11 normally have.",
+        "",
+        "Scoop does not register file associations (.3mf, .stl) or the links behind",
+        "('Open in Bambu Studio' on MakerWorld): the upstream installer would."
+    ],
+    "suggest": {
+        "Microsoft Visual C++ Redistributables": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_win-v02.09.02.62-20261124164959.zip",
+            "hash": "e99a704660a25beadfe4fb6a0ca18f9e4ecabcf044e9a8da002ed9365921d343"
+        }
+    },
+    "pre_install": [
+        "# Upstream's installer puts a second copy in Program Files, with its data in %APPDATA%\\BambuStudio.",
+        "# The two copies do not share data or files, so this only tells the user.",
+        "$roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "$other = Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'Bambu Studio*' } | Select-Object -First 1",
+        "if ($other -and ($cmd -eq 'install')) { warn \"Bambu Studio $($other.DisplayVersion) is also installed without Scoop ($(($other.InstallLocation) -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')). The Scoop copy is portable and keeps its own settings; see 'scoop info $app' to copy them over.\" }",
+        "",
+        "# A 'configuration' folder next to the exe turns on portable mode. Scoop moves it into persist on the first install.",
+        "New-Item -ItemType Directory -Path \"$dir\\configuration\\log\" -Force | Out-Null"
+    ],
+    "shortcuts": [
+        [
+            "bambu-studio.exe",
+            "Bambu Studio"
+        ]
+    ],
+    "persist": "configuration",
+    "checkver": {
+        "github": "https://api.github.com/repos/bambulab/BambuStudio/releases/latest",
+        "jsonpath": "$..assets[?(@.browser_download_url =~ /Bambu_Studio_win-.*\\.zip/i)].browser_download_url",
+        "regex": "download/(?<tag>v(?<version>[\\d.]+))/(?<filename>Bambu_Studio_win-[^/]+\\.zip)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/bambulab/BambuStudio/releases/download/$matchTag/$matchFilename"
+            }
+        }
+    }
+}

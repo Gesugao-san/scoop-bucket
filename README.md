@@ -337,9 +337,11 @@ scoop install gesu/OCCT       # runs elevated (UAC prompt)
 | Package | Upstream | About |
 |---|---|---|
 | [`PrusaSlicer`](docs/packages/prusaslicer.md) | [prusa3d/PrusaSlicer](https://github.com/prusa3d/PrusaSlicer) | Slicer for FDM and SLA printers, with a G-code viewer; settings kept across updates |
+| [`Bambu-Studio`](docs/packages/bambu-studio.md) | [bambulab/BambuStudio](https://github.com/bambulab/BambuStudio) | Bambu Lab's slicer, a PrusaSlicer fork; portable |
 
 ```powershell
 scoop install gesu/PrusaSlicer       # conflicts with extras/prusaslicer
+scoop install gesu/Bambu-Studio      # conflicts with extras/bambu-studio
 ```
 
 ### Reverse engineering
