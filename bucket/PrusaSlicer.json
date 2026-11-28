@@ -1,0 +1,75 @@
+{
+    "version": "2.9.7",
+    "description": "Slicer for FDM and SLA 3D printers from Prusa Research, with profiles for many other brands, and a standalone G-code viewer. Based on Slic3r.",
+    "homepage": "https://www.prusa3d.com/prusaslicer/",
+    "license": {
+        "identifier": "AGPL-3.0-only",
+        "url": "https://github.com/prusa3d/PrusaSlicer/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Portable: the shortcuts and the prusa-slicer command start PrusaSlicer with --datadir, so profiles,",
+        "presets and settings live in %USERPROFILE%\\scoop\\persist\\PrusaSlicer\\data.",
+        "They survive updates; 'scoop uninstall -p' deletes them. Started any other way (prusa-slicer.exe",
+        "from the app folder, 'Open with'), PrusaSlicer uses %APPDATA%\\PrusaSlicer as usual.",
+        "",
+        "To bring over the settings of a copy installed without Scoop, close PrusaSlicer and run:",
+        "robocopy \"%APPDATA%\\PrusaSlicer\" \"%USERPROFILE%\\scoop\\persist\\PrusaSlicer\\data\" /E   (cmd)",
+        "robocopy \"$env:APPDATA\\PrusaSlicer\" \"$env:USERPROFILE\\scoop\\persist\\PrusaSlicer\\data\" /E   (PowerShell)",
+        "",
+        "Needs the Microsoft Edge WebView2 Runtime for Prusa Connect and the printables.com browser,",
+        "which Windows 10 and 11 normally have. Scoop does not register file associations",
+        "(.3mf, .stl, .gcode). If you let PrusaSlicer do it in Preferences (also the prusaslicer://",
+        "links from printables.com), those start it without --datadir, so with %APPDATA%\\PrusaSlicer.",
+        "PrusaSlicer checks for new versions on start; update with 'scoop update PrusaSlicer'."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.9.7/PrusaSlicer-2.9.7.zip",
+            "hash": "5d4f395aeb6c344b300e0e1be37a0e1931622b642c3c3085eb19cdae211bc008",
+            "extract_dir": "PrusaSlicer-2.9.7"
+        }
+    },
+    "pre_install": [
+        "# Upstream's installer puts a second copy in Program Files, with its data in %APPDATA%\\PrusaSlicer.",
+        "# The two copies do not share data or files, so this only tells the user.",
+        "$roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "$other = Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'PrusaSlicer*' } | Select-Object -First 1",
+        "if ($other -and ($cmd -eq 'install')) { warn \"PrusaSlicer $($other.DisplayVersion) is also installed without Scoop ($(($other.InstallLocation) -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')). The Scoop copy keeps its own settings; see 'scoop info $app' to copy them over.\" }",
+        "",
+        "# PrusaSlicer has no portable folder of its own; the shortcuts and the command pass --datadir to this one.",
+        "New-Item -ItemType Directory -Path \"$dir\\data\" -Force | Out-Null"
+    ],
+    "bin": [
+        [
+            "prusa-slicer-console.exe",
+            "prusa-slicer",
+            "--datadir \"$dir\\data\""
+        ]
+    ],
+    "shortcuts": [
+        [
+            "prusa-slicer.exe",
+            "PrusaSlicer",
+            "--datadir \"$dir\\data\""
+        ],
+        [
+            "prusa-gcodeviewer.exe",
+            "PrusaSlicer G-code Viewer",
+            "--datadir \"$dir\\data\""
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "github": "https://api.github.com/repos/prusa3d/PrusaSlicer/releases/latest",
+        "jsonpath": "$.assets[*].browser_download_url",
+        "regex": "PrusaSlicer-([\\d.]+)\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/prusa3d/PrusaSlicer/releases/download/version_$version/PrusaSlicer-$version.zip",
+                "extract_dir": "PrusaSlicer-$version"
+            }
+        }
+    }
+}

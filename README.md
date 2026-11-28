@@ -27,6 +27,7 @@ Personal [Scoop](https://scoop.sh) bucket by [Gesugao-san](https://github.com/Ge
     - [CLI](#cli)
   - [OS maintenance](#os-maintenance)
   - [Hardware tools](#hardware-tools)
+  - [3D printing](#3d-printing)
   - [Reverse engineering](#reverse-engineering)
   - [Drivers](#drivers)
   - [Redistributables](#redistributables)
@@ -329,6 +330,16 @@ scoop install gesu/JkDefrag                # runs elevated (UAC prompt)
 scoop install gesu/Victoria   # runs elevated (UAC prompt)
 scoop install gesu/Samsung-Magician
 scoop install gesu/OCCT       # runs elevated (UAC prompt)
+```
+
+### 3D printing
+
+| Package | Upstream | About |
+|---|---|---|
+| [`PrusaSlicer`](docs/packages/prusaslicer.md) | [prusa3d/PrusaSlicer](https://github.com/prusa3d/PrusaSlicer) | Slicer for FDM and SLA printers, with a G-code viewer; settings kept across updates |
+
+```powershell
+scoop install gesu/PrusaSlicer       # conflicts with extras/prusaslicer
 ```
 
 ### Reverse engineering

@@ -49,6 +49,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`PlanetSide-2`](planetside-2.md)
 - [`Pomme`](pomme.md)
 - [`Privoxy`](privoxy.md)
+- [`PrusaSlicer`](prusaslicer.md)
 - [`Pumpkin`](pumpkin.md)
 - [`PuTTY`](putty.md)
 - [`q-DNS`](q-dns.md)
