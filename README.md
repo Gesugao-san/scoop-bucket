@@ -62,6 +62,16 @@ scoop bucket add gesu https://github.com/Gesugao-san/scoop-bucket
 
 `gesu` is only a local name for the bucket; any other name works too.
 
+> [!WARNING]
+> This bucket's history is occasionally rewritten (force-pushed), most recently on 28 November 2026. After that, `scoop update` may fail to pull the bucket (a git error such as *divergent branches* or *Not possible to fast-forward*) or merge the old history back into your copy. Either way, reset your copy to GitHub's:
+>
+> ```powershell
+> git -C "$env:USERPROFILE\scoop\buckets\gesu" fetch origin
+> git -C "$env:USERPROFILE\scoop\buckets\gesu" reset --hard origin/main
+> ```
+>
+> Or remove and add the bucket again (`scoop bucket rm gesu`, then the `scoop bucket add` line above); installed packages stay installed. Use your own bucket name instead of `gesu` if you chose another.
+
 Then install packages from it by name:
 
 ```powershell
