@@ -17,6 +17,20 @@ The free edition of Npcap has no silent install: that is a feature of the paid N
 - **Update:** `scoop update -g Npcap` runs the newer installer the same way; it replaces the installed version itself.
 - **Uninstall:** `scoop uninstall -g Npcap` opens Npcap's uninstaller. Nmap, Wireshark and the rest stop capturing until Npcap is installed again.
 
+## Antivirus warnings
+
+Some antivirus programs flag `%ProgramFiles%\Npcap\CheckStatus.bat` with a generic script detection (for example *SCRIPT.AMSI* in Kerish PC Doctor) and quarantine it. It is Npcap's own file ([source at v1.90](https://github.com/nmap/npcap/blob/v1.90/installer/CheckStatus.bat)): it finds Npcap's folder in the registry, checks the `npcap` service's start type with `sc.exe qc npcap`, and runs the neighbouring `FixInstall.bat` if the service no longer starts with the system. Npcap keeps working without it; only that self-repair is lost.
+
+To check a quarantined copy, restore it and compare it with upstream's (use the tag of the installed version: the file on `master` has changed since 1.90):
+
+```powershell
+$ref = (Invoke-WebRequest 'https://raw.githubusercontent.com/nmap/npcap/v1.90/installer/CheckStatus.bat').Content -replace "`r`n", "`n"
+$mine = (Get-Content "$env:ProgramFiles\Npcap\CheckStatus.bat" -Raw) -replace "`r`n", "`n"
+$mine.Trim() -eq $ref.Trim()
+```
+
+`True` means the file is upstream's; add `%ProgramFiles%\Npcap` to the antivirus's exclusions.
+
 ## License
 
 The free edition's [license](https://github.com/nmap/npcap/blob/master/LICENSE) allows installing it on up to five systems for free, and forbids redistributing the installer (hence the download from npcap.com rather than a copy in this bucket). Using it more widely, or redistributing it, needs Npcap OEM. It has no SPDX identifier: `LicenseRef-Npcap`.
