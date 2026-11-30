@@ -206,4 +206,11 @@
       )
     }
   )
+  libusb = @(
+    @{
+      name        = 'sourceforge'
+      description = "libusb's own SourceForge project, where upstream also uploads its releases; same SHA-256 as GitHub for 1.0.30"
+      url         = 'https://downloads.sourceforge.net/project/libusb/libusb-1.0/libusb-$version/libusb-$version.7z'
+    }
+  )
 }
