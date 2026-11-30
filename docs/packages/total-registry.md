@@ -20,7 +20,7 @@ Settings of a copy used without Scoop stay in the registry and are not read. To 
 
 ## Replace RegEdit.exe
 
-*Options > Replace RegEdit.exe* (elevated only) sets `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\regedit.exe` → `Debugger` to the path `TotalReg.exe` was started from. After that, every start of `regedit` opens Total Registry. From the *Scoop Apps* shortcut or the `TotalReg` command that path is `current`, which stays valid across updates. On `scoop uninstall`, the uninstaller removes the entry if it points into this package's folder, because otherwise `regedit` would not start at all. Removing it needs admin rights: from a normal shell, `scoop uninstall` only warns and prints the command:
+*Options > Replace RegEdit.exe* (elevated only) sets `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\regedit.exe` → `Debugger` to the path `TotalReg.exe` was started from. After that, every start of `regedit` opens Total Registry. From the *Scoop Apps* shortcut or the `TotalReg` command that path is `current`, which stays valid across updates. On `scoop uninstall`, the uninstaller ([`Remove-AppHooks.ps1`](../../scripts/common/Remove-AppHooks.ps1)) removes the entry if it points into this package's folder, because otherwise `regedit` would not start at all. Removing it needs admin rights: from a normal shell, `scoop uninstall` only warns and prints the command:
 
 ```cmd
 reg delete "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\regedit.exe" /v Debugger /f

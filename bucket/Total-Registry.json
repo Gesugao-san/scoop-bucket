@@ -38,18 +38,14 @@
     "persist": "TotalReg.ini",
     "uninstaller": {
         "script": [
-            "# Only on 'scoop uninstall': 'Replace RegEdit' points at the path TotalReg.exe was started from",
-            "# (usually 'current'), which stays valid across updates.",
+            "# Only on 'scoop uninstall': the entry of 'Replace RegEdit.exe' points at 'current', which stays valid across updates.",
+            "# scripts/common/Remove-AppHooks.ps1 removes those that point into this package (HKLM needs an elevated shell).",
             "if ($cmd -ne 'uninstall') { return }",
-            "$ifeo = 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\regedit.exe'",
-            "$debugger = (Get-ItemProperty -LiteralPath $ifeo -Name Debugger -ErrorAction SilentlyContinue).Debugger",
-            "$appRoot = (Split-Path $dir) + '\\'",
-            "if (!$debugger -or ($debugger.IndexOf($appRoot, [StringComparison]::OrdinalIgnoreCase) -lt 0)) { return }",
-            "try {",
-            "  Remove-ItemProperty -LiteralPath $ifeo -Name Debugger -ErrorAction Stop",
-            "  info 'Regedit is no longer replaced by Total Registry.'",
-            "} catch {",
-            "  warn \"Regedit is still replaced by Total Registry, which is being removed, so 'regedit' would not start. From an elevated shell: reg delete `\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\regedit.exe`\" /v Debugger /f\"",
+            "$bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+            "$hooks = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Remove-AppHooks.ps1' } else { $null }",
+            "if (!$hooks -or !(Test-Path -LiteralPath $hooks)) { warn \"Could not check for entries $app left in Windows: the gesu bucket's scripts\\common\\Remove-AppHooks.ps1 is missing.\"; return }",
+            "foreach ($result in & $hooks -AppRoot (Split-Path $dir) -ImageFileExecutionOptions 'regedit.exe') {",
+            "  if ($result.Removed) { info $result.Message } else { warn $result.Message }",
             "}"
         ]
     },
