@@ -360,6 +360,7 @@ scoop install gesu/SumatraPDF   # conflicts with extras/sumatrapdf; optional fil
 | [`Sysinternals`](docs/packages/sysinternals.md) | [Microsoft](https://learn.microsoft.com/sysinternals/) | Process Explorer, Process Monitor, Autoruns, PsTools and the rest of the suite |
 | [`WinDirStat`](docs/packages/windirstat.md) | [windirstat/windirstat](https://github.com/windirstat/windirstat) | Disk usage viewer with a treemap, portable settings |
 | [`Regshot`](docs/packages/regshot.md) | [SourceForge](https://sourceforge.net/projects/regshot/) (GPL, last build 2015) | Registry and folder snapshots, compared before and after a change |
+| [`System-Informer`](docs/packages/system-informer.md) | [winsiderss/systeminformer](https://github.com/winsiderss/systeminformer) | Process Explorer alternative (formerly Process Hacker), stable releases |
 
 ```powershell
 scoop install gesu/Bulk-Crap-Uninstaller   # runs elevated (UAC prompt)
@@ -369,6 +370,7 @@ scoop install gesu/Total-Registry
 scoop install gesu/Sysinternals
 scoop install gesu/WinDirStat
 scoop install gesu/Regshot                # run elevated to see every change
+scoop install gesu/System-Informer        # stable; install one of the two
 ```
 
 ### Hardware tools

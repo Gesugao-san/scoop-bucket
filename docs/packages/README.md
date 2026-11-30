@@ -71,6 +71,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`STM32CubeIDE`](stm32cubeide.md)
 - [`SumatraPDF`](sumatrapdf.md)
 - [`Sysinternals`](sysinternals.md)
+- [`System-Informer`](system-informer.md)
 - [`Tabby`](tabby.md)
 - [`Tftpd64`](tftpd64.md)
 - [`Tixati`](tixati.md)
