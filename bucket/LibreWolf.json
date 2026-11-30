@@ -1,0 +1,98 @@
+{
+    "version": "161.0-1",
+    "description": "Firefox fork focused on privacy, security and freedom: no telemetry, uBlock Origin built in, hardened defaults.",
+    "homepage": "https://librewolf.net/",
+    "license": {
+        "identifier": "MPL-2.0,GPL-3.0-only",
+        "url": "https://codeberg.org/librewolf/source/src/branch/main/LICENSE"
+    },
+    "notes": [
+        "LibreWolf's profile (bookmarks, passwords, extensions, settings) is kept in",
+        "%USERPROFILE%\\scoop\\persist\\LibreWolf\\Profiles\\Default and survives updates;",
+        "librewolf.overrides.cfg goes into that folder too. Launcher settings (HideTrayIcon,",
+        "StartMaximized) are in %USERPROFILE%\\scoop\\persist\\LibreWolf\\LibreWolf-Portable.ini.",
+        "WinUpdater is removed: update with 'scoop update LibreWolf'.",
+        "",
+        "To pin LibreWolf to the taskbar, pin the 'LibreWolf' shortcut from Scoop Apps, not the",
+        "running window: that pins librewolf.exe, which opens an empty profile in %APPDATA%\\LibreWolf.",
+        "",
+        "To open links from other programs in this profile, register LibreWolf as a browser:",
+        "reg import \"%USERPROFILE%\\scoop\\apps\\LibreWolf\\current\\install-default-browser.reg\"   (cmd)",
+        "reg import \"$env:USERPROFILE\\scoop\\apps\\LibreWolf\\current\\install-default-browser.reg\"   (PowerShell)",
+        "then pick 'LibreWolf (Scoop)' in Settings > Apps > Default apps.",
+        "Do not use 'Make default' inside LibreWolf: it registers librewolf.exe without the profile."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://dl.librewolf.net/librewolf/161.0-1/librewolf-161.0-1-windows-x86_64-portable.zip",
+            "hash": "b035e5d10beb6291fe7033e4479d8e6c79a8281c29c5904ec9fbe6fab3d83c0a"
+        },
+        "arm64": {
+            "url": "https://dl.librewolf.net/librewolf/161.0-1/librewolf-161.0-1-windows-arm64-portable.zip",
+            "hash": "ccd59cf41c80653471d84dd06d8f738ac62aaca542b55a9e18db6998a9e4bc16"
+        }
+    },
+    "extract_dir": "librewolf-161.0-1",
+    "pre_install": [
+        "# Scoop updates LibreWolf; WinUpdater would replace files inside the versioned app folder",
+        "Get-ChildItem -Path \"$dir\\*\" -Include 'LibreWolf-WinUpdater*', 'ScheduledTask-*.ps1' -File | Remove-Item -Force",
+        "# A missing persisted file would become a folder, so create the launcher's settings with its defaults",
+        "if (!(Test-Path -LiteralPath \"$persist_dir\\LibreWolf-Portable.ini\" -PathType Leaf)) {",
+        "  Set-Content -Path \"$dir\\LibreWolf-Portable.ini\" -Value '[Settings]', 'HideTrayIcon=0', 'StartMaximized=0' -Encoding ascii",
+        "}"
+    ],
+    "post_install": [
+        "$templates = Join-Path (Find-BucketDirectory -Name $bucket -Root) \"scripts\\$($app.ToLowerInvariant())\"",
+        "if (Test-Path -LiteralPath $templates -PathType Container) {",
+        "  $app_dir = $dir -replace '\\\\', '\\\\'",
+        "  Get-ChildItem -Path $templates -Filter '*.reg' -File | ForEach-Object {",
+        "    $content = Get-Content -Path $_.FullName -Encoding utf8",
+        "    if ($global) { $content = $content -replace 'HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE' }",
+        "    $content -replace '{{librewolf_dir}}', $app_dir | Set-Content -Path \"$dir\\$($_.Name)\" -Encoding unicode",
+        "  }",
+        "} else {",
+        "  warn \"Registry templates not found in '$($templates -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')', registering LibreWolf as a browser is unavailable.\"",
+        "}"
+    ],
+    "bin": [
+        [
+            "LibreWolf-Portable.exe",
+            "librewolf"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "LibreWolf-Portable.exe",
+            "LibreWolf"
+        ]
+    ],
+    "persist": [
+        "Profiles",
+        "LibreWolf-Portable.ini"
+    ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "  reg import \"$dir\\uninstall-default-browser.reg\" *> $null",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://librewolf.dev/api/v1/repos/librewolf/bsys6/releases/latest",
+        "jsonpath": "$.tag_name"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://dl.librewolf.net/librewolf/$version/librewolf-$version-windows-x86_64-portable.zip"
+            },
+            "arm64": {
+                "url": "https://dl.librewolf.net/librewolf/$version/librewolf-$version-windows-arm64-portable.zip"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256sum"
+        },
+        "extract_dir": "librewolf-$version"
+    }
+}

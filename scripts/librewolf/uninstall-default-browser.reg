@@ -1,0 +1,38 @@
+Windows Registry Editor Version 5.00
+
+; Remove what install-default-browser.reg added. If LibreWolf was the default browser,
+; Windows asks which app to use the next time a link is opened.
+
+[-HKEY_CURRENT_USER\Software\Classes\LibreWolfHTML.Scoop]
+
+[-HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\LibreWolf.Scoop]
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"LibreWolf.Scoop"=-
+
+
+; Drop only LibreWolf's "Open with" entries; the extension keys hold other apps' data
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"LibreWolfHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"LibreWolfHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"LibreWolfHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"LibreWolfHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"LibreWolfHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"LibreWolfHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"LibreWolfHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"LibreWolfHTML.Scoop"=-

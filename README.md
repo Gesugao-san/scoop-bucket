@@ -235,9 +235,11 @@ scoop install gesu/WinMX   # setup wizard, elevated shell
 | Package | Upstream | About |
 |---|---|---|
 | [`Cromite`](docs/packages/cromite.md) | [cromite.org](https://www.cromite.org/) ([uazo/cromite](https://github.com/uazo/cromite), GPL-3.0) | Privacy-focused Chromium fork with ad blocking; profile kept across updates, links open in it |
+| [`LibreWolf`](docs/packages/librewolf.md) | [librewolf.net](https://librewolf.net/) ([librewolf/bsys6](https://librewolf.dev/librewolf/bsys6), MPL-2.0) | Privacy-focused Firefox fork with uBlock Origin; x64 and ARM64, profile kept across updates, links open in it |
 
 ```powershell
 scoop install gesu/Cromite   # privacy-focused Chromium fork
+scoop install gesu/LibreWolf # privacy-focused Firefox fork
 ```
 
 #### Proxies and VPN

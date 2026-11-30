@@ -1,0 +1,87 @@
+Windows Registry Editor Version 5.00
+
+; Register LibreWolf as a browser that Windows can offer in Settings > Apps > Default apps.
+; Every command passes -profile, so links open in the profile kept in Scoop's persist folder.
+; Commands start librewolf.exe itself, not LibreWolf-Portable.exe: a link opened while LibreWolf
+; is running is handed to the running window with the same profile.
+; This changes no defaults by itself: the user picks "LibreWolf (Scoop)" in Windows Settings.
+
+; ProgID for links and web files
+
+[HKEY_CURRENT_USER\Software\Classes\LibreWolfHTML.Scoop]
+@="LibreWolf HTML Document"
+
+[HKEY_CURRENT_USER\Software\Classes\LibreWolfHTML.Scoop\Application]
+"ApplicationName"="LibreWolf (Scoop)"
+"ApplicationIcon"="{{librewolf_dir}}\\LibreWolf\\librewolf.exe,0"
+"ApplicationCompany"="LibreWolf Community"
+
+[HKEY_CURRENT_USER\Software\Classes\LibreWolfHTML.Scoop\DefaultIcon]
+@="{{librewolf_dir}}\\LibreWolf\\librewolf.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\LibreWolfHTML.Scoop\shell\open\command]
+@="\"{{librewolf_dir}}\\LibreWolf\\librewolf.exe\" -profile \"{{librewolf_dir}}\\Profiles\\Default\" -osint -url \"%1\""
+
+
+; Browser entry and its capabilities
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\LibreWolf.Scoop]
+@="LibreWolf (Scoop)"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\LibreWolf.Scoop\Capabilities]
+"ApplicationName"="LibreWolf (Scoop)"
+"ApplicationDescription"="Firefox fork focused on privacy, installed with Scoop"
+"ApplicationIcon"="{{librewolf_dir}}\\LibreWolf\\librewolf.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\LibreWolf.Scoop\Capabilities\FileAssociations]
+".htm"="LibreWolfHTML.Scoop"
+".html"="LibreWolfHTML.Scoop"
+".shtml"="LibreWolfHTML.Scoop"
+".xht"="LibreWolfHTML.Scoop"
+".xhtml"="LibreWolfHTML.Scoop"
+".pdf"="LibreWolfHTML.Scoop"
+".svg"="LibreWolfHTML.Scoop"
+".webp"="LibreWolfHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\LibreWolf.Scoop\Capabilities\URLAssociations]
+"http"="LibreWolfHTML.Scoop"
+"https"="LibreWolfHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\LibreWolf.Scoop\Capabilities\StartMenu]
+"StartMenuInternet"="LibreWolf.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\LibreWolf.Scoop\DefaultIcon]
+@="{{librewolf_dir}}\\LibreWolf\\librewolf.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\LibreWolf.Scoop\shell\open\command]
+@="\"{{librewolf_dir}}\\LibreWolf\\librewolf.exe\" -profile \"{{librewolf_dir}}\\Profiles\\Default\""
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"LibreWolf.Scoop"="Software\\Clients\\StartMenuInternet\\LibreWolf.Scoop\\Capabilities"
+
+
+; Offer LibreWolf in "Open with" for web files, without changing their current default
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"LibreWolfHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"LibreWolfHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"LibreWolfHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"LibreWolfHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"LibreWolfHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"LibreWolfHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"LibreWolfHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"LibreWolfHTML.Scoop"=hex(0):
