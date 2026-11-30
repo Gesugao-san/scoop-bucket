@@ -12,7 +12,11 @@ permissions:
 jobs:
   issueHandler:
     name: Issue Handler
-    if: github.event.action == 'opened' || (github.event.action == 'labeled' && contains(github.event.issue.labels.*.name, 'verify'))
+    # The handler may commit a new hash straight to main ("app@1.2.3: hash check failed"), which would let anyone
+    # make the bucket accept a replaced file. So it runs by itself only on the owner's issues; any other issue
+    # waits until the owner has checked it and added the 'verify' label (only people with triage rights can label).
+    # See docs/automation.md#issue-handler.
+    if: (github.event.action == 'opened' && github.event.issue.author_association == 'OWNER') || (github.event.action == 'labeled' && github.event.label.name == 'verify')
     runs-on: windows-latest
     steps:
       - name: Checkout

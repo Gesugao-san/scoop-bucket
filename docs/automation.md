@@ -10,7 +10,7 @@ GitHub Actions from Scoop's [BucketTemplate](https://github.com/ScoopInstaller/B
 | [`tls.yml`](../.github/workflows/tls.yml) | once a day (00:00 UTC), or by hand ([see below](#running-workflows-by-hand)) | Runs [`bin/Test-Tls.ps1`](../bin/Test-Tls.ps1) on every host the manifests use ([see below](#checking-tls)) |
 | [`hashes.yml`](../.github/workflows/hashes.yml) | the 1st of each month (00:50 UTC), or by hand | Runs [`bin/Test-Hashes.ps1`](../bin/Test-Hashes.ps1) on the files of the manifests Excavator hashes itself and opens an issue for each changed one ([see below](#checking-hashes)) |
 | [`ci.yml`](../.github/workflows/ci.yml) | every push and PR | Scoop's Pester tests in Windows PowerShell and PowerShell 7: file style of `bucket/`, schema of the manifests that changed |
-| [`issues.yml`](../.github/workflows/issues.yml) | new issues | Checks reports such as `app@1.2.3: hash check failed` and fixes the hash if it really changed |
+| [`issues.yml`](../.github/workflows/issues.yml) | the owners new issues, or the `verify` label | Checks reports such as `app@1.2.3: hash check failed` and fixes the hash if it really changed ([see below](#issue-handler)) |
 | [`pull_request.yml`](../.github/workflows/pull_request.yml) | new PRs, `/verify` comments | Checks the changed manifests and posts the results |
 | [`iph-watch.yml`](../.github/workflows/iph-watch.yml) | every 4 hours at :30 (00:30 UTC, 04:30 …), or by hand | Checks a new EVE-IPH build with [`bin/Test-NetMetadata.ps1`](../bin/Test-NetMetadata.ps1) and opens a pull request with the update, or an issue when the check is red ([see below](#checking-eve-iph-builds)) |
 
@@ -116,6 +116,18 @@ The second kind is never re-hashed on its own: without a hash from upstream, a c
 .\bin\Test-Hashes.ps1                                # download and compare all the others
 .\bin\Test-Hashes.ps1 NetTime, Privoxy -Source All   # these manifests, whatever their hash source
 ```
+
+## Issue handler
+
+[`issues.yml`](../.github/workflows/issues.yml) runs Scoops issue handler from [ScoopInstaller/GithubActions](https://github.com/ScoopInstaller/GithubActions). It reads titles of the form `<app>@<version>: <problem>`: for *hash check failed* it downloads the file and, if the hash really changed, commits the new hash straight to `main` and closes the issue; for *download failed* and extraction errors it posts advice.
+
+Committing a hash on someone elses word is the risk: if a file was replaced or tampered with, a strangers issue would make the bucket accept it, and Scoop would install it without complaint. So the handler runs by itself only on issues the owner opens. Any other issue waits:
+
+1. Read the issue and check the file: the release page and its date, the signature of the binaries, VirusTotal.
+2. If it is fine, add the `verify` label: on the issue page, the gear next to *Labels* in the right column, then `verify`. Only people with triage rights can add labels, so nobody else can start the handler.
+3. The handler runs on that label as if the issue had just been opened.
+
+For a manifest whose hash comes from upstream there is usually nothing to do: Excavator re-hashes it on every run ([Checking hashes](#checking-hashes)).
 
 ## Checking EVE-IPH builds
 
