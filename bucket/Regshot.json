@@ -1,0 +1,58 @@
+{
+    "version": "1.9.1-beta_r321",
+    "description": "Registry compare utility: takes a snapshot of the registry (and of chosen folders) before and after a change and lists every difference as text or HTML.",
+    "homepage": "https://sourceforge.net/projects/regshot/",
+    "license": {
+        "identifier": "GPL-2.0-or-later",
+        "url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+    },
+    "notes": [
+        "Run it elevated (right-click > Run as administrator) to see every change; without admin rights it misses",
+        "what the current user cannot read.",
+        "",
+        "Settings (output folder, folders to scan, keys and folders to skip) are kept in regshot.ini in",
+        "%USERPROFILE%\\scoop\\persist\\Regshot and survive updates.",
+        "The shortcut and the 'regshot' command start the Unicode build; the ANSI builds",
+        "(Regshot-x64-ANSI.exe, Regshot-x86-ANSI.exe) are in %USERPROFILE%\\scoop\\apps\\Regshot\\current too."
+    ],
+    "url": "https://downloads.sourceforge.net/project/regshot/regshot/1.9.1-beta/Regshot-1.9.1-beta_r321.7z",
+    "hash": "5933d59f591e1e68ce7819904f8cb1118fc935bdfe89581599d0560ec9b97cd6",
+    "architecture": {
+        "64bit": {
+            "bin": [
+                [
+                    "Regshot-x64-Unicode.exe",
+                    "regshot"
+                ]
+            ],
+            "shortcuts": [
+                [
+                    "Regshot-x64-Unicode.exe",
+                    "Regshot"
+                ]
+            ]
+        },
+        "32bit": {
+            "bin": [
+                [
+                    "Regshot-x86-Unicode.exe",
+                    "regshot"
+                ]
+            ],
+            "shortcuts": [
+                [
+                    "Regshot-x86-Unicode.exe",
+                    "Regshot"
+                ]
+            ]
+        }
+    },
+    "persist": "regshot.ini",
+    "checkver": {
+        "url": "https://sourceforge.net/projects/regshot/rss?path=/regshot",
+        "regex": "regshot/(?<folder>[^/<]+)/Regshot-([\\d.]+(?:-beta_r\\d+)?)\\.7z"
+    },
+    "autoupdate": {
+        "url": "https://downloads.sourceforge.net/project/regshot/regshot/$matchFolder/Regshot-$version.7z"
+    }
+}

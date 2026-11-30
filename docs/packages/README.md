@@ -62,6 +62,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`PuTTY`](putty.md)
 - [`q-DNS`](q-dns.md)
 - [`Radmin-VPN`](radmin-vpn.md)
+- [`Regshot`](regshot.md)
 - [`RealiTLScanner`](realitlscanner.md)
 - [`RealiTLScanner-GUI`](realitlscanner-gui.md)
 - [`runetfreedom-russia-v2ray-rules-dat`](runetfreedom-russia-v2ray-rules-dat.md)
