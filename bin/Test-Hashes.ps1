@@ -54,6 +54,16 @@
 .PARAMETER FailOnMismatch
   Exit with code 1 when any URL has the status MISMATCH.
 
+.PARAMETER UpdateSums
+  Instead of checking, write the SHA-256 of each file of the selected manifests to SHA256SUMS in
+  the bucket root, in sha256sum's format, one line per file: '<sha256>  <app>@<version>/<file>',
+  with the architecture as a folder ('<app>@<version>/64bit/<file>') for per-architecture files.
+  A line whose hash changes (a new version, or a file replaced under the same one) moves to
+  SHA256SUMS.previous, so each file keeps its current and its previous hash. Manifests that store
+  SHA-256 give it as it is; for the others (SHA-1, SHA-512) the file is downloaded and hashed, and
+  it must match the manifest's own hash first. With -App '*' (the default) lines of manifests that
+  no longer exist are dropped from both files. -Source defaults to All here.
+
 .EXAMPLE
   .\bin\Test-Hashes.ps1 -Source Upstream -ListOnly
   Lists the manifests whose autoupdate takes the hash from upstream.
@@ -61,6 +71,10 @@
 .EXAMPLE
   .\bin\Test-Hashes.ps1 -App NetTime, Privoxy
   Downloads the files of these two manifests and compares their hashes.
+
+.EXAMPLE
+  .\bin\Test-Hashes.ps1 -App platform-tools -UpdateSums
+  Writes the SHA-256 of platform-tools' zip to SHA256SUMS (downloading it: the manifest has SHA-1).
 #>
 [CmdletBinding()]
 param (
@@ -83,7 +97,9 @@ param (
 
   [switch] $OpenIssues,
 
-  [switch] $FailOnMismatch
+  [switch] $FailOnMismatch,
+
+  [switch] $UpdateSums
 )
 
 Set-StrictMode -Version 3
@@ -92,6 +108,10 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
 $bucketDir = Join-Path $PSScriptRoot '..\bucket'
+$sumsFile = Join-Path $PSScriptRoot '..\SHA256SUMS'
+$previousFile = Join-Path $PSScriptRoot '..\SHA256SUMS.previous'
+# -UpdateSums records every manifest unless -Source says otherwise.
+if ($UpdateSums -and -not $PSBoundParameters.ContainsKey('Source')) { $Source = 'All' }
 
 # Scoop's hash prefixes and the algorithm each one means; no prefix means SHA-256.
 $hashAlgorithms = @{ sha1 = 'SHA1'; sha256 = 'SHA256'; sha512 = 'SHA512'; md5 = 'MD5' }
@@ -359,7 +379,147 @@ function Open-HashIssue([string] $Name, [object[]] $Mismatches) {
   gh issue create --title $title --body $body | Out-Host
 }
 
+#region SHA256SUMS
+
+<#
+.SYNOPSIS
+  Returns the file name of a download URL: the last path segment, or Scoop's '#/name' when the path has none.
+.DESCRIPTION
+  Scoop's '#/name' (such as '#/dl.7z') only tells Scoop how to unpack the file, so the real name wins.
+#>
+function Get-UrlFileName([string] $Url) {
+  $name = [uri]::UnescapeDataString((([uri] ($Url -replace '#.*$', '')).AbsolutePath -split '/')[-1])
+  if ($name) { return $name }
+  if ($Url -match '#/(?<name>[^/]+)$') { return $Matches.name }
+  return 'download'
+}
+
+<#
+.SYNOPSIS
+  Returns the SHA256SUMS entries of one manifest: Key (app, architecture, position), Name and Hash.
+  Hash is $null when it could not be had (a failed download): the caller keeps the old line then.
+#>
+function Get-SumEntry([string] $Name, $Manifest) {
+  $position = @{}
+  foreach ($entry in @(Get-HashedUrl $Manifest)) {
+    if (-not $entry.Hash) { continue }
+    $arch = if ($entry.Field -match '\((?<arch>[^)]+)\)') { $Matches.arch } else { '' }
+    $position[$arch] = 1 + [int] $position[$arch]
+    $folder = if ($arch) { "$Name@$($Manifest.version)/$arch" } else { "$Name@$($Manifest.version)" }
+    [pscustomobject]@{
+      Key  = "$Name|$arch|$($position[$arch])"
+      Name = "$folder/$(Get-UrlFileName $entry.Url)"
+      Hash = Get-Sha256 $Name $entry
+    }
+  }
+}
+
+<#
+.SYNOPSIS
+  Returns the SHA-256 of one manifest URL: the manifest's own if it is SHA-256, else from a download.
+.DESCRIPTION
+  A download is hashed only if it matches the manifest's own hash: a file that changed is the
+  monthly check's business, and its hash must not reach SHA256SUMS unchecked.
+#>
+function Get-Sha256([string] $Name, $Entry) {
+  $expected = ConvertFrom-ScoopHash $Entry.Hash
+  if ($expected.Algorithm -eq 'SHA256') { return $expected.Value }
+
+  Write-Host "${Name}: downloading $($Entry.Url) (the manifest has $($expected.Algorithm))"
+  $file = Join-Path ([IO.Path]::GetTempPath()) ('gesu-sum-' + [guid]::NewGuid().ToString('N'))
+  try {
+    $downloadError = Save-Url $Entry.Url $file
+    if ($downloadError) {
+      Write-Warning "${Name}: download failed, line kept as it was: $downloadError"
+      return $null
+    }
+    $actual = (Get-FileHash $file -Algorithm $expected.Algorithm).Hash.ToLowerInvariant()
+    if ($actual -ne $expected.Value) {
+      Write-Warning "${Name}: the download does not match the manifest's $($expected.Algorithm), line kept as it was"
+      return $null
+    }
+    return (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
+  } finally {
+    Remove-Item $file -Force -ErrorAction SilentlyContinue
+  }
+}
+
+<#
+.SYNOPSIS
+  Reads a SHA256SUMS file into an ordered map: Key -> line object (Key, Name, Hash).
+.DESCRIPTION
+  The key is not stored in the file: it is rebuilt from each name (app, architecture folder) and
+  the line's position among the lines of the same app and architecture.
+#>
+function Read-SumFile([string] $Path) {
+  $map = [ordered]@{}
+  if (-not (Test-Path $Path)) { return $map }
+  $position = @{}
+  foreach ($line in Get-Content $Path -Encoding utf8) {
+    if ($line -notmatch '^(?<hash>[0-9a-f]{64})  (?<name>(?<app>[^@/]+)@[^/]+/(?<rest>.+))$') { continue }
+    $parts = $Matches.rest -split '/'
+    $arch = if ($parts.Count -gt 1) { $parts[0] } else { '' }
+    $group = "$($Matches.app)|$arch"
+    $position[$group] = 1 + [int] $position[$group]
+    $key = "$group|$($position[$group])"
+    $map[$key] = [pscustomobject]@{ Key = $key; Name = $Matches.name; Hash = $Matches.hash }
+  }
+  return $map
+}
+
+<#
+.SYNOPSIS
+  Writes a map of line objects as a SHA256SUMS file, sorted by key, with LF line endings.
+#>
+function Write-SumFile([string] $Path, $Map) {
+  $lines = $Map.Values | Sort-Object Key | ForEach-Object { "$($_.Hash)  $($_.Name)" }
+  $text = if ($lines) { ($lines -join "`n") + "`n" } else { '' }
+  [IO.File]::WriteAllText($Path, $text, [Text.UTF8Encoding]::new($false))
+}
+
+<#
+.SYNOPSIS
+  Updates SHA256SUMS and SHA256SUMS.previous for the selected manifests.
+#>
+function Invoke-SumUpdate($Selected) {
+  $current = Read-SumFile $sumsFile
+  $previous = Read-SumFile $previousFile
+  $appOf = { param($key) ($key -split '\|')[0] }
+
+  # Apps that no longer exist leave both files, but only on a full run: a partial one sees only some apps.
+  if ($App -contains '*') {
+    $existing = @(Get-ChildItem $bucketDir -Filter '*.json').BaseName
+    foreach ($map in $current, $previous) {
+      foreach ($key in @($map.Keys)) { if ((& $appOf $key) -notin $existing) { $map.Remove($key) } }
+    }
+  }
+
+  foreach ($item in $Selected) {
+    $fresh = @(Get-SumEntry $item.Name $item.Manifest)
+    # A file the manifest no longer has (an architecture dropped) keeps only its previous hash.
+    foreach ($key in @($current.Keys | Where-Object { (& $appOf $_) -eq $item.Name -and $_ -notin $fresh.Key })) {
+      $previous[$key] = $current[$key]
+      $current.Remove($key)
+    }
+    # An entry without a hash (a failed download) keeps its old line rather than lose it.
+    foreach ($entry in ($fresh | Where-Object Hash)) {
+      $old = $current[$entry.Key]
+      if ($old -and $old.Hash -ne $entry.Hash) { $previous[$entry.Key] = $old }
+      $current[$entry.Key] = $entry
+    }
+  }
+
+  Write-SumFile $sumsFile $current
+  Write-SumFile $previousFile $previous
+}
+
+#endregion
+
 $selected = @(Get-SelectedManifest)
+if ($UpdateSums) {
+  Invoke-SumUpdate $selected
+  return
+}
 if ($ListOnly) {
   return $selected.Name
 }

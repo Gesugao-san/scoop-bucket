@@ -89,7 +89,7 @@ Run the bucket's wrappers in [`bin/`](https://github.com/Gesugao-san/scoop-bucke
 
 1. **Format and schema:** `.\bin\formatjson.ps1 <Package>` (Scoop's own formatting), then `.\bin\test.ps1` (needs Pester 5 and BuildHelpers; it runs Scoop's schema and file-style tests on `bucket/`).
 2. **URLs:** `.\bin\checkurls.ps1 <Package>`: every download URL answers.
-3. **Hashes:** `.\bin\checkhashes.ps1 <Package>`: downloads the files and compares them with the manifest.
+3. **Hashes:** `.\bin\checkhashes.ps1 <Package>`: downloads the files and compares them with the manifest. Then `.\bin\Test-Hashes.ps1 -App <Package> -UpdateSums` and commit `SHA256SUMS` with the manifest (see [SHA256SUMS](https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/automation.md#sha256sums)).
 4. **Version check:** `.\bin\checkver.ps1 <Package>` finds the current version; `.\bin\missing-checkver.ps1` lists manifests without `checkver` or `autoupdate`.
 5. **Autoupdate:** on a scratch branch, `.\bin\checkver.ps1 <Package> -ForceUpdate`; the rewritten `url` and `hash` must be correct (inspect `git diff`), then discard the change.
 6. **TLS:** `.\bin\Test-Tls.ps1 -App <Package>`: every host the manifest uses has a valid certificate (see [Checking TLS](https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/automation.md#checking-tls)).

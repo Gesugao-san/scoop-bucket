@@ -4,3 +4,5 @@
 * text=auto eol=crlf
 # Python scripts start with a shebang, which breaks with CRLF ("python3\r: not found") on Linux.
 *.py text eol=lf
+# SHA256SUMS is read by sha256sum on Linux too, where a CR would become part of each file name.
+SHA256SUMS* text eol=lf

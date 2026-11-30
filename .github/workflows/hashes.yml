@@ -21,7 +21,8 @@ on:
     - cron: '50 0 1 * *'
 
 permissions:
-  contents: read
+  # Commit SHA256SUMS
+  contents: write
   # One issue per manifest whose files changed
   issues: write
 
@@ -51,3 +52,19 @@ jobs:
           $results = @(./bin/Test-Hashes.ps1 -App $app -Source $source -Retries 2 -RetryDelaySec 30 -OpenIssues)
           $results | Format-Table Status, Name, Field, Url, Note -AutoSize -Wrap
           if ($results.Status -contains 'MISMATCH') { exit 1 }
+      - name: Rebuild SHA256SUMS
+        # The monthly safety net for SHA256SUMS (docs/automation.md#sha256sums): Excavator updates it only for
+        # the manifests it changes, so this catches manifests edited by hand, new packages and removed ones.
+        # Not on a manual run for a few apps, and not when a file changed: its new hash must not get in unchecked.
+        if: success() && !inputs.app
+        shell: pwsh
+        run: |
+          ./bin/Test-Hashes.ps1 -UpdateSums
+          if (-not (git status --porcelain -- SHA256SUMS SHA256SUMS.previous)) { Write-Host 'SHA256SUMS unchanged.'; return }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add SHA256SUMS SHA256SUMS.previous
+          git commit -m '(chore): Rebuild SHA256SUMS' -m 'Monthly rebuild by the Hashes workflow.'
+          git pull --rebase origin $env:GITHUB_REF_NAME
+          git push origin "HEAD:$env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

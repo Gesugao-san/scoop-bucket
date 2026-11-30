@@ -131,6 +131,17 @@ The second kind is never re-hashed on its own: without a hash from upstream, a c
 .\bin\Test-Hashes.ps1 NetTime, Privoxy -Source All   # these manifests, whatever their hash source
 ```
 
+### SHA256SUMS
+
+[`SHA256SUMS`](../SHA256SUMS) in the bucket root lists the SHA-256 of every file the manifests download, in `sha256sum`'s format, one line per file: `<sha256>  <app>@<version>/<file>`, with the architecture as a folder for per-architecture files (`PuTTY@0.85/64bit/putty.zip`). [`SHA256SUMS.previous`](../SHA256SUMS.previous) keeps the hash each line had before its last change: the previous version's file, or the file upstream replaced under the same version. Older hashes are in git history.
+
+It gives one hash format for every package, whatever the manifest stores: Scoop keeps one hash per file, and for a few packages that is upstream's SHA-1 (`platform-tools`) or SHA-512 (`PuTTY`, `Tabby`, `Cygwin-Runtime`). For those the file is downloaded on a GitHub runner, checked against the manifest's own hash, then hashed with SHA-256; the others give their SHA-256 as it is, so no download is needed. It is written by `.\bin\Test-Hashes.ps1 -UpdateSums`:
+
+- Excavator 4h and 1d, after each run, for the manifests that run changed (*Update SHA256SUMS* step, commit `(chore): Update SHA256SUMS`);
+- the *Hashes* workflow, monthly, for all manifests, unless a file failed its check: it catches manifests edited by hand, new packages and removed ones (commit `(chore): Rebuild SHA256SUMS`).
+
+The files have LF line endings (`.gitattributes`), so `sha256sum -c` works on them on Linux. To check one download on Windows, compare `(Get-FileHash <file>).Hash` with its line.
+
 ## Issue handler
 
 [`issues.yml`](../.github/workflows/issues.yml) runs Scoops issue handler from [ScoopInstaller/GithubActions](https://github.com/ScoopInstaller/GithubActions). It reads titles of the form `<app>@<version>: <problem>`: for *hash check failed* it downloads the file and, if the hash really changed, commits the new hash straight to `main` and closes the issue; for *download failed* and extraction errors it posts advice.

@@ -39,6 +39,10 @@ jobs:
         # and git reports no change for them, so auto-pr neither checks nor commits them.
         shell: pwsh
         run: ./bin/Watch-Tiers.ps1 -Hide -Tier Frequent
+      - name: Remember where this run starts
+        # The SHA256SUMS step below updates the manifests that changed since this commit.
+        shell: pwsh
+        run: '"EXCAVATOR_START=$(git rev-parse HEAD)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8'
       - name: Pick manifests to re-hash
         # Every manifest of this tier whose autoupdate takes the hash from upstream (bin/Test-Hashes.ps1) is forced:
         # a file replaced under the same version gets its new hash within one run. That costs one small request
@@ -58,3 +62,22 @@ jobs:
         env:
           SKIP_UPDATED: 1
           # SPECIAL_SNOWFLAKES comes from the previous step through GITHUB_ENV: a value set here would override it
+      - name: Update SHA256SUMS
+        # The SHA-256 of each file of the manifests this run changed (new versions, new hashes), with the old
+        # hash kept in SHA256SUMS.previous (docs/automation.md#sha256sums). Manifests that store SHA-256 need no
+        # download; the few with SHA-1 or SHA-512 are downloaded and checked against it first.
+        shell: pwsh
+        run: |
+          $changed = @(git diff --name-only $env:EXCAVATOR_START HEAD -- bucket |
+            Where-Object { $_ -like '*.json' -and (Test-Path $_) } |
+            ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_) })
+          if ($changed.Count -eq 0) { Write-Host 'No manifest changed.'; return }
+          ./bin/Test-Hashes.ps1 -App $changed -UpdateSums
+          if (-not (git status --porcelain -- SHA256SUMS SHA256SUMS.previous)) { Write-Host 'SHA256SUMS unchanged.'; return }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add SHA256SUMS SHA256SUMS.previous
+          git commit -m '(chore): Update SHA256SUMS' -m "For: $($changed -join ', ')"
+          git pull --rebase origin $env:GITHUB_REF_NAME
+          git push origin "HEAD:$env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

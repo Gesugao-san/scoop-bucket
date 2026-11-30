@@ -6,7 +6,7 @@ Maintainer scripts, run from the bucket root.
 |---|---|
 | [`Use-Mirror.ps1`](Use-Mirror.ps1) | Puts a download from a mirror into Scoop's cache, see [Installing from a mirror](../docs/mirrors.md) |
 | [`Test-Tls.ps1`](Test-Tls.ps1) | Checks TLS of every host the manifests use, see [Checking TLS](../docs/automation.md#checking-tls) |
-| [`Test-Hashes.ps1`](Test-Hashes.ps1) | Lists the manifests whose hash comes from upstream, or downloads the others and compares their hashes, see [Checking hashes](../docs/automation.md#checking-hashes) |
+| [`Test-Hashes.ps1`](Test-Hashes.ps1) | Lists the manifests whose hash comes from upstream, downloads the others and compares their hashes, or updates [`SHA256SUMS`](../SHA256SUMS), see [Checking hashes](../docs/automation.md#checking-hashes) |
 | [`Test-NetMetadata.ps1`](Test-NetMetadata.ps1) | Compares .NET assemblies with a snapshot, see [Checking EVE-IPH builds](../docs/automation.md#checking-eve-iph-builds) |
 | [`Watch-Tiers.ps1`](Watch-Tiers.ps1) | Sorts manifests into the 4-hour, daily and monthly (EOL) update schedules, see [Update tiers](../docs/automation.md#update-tiers) |
 | [`check-adblock.py`](check-adblock.py) | Checks that ad blockers will not hide the images the bucket's Markdown shows |
