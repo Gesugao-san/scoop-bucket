@@ -477,12 +477,14 @@ scoop install gesu/Cygwin-Runtime
 | [`Loyalsoldier-v2ray-rules-dat`](docs/packages/loyalsoldier-v2ray-rules-dat.md) | [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat) | Daily geoip and geosite rules for Xray; the default of `3X-UI` |
 | [`Chocolate4U-Iran-v2ray-rules`](docs/packages/chocolate4u-iran-v2ray-rules.md) | [Chocolate4U/Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules) | Daily geo files for Iran, with block lists; `_IR` files of `3X-UI` |
 | [`runetfreedom-russia-v2ray-rules-dat`](docs/packages/runetfreedom-russia-v2ray-rules-dat.md) | [runetfreedom/russia-v2ray-rules-dat](https://github.com/runetfreedom/russia-v2ray-rules-dat) | Geo files of what is blocked in Russia, every 6 hours; `_RU` files of `3X-UI` |
+| [`EDLClient-Loaders`](docs/packages/edlclient-loaders.md) | [bkerler/Loaders](https://github.com/bkerler/Loaders) | Firehose loaders for Qualcomm EDL; used by `EDLClient` |
 
 ```powershell
 scoop install gesu/Loyalsoldier-GeoIP                    # GeoIP databases (.mmdb, .dat)
 scoop install gesu/Loyalsoldier-v2ray-rules-dat          # geoip.dat, geosite.dat
 scoop install gesu/Chocolate4U-Iran-v2ray-rules          # Iran
 scoop install gesu/runetfreedom-russia-v2ray-rules-dat   # Russia, ~107 MB, 4 builds a day
+scoop install gesu/EDLClient-Loaders                    # Qualcomm Firehose loaders, ~230 MB
 ```
 
 ## Documentation
