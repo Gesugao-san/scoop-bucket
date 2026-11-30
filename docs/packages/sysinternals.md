@@ -24,7 +24,7 @@ ARM64 has no build of AccessEnum, BGInfo, CacheSet, CPU Stress, Desktops, DiskMo
 
 The tools keep their settings, and the record of each accepted license, in `HKCU\Software\Sysinternals`, outside Scoop: they survive updates and also `scoop uninstall`. Nothing needs `persist`.
 
-Some tools change the system outside their folder. On `scoop uninstall` (not on updates, since entries that point at `current` stay valid), the uninstaller cleans up what would point at deleted files:
+Some tools change the system outside their folder. On `scoop uninstall` (not on updates, since entries that point at `current` stay valid), the uninstaller cleans up what would point at deleted files, through the shared [`Remove-AppHooks.ps1`](../../scripts/common/Remove-AppHooks.ps1):
 
 - Process Explorer's *Options > Replace Task Manager* sets `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\taskmgr.exe` → `Debugger`. If it points into this package, the uninstaller removes it, since otherwise Task Manager would not start at all. This needs an elevated shell; from a normal one the uninstaller warns and prints the `reg delete` command.
 - Autostart entries in `HKCU` and `HKLM` `...\CurrentVersion\Run` (ZoomIt's and Desktops' *Run at logon*, BGInfo when set up that way) that point into this package are removed; those in `HKLM` need an elevated shell, as above.
