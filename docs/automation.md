@@ -4,16 +4,17 @@ GitHub Actions from Scoop's [BucketTemplate](https://github.com/ScoopInstaller/B
 
 | Workflow | Runs | Does |
 |---|---|---|
-| [`excavator-4h.yml`](../.github/workflows/excavator-4h.yml) | every 4 hours at :20 (00:20 UTC, 04:20 …), or by hand ([see below](#running-workflows-by-hand)) | Runs `checkver` with autoupdate on the manifests of the Frequent tier ([see below](#update-tiers)) and pushes new versions with their hashes straight to `main`, as `github-actions[bot]` |
+| [`excavator-4h.yml`](../.github/workflows/excavator-4h.yml) | every 4 hours at :20 (00:20 UTC, 04:20 …), or by hand ([see below](#running-workflows-by-hand)) | Runs `checkver` with autoupdate on the manifests of the Frequent tier ([see below](#update-tiers)) and pushes new versions with their hashes straight to `main`, as `github-actions[bot]`; re-hashes the manifests whose hash comes from upstream on every run ([see below](#checking-hashes)) |
 | [`excavator-1d.yml`](../.github/workflows/excavator-1d.yml) | once a day (00:10 UTC), or by hand | The same for the Daily tier: manifests without a new version for 30 days ([see below](#update-tiers)) |
 | [`excavator-1mo.yml`](../.github/workflows/excavator-1mo.yml) | the 1st of each month (00:40 UTC), or by hand | Checks the EOL tier, sends updated packages back, opens issues for manual updates, and moves packages without a new version for a year into it ([see below](#update-tiers)) |
-| [`security.yml`](../.github/workflows/security.yml) | once a day (00:00 UTC), or by hand ([see below](#running-workflows-by-hand)) | Runs [`bin/Test-Tls.ps1`](../bin/Test-Tls.ps1) on every host the manifests use ([see below](#checking-tls)) |
+| [`tls.yml`](../.github/workflows/tls.yml) | once a day (00:00 UTC), or by hand ([see below](#running-workflows-by-hand)) | Runs [`bin/Test-Tls.ps1`](../bin/Test-Tls.ps1) on every host the manifests use ([see below](#checking-tls)) |
+| [`hashes.yml`](../.github/workflows/hashes.yml) | the 1st of each month (00:50 UTC), or by hand | Runs [`bin/Test-Hashes.ps1`](../bin/Test-Hashes.ps1) on the files of the manifests Excavator hashes itself and opens an issue for each changed one ([see below](#checking-hashes)) |
 | [`ci.yml`](../.github/workflows/ci.yml) | every push and PR | Scoop's Pester tests in Windows PowerShell and PowerShell 7: file style of `bucket/`, schema of the manifests that changed |
 | [`issues.yml`](../.github/workflows/issues.yml) | new issues | Checks reports such as `app@1.2.3: hash check failed` and fixes the hash if it really changed |
 | [`pull_request.yml`](../.github/workflows/pull_request.yml) | new PRs, `/verify` comments | Checks the changed manifests and posts the results |
 | [`iph-watch.yml`](../.github/workflows/iph-watch.yml) | every 4 hours at :30 (00:30 UTC, 04:30 …), or by hand | Checks a new EVE-IPH build with [`bin/Test-NetMetadata.ps1`](../bin/Test-NetMetadata.ps1) and opens a pull request with the update, or an issue when the check is red ([see below](#checking-eve-iph-builds)) |
 
-The scheduled runs are spread over 00:00-00:40 UTC (03:00-03:40 Moscow time), daily ones first: Security :00 (it can wait best, and :00 is the minute GitHub delays most), Excavator 1d :10, Excavator 4h :20 (then every 4 hours), EVE-IPH watch :30 (every 4 hours), Excavator 1mo :40 (the 1st). GitHub often starts scheduled runs late, by minutes up to half an hour; the two Excavators that update share a concurrency group, so a late one waits for the other instead of racing it.
+The scheduled runs are spread over 00:00-00:50 UTC (03:00-03:50 Moscow time), daily ones first: TLS :00 (it can wait best, and :00 is the minute GitHub delays most), Excavator 1d :10, Excavator 4h :20 (then every 4 hours), EVE-IPH watch :30 (every 4 hours), Excavator 1mo :40 (the 1st), Hashes :50 (the 1st). GitHub often starts scheduled runs late, by minutes up to half an hour; the two Excavators that update share a concurrency group, so a late one waits for the other instead of racing it.
 
 Notes:
 
@@ -21,25 +22,27 @@ Notes:
 - Manifests use Scoop's own format (4-space JSON) because Excavator rewrites a manifest with Scoop's formatter whenever it updates it. Run `.\bin\formatjson.ps1` after editing by hand.
 - `.gitattributes` gives text files CRLF in working copies, which the tests require; the repository itself stores LF.
 - GitHub turns off scheduled workflows in public repositories after 60 days without activity; re-enable Excavator on the Actions tab if that happens.
-- [`bin/`](../bin) holds `Use-Mirror.ps1` ([see above](mirrors.md#installing-from-a-mirror)), `Test-Tls.ps1` ([see below](#checking-tls)), `Test-NetMetadata.ps1` ([see below](#checking-eve-iph-builds)), `Watch-Tiers.ps1` ([see below](#update-tiers)) and the usual helper wrappers (`checkver.ps1`, `checkurls.ps1`, `checkhashes.ps1`, `formatjson.ps1`, `missing-checkver.ps1`, `auto-pr.ps1`, `test.ps1`) for running Scoop's maintainer scripts against this bucket locally.
+- [`bin/`](../bin) holds `Use-Mirror.ps1` ([see above](mirrors.md#installing-from-a-mirror)), `Test-Tls.ps1` ([see below](#checking-tls)), `Test-Hashes.ps1` ([see below](#checking-hashes)), `Test-NetMetadata.ps1` ([see below](#checking-eve-iph-builds)), `Watch-Tiers.ps1` ([see below](#update-tiers)) and the usual helper wrappers (`checkver.ps1`, `checkurls.ps1`, `checkhashes.ps1`, `formatjson.ps1`, `missing-checkver.ps1`, `auto-pr.ps1`, `test.ps1`) for running Scoop's maintainer scripts against this bucket locally.
 
 ## Running workflows by hand
 
-The three Excavators, Security and CI can be started from the [Actions tab](https://github.com/Gesugao-san/scoop-bucket/actions) (pick the workflow, then **Run workflow**) or with the [GitHub CLI](https://cli.github.com/):
+The three Excavators, TLS, Hashes and CI can be started from the [Actions tab](https://github.com/Gesugao-san/scoop-bucket/actions) (pick the workflow, then **Run workflow**) or with the [GitHub CLI](https://cli.github.com/):
 
 ```powershell
 gh workflow run excavator-4h.yml -R Gesugao-san/scoop-bucket
 gh workflow run excavator-1d.yml -R Gesugao-san/scoop-bucket
 gh workflow run excavator-4h.yml -R Gesugao-san/scoop-bucket -f force=NetTime,Privoxy
-gh workflow run security.yml -R Gesugao-san/scoop-bucket
+gh workflow run tls.yml -R Gesugao-san/scoop-bucket
 gh workflow run excavator-1mo.yml -R Gesugao-san/scoop-bucket
 gh workflow run excavator-1mo.yml -R Gesugao-san/scoop-bucket -f dry_run=true
-gh workflow run security.yml -R Gesugao-san/scoop-bucket -f app=PlanetSide-2*
+gh workflow run tls.yml -R Gesugao-san/scoop-bucket -f app=PlanetSide-2*
+gh workflow run hashes.yml -R Gesugao-san/scoop-bucket
+gh workflow run hashes.yml -R Gesugao-san/scoop-bucket -f app=NetTime,Privoxy
 gh workflow run ci.yml -R Gesugao-san/scoop-bucket
 gh run watch -R Gesugao-san/scoop-bucket
 ```
 
-`force` lists manifests that Excavator re-downloads and re-hashes even when the version is unchanged, for when upstream replaces a file without a new version number. `app` limits the Security run's TLS check to these manifests (comma-separated, wildcards allowed). `dry_run` makes the Excavator 1mo run only report: no change to `update-tiers.json`, no issues, no Excavator run. Each Excavator sees only the manifests of its own tier, so `force` works for those only: force a Daily package in Excavator 1d; for an EOL package, run Excavator 1mo or take it out of the EOL list. The issue and PR handlers have no manual run: they need the issue or PR that triggered them.
+`force` lists manifests that Excavator re-downloads and re-hashes even when the version is unchanged, for when upstream replaces a file without a new version number. `app` limits the TLS check to these manifests (comma-separated, wildcards allowed); in the Hashes run it names manifests to check whatever their hash source. `dry_run` makes the Excavator 1mo run only report: no change to `update-tiers.json`, no issues, no Excavator run. Each Excavator sees only the manifests of its own tier, so `force` works for those only: force a Daily package in Excavator 1d; for an EOL package, run Excavator 1mo or take it out of the EOL list. The issue and PR handlers have no manual run: they need the issue or PR that triggered them.
 
 ## Update tiers
 
@@ -61,7 +64,7 @@ Frequent and Daily are worked out from git history on every run and need no book
 | EOL → Daily | `excavator-1mo.yml` | Scoop's `checkver` runs on each EOL manifest. A new version of a manifest with `autoupdate` takes it off the list (recorded in `returned`), and the workflow starts Excavator 1d right away, which updates it; after that the package is Frequent. |
 | stays EOL | `excavator-1mo.yml` | A new version of a manifest without `autoupdate` cannot be applied by a bot: the package stays listed, and an issue titled `<name>: new version <version> (no autoupdate)` asks for a manual update (one per version; an open one is not repeated). A `checkver` error (site down, page changed) is a warning in the run summary. A listed manifest that no longer exists is dropped. |
 
-How each Excavator sees only its own tier: its first step runs `Watch-Tiers.ps1 -Hide -Tier <tier>`, which removes every other manifest from the working copy with git's sparse checkout (`/*`, `/bucket/**`, then `!/bucket/<name>.json` for each hidden one, passed through stdin). Scoop's `checkver` only sees the files that are there, and git marks the hidden ones as skipped, not deleted, so `auto-pr` neither checks nor commits them, while pulling, rebasing and pushing work as usual, also when someone changes a hidden manifest in the meantime. The two Excavators share a concurrency group, so they never run at the same time. Nothing else changes: CI, the issue and PR handlers, and the Security check still see every manifest.
+How each Excavator sees only its own tier: its first step runs `Watch-Tiers.ps1 -Hide -Tier <tier>`, which removes every other manifest from the working copy with git's sparse checkout (`/*`, `/bucket/**`, then `!/bucket/<name>.json` for each hidden one, passed through stdin). Scoop's `checkver` only sees the files that are there, and git marks the hidden ones as skipped, not deleted, so `auto-pr` neither checks nor commits them, while pulling, rebasing and pushing work as usual, also when someone changes a hidden manifest in the meantime. The two Excavators share a concurrency group, so they never run at the same time. Nothing else changes: CI, the issue and PR handlers, and the TLS and Hashes checks still see every manifest.
 
 `update-tiers.json` is written by Excavator 1mo (as `github-actions[bot]`, one commit per run, listing what moved) and can be edited by hand: list a package under `eol` with a note, or put its name in `keepInExcavator` to keep it on the 4-hour schedule however long it goes without a release.
 
@@ -89,12 +92,29 @@ How each Excavator sees only its own tier: its first step runs `Watch-Tiers.ps1 
 | `WARN` | plain HTTP, TLS older than 1.2, or a certificate that expires within 21 days (`-WarnDays`) |
 | `OK` | everything else |
 
-The *Security* workflow runs it once a day: the table goes to the run summary, failures and warnings appear as annotations, and the run turns red when a host fails. It is a workflow of its own, not a job in Excavator, so a failure shows up as "Security failed" (in GitHub's notifications too) and never as "Excavator failed". There the timeout is 30 s (`-TimeoutSec`, 15 s by default), and a host that gives no connection or no handshake is tried 2 more times, 60 s apart (`-Retries`, `-RetryDelaySec`), because a single dropped connection from a runner is common; the note says when a host needed a retry. Certificates are warned about 21 days ahead, so once a day is enough. A GitHub runner is outside Russia, so comparing with a run on your own PC tells where a problem is: a host that fails on both is broken on its own side; a host that fails only at home is blocked or filtered on the way.
+The *TLS* workflow runs it once a day: the table goes to the run summary, failures and warnings appear as annotations, and the run turns red when a host fails. It is a workflow of its own, not a job in Excavator, so a failure shows up as "TLS failed" (in GitHub's notifications too) and never as "Excavator failed". There the timeout is 30 s (`-TimeoutSec`, 15 s by default), and a host that gives no connection or no handshake is tried 2 more times, 60 s apart (`-Retries`, `-RetryDelaySec`), because a single dropped connection from a runner is common; the note says when a host needed a retry. Certificates are warned about 21 days ahead, so once a day is enough. A GitHub runner is outside Russia, so comparing with a run on your own PC tells where a problem is: a host that fails on both is broken on its own side; a host that fails only at home is blocked or filtered on the way.
 
 ```powershell
 .\bin\Test-Tls.ps1                                  # all hosts, as a table
 .\bin\Test-Tls.ps1 TrueConf, Radmin-VPN | Format-List  # these apps only, all details
 .\bin\Test-Tls.ps1 PlanetSide-2* -Retries 2            # retry hosts that do not answer
+```
+
+## Checking hashes
+
+Upstream sometimes replaces a released file under the same name and version: a rebuild, a re-signed binary (Google did it four times with Platform-Tools, see [`platform-tools`](packages/platform-tools.md)). Scoop's `checkver` re-hashes a manifest only when its version changes, so the manifest keeps the old hash and `scoop install` stops with *Hash check failed*. [`bin/Test-Hashes.ps1`](../bin/Test-Hashes.ps1) splits the manifests by where `autoupdate` takes the hash from, and each kind is watched in its own way:
+
+| Hash from | Manifests | Checked | On a change |
+|---|---|---|---|
+| upstream (`autoupdate.hash.url`: a `.sha256` file, a checksums list, an index) | `.\bin\Test-Hashes.ps1 -Source Upstream -ListOnly` | on every Excavator run: the *Pick manifests to re-hash* step passes them to Excavator as forced (`SPECIAL_SNOWFLAKES`, Scoop's `checkver -ForceUpdate`), which costs one small request each | Excavator commits the new hash, with Scoop's usual title `<app>: Update to version <version>` (the version stays the same) |
+| the file itself (Excavator downloads and hashes it) and manifests without `autoupdate` | `.\bin\Test-Hashes.ps1 -ListOnly` | the 1st of each month by the *Hashes* workflow, a workflow of its own so that its rare and serious failure does not drown among everyday TLS ones, which downloads every file and compares | the run turns red and an issue `<app>@<version>: hash mismatch` asks to check the file before accepting it |
+
+The second kind is never re-hashed on its own: without a hash from upstream, a changed file may be a replaced one or a tampered one, and only a person can tell. The issue gives the command for the Excavator tier the package is in ([Update tiers](#update-tiers)); an EOL package has no Excavator run and is re-hashed locally with `.\bin\checkver.ps1 <app> -ForceUpdate`. The same goes for an EOL package with a hash from upstream: Excavator does not see it, so it is not re-hashed on every run. A failed download is only a warning: unreachable hosts are the TLS check's business. Nightly manifests are skipped, since Scoop does not check their hash.
+
+```powershell
+.\bin\Test-Hashes.ps1 -Source Upstream -ListOnly    # re-hashed by Excavator on every run
+.\bin\Test-Hashes.ps1                                # download and compare all the others
+.\bin\Test-Hashes.ps1 NetTime, Privoxy -Source All   # these manifests, whatever their hash source
 ```
 
 ## Checking EVE-IPH builds

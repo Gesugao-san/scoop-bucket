@@ -32,7 +32,7 @@
 .PARAMETER Retries
   How many more times to probe a host that gave no connection or no handshake, before it fails.
   A single dropped connection from a CI runner is common and says nothing about the host, so the
-  Security workflow passes 2; the default 0 keeps a run on your own PC fast.
+  TLS workflow passes 2; the default 0 keeps a run on your own PC fast.
 
 .PARAMETER RetryDelaySec
   Seconds to wait before each retry.

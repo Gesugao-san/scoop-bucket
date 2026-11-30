@@ -19,7 +19,7 @@ on:
         type: string
   schedule:
     # Ten minutes after Excavator 4h, so the two do not race for the same minute.
-    # Runs are spread over 00:00-00:40 UTC, daily ones first: Security :00, Excavator 1d :10, Excavator 4h :20, EVE-IPH watch :30, Excavator 1mo :40.
+    # Runs are spread over 00:00-00:50 UTC, daily ones first: TLS :00, Excavator 1d :10, Excavator 4h :20, EVE-IPH watch :30, Excavator 1mo :40, Hashes :50 (the 1st).
     - cron: '30 */4 * * *'
 
 permissions:

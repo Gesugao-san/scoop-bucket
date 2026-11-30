@@ -17,7 +17,7 @@ on:
         type: boolean
   schedule:
     # 00:40 UTC on the 1st of each month, after the daily and 4-hour runs.
-    # Runs are spread over 00:00-00:40 UTC, daily ones first: Security :00, Excavator 1d :10, Excavator 4h :20, EVE-IPH watch :30, Excavator 1mo :40.
+    # Runs are spread over 00:00-00:50 UTC, daily ones first: TLS :00, Excavator 1d :10, Excavator 4h :20, EVE-IPH watch :30, Excavator 1mo :40, Hashes :50 (the 1st).
     - cron: '40 0 1 * *'
 
 permissions:

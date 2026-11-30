@@ -1,0 +1,53 @@
+name: Hashes
+
+# Downloads the files of the manifests whose hash Excavator computes itself and compares them with the
+# manifests, with bin/Test-Hashes.ps1; opens an issue for each manifest whose files changed. The manifests
+# whose hash comes from upstream are re-hashed by Excavator on every run instead (docs/automation.md#checking-hashes).
+# A workflow of its own, apart from the TLS check: a changed file under the same version may be a tampered
+# one, so its notification says "Hashes failed" and does not drown among everyday certificate failures.
+
+on:
+  # Manual run: Actions tab > Hashes > Run workflow, or `gh workflow run hashes.yml`
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'Manifests to check, comma-separated, wildcards allowed (e.g. "NetTime,Privoxy"), whatever their hash source. Leave empty for the monthly set.'
+        required: false
+        default: ''
+        type: string
+  schedule:
+    # Monthly on the 1st, after the other runs, since it downloads every file (some are hundreds of MB).
+    # Runs are spread over 00:00-00:50 UTC, daily ones first: TLS :00, Excavator 1d :10, Excavator 4h :20, EVE-IPH watch :30, Excavator 1mo :40, Hashes :50 (the 1st).
+    - cron: '50 0 1 * *'
+
+permissions:
+  contents: read
+  # One issue per manifest whose files changed
+  issues: write
+
+jobs:
+  hashes:
+    name: Check hashes
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: the issue names the Excavator tier of the manifest, which comes from git history
+          fetch-depth: 0
+      - name: Download and compare the files
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Through env, not ${{ }} in the script, so the input cannot inject code
+          APPS: ${{ inputs.app }}
+        # Results: table in the log and the run summary, mismatches as errors and failed downloads as warnings.
+        # A download that fails gets 2 more tries 30 s apart. Only a MISMATCH fails the run and opens an issue:
+        # an unreachable host is the TLS check's business.
+        run: |
+          # Named manifests are checked whatever their hash source; the monthly run takes only those Excavator hashes itself.
+          $app = if ($env:APPS) { @($env:APPS -split '\s*,\s*' | Where-Object { $_ }) } else { '*' }
+          $source = if ($env:APPS) { 'All' } else { 'Own' }
+          $results = @(./bin/Test-Hashes.ps1 -App $app -Source $source -Retries 2 -RetryDelaySec 30 -OpenIssues)
+          $results | Format-Table Status, Name, Field, Url, Note -AutoSize -Wrap
+          if ($results.Status -contains 'MISMATCH') { exit 1 }

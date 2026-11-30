@@ -14,7 +14,7 @@ on:
         default: ''
         type: string
   schedule:
-    # Runs are spread over 00:00-00:40 UTC, daily ones first: Security :00, Excavator 1d :10, Excavator 4h :20, EVE-IPH watch :30, Excavator 1mo :40.
+    # Runs are spread over 00:00-00:50 UTC, daily ones first: TLS :00, Excavator 1d :10, Excavator 4h :20, EVE-IPH watch :30, Excavator 1mo :40, Hashes :50 (the 1st).
     - cron: '20 */4 * * *'
 
 permissions:
@@ -39,9 +39,22 @@ jobs:
         # and git reports no change for them, so auto-pr neither checks nor commits them.
         shell: pwsh
         run: ./bin/Watch-Tiers.ps1 -Hide -Tier Frequent
+      - name: Pick manifests to re-hash
+        # Every manifest of this tier whose autoupdate takes the hash from upstream (bin/Test-Hashes.ps1) is forced:
+        # a file replaced under the same version gets its new hash within one run. That costs one small request
+        # each, and a manifest whose hash did not change gets no commit. The force input adds more manifests.
+        # See docs/automation.md#checking-hashes.
+        shell: pwsh
+        env:
+          # Through env, not ${{ }} in the script, so the input cannot inject code
+          FORCE: ${{ inputs.force }}
+        run: |
+          $names = @(./bin/Test-Hashes.ps1 -Source Upstream -ListOnly) + @($env:FORCE -split '\s*,\s*' | Where-Object { $_ })
+          $names = @($names | Select-Object -Unique)
+          Write-Host "Re-hashing $($names.Count): $($names -join ', ')"
+          "SPECIAL_SNOWFLAKES=$($names -join ',')" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
       - name: Excavate
         uses: ScoopInstaller/GithubActions@5bceeda181721d9d10a18fdcc3ddca6f33467ae6 # v3.0.0
         env:
           SKIP_UPDATED: 1
-          # Empty on scheduled runs, so nothing is forced then
-          SPECIAL_SNOWFLAKES: ${{ inputs.force }}
+          # SPECIAL_SNOWFLAKES comes from the previous step through GITHUB_ENV: a value set here would override it

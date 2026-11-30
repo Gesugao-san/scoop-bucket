@@ -1,11 +1,11 @@
-name: Security
+name: TLS
 
 # Checks the TLS connection to every host the manifests use, with bin/Test-Tls.ps1.
 # A workflow of its own, not a job in Excavator: when a host fails, the run and GitHub's notification
-# say "Security failed", not "Excavator failed", and version updates are never involved.
+# say "TLS failed", not "Excavator failed", and version updates are never involved.
 
 on:
-  # Manual run: Actions tab > Security > Run workflow, or `gh workflow run security.yml`
+  # Manual run: Actions tab > TLS > Run workflow, or `gh workflow run tls.yml`
   workflow_dispatch:
     inputs:
       app:
@@ -15,8 +15,8 @@ on:
         type: string
   schedule:
     # Once a day: certificates are warned about 21 days ahead, so this is enough, and a failing host
-    # costs at most one notification a day. At :00, the most delayed minute on GitHub: Security can wait.
-    # Runs are spread over 00:00-00:40 UTC, daily ones first: Security :00, Excavator 1d :10, Excavator 4h :20, EVE-IPH watch :30, Excavator 1mo :40.
+    # costs at most one notification a day. At :00, the most delayed minute on GitHub: the TLS check can wait.
+    # Runs are spread over 00:00-00:50 UTC, daily ones first: TLS :00, Excavator 1d :10, Excavator 4h :20, EVE-IPH watch :30, Excavator 1mo :40, Hashes :50 (the 1st).
     - cron: '0 0 * * *'
 
 permissions:
