@@ -15,6 +15,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`dnSpyEx`](dnspyex.md)
 - [`doggo`](doggo.md)
 - [`DriverStore-Explorer`](driverstore-explorer.md)
+- [`EDLClient`](edlclient.md)
 - [`EDLClient-Loaders`](edlclient-loaders.md)
 - [`EVE-IPH`](eve-iph.md)
 - [`EVEMon`](evemon.md)
