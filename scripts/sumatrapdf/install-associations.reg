@@ -1,0 +1,631 @@
+Windows Registry Editor Version 5.00
+
+; Register SumatraPDF from Scoop as a reader that Windows can offer in Settings > Apps > Default apps
+; and in "Open with", for the same file types as upstream's installer (gSupportedExts in
+; src/RegistryInstaller.cpp). Names end in .Scoop, so they do not clash with a SumatraPDF installed
+; with upstream's installer. This changes no defaults by itself: the user picks "SumatraPDF (Scoop)".
+
+
+; Application entry and its capabilities
+
+[HKEY_CURRENT_USER\Software\SumatraPDF.Scoop\Capabilities]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationDescription"="PDF, eBook, comic book and DjVu reader, installed with Scoop"
+"ApplicationIcon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,0"
+
+[HKEY_CURRENT_USER\Software\SumatraPDF.Scoop\Capabilities\FileAssociations]
+".pdf"="SumatraPDF.Scoop.pdf"
+".xps"="SumatraPDF.Scoop.xps"
+".oxps"="SumatraPDF.Scoop.oxps"
+".cbz"="SumatraPDF.Scoop.cbz"
+".cbr"="SumatraPDF.Scoop.cbr"
+".cb7"="SumatraPDF.Scoop.cb7"
+".cbt"="SumatraPDF.Scoop.cbt"
+".djvu"="SumatraPDF.Scoop.djvu"
+".chm"="SumatraPDF.Scoop.chm"
+".mobi"="SumatraPDF.Scoop.mobi"
+".epub"="SumatraPDF.Scoop.epub"
+".azw"="SumatraPDF.Scoop.azw"
+".azw3"="SumatraPDF.Scoop.azw3"
+".azw4"="SumatraPDF.Scoop.azw4"
+".fb2"="SumatraPDF.Scoop.fb2"
+".fb2z"="SumatraPDF.Scoop.fb2z"
+".prc"="SumatraPDF.Scoop.prc"
+".tif"="SumatraPDF.Scoop.tif"
+".tiff"="SumatraPDF.Scoop.tiff"
+".jp2"="SumatraPDF.Scoop.jp2"
+".png"="SumatraPDF.Scoop.png"
+".jpg"="SumatraPDF.Scoop.jpg"
+".jpeg"="SumatraPDF.Scoop.jpeg"
+".tga"="SumatraPDF.Scoop.tga"
+".gif"="SumatraPDF.Scoop.gif"
+".avif"="SumatraPDF.Scoop.avif"
+".heic"="SumatraPDF.Scoop.heic"
+".heif"="SumatraPDF.Scoop.heif"
+".jfif"="SumatraPDF.Scoop.jfif"
+".webp"="SumatraPDF.Scoop.webp"
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"SumatraPDF.Scoop"="Software\\SumatraPDF.Scoop\\Capabilities"
+
+
+; One ProgID per extension, as upstream does, so Explorer shows the right type name and icon
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.pdf]
+@="PDF File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.pdf\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.pdf\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.pdf\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.pdf\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.pdf\shell\Print\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" -print-to-default \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.pdf\shell\PrintTo\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" -print-to \"%2\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.xps]
+@="XPS File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.xps\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.xps\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.xps\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.xps\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.oxps]
+@="OXPS File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.oxps\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.oxps\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.oxps\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.oxps\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbz]
+@="CBZ File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbz\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbz\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,3"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbz\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,3"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbz\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbr]
+@="CBR File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbr\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbr\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,3"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbr\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,3"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbr\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cb7]
+@="CB7 File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cb7\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cb7\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,3"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cb7\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,3"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cb7\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbt]
+@="CBT File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbt\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbt\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,3"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbt\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,3"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.cbt\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.djvu]
+@="DJVU File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.djvu\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.djvu\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.djvu\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.djvu\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.chm]
+@="CHM File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.chm\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.chm\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.chm\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.chm\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.mobi]
+@="MOBI File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.mobi\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.mobi\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.mobi\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.mobi\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.epub]
+@="EPUB File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.epub\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.epub\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,2"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.epub\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,2"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.epub\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw]
+@="AZW File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw3]
+@="AZW3 File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw3\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw3\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw3\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw3\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw4]
+@="AZW4 File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw4\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw4\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw4\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.azw4\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.fb2]
+@="FB2 File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.fb2\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.fb2\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.fb2\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.fb2\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.fb2z]
+@="FB2Z File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.fb2z\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.fb2z\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.fb2z\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.fb2z\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.prc]
+@="PRC File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.prc\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.prc\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.prc\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.prc\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tif]
+@="TIF File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tif\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tif\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tif\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tif\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tiff]
+@="TIFF File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tiff\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tiff\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tiff\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tiff\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jp2]
+@="JP2 File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jp2\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jp2\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jp2\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jp2\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.png]
+@="PNG File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.png\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.png\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.png\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.png\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jpg]
+@="JPG File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jpg\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jpg\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jpg\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jpg\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jpeg]
+@="JPEG File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jpeg\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jpeg\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jpeg\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jpeg\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tga]
+@="TGA File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tga\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tga\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tga\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.tga\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.gif]
+@="GIF File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.gif\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.gif\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.gif\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.gif\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.avif]
+@="AVIF File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.avif\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.avif\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.avif\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.avif\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.heic]
+@="HEIC File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.heic\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.heic\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.heic\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.heic\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.heif]
+@="HEIF File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.heif\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.heif\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.heif\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.heif\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jfif]
+@="JFIF File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jfif\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jfif\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jfif\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.jfif\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.webp]
+@="WEBP File"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.webp\Application]
+"ApplicationName"="SumatraPDF (Scoop)"
+"ApplicationCompany"="Krzysztof Kowalczyk"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.webp\DefaultIcon]
+@="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.webp\shell\open]
+"Icon"="{{sumatrapdf_dir}}\\SumatraPDF.exe,1"
+
+[HKEY_CURRENT_USER\Software\Classes\SumatraPDF.Scoop.webp\shell\open\command]
+@="\"{{sumatrapdf_dir}}\\SumatraPDF.exe\" \"%1\""
+
+
+; Offer SumatraPDF in "Open with", without changing the current default
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"SumatraPDF.Scoop.pdf"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xps\OpenWithProgids]
+"SumatraPDF.Scoop.xps"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.oxps\OpenWithProgids]
+"SumatraPDF.Scoop.oxps"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.cbz\OpenWithProgids]
+"SumatraPDF.Scoop.cbz"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.cbr\OpenWithProgids]
+"SumatraPDF.Scoop.cbr"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.cb7\OpenWithProgids]
+"SumatraPDF.Scoop.cb7"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.cbt\OpenWithProgids]
+"SumatraPDF.Scoop.cbt"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.djvu\OpenWithProgids]
+"SumatraPDF.Scoop.djvu"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.chm\OpenWithProgids]
+"SumatraPDF.Scoop.chm"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.mobi\OpenWithProgids]
+"SumatraPDF.Scoop.mobi"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.epub\OpenWithProgids]
+"SumatraPDF.Scoop.epub"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.azw\OpenWithProgids]
+"SumatraPDF.Scoop.azw"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.azw3\OpenWithProgids]
+"SumatraPDF.Scoop.azw3"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.azw4\OpenWithProgids]
+"SumatraPDF.Scoop.azw4"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.fb2\OpenWithProgids]
+"SumatraPDF.Scoop.fb2"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.fb2z\OpenWithProgids]
+"SumatraPDF.Scoop.fb2z"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.prc\OpenWithProgids]
+"SumatraPDF.Scoop.prc"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.tif\OpenWithProgids]
+"SumatraPDF.Scoop.tif"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.tiff\OpenWithProgids]
+"SumatraPDF.Scoop.tiff"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.jp2\OpenWithProgids]
+"SumatraPDF.Scoop.jp2"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.png\OpenWithProgids]
+"SumatraPDF.Scoop.png"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.jpg\OpenWithProgids]
+"SumatraPDF.Scoop.jpg"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.jpeg\OpenWithProgids]
+"SumatraPDF.Scoop.jpeg"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.tga\OpenWithProgids]
+"SumatraPDF.Scoop.tga"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.gif\OpenWithProgids]
+"SumatraPDF.Scoop.gif"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.avif\OpenWithProgids]
+"SumatraPDF.Scoop.avif"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.heic\OpenWithProgids]
+"SumatraPDF.Scoop.heic"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.heif\OpenWithProgids]
+"SumatraPDF.Scoop.heif"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.jfif\OpenWithProgids]
+"SumatraPDF.Scoop.jfif"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"SumatraPDF.Scoop.webp"=hex(0):

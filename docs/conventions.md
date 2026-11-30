@@ -68,6 +68,8 @@ This makes NBT Studio the default app for `.nbt` and adds it to "Open with" for 
 
 `Gale` does the same for `.r2z` profile files ([templates](../scripts/gale)), as its upstream MSI would: `reg import "%USERPROFILE%\scoop\apps\Gale\current\install-associations.reg"`.
 
+`SumatraPDF` registers *SumatraPDF (Scoop)* for the file types upstream's installer handles (PDF, eBooks, comic book archives, DjVu, CHM, XPS and some images) in *Settings > Apps > Default apps* and in "Open with", without changing any default ([templates](../scripts/sumatrapdf)): `reg import "%USERPROFILE%\scoop\apps\SumatraPDF\current\install-associations.reg"`.
+
 ## Commits
 
 Commit titles follow the format of ScoopInstaller's Main bucket ([Contribution Guidelines](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md#for-scoop-buckets), checked there with [this regular expression](https://regex101.com/r/cn45r4/1)), which Excavator's `<app>: Update to version <version>` already matches. `<app>` is the manifest's name as in `bucket/` (`Bambu-Studio`, `x64dbg`).

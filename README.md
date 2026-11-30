@@ -26,6 +26,7 @@ Personal [Scoop](https://scoop.sh) bucket by [Gesugao-san](https://github.com/Ge
     - [Terminals](#terminals)
     - [CLI](#cli)
     - [Scanning and capture](#scanning-and-capture)
+  - [Documents](#documents)
   - [OS maintenance](#os-maintenance)
   - [Hardware tools](#hardware-tools)
   - [3D printing](#3d-printing)
@@ -332,6 +333,16 @@ scoop install gesu/OpenSSL-Light   # conflicts with main/openssl*
 ```powershell
 scoop install gesu/Nmap        # conflicts with main/nmap; capturing needs gesu/Npcap
 scoop install gesu/Wireshark   # conflicts with extras/wireshark; capturing needs gesu/Npcap
+```
+
+### Documents
+
+| Package | Upstream | About |
+|---|---|---|
+| [`SumatraPDF`](docs/packages/sumatrapdf.md) | [sumatrapdfreader.org](https://www.sumatrapdfreader.org/free-pdf-reader) ([sumatrapdfreader/sumatrapdf](https://github.com/sumatrapdfreader/sumatrapdf)) | Small, fast PDF, eBook, comic book and DjVu reader; portable, settings in persist |
+
+```powershell
+scoop install gesu/SumatraPDF   # conflicts with extras/sumatrapdf; optional file associations
 ```
 
 ### OS maintenance

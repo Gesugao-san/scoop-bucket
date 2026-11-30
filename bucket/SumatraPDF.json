@@ -1,0 +1,108 @@
+{
+    "version": "3.6.1",
+    "description": "Small, fast reader for PDF, ePub, MOBI, FB2, CHM, XPS, DjVu and comic book archives (CBZ, CBR, CB7, CBT).",
+    "homepage": "https://www.sumatrapdfreader.org/free-pdf-reader",
+    "license": {
+        "identifier": "GPL-3.0-only,BSD-2-Clause",
+        "url": "https://github.com/sumatrapdfreader/sumatrapdf/blob/HEAD/COPYING"
+    },
+    "notes": [
+        "Runs in portable mode: settings (SumatraPDF-settings.txt) and thumbnails (sumatrapdfcache) are kept in",
+        "%USERPROFILE%\\scoop\\persist\\SumatraPDF. On the first install, the settings of an installed SumatraPDF",
+        "(%LOCALAPPDATA%\\SumatraPDF) are copied there. SumatraPDF's own update check is turned off: updates come from Scoop.",
+        "",
+        "To offer SumatraPDF in Settings > Apps > Default apps and in 'Open with' (PDF, ePub, comics, DjVu and the",
+        "other types upstream's installer registers), run:",
+        "reg import \"%USERPROFILE%\\scoop\\apps\\SumatraPDF\\current\\install-associations.reg\"   (cmd)",
+        "reg import \"$env:USERPROFILE\\scoop\\apps\\SumatraPDF\\current\\install-associations.reg\"   (PowerShell)",
+        "then pick 'SumatraPDF (Scoop)' in Default apps. 'scoop uninstall' removes these entries.",
+        "",
+        "Explorer's PDF previews and thumbnails come only with upstream's installer, not with this portable build."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64.zip",
+            "hash": "98b33a518d42986856d225064b0cd2d3643ecf78cbf84ab873d26cc51877a544"
+        },
+        "32bit": {
+            "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1.zip",
+            "hash": "670e694a5c91633d28ab0df689b4dbf92021183cfe82270ae552cb617a0a07ed"
+        },
+        "arm64": {
+            "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-arm64.zip",
+            "hash": "f21091ca6741e4049b0ca375121708a7959803d39336f0468084808943667ffe"
+        }
+    },
+    "pre_install": [
+        "# The zip holds SumatraPDF-<version>[-64|-arm64].exe; a fixed name keeps the shortcut, the command",
+        "# and the paths in the registry templates the same across updates.",
+        "Get-ChildItem -Path \"$dir\\SumatraPDF-*.exe\" | Rename-Item -NewName 'SumatraPDF.exe'",
+        "",
+        "# Settings live next to the exe in portable mode. Created only once, so Scoop does not make the",
+        "# persisted file a folder; after that the persisted copy is used and never touched again.",
+        "$settings = 'SumatraPDF-settings.txt'",
+        "if (!(Test-Path -LiteralPath \"$persist_dir\\$settings\")) {",
+        "  $installed = Join-Path $env:LOCALAPPDATA \"SumatraPDF\\$settings\"",
+        "  $text = 'CheckForUpdates = false'",
+        "  if (Test-Path -LiteralPath $installed -PathType Leaf) {",
+        "    # Settings of a SumatraPDF installed with upstream's installer, with its update check turned off.",
+        "    $text = [IO.File]::ReadAllText($installed)",
+        "    if ($text -match '(?m)^\\s*CheckForUpdates\\s*=') {",
+        "      $text = $text -replace '(?m)^(\\s*CheckForUpdates\\s*=\\s*)\\S+', '${1}false'",
+        "    } else {",
+        "      $text = \"CheckForUpdates = false`r`n$text\"",
+        "    }",
+        "    info \"Copied the settings of the installed SumatraPDF from '$($installed -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')'.\"",
+        "  }",
+        "  [IO.File]::WriteAllText(\"$dir\\$settings\", $text, (New-Object Text.UTF8Encoding $false))",
+        "}"
+    ],
+    "post_install": [
+        "$templates = Join-Path (Find-BucketDirectory -Name $bucket -Root) \"scripts\\$($app.ToLowerInvariant())\"",
+        "if (Test-Path -LiteralPath $templates -PathType Container) {",
+        "  $app_dir = $dir -replace '\\\\', '\\\\'",
+        "  Get-ChildItem -Path $templates -Filter '*.reg' -File | ForEach-Object {",
+        "    $content = Get-Content -Path $_.FullName -Encoding utf8",
+        "    if ($global) { $content = $content -replace 'HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE' }",
+        "    $content -replace '{{sumatrapdf_dir}}', $app_dir | Set-Content -Path \"$dir\\$($_.Name)\" -Encoding unicode",
+        "  }",
+        "} else {",
+        "  warn \"Registry templates not found in '$($templates -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')', file associations are unavailable.\"",
+        "}"
+    ],
+    "bin": "SumatraPDF.exe",
+    "shortcuts": [
+        [
+            "SumatraPDF.exe",
+            "SumatraPDF"
+        ]
+    ],
+    "persist": [
+        "SumatraPDF-settings.txt",
+        "sumatrapdfcache"
+    ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "  reg import \"$dir\\uninstall-associations.reg\" *> $null",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+        "regex": "SumatraPDF-([\\d.]+)-64\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://www.sumatrapdfreader.org/dl/rel/$version/SumatraPDF-$version-64.zip"
+            },
+            "32bit": {
+                "url": "https://www.sumatrapdfreader.org/dl/rel/$version/SumatraPDF-$version.zip"
+            },
+            "arm64": {
+                "url": "https://www.sumatrapdfreader.org/dl/rel/$version/SumatraPDF-$version-arm64.zip"
+            }
+        }
+    }
+}

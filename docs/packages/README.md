@@ -66,6 +66,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Samsung-Magician`](samsung-magician.md)
 - [`SteelMC`](steelmc.md)
 - [`STM32CubeIDE`](stm32cubeide.md)
+- [`SumatraPDF`](sumatrapdf.md)
 - [`Tabby`](tabby.md)
 - [`Tftpd64`](tftpd64.md)
 - [`Tixati`](tixati.md)
