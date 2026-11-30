@@ -61,6 +61,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Pumpkin`](pumpkin.md)
 - [`PuTTY`](putty.md)
 - [`q-DNS`](q-dns.md)
+- [`QDL`](qdl.md)
 - [`Radmin-VPN`](radmin-vpn.md)
 - [`Regshot`](regshot.md)
 - [`RealiTLScanner`](realitlscanner.md)

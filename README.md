@@ -188,6 +188,7 @@ scoop install gesu/Impactor
 | [`MTKClient-Release`](docs/packages/mtkclient-release.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, latest release |
 | [`mtk_uartboot`](docs/packages/mtk-uartboot.md) | [981213/mtk_uartboot](https://github.com/981213/mtk_uartboot) (Chuanhong Guo) | Boots MediaTek router SoCs over UART |
 | [`platform-tools`](docs/packages/platform-tools.md) | [developer.android.com](https://developer.android.com/tools/releases/platform-tools) (Google, proprietary) | Android SDK Platform-Tools: adb and fastboot |
+| [`QDL`](docs/packages/qdl.md) | [qualcomm/qdl](https://github.com/qualcomm/qdl) (Qualcomm, BSD-3-Clause) | Qualcomm EDL flasher (Sahara/Firehose), FLOSS alternative to QFIL |
 | [`UAD-ng`](docs/packages/uad-ng.md) | [Universal-Debloater-Alliance/universal-android-debloater-next-generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation) | Removes preinstalled apps without root over adb, GUI and CLI |
 | [`XiaoMiTool-V2`](docs/packages/xiaomitool-v2.md) | [francescotescari/XiaoMiToolV2](https://github.com/francescotescari/XiaoMiToolV2) (Francesco Tescari) | Xiaomi modding tool: unlock, ROMs, TWRP, root; abandoned upstream |
 
@@ -199,6 +200,7 @@ scoop install gesu/MTKClient           # builds with uv, needs internet
 scoop install gesu/MTKClient-Release   # latest release; install one of the two
 scoop install gesu/mtk_uartboot
 scoop install gesu/platform-tools      # adb and fastboot; conflicts with main/adb
+scoop install gesu/QDL                 # EDL; USB through the Qualcomm driver or Zadig
 scoop install gesu/UAD-ng              # installs gesu/platform-tools for adb
 scoop install gesu/XiaoMiTool-V2       # abandoned upstream, last release 2020
 ```
