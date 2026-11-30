@@ -4,7 +4,7 @@ Files that manifests use at install, update or uninstall time, and helpers for t
 
 | Folder | Used by |
 |---|---|
-| [`common/`](common) | Several packages: `Test-AppBusy.ps1` (stops when the program is running or its files are open), `New-IconFromArchive.ps1` (builds a shortcut `.ico` from PNG images inside a zip or jar) |
+| [`common/`](common) | Several packages: `Test-AppBusy.ps1` (stops when the program is running or its files are open), `New-IconFromArchive.ps1` (builds a shortcut `.ico` from PNG images inside a zip or jar), `Remove-AppHooks.ps1` (on `scoop uninstall`, removes IFEO replacements, autostart and Explorer context menu entries that point into the package) |
 | [`apple-mobile-device-support/`](apple-mobile-device-support) | `Apple-Mobile-Device-Support`: installs AMDS from the iTunes installer and finds new releases |
 | [`borderless-gaming/`](borderless-gaming) | `Borderless-Gaming`: `make_icon.py` draws the redrawn [icon](../docs/icons.md) for UniGetUI and renders its PNG |
 | [`eve-iph/`](eve-iph) | `EVE-IPH`: checks new upstream builds, see [Checking EVE-IPH builds](../docs/automation.md#checking-eve-iph-builds) |

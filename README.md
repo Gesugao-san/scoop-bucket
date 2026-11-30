@@ -358,6 +358,7 @@ scoop install gesu/SumatraPDF   # conflicts with extras/sumatrapdf; optional fil
 | [`JkDefrag`](docs/packages/jkdefrag.md) | [JkDefrag Portable](https://portableapps.com/apps/utilities/jkdefrag_portable) (PortableApps.com; JkDefrag by Jeroen Kessels) | Disk defragmenter and optimizer |
 | [`Total-Registry`](docs/packages/total-registry.md) | [zodiacon/TotalRegistry](https://github.com/zodiacon/TotalRegistry) | Registry editor to replace Regedit: real registry, Find All, undo |
 | [`Sysinternals`](docs/packages/sysinternals.md) | [Microsoft](https://learn.microsoft.com/sysinternals/) | Process Explorer, Process Monitor, Autoruns, PsTools and the rest of the suite |
+| [`WinDirStat`](docs/packages/windirstat.md) | [windirstat/windirstat](https://github.com/windirstat/windirstat) | Disk usage viewer with a treemap, portable settings |
 
 ```powershell
 scoop install gesu/Bulk-Crap-Uninstaller   # runs elevated (UAC prompt)
@@ -365,6 +366,7 @@ scoop install gesu/UltraDefrag             # runs elevated (UAC prompt)
 scoop install gesu/JkDefrag                # runs elevated (UAC prompt)
 scoop install gesu/Total-Registry
 scoop install gesu/Sysinternals
+scoop install gesu/WinDirStat
 ```
 
 ### Hardware tools

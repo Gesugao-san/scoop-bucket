@@ -79,6 +79,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`UltraDefrag`](ultradefrag.md)
 - [`UsbDk`](usbdk.md)
 - [`Victoria`](victoria.md)
+- [`WinDirStat`](windirstat.md)
 - [`WinMX`](winmx.md)
 - [`Wireshark`](wireshark.md)
 - [`x64dbg`](x64dbg.md)

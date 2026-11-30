@@ -1,0 +1,73 @@
+{
+    "version": "2.9.3",
+    "description": "Disk usage statistics viewer and cleanup tool: a directory tree, a file-type list and a treemap of every file, plus duplicate and large-file search.",
+    "homepage": "https://windirstat.net/",
+    "license": {
+        "identifier": "GPL-2.0-only",
+        "url": "https://github.com/windirstat/windirstat/blob/HEAD/LICENSE.md"
+    },
+    "notes": [
+        "Portable mode: settings are kept in WinDirStat.ini in %USERPROFILE%\\scoop\\persist\\WinDirStat",
+        "and survive updates. Settings of a copy used without Scoop stay in HKCU\\Software\\WinDirStat and are not read.",
+        "",
+        "Options > General > 'Add to Explorer context menu' points Explorer at this package;",
+        "'scoop uninstall WinDirStat' removes that menu entry again (the one in HKLM needs an elevated shell)."
+    ],
+    "architecture": {
+        "64bit": {
+            "extract_dir": "x64"
+        },
+        "32bit": {
+            "extract_dir": "x86"
+        },
+        "arm64": {
+            "extract_dir": "arm64"
+        }
+    },
+    "url": "https://github.com/windirstat/windirstat/releases/download/release%2Fv2.9.3/WinDirStat.7z",
+    "hash": "e0509718e588ffae76e93f3db6bebaba48b93fa1b9972275de85876229806977",
+    "pre_install": [
+        "# A copy from upstream's MSI or the Microsoft Store can stay: both run side by side, and that copy keeps its settings in the registry.",
+        "$roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "$others = @(Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'WinDirStat*' })",
+        "foreach ($other in $others) {",
+        "  warn \"$($other.DisplayName) is also installed without Scoop. Both copies work side by side; 'scoop uninstall' leaves that copy alone.\"",
+        "}",
+        "# WinDirStat runs in portable mode when WinDirStat.ini exists next to it. An empty file is fine (all defaults);",
+        "# UTF-16 with a BOM, so that Windows keeps writing it as Unicode (paths in the settings).",
+        "if (!(Test-Path \"$persist_dir\\WinDirStat.ini\")) {",
+        "  [IO.File]::WriteAllText(\"$dir\\WinDirStat.ini\", '', [Text.Encoding]::Unicode)",
+        "}"
+    ],
+    "bin": "WinDirStat.exe",
+    "shortcuts": [
+        [
+            "WinDirStat.exe",
+            "WinDirStat"
+        ]
+    ],
+    "persist": "WinDirStat.ini",
+    "uninstaller": {
+        "script": [
+            "# Only on 'scoop uninstall': Explorer context menu entries (Options > General) point at 'current', which stays valid across updates.",
+            "# scripts/common/Remove-AppHooks.ps1 removes those that point into this package (HKLM needs an elevated shell).",
+            "if ($cmd -ne 'uninstall') { return }",
+            "$bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+            "$hooks = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Remove-AppHooks.ps1' } else { $null }",
+            "if (!$hooks -or !(Test-Path -LiteralPath $hooks)) { warn \"Could not check for entries $app left in Windows: the gesu bucket's scripts\\common\\Remove-AppHooks.ps1 is missing.\"; return }",
+            "foreach ($result in & $hooks -AppRoot (Split-Path $dir) -ShellVerb 'Drive\\shell\\WinDirStat', 'Directory\\shell\\WinDirStat') {",
+            "  if ($result.Removed) { info $result.Message } else { warn $result.Message }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://github.com/windirstat/windirstat/releases/latest",
+        "regex": "release/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "url": "https://github.com/windirstat/windirstat/releases/download/release%2Fv$version/WinDirStat.7z",
+        "hash": {
+            "url": "$baseurl/WinDirStat-Hashes.txt"
+        }
+    }
+}
