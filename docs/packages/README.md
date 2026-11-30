@@ -38,6 +38,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`MCHPRS`](mchprs.md)
 - [`Mi-Unlock`](mi-unlock.md)
 - [`MiFlash`](miflash.md)
+- [`MiFlash-2022`](miflash-2022.md)
 - [`mtg-multi`](mtg-multi.md)
 - [`mtk_uartboot`](mtk-uartboot.md)
 - [`MTKClient-Release`](mtkclient-release.md)

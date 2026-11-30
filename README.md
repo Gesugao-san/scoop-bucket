@@ -183,6 +183,7 @@ scoop install gesu/Impactor
 |---|---|---|
 | [`Mi-Unlock`](docs/packages/mi-unlock.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | Xiaomi bootloader unlock tool |
 | [`MiFlash`](docs/packages/miflash.md) | Xiaomi (freeware), [download links](https://xiaomirom.com/en/download-xiaomi-flash-tool-miflash/) | Xiaomi flash tool for fastboot ROMs, last build on Xiaomi's server (2020.3.14) |
+| [`MiFlash-2022`](docs/packages/miflash-2022.md) | Xiaomi (freeware), [repack by xiaomiflashtool.com](https://xiaomiflashtool.com/download/xiaomi-flash-tool-20220507/) | Newest MiFlash build (20220507), never published by Xiaomi itself |
 | [`MTKClient`](docs/packages/mtkclient.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, tracks upstream main |
 | [`MTKClient-Release`](docs/packages/mtkclient-release.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, latest release |
 | [`mtk_uartboot`](docs/packages/mtk-uartboot.md) | [981213/mtk_uartboot](https://github.com/981213/mtk_uartboot) (Chuanhong Guo) | Boots MediaTek router SoCs over UART |
@@ -193,6 +194,7 @@ scoop install gesu/Impactor
 ```powershell
 scoop install gesu/Mi-Unlock
 scoop install gesu/MiFlash             # last official build, 2020.3.14
+scoop install gesu/MiFlash-2022        # newest build, from a fan site; both can be installed
 scoop install gesu/MTKClient           # builds with uv, needs internet
 scoop install gesu/MTKClient-Release   # latest release; install one of the two
 scoop install gesu/mtk_uartboot
