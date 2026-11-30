@@ -5,7 +5,7 @@
     "license": "Freeware",
     "notes": [
         "This is MiFlash 2020.3.14, the last build Xiaomi published on its own CDN. Newer builds (up to 20220507)",
-        "exist only on third-party sites and are not in this package.",
+        "exist only on third-party sites: see gesu/MiFlash-2022. Both can be installed side by side.",
         "",
         "Check the option at the bottom right before every flash. MiFlash starts with 'clean all and lock',",
         "which also relocks the bootloader: relocking with a ROM for another region can brick the phone.",
