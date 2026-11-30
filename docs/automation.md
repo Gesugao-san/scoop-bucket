@@ -88,6 +88,7 @@ How each Excavator sees only its own tier: its first step runs `Watch-Tiers.ps1 
 
 | Status | Means |
 |---|---|
+| `MITM` | only with `-Baseline` or `-CompareWithCI`: the chain ends in another root than in the baseline run ([see below](#comparing-with-github)) |
 | `FAIL` | no TCP connection, no TLS handshake, an expired certificate, or one Windows does not trust |
 | `WARN` | plain HTTP, TLS older than 1.2, or a certificate that expires within 21 days (`-WarnDays`) |
 | `OK` | everything else |
@@ -99,6 +100,19 @@ The *TLS* workflow runs it once a day: the table goes to the run summary, failur
 .\bin\Test-Tls.ps1 TrueConf, Radmin-VPN | Format-List  # these apps only, all details
 .\bin\Test-Tls.ps1 PlanetSide-2* -Retries 2            # retry hosts that do not answer
 ```
+
+### Comparing with GitHub
+
+TLS protects a download only as long as the certificate is the host's own. Something between your PC and the host can show its own certificate instead, if Windows trusts the root it was issued from: an antivirus that scans HTTPS (Kaspersky and ESET install their own root for that), a corporate proxy, or a root CA installed for other reasons, such as the Russian *НУЦ Минцифры* root offered for government sites. The manifest's hash still catches a replaced file, but the manifest itself comes from GitHub over TLS too.
+
+Each full run of the *TLS* workflow uploads its results as the artifact `tls-results` (kept 14 days): the roots a runner outside Russia sees. `-CompareWithCI` downloads the latest one with the [gh CLI](https://cli.github.com/) and compares the root of every host's chain with it:
+
+```powershell
+.\bin\Test-Tls.ps1 -CompareWithCI | Where-Object Status -ne 'OK'   # only what differs or fails
+.\bin\Test-Tls.ps1 -Baseline .\tls-results.json                    # a saved run instead
+```
+
+`MITM` means that both runs got a certificate, but its chain ends in another root. Only the root is compared: intermediates change often (Let's Encrypt picks one of several at random). A CDN that serves other certificates in other regions gives the same picture, so look at the root named in the note before you panic: an antivirus or a proxy is usually easy to recognise by name. A host that fails only at home gets the note *fails only here*: it is blocked or filtered on the way. Russian filtering (TSPU) blocks or slows connections rather than replacing certificates, so it shows up this way, not as `MITM`.
 
 ## Checking hashes
 

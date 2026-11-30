@@ -38,11 +38,30 @@
   Seconds to wait before each retry.
 
 .PARAMETER FailOnError
-  Exit with code 1 when any host has the status FAIL.
+  Exit with code 1 when any host has the status FAIL or MITM.
+
+.PARAMETER Baseline
+  Path of the results of another run, saved as JSON (the TLS workflow uploads them as the artifact
+  'tls-results'). Each host is compared with its row there:
+    MITM  both runs got a certificate, but its chain ends in another root: something between this
+          PC and the host shows its own certificate, such as an antivirus that scans HTTPS, a
+          corporate proxy or an installed root CA used for interception. A CDN that serves other
+          certificates in other regions gives the same picture, so look before you panic.
+  A host that fails only here, not in the baseline, gets the note "fails only here": it is
+  blocked or filtered on the way, not broken on its own side. Only the root is compared: the
+  intermediate certificate changes often (Let's Encrypt picks one of several at random).
+
+.PARAMETER CompareWithCI
+  Download the latest 'tls-results' artifact of the bucket with the gh CLI and use it as -Baseline.
+  The runner is outside Russia and has no interception, so this tells whether your connection is.
 
 .EXAMPLE
   .\bin\Test-Tls.ps1
   Checks every host and prints a table.
+
+.EXAMPLE
+  .\bin\Test-Tls.ps1 -CompareWithCI | Where-Object Status -ne 'OK'
+  Compares the roots this PC sees with the latest run on GitHub and shows only the problems.
 
 .EXAMPLE
   .\bin\Test-Tls.ps1 -App TrueConf, Radmin-VPN | Format-List
@@ -69,7 +88,11 @@ param (
   [ValidateRange(0, 300)]
   [int] $RetryDelaySec = 60,
 
-  [switch] $FailOnError
+  [switch] $FailOnError,
+
+  [string] $Baseline,
+
+  [switch] $CompareWithCI
 )
 
 Set-StrictMode -Version 3
@@ -97,6 +120,7 @@ public class GesuTlsProbeResult {
   public string Protocol = "";
   public string Subject = "";
   public string Issuer = "";
+  public string Root = "";
   public DateTime NotAfter = DateTime.MinValue;
   public string PolicyErrors = "";
   public string ChainStatus = "";
@@ -123,6 +147,7 @@ public static class GesuTlsProbe {
       RemoteCertificateValidationCallback accept = (sender, certificate, chain, errors) => {
         result.PolicyErrors = errors.ToString();
         result.ChainStatus = DescribeChain(chain);
+        result.Root = RootName(chain);
         return true;
       };
 
@@ -151,6 +176,12 @@ public static class GesuTlsProbe {
       }
     }
     return result;
+  }
+
+  /// <summary>Returns the name of the chain's root (its last element), or "" without a chain.</summary>
+  static string RootName(X509Chain chain) {
+    if (chain == null || chain.ChainElements.Count == 0) return "";
+    return chain.ChainElements[chain.ChainElements.Count - 1].Certificate.GetNameInfo(X509NameType.SimpleName, false);
   }
 
   /// <summary>Lists the chain's problems, or returns "" when there are none.</summary>
@@ -342,7 +373,7 @@ $rules = @(
   }
 )
 
-$severity = @{ OK = 0; WARN = 1; FAIL = 2 }
+$severity = @{ OK = 0; WARN = 1; FAIL = 2; MITM = 3 }
 
 <#
 .SYNOPSIS
@@ -359,6 +390,7 @@ function Test-Endpoint {
     Port    = $Endpoint.Port
     TLS     = ''
     Issuer  = ''
+    Root    = ''
     Expires = ''
     Note    = ''
     Apps    = @($Endpoint.Uses) -join '; '
@@ -384,6 +416,7 @@ function Test-Endpoint {
 
   $row.TLS = $probe.Protocol
   $row.Issuer = $probe.Issuer
+  $row.Root = $probe.Root
   if ($probe.Handshake) { $row.Expires = '{0:yyyy-MM-dd} ({1} d)' -f $probe.NotAfter, $daysLeft }
 
   $notes = foreach ($rule in $rules) {
@@ -426,7 +459,7 @@ function Write-GitHubReport {
 
   if (-not $env:GITHUB_ACTIONS) { return }
 
-  $annotationLevel = @{ FAIL = 'error'; WARN = 'warning' }
+  $annotationLevel = @{ MITM = 'error'; FAIL = 'error'; WARN = 'warning' }
   foreach ($result in $Results) {
     if (-not $annotationLevel.ContainsKey($result.Status)) { continue }
     $title = ConvertTo-AnnotationText "TLS: $($result.Host)" -Property
@@ -443,15 +476,61 @@ function Write-GitHubReport {
     "Checked from a GitHub-hosted runner ($env:RUNNER_OS), outside Russia: a host that fails here is broken on its own side;"
     'a host that fails only on your PC is blocked or filtered on the way. Revocation is not checked.'
     ''
-    '| Status | Host | TLS | Issuer | Expires | Note | Used by |'
-    '|---|---|---|---|---|---|---|'
+    '| Status | Host | TLS | Issuer | Root | Expires | Note | Used by |'
+    '|---|---|---|---|---|---|---|---|'
   )
   foreach ($result in $Results) {
     $hostPort = if ($result.Port -in 80, 443) { $result.Host } else { "$($result.Host):$($result.Port)" }
-    $lines += '| {0} | `{1}` | {2} | {3} | {4} | {5} | {6} |' -f $result.Status, $hostPort,
-      $result.TLS, (& $cell $result.Issuer), $result.Expires, (& $cell $result.Note), (& $cell $result.Apps)
+    $lines += '| {0} | `{1}` | {2} | {3} | {4} | {5} | {6} | {7} |' -f $result.Status, $hostPort,
+      $result.TLS, (& $cell $result.Issuer), (& $cell $result.Root), $result.Expires, (& $cell $result.Note), (& $cell $result.Apps)
   }
   $lines | Out-File $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+}
+
+<#
+.SYNOPSIS
+  Returns the path of the baseline results: -Baseline, or the latest CI artifact with -CompareWithCI.
+#>
+function Get-BaselinePath {
+  if (-not $CompareWithCI) { return $Baseline }
+  if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw '-CompareWithCI needs the gh CLI (scoop install gh, then gh auth login).' }
+  $dir = Join-Path ([IO.Path]::GetTempPath()) ('gesu-tls-' + [guid]::NewGuid().ToString('N'))
+  # Without a run ID, gh takes the latest artifact of that name.
+  gh run download --repo Gesugao-san/scoop-bucket --name tls-results --dir $dir | Out-Host
+  if ($LASTEXITCODE) { throw "gh could not download the 'tls-results' artifact." }
+  return Join-Path $dir 'tls-results.json'
+}
+
+# How a host compares with its baseline row, checked in order; the first that matches applies.
+# Each test gets the current row as $_ and the baseline row as $base.
+$baselineRules = @(
+  @{
+    Test   = { $_.Root -and $base.Root -and $_.Root -ne $base.Root }
+    Status = 'MITM'
+    Note   = { "root differs from the baseline: here '$($_.Root)', there '$($base.Root)'" }
+  }
+  @{
+    Test   = { $_.Status -eq 'FAIL' -and -not $_.Root -and $base.Root }
+    Status = $null
+    Note   = { 'fails only here: blocked or filtered on the way' }
+  }
+)
+
+<#
+.SYNOPSIS
+  Compares each result with the same host in the baseline results and marks the differences.
+#>
+function Compare-WithBaseline([object[]] $Results, [string] $Path) {
+  $byHost = @{}
+  foreach ($row in @(Get-Content $Path -Raw -Encoding utf8 | ConvertFrom-Json)) { $byHost["$($row.Host):$($row.Port)"] = $row }
+  foreach ($result in $Results) {
+    $base = $byHost["$($result.Host):$($result.Port)"]
+    if (-not $base) { continue }
+    $rule = $baselineRules | Where-Object { $result | ForEach-Object $_.Test } | Select-Object -First 1
+    if (-not $rule) { continue }
+    if ($rule.Status) { $result.Status = $rule.Status }
+    $result.Note = @(@($result.Note) + ($result | ForEach-Object $rule.Note) | Where-Object { $_ }) -join '; '
+  }
 }
 
 $endpoints = @(Get-Endpoint)
@@ -466,13 +545,17 @@ $results = @(
       Write-Verbose "Checking $($endpoint.Scheme)://$($endpoint.Host):$($endpoint.Port)"
       Test-Endpoint $endpoint
     }
-  ) | Sort-Object @{ Expression = { $severity[$_.Status] }; Descending = $true }, Host
+  )
 )
+
+$baselinePath = Get-BaselinePath
+if ($baselinePath) { Compare-WithBaseline $results $baselinePath }
+$results = @($results | Sort-Object @{ Expression = { $severity[$_.Status] }; Descending = $true }, Host)
 
 Write-GitHubReport $results
 $results
 
-$failed = @($results | Where-Object Status -EQ 'FAIL').Count
+$failed = @($results | Where-Object Status -In 'FAIL', 'MITM').Count
 if ($FailOnError -and $failed -gt 0) {
   Write-Host "$failed host(s) failed the TLS check."
   exit 1

@@ -41,4 +41,15 @@ jobs:
           $app = if ($env:APPS) { @($env:APPS -split '\s*,\s*' | Where-Object { $_ }) } else { '*' }
           $results = @(./bin/Test-Tls.ps1 -App $app -TimeoutSec 30 -Retries 2 -RetryDelaySec 60)
           $results | Format-Table -AutoSize -Wrap
+          # The baseline for 'Test-Tls.ps1 -CompareWithCI' at home: the roots a runner outside Russia sees.
+          # Only a full run makes one, so that a manual run for a few apps does not replace it.
+          if (-not $env:APPS) { $results | ConvertTo-Json -Depth 3 | Out-File tls-results.json -Encoding utf8 }
           if ($results.Status -contains 'FAIL') { exit 1 }
+      - name: Upload the results for comparison at home
+        # Also when hosts failed: the other hosts are still a good baseline.
+        if: always() && hashFiles('tls-results.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tls-results
+          path: tls-results.json
+          retention-days: 14
