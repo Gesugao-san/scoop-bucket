@@ -37,6 +37,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Loyalsoldier-v2ray-rules-dat`](loyalsoldier-v2ray-rules-dat.md)
 - [`MCHPRS`](mchprs.md)
 - [`Mi-Unlock`](mi-unlock.md)
+- [`MiFlash`](miflash.md)
 - [`mtg-multi`](mtg-multi.md)
 - [`mtk_uartboot`](mtk-uartboot.md)
 - [`MTKClient-Release`](mtkclient-release.md)
