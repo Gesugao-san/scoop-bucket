@@ -72,6 +72,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`SumatraPDF`](sumatrapdf.md)
 - [`Sysinternals`](sysinternals.md)
 - [`System-Informer`](system-informer.md)
+- [`System-Informer-Canary`](system-informer-canary.md)
 - [`Tabby`](tabby.md)
 - [`Tftpd64`](tftpd64.md)
 - [`Tixati`](tixati.md)

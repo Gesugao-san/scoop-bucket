@@ -361,6 +361,7 @@ scoop install gesu/SumatraPDF   # conflicts with extras/sumatrapdf; optional fil
 | [`WinDirStat`](docs/packages/windirstat.md) | [windirstat/windirstat](https://github.com/windirstat/windirstat) | Disk usage viewer with a treemap, portable settings |
 | [`Regshot`](docs/packages/regshot.md) | [SourceForge](https://sourceforge.net/projects/regshot/) (GPL, last build 2015) | Registry and folder snapshots, compared before and after a change |
 | [`System-Informer`](docs/packages/system-informer.md) | [winsiderss/systeminformer](https://github.com/winsiderss/systeminformer) | Process Explorer alternative (formerly Process Hacker), stable releases |
+| [`System-Informer-Canary`](docs/packages/system-informer-canary.md) | [winsiderss/si-builds](https://github.com/winsiderss/si-builds) | System Informer canary (pre-release) builds |
 
 ```powershell
 scoop install gesu/Bulk-Crap-Uninstaller   # runs elevated (UAC prompt)
@@ -371,6 +372,7 @@ scoop install gesu/Sysinternals
 scoop install gesu/WinDirStat
 scoop install gesu/Regshot                # run elevated to see every change
 scoop install gesu/System-Informer        # stable; install one of the two
+scoop install gesu/System-Informer-Canary # canary; install one of the two
 ```
 
 ### Hardware tools
