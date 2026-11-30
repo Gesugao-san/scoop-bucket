@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Total-Registry icon for the gesu Scoop bucket: original drawing,
+       written by scripts/total-registry/make_icon.py. -->
+  <polygon points="352.1,311.5 256.0,367.0 256.0,256.0 352.1,200.5" fill="#2e8027" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="159.9,311.5 159.9,200.5 256.0,256.0 256.0,367.0" fill="#45a836" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="256.0,145.0 352.1,200.5 256.0,256.0 159.9,200.5" fill="#86d75f" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="352.1,200.5 256.0,256.0 256.0,145.0 352.1,89.5" fill="#2e8027" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="159.9,200.5 159.9,89.5 256.0,145.0 256.0,256.0" fill="#45a836" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="256.0,34.0 352.1,89.5 256.0,145.0 159.9,89.5" fill="#86d75f" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="256.0,367.0 159.9,422.5 159.9,311.5 256.0,256.0" fill="#2e8027" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="63.7,367.0 63.7,256.0 159.9,311.5 159.9,422.5" fill="#45a836" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="159.9,200.5 256.0,256.0 159.9,311.5 63.7,256.0" fill="#86d75f" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="448.3,367.0 352.1,422.5 352.1,311.5 448.3,256.0" fill="#2e8027" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="256.0,367.0 256.0,256.0 352.1,311.5 352.1,422.5" fill="#45a836" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="352.1,200.5 448.3,256.0 352.1,311.5 256.0,256.0" fill="#86d75f" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="256.0,256.0 159.9,311.5 159.9,200.5 256.0,145.0" fill="#2e8027" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="63.7,256.0 63.7,145.0 159.9,200.5 159.9,311.5" fill="#45a836" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="159.9,89.5 256.0,145.0 159.9,200.5 63.7,145.0" fill="#86d75f" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="448.3,256.0 352.1,311.5 352.1,200.5 448.3,145.0" fill="#2e8027" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="256.0,256.0 256.0,145.0 352.1,200.5 352.1,311.5" fill="#45a836" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="352.1,89.5 448.3,145.0 352.1,200.5 256.0,145.0" fill="#86d75f" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="352.1,422.5 256.0,478.0 256.0,367.0 352.1,311.5" fill="#2e8027" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="159.9,422.5 159.9,311.5 256.0,367.0 256.0,478.0" fill="#45a836" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="256.0,256.0 352.1,311.5 256.0,367.0 159.9,311.5" fill="#86d75f" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="334.1,123.6 404.1,190.9 305.2,166.4 235.2,99.1" fill="#92d576" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="173.5,214.6 235.2,99.1 305.2,166.4 243.5,281.9" fill="#7bc767" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="342.3,306.5 243.5,281.9 305.2,166.4 404.1,190.9" fill="#579d50" stroke="#1d5c1a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

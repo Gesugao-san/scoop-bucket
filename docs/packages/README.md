@@ -70,6 +70,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Tabby`](tabby.md)
 - [`Tftpd64`](tftpd64.md)
 - [`Tixati`](tixati.md)
+- [`Total-Registry`](total-registry.md)
 - [`TrueConf`](trueconf.md)
 - [`UAD-ng`](uad-ng.md)
 - [`UltraDefrag`](ultradefrag.md)

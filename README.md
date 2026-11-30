@@ -352,11 +352,13 @@ scoop install gesu/SumatraPDF   # conflicts with extras/sumatrapdf; optional fil
 | [`Bulk-Crap-Uninstaller`](docs/packages/bulk-crap-uninstaller.md) | [BCUninstaller/Bulk-Crap-Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) | Bulk program uninstaller with leftover cleanup |
 | [`UltraDefrag`](docs/packages/ultradefrag.md) | [SourceForge](https://sourceforge.net/projects/ultradefrag/) (GPL, last open source release) | Disk defragmenter, last open source release |
 | [`JkDefrag`](docs/packages/jkdefrag.md) | [JkDefrag Portable](https://portableapps.com/apps/utilities/jkdefrag_portable) (PortableApps.com; JkDefrag by Jeroen Kessels) | Disk defragmenter and optimizer |
+| [`Total-Registry`](docs/packages/total-registry.md) | [zodiacon/TotalRegistry](https://github.com/zodiacon/TotalRegistry) | Registry editor to replace Regedit: real registry, Find All, undo |
 
 ```powershell
 scoop install gesu/Bulk-Crap-Uninstaller   # runs elevated (UAC prompt)
 scoop install gesu/UltraDefrag             # runs elevated (UAC prompt)
 scoop install gesu/JkDefrag                # runs elevated (UAC prompt)
+scoop install gesu/Total-Registry
 ```
 
 ### Hardware tools

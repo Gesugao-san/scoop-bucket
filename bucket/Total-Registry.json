@@ -1,0 +1,62 @@
+{
+    "version": "0.9.8",
+    "description": "Registry editor to replace Regedit: the real registry (\\REGISTRY), Find All, undo/redo, copy/paste of keys and values, a hex editor, key details, open key handles, remote registry.",
+    "homepage": "https://github.com/zodiacon/TotalRegistry",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/zodiacon/TotalRegistry/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Runs without admin rights; File > Run as Administrator restarts it elevated, which HKLM and the real registry need.",
+        "",
+        "Settings (window, font, bookmarks, Find options, locations) are kept in TotalReg.ini in",
+        "%USERPROFILE%\\scoop\\persist\\Total-Registry and survive updates.",
+        "Settings of a copy used without Scoop stay in HKCU\\Software\\ScorpioSoftware\\TotalRegistry and are not read.",
+        "",
+        "Options > Replace RegEdit.exe (elevated) makes every 'regedit' start Total Registry instead.",
+        "'scoop uninstall Total-Registry' undoes it when run from an elevated shell; otherwise it says how."
+    ],
+    "url": "https://github.com/zodiacon/TotalRegistry/releases/download/v0.9.8/TotalReg.exe",
+    "hash": "e5b603efad3138900df44735e7b430bfd1bc5e34a265c7e92c01e444e848b211",
+    "pre_install": [
+        "# TotalReg.exe reads its settings from TotalReg.ini next to it when that file exists, else from HKCU.",
+        "# An empty file would turn every missing setting into 0 (no toolbar, address bar, status bar, nothing",
+        "# to search in Find All), so a new one gets upstream's defaults for those. UTF-16 with a BOM, so that",
+        "# Windows keeps writing it as Unicode (key names in LastKey and bookmarks).",
+        "if (!(Test-Path \"$persist_dir\\TotalReg.ini\")) {",
+        "  $defaults = '[General]', 'ViewAddressBar=1', 'ViewToolBar=1', 'ViewStatusBar=1', 'Find=147'",
+        "  Set-Content -LiteralPath \"$dir\\TotalReg.ini\" -Value $defaults -Encoding Unicode",
+        "}"
+    ],
+    "bin": "TotalReg.exe",
+    "shortcuts": [
+        [
+            "TotalReg.exe",
+            "Total Registry"
+        ]
+    ],
+    "persist": "TotalReg.ini",
+    "uninstaller": {
+        "script": [
+            "# Only on 'scoop uninstall': 'Replace RegEdit' points at the path TotalReg.exe was started from",
+            "# (usually 'current'), which stays valid across updates.",
+            "if ($cmd -ne 'uninstall') { return }",
+            "$ifeo = 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\regedit.exe'",
+            "$debugger = (Get-ItemProperty -LiteralPath $ifeo -Name Debugger -ErrorAction SilentlyContinue).Debugger",
+            "$appRoot = (Split-Path $dir) + '\\'",
+            "if (!$debugger -or ($debugger.IndexOf($appRoot, [StringComparison]::OrdinalIgnoreCase) -lt 0)) { return }",
+            "try {",
+            "  Remove-ItemProperty -LiteralPath $ifeo -Name Debugger -ErrorAction Stop",
+            "  info 'Regedit is no longer replaced by Total Registry.'",
+            "} catch {",
+            "  warn \"Regedit is still replaced by Total Registry, which is being removed, so 'regedit' would not start. From an elevated shell: reg delete `\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\regedit.exe`\" /v Debugger /f\"",
+            "}"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/zodiacon/TotalRegistry"
+    },
+    "autoupdate": {
+        "url": "https://github.com/zodiacon/TotalRegistry/releases/download/v$version/TotalReg.exe"
+    }
+}
