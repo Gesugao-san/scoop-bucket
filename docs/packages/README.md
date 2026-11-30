@@ -51,6 +51,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`OrcaSlicer`](orcaslicer.md)
 - [`PlanetSide-2-LaunchPad`](planetside-2-launchpad.md)
 - [`PlanetSide-2`](planetside-2.md)
+- [`platform-tools`](platform-tools.md)
 - [`Pomme`](pomme.md)
 - [`Privoxy`](privoxy.md)
 - [`PrusaSlicer`](prusaslicer.md)

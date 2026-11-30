@@ -10,6 +10,8 @@ Non-portable packages (`NetTime`, `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-
 
 `zapret-discord-youtube` is portable too, but stops if a `zapret` service from another copy (Flowseal's zip unpacked elsewhere) is installed: two copies would fight over the traffic. `GESU_ALLOW_EXISTING` lets it install anyway; its service manager's *Install Service* then replaces that service.
 
+`platform-tools` stops a fresh install while `adb` from Scoop's Main bucket is installed: both put `adb` and `fastboot` on the `PATH`. `GESU_ALLOW_EXISTING` lets both be installed; the one installed last owns the shims.
+
 ## Shortcuts to programs outside the app folder
 
 Scoop puts shortcuts only for files inside its app folder, so `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-2-LaunchPad` and `WinMX` find the folder the installer used (through the program's uninstall entry) and link it into the app folder as a junction (`RadminVPN`, `SamsungMagician`, `LaunchPad`, `Winmx`); the shortcut in *Scoop Apps* points through it. Update and uninstall delete only the junction, before Scoop touches the app folder, never the files it points to. If the program is not found where its uninstall entry says, Scoop warns and installs without the shortcut. To get the shortcut for a copy installed before it was added, run `scoop update -f <package>` from an elevated shell: it reruns the installer over the existing copy.
