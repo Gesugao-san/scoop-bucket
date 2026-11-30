@@ -63,6 +63,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`runetfreedom-russia-v2ray-rules-dat`](runetfreedom-russia-v2ray-rules-dat.md)
 - [`Samsung-Magician`](samsung-magician.md)
 - [`SteelMC`](steelmc.md)
+- [`STM32CubeIDE`](stm32cubeide.md)
 - [`Tabby`](tabby.md)
 - [`Tftpd64`](tftpd64.md)
 - [`Tixati`](tixati.md)

@@ -29,6 +29,7 @@ Personal [Scoop](https://scoop.sh) bucket by [Gesugao-san](https://github.com/Ge
   - [OS maintenance](#os-maintenance)
   - [Hardware tools](#hardware-tools)
   - [3D printing](#3d-printing)
+  - [Development](#development)
   - [Reverse engineering](#reverse-engineering)
   - [Drivers](#drivers)
   - [Redistributables](#redistributables)
@@ -367,6 +368,16 @@ scoop install gesu/OCCT       # runs elevated (UAC prompt)
 scoop install gesu/PrusaSlicer       # conflicts with extras/prusaslicer
 scoop install gesu/Bambu-Studio      # conflicts with extras/bambu-studio
 scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
+```
+
+### Development
+
+| Package | Upstream | About |
+|---|---|---|
+| [`STM32CubeIDE`](docs/packages/stm32cubeide.md) | [st.com](https://www.st.com/en/development-tools/stm32cubeide.html) (STMicroelectronics, free, myST login to download) | Eclipse-based IDE for STM32 microcontrollers; installs from the zip you download yourself |
+
+```powershell
+scoop install gesu/STM32CubeIDE   # download STM32CubeIDE-Win from st.com into Downloads first
 ```
 
 ### Reverse engineering
