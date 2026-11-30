@@ -1,0 +1,101 @@
+{
+    "version": "1.3.1",
+    "description": "Universal Android Debloater Next Generation: removes or disables preinstalled apps on Android phones without root, over adb, with a community list that rates how safe each removal is. GUI and CLI (uad).",
+    "homepage": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation",
+    "license": {
+        "identifier": "GPL-3.0-only",
+        "url": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Commands: uad-ng (GUI) and uad (CLI). Shortcuts in Scoop Apps: 'Universal Android Debloater Next Generation'",
+        "and 'UAD-ng CLI', which shows how to use the CLI and waits for a key.",
+        "Needs USB debugging on the phone (Developer options) and a USB driver for adb on Windows;",
+        "adb comes from gesu/platform-tools.",
+        "",
+        "Settings (config.toml) are kept in %APPDATA%\\uad; the downloaded app list, logs and backups of",
+        "removed apps in %LOCALAPPDATA%\\uad. Both are outside the Scoop folder: they survive updates,",
+        "and 'scoop uninstall' leaves them.",
+        "",
+        "Do not use the 'Update' button in the app: it replaces the exe inside the Scoop folder behind",
+        "Scoop's back. Upstream has no Windows build without it; update with 'scoop update UAD-ng'.",
+        "",
+        "Only one of gesu/UAD-ng and extras/uad-ng can be installed: Scoop treats them as the same app."
+    ],
+    "depends": "gesu/platform-tools",
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/releases/download/v1.3.1/uad-ng-windows.exe#/uad-ng.exe",
+                "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/releases/download/v1.3.1/uad-cli-windows.exe#/uad.exe"
+            ],
+            "hash": [
+                "fd0a0cf3fa9b3b1c3b0bac8f93c4a6f79b7e53b2860fc6bb1dfc5a75cd3afb67",
+                "2ae459a1c7e8307932805a8739674273a3a914b9d0f9588d5e97f7c4cd461a87"
+            ]
+        }
+    },
+    "installer": {
+        "script": [
+            "# uad prints its help and exits at once, so the 'UAD-ng CLI' shortcut opens this micro-launcher instead.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: UAD-ng CLI: shows what uad does and how to run it, then waits for a key.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'ECHO uad is the command-line version of Universal Android Debloater Next Generation.',",
+            "  'ECHO It removes or disables preinstalled Android apps over adb. Run it from any console as uad.',",
+            "  'ECHO.',",
+            "  'CALL \"%~dp0uad.exe\" --help',",
+            "  'ECHO.',",
+            "  'ECHO Examples:',",
+            "  'ECHO   uad devices',",
+            "  'ECHO       Lists connected phones; accept the USB debugging prompt on the phone first',",
+            "  'ECHO   uad list --removal recommended',",
+            "  'ECHO       Apps on the phone that the community list rates safe to remove',",
+            "  'ECHO   uad info ^<package^>',",
+            "  'ECHO       What the list says about one app',",
+            "  'ECHO   uad uninstall --dry-run ^<package^>',",
+            "  'ECHO       Shows what would be done; drop --dry-run to remove it',",
+            "  'ECHO   uad enable ^<package^>',",
+            "  'ECHO       Brings a removed or disabled app back',",
+            "  'ECHO   uad repl',",
+            "  'ECHO       Interactive mode',",
+            "  'ECHO.',",
+            "  'ECHO Run uad ^<command^> --help for the options of each command.',",
+            "  'ECHO.',",
+            "  'PAUSE',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\UAD-ng-CLI.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+        ]
+    },
+    "bin": [
+        "uad-ng.exe",
+        "uad.exe"
+    ],
+    "shortcuts": [
+        [
+            "uad-ng.exe",
+            "Universal Android Debloater Next Generation"
+        ],
+        [
+            "UAD-ng-CLI.cmd",
+            "UAD-ng CLI"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/releases/download/v$version/uad-ng-windows.exe#/uad-ng.exe",
+                    "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/releases/download/v$version/uad-cli-windows.exe#/uad.exe"
+                ]
+            }
+        },
+        "hash": {
+            "url": "$url-checksum.txt"
+        }
+    }
+}

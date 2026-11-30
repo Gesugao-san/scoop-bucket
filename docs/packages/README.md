@@ -69,6 +69,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Tftpd64`](tftpd64.md)
 - [`Tixati`](tixati.md)
 - [`TrueConf`](trueconf.md)
+- [`UAD-ng`](uad-ng.md)
 - [`UltraDefrag`](ultradefrag.md)
 - [`UsbDk`](usbdk.md)
 - [`Victoria`](victoria.md)

@@ -196,4 +196,14 @@
       arm64       = 'https://downloads.sourceforge.net/project/tg-ws-proxy.mirror/$tag/TgWsProxy_windows_arm64.exe#/TgWsProxy.exe'
     }
   )
+  'UAD-ng' = @(
+    @{
+      name        = 'sourceforge'
+      description = "SourceForge's automatic copy of the GitHub releases (project univ-android-debloater.mirror), not run by the developers; same SHA-256 as GitHub for 1.3.1 (GUI and CLI)"
+      '64bit'     = @(
+        'https://downloads.sourceforge.net/project/univ-android-debloater.mirror/$tag/uad-ng-windows.exe#/uad-ng.exe'
+        'https://downloads.sourceforge.net/project/univ-android-debloater.mirror/$tag/uad-cli-windows.exe#/uad.exe'
+      )
+    }
+  )
 }
