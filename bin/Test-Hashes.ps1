@@ -521,7 +521,9 @@ if ($UpdateSums) {
   return
 }
 if ($ListOnly) {
-  return $selected.Name
+  # Not '$selected.Name': under Set-StrictMode that throws when nothing is selected (a tier without such
+  # manifests), which failed the Daily Excavator run on 2026-12-01.
+  return @($selected | ForEach-Object { $_.Name })
 }
 if ($selected.Count -eq 0) {
   Write-Warning "No manifests found for: $($App -join ', ') ($Source)"
