@@ -7,9 +7,12 @@
         "url": "https://github.com/bkerler/mtkclient/blob/HEAD/LICENSE"
     },
     "notes": [
-        "Latest upstream release, not main: v2.1.4.1 from 18 March 2026. gesu/MTKClient tracks main and has fixes",
+        "Renamed on 2026-12-01: this package was gesu/MTKClient-Release; gesu/MTKClient used to track main, which is now",
+        "gesu/MTKClient-Git. See CHANGELOG.md in the bucket.",
+        "",
+        "Latest upstream release, not main: v2.1.4.1 from 18 March 2026. gesu/MTKClient-Git tracks main and has fixes",
         "this release lacks, among them a safer 'da seccfg unlock' (this release's unlock can brick some devices).",
-        "Only one of MTKClient and MTKClient-Release can be installed: both add the same commands (mtk, mtk_gui, ...). Installing one while the other is installed stops.",
+        "Only one of MTKClient and MTKClient-Git can be installed: both add the same commands (mtk, mtk_gui, ...). Installing one while the other is installed stops.",
         "",
         "Install needs internet access: uv downloads a private Python 3.14 (x64, also on ARM64, because the bundled",
         "libusb is x64 only) into the app folder, and the packages pinned in upstream's uv.lock from PyPI.",
@@ -46,8 +49,10 @@
     },
     "extract_dir": "mtkclient-2.1.4.1",
     "pre_install": [
-        "# MTKClient adds the same commands (mtk, mtk_gui, ...): only one of the two may be installed.",
-        "if ($cmd -eq 'install' -and (installed 'MTKClient')) { error \"$app conflicts with MTKClient, which is installed. Run 'scoop uninstall MTKClient' first.\"; break }"
+        "# MTKClient-Git (upstream main) adds the same commands (mtk, mtk_gui, ...): only one of the two may be installed.",
+        "# MTKClient-Release is this package's name before 2026-12-01; an old copy under that name clashes too.",
+        "$conflict = @('MTKClient-Git', 'MTKClient-Release') | Where-Object { installed $_ } | Select-Object -First 1",
+        "if ($cmd -eq 'install' -and $conflict) { error \"$app conflicts with $conflict, which is installed. Run 'scoop uninstall $conflict' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"; break }"
     ],
     "installer": {
         "script": [
@@ -92,7 +97,7 @@
     "shortcuts": [
         [
             "venv\\Scripts\\mtk_gui.exe",
-            "MTKClient (release)",
+            "MTKClient",
             "",
             "mtkclient\\icon.ico"
         ]

@@ -1,14 +1,16 @@
 {
     "version": "2.1.4.1-20261125.1722",
-    "description": "MTKClient: MediaTek reverse engineering and flashing tool. Reads and writes flash over BROM, preloader and DA, unlocks seccfg (bootloader), dumps keys and RPMB.",
+    "description": "MTKClient (upstream main, not releases): MediaTek reverse engineering and flashing tool. Reads and writes flash over BROM, preloader and DA, unlocks seccfg (bootloader), dumps keys and RPMB.",
     "homepage": "https://github.com/bkerler/mtkclient",
     "license": {
         "identifier": "GPL-3.0-only",
         "url": "https://github.com/bkerler/mtkclient/blob/HEAD/LICENSE"
     },
     "notes": [
+        "Renamed on 2026-12-01: this package was gesu/MTKClient, which now holds the latest release; see CHANGELOG.md in the bucket.",
+        "",
         "Tracks upstream main, not releases: the version is the last release tag plus the UTC time of the main commit.",
-        "Only one of MTKClient and MTKClient-Release (latest release) can be installed: both add the same commands. Installing one while the other is installed stops.",
+        "Only one of MTKClient-Git and MTKClient (latest release) can be installed: both add the same commands. Installing one while the other is installed stops.",
         "",
         "Install needs internet access: uv downloads a private Python 3.14 (x64, also on ARM64, because the bundled",
         "libusb is x64 only) into the app folder, and the packages pinned in upstream's uv.lock from PyPI.",
@@ -19,7 +21,7 @@
         "",
         "'mtk fs' (mount partitions) needs the WinFsp driver: see the suggested nonportable/winfsp-np.",
         "",
-        "mtkclient writes 'logs' (log.txt and the per-device hwparam keys) into the current folder. The MTKClient shortcut",
+        "mtkclient writes 'logs' (log.txt and the per-device hwparam keys) into the current folder. The MTKClient (Git) shortcut",
         "in Scoop Apps starts the GUI where that folder is persisted; 'mtk' from a console writes into the console's folder.",
         "",
         "Writing, erasing and 'da seccfg unlock' change the device and can brick it; unlocking also wipes userdata.",
@@ -45,8 +47,10 @@
     },
     "extract_dir": "mtkclient-f591dcffa90684ea6e6973c373dd06a8a0a5c640",
     "pre_install": [
-        "# MTKClient-Release adds the same commands (mtk, mtk_gui, ...): only one of the two may be installed.",
-        "if ($cmd -eq 'install' -and (installed 'MTKClient-Release')) { error \"$app conflicts with MTKClient-Release, which is installed. Run 'scoop uninstall MTKClient-Release' first.\"; break }"
+        "# MTKClient (latest release) adds the same commands (mtk, mtk_gui, ...): only one of the two may be installed;",
+        "# MTKClient-Release is its name before 2026-12-01.",
+        "$conflict = @('MTKClient', 'MTKClient-Release') | Where-Object { installed $_ } | Select-Object -First 1",
+        "if ($cmd -eq 'install' -and $conflict) { error \"$app conflicts with $conflict, which is installed. Run 'scoop uninstall $conflict' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"; break }"
     ],
     "installer": {
         "script": [
@@ -91,7 +95,7 @@
     "shortcuts": [
         [
             "venv\\Scripts\\mtk_gui.exe",
-            "MTKClient",
+            "MTKClient (Git)",
             "",
             "mtkclient\\icon.ico"
         ]

@@ -47,7 +47,7 @@ Messages from hooks and from the scripts they call (`warn`, `error`, `info`, `Wr
 
 ## Manifest names
 
-Manifest names keep the product's capitalisation: UniGetUI builds the display name from the file name with [`FormatAsName`](https://github.com/Devolutions/UniGetUI/blob/b85288414fea52a1283a67599da5558d4818d606/src/UniGetUI.Core.Tools/Tools.cs#L320), which turns dashes into spaces and only upper-cases the first letter of each word (`NBT-Studio` → "NBT Studio", but `nbt-studio` → "Nbt Studio"). Scoop itself is case-insensitive, so `nbt-studio` works in commands too. A suffix for another release channel of the same program takes the case of the base name: `System-Informer-Canary` and `MTKClient-Release`, but `simplewall-beta`, because upstream writes *simplewall* in lowercase. UniGetUI shows both forms alike ("Simplewall Beta"), so the rule only keeps file names and commands consistent. Folders under `scripts/` are lowercase; they do not affect the display name.
+Manifest names keep the product's capitalisation: UniGetUI builds the display name from the file name with [`FormatAsName`](https://github.com/Devolutions/UniGetUI/blob/b85288414fea52a1283a67599da5558d4818d606/src/UniGetUI.Core.Tools/Tools.cs#L320), which turns dashes into spaces and only upper-cases the first letter of each word (`NBT-Studio` → "NBT Studio", but `nbt-studio` → "Nbt Studio"). Scoop itself is case-insensitive, so `nbt-studio` works in commands too. A suffix for another release channel of the same program takes the case of the base name: `System-Informer-Canary` and `MTKClient-Git`, but `simplewall-beta`, because upstream writes *simplewall* in lowercase. UniGetUI shows both forms alike ("Simplewall Beta"), so the rule only keeps file names and commands consistent. Folders under `scripts/` are lowercase; they do not affect the display name.
 
 ## Release channels
 
@@ -55,7 +55,7 @@ When a program gets a second package for another release channel:
 
 1. The name without a suffix follows stable releases: `scoop install gesu/<Product-Name>` gives what upstream calls finished.
 2. The suffix is upstream's own word for the channel, as in Scoop's [Versions](https://github.com/ScoopInstaller/Versions) bucket: `-beta` (`7zip-beta`), `-nightly` (`neovim-nightly`), `-canary`, `-dev` (`chromium-dev`), `-rc`, `-preview`. Here: `System-Informer-Canary`, `simplewall-beta`.
-3. A package built from the repository's current code, when upstream has no word for it, takes `-git`, as `prismlauncher-git` in Versions and the version-control packages of Arch's AUR. Not `-dev`: in Versions that is upstream's own dev channel, and in Debian it names a package of headers for building.
+3. A package built from the repository's current code, when upstream has no word for it, takes `-git` (here `MTKClient-Git`), as `prismlauncher-git` in Versions and the version-control packages of Arch's AUR. Not `-dev`: in Versions that is upstream's own dev channel, and in Debian it names a package of headers for building.
 4. The suffix takes the case of the base name ([Manifest names](#manifest-names)).
 
 How [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions) names such packages, counted by the end of the name on 2026-12-01 (651 manifests, all lowercase):
@@ -75,9 +75,9 @@ How [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions) names 
 | `-git` | 1 | `prismlauncher-git` (upstream's CI builds after each merge) |
 | `-main`, `-head`, `-edge` | 0 | |
 
-Most are upstream's own channel names; `-dev` there is the dev channel of Chrome, Edge, Dart, GIMP and the like, not a build of the latest commits. Of the manifests opened (`prismlauncher-git`, `yt-dlp-master`, `ki-editor-master`, `neovim-nightly`, `bottom-nightly`), none builds from a commit's source code the way `MTKClient` does; `-git` is the closest match. The counts go by name only, and the meaning of `-dev` comes from the well-known projects in the list, not from reading each of the 27 manifests.
+Most are upstream's own channel names; `-dev` there is the dev channel of Chrome, Edge, Dart, GIMP and the like, not a build of the latest commits. Of the manifests opened (`prismlauncher-git`, `yt-dlp-master`, `ki-editor-master`, `neovim-nightly`, `bottom-nightly`), none builds from a commit's source code the way `MTKClient-Git` does; `-git` is the closest match. The counts go by name only, and the meaning of `-dev` comes from the well-known projects in the list, not from reading each of the 27 manifests.
 
-`MTKClient` (commits) and `MTKClient-Release` (releases) predate these rules and keep their names: renaming a published package leaves its installed copies with *Manifest removed*.
+A rename that breaks installed copies goes in the [CHANGELOG](../CHANGELOG.md), in the same commit, and the old manifest moves to [`deprecated/`](../deprecated): Scoop then marks old installs *Deprecated* and `scoop info` shows that manifest's `notes` with what to do. Renaming a published package otherwise leaves its installed copies with *Manifest removed*; a name reused for something else (as `MTKClient` was on 2026-12-01) leaves them without updates, since Scoop only updates to a higher version.
 
 ## Licenses
 

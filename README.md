@@ -4,6 +4,8 @@
 
 Personal [Scoop](https://scoop.sh) bucket by [Gesugao-san](https://github.com/Gesugao-san), automated by CI and by [Claude](https://claude.ai): GitHub Actions keep manifests up to date and check them (see [Automation](docs/automation.md)), and Claude researches, writes and maintains the packages with the [skill](skills/scoop-bucket-add/SKILL.md) kept here.
 
+Breaking changes (renamed or removed packages and what to do about them) are listed in the [CHANGELOG](CHANGELOG.md).
+
 ## Contents
 
 - [Usage](#usage)
@@ -73,7 +75,7 @@ scoop bucket add gesu https://github.com/Gesugao-san/scoop-bucket
 > git -C "$env:USERPROFILE\scoop\buckets\gesu" reset --hard origin/main
 > ```
 >
-> Or remove and add the bucket again (`scoop bucket rm gesu`, then the `scoop bucket add` line above); installed packages stay installed. Use your own bucket name instead of `gesu` if you chose another.
+> Or remove and add the bucket again (`scoop bucket rm gesu`, then the `scoop bucket add` line above); installed packages stay installed. Use your own bucket name instead of `gesu` if you chose another. Each rewrite is listed in the [CHANGELOG](CHANGELOG.md).
 
 Then install packages from it by name:
 
@@ -186,8 +188,8 @@ scoop install gesu/Impactor
 | [`Mi-Unlock`](docs/packages/mi-unlock.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | Xiaomi bootloader unlock tool |
 | [`MiFlash`](docs/packages/miflash.md) | Xiaomi (freeware), [download links](https://xiaomirom.com/en/download-xiaomi-flash-tool-miflash/) | Xiaomi flash tool for fastboot ROMs, last build on Xiaomi's server (2020.3.14) |
 | [`MiFlash-2022`](docs/packages/miflash-2022.md) | Xiaomi (freeware), [repack by xiaomiflashtool.com](https://xiaomiflashtool.com/download/xiaomi-flash-tool-20220507/) | Newest MiFlash build (20220507), never published by Xiaomi itself |
-| [`MTKClient`](docs/packages/mtkclient.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, tracks upstream main |
-| [`MTKClient-Release`](docs/packages/mtkclient-release.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, latest release |
+| [`MTKClient`](docs/packages/mtkclient.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, latest release (was `MTKClient-Release` until 2026-12-01, see [CHANGELOG](CHANGELOG.md)) |
+| [`MTKClient-Git`](docs/packages/mtkclient-git.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, tracks upstream main (was `MTKClient` until 2026-12-01, see [CHANGELOG](CHANGELOG.md)) |
 | [`mtk_uartboot`](docs/packages/mtk-uartboot.md) | [981213/mtk_uartboot](https://github.com/981213/mtk_uartboot) (Chuanhong Guo) | Boots MediaTek router SoCs over UART |
 | [`platform-tools`](docs/packages/platform-tools.md) | [developer.android.com](https://developer.android.com/tools/releases/platform-tools) (Google, proprietary) | Android SDK Platform-Tools: adb and fastboot |
 | [`QDL`](docs/packages/qdl.md) | [qualcomm/qdl](https://github.com/qualcomm/qdl) (Qualcomm, BSD-3-Clause) | Qualcomm EDL flasher (Sahara/Firehose), FLOSS alternative to QFIL |
@@ -199,8 +201,8 @@ scoop install gesu/EDLClient           # builds with uv, needs internet; install
 scoop install gesu/Mi-Unlock
 scoop install gesu/MiFlash             # last official build, 2020.3.14
 scoop install gesu/MiFlash-2022        # newest build, from a fan site; both can be installed
-scoop install gesu/MTKClient           # builds with uv, needs internet
-scoop install gesu/MTKClient-Release   # latest release; install one of the two
+scoop install gesu/MTKClient           # latest release; builds with uv, needs internet
+scoop install gesu/MTKClient-Git       # upstream main; install one of the two
 scoop install gesu/mtk_uartboot
 scoop install gesu/platform-tools      # adb and fastboot; conflicts with main/adb
 scoop install gesu/QDL                 # EDL; USB through the Qualcomm driver or Zadig

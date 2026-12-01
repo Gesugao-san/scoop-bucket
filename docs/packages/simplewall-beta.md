@@ -17,7 +17,7 @@ The beta builds of [simplewall](simplewall.md): the newest release upstream publ
 
 ## Only one of the two
 
-`simplewall` and `simplewall-beta` both add the `simplewall` command and own the same WFP filters, so a fresh install of one stops while the other is installed (as `MTKClient` and `MTKClient-Release` do). To switch, keep the rules, uninstall the one, install the other:
+`simplewall` and `simplewall-beta` both add the `simplewall` command and own the same WFP filters, so a fresh install of one stops while the other is installed (as `MTKClient` and `MTKClient-Git` do). To switch, keep the rules, uninstall the one, install the other:
 
 ```cmd
 mkdir "%USERPROFILE%\scoop\persist\simplewall-beta"
