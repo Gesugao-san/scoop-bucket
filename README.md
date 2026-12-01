@@ -21,6 +21,7 @@ Personal [Scoop](https://scoop.sh) bucket by [Gesugao-san](https://github.com/Ge
   - [Network](#network)
     - [Browsers](#browsers)
     - [Proxies and VPN](#proxies-and-vpn)
+    - [Firewalls](#firewalls)
     - [Censorship circumvention](#censorship-circumvention)
     - [Services](#services)
     - [Terminals](#terminals)
@@ -261,6 +262,18 @@ scoop install gesu/LibreWolf # privacy-focused Firefox fork
 ```powershell
 scoop install gesu/Privoxy
 scoop install gesu/Radmin-VPN
+```
+
+#### Firewalls
+
+Install one: two firewalls stack their rules, so a connection one allows can still be blocked by the other. Each package warns on install when it finds another.
+
+| Package | Upstream | About |
+|---|---|---|
+| [`simplewall`](docs/packages/simplewall.md) | [henrypp/simplewall](https://github.com/henrypp/simplewall) | Small WFP firewall without a driver: rules per program, service and Store app; portable settings |
+
+```powershell
+scoop install gesu/simplewall      # runs elevated (UAC prompt)
 ```
 
 #### Censorship circumvention

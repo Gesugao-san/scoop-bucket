@@ -70,6 +70,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`RealiTLScanner-GUI`](realitlscanner-gui.md)
 - [`runetfreedom-russia-v2ray-rules-dat`](runetfreedom-russia-v2ray-rules-dat.md)
 - [`Samsung-Magician`](samsung-magician.md)
+- [`simplewall`](simplewall.md)
 - [`SteelMC`](steelmc.md)
 - [`STM32CubeIDE`](stm32cubeide.md)
 - [`SumatraPDF`](sumatrapdf.md)

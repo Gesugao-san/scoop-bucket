@@ -12,6 +12,10 @@ Non-portable packages (`NetTime`, `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-
 
 `platform-tools` stops a fresh install while `adb` from Scoop's Main bucket is installed: both put `adb` and `fastboot` on the `PATH`. `GESU_ALLOW_EXISTING` lets both be installed; the one installed last owns the shims.
 
+## Firewalls
+
+`simplewall`, `Fort-Firewall` and `Portmaster` warn on a fresh install when another third-party firewall is found (installed, its service present, or for the portable simplewall, running or installed with Scoop from any bucket); they do not stop, since replacing one firewall with another means having both for a moment. Two firewalls stack their rules, so a connection one allows can still be blocked by the other. [`scripts/common/Find-OtherFirewall.ps1`](../scripts/common/Find-OtherFirewall.ps1) does the search; Windows Defender Firewall is not reported.
+
 ## Shortcuts to programs outside the app folder
 
 Scoop puts shortcuts only for files inside its app folder, so `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-2-LaunchPad` and `WinMX` find the folder the installer used (through the program's uninstall entry) and link it into the app folder as a junction (`RadminVPN`, `SamsungMagician`, `LaunchPad`, `Winmx`); the shortcut in *Scoop Apps* points through it. Update and uninstall delete only the junction, before Scoop touches the app folder, never the files it points to. If the program is not found where its uninstall entry says, Scoop warns and installs without the shortcut. To get the shortcut for a copy installed before it was added, run `scoop update -f <package>` from an elevated shell: it reruns the installer over the existing copy.
