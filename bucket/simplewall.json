@@ -7,6 +7,8 @@
         "url": "https://github.com/henrypp/simplewall/blob/HEAD/LICENSE"
     },
     "notes": [
+        "Latest stable release. For upstream's beta builds (3.9.x), use gesu/simplewall-beta; only one of the two can be installed.",
+        "",
         "Portable mode: settings (simplewall.ini) and rules (profile.xml) are kept in",
         "%USERPROFILE%\\scoop\\persist\\simplewall and survive updates. A copy used without Scoop keeps",
         "them in %APPDATA%\\Henry++\\simplewall; to bring them over, close simplewall and run:",
@@ -32,6 +34,8 @@
         }
     },
     "pre_install": [
+        "# simplewall-beta adds the same command and owns the same WFP filters: only one of the two may be installed.",
+        "if ($cmd -eq 'install' -and (installed 'simplewall-beta')) { error \"$app conflicts with simplewall-beta, which is installed. Run 'scoop uninstall simplewall-beta' first (it removes its filters; copy profile.xml from %USERPROFILE%\\scoop\\persist\\simplewall-beta to keep the rules). Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"; break }",
         "# Another firewall filtering next to this one: only a warning (scripts/common/Find-OtherFirewall.ps1).",
         "if ($cmd -eq 'install') {",
         "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",

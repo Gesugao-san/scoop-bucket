@@ -12,7 +12,7 @@ The release's `simplewall-<version>-bin.7z` holds `32`, `64` and `ARM64` builds;
 
 ## Stable and beta releases
 
-The package follows the latest **stable** release, 3.8.7, as Scoop's Extras and winget do. Upstream also publishes 3.9.x builds, but its own history marks them *Beta* (3.9.2.1, 21 November 2026), and GitHub's *latest release* stays on 3.8.7, which is what `checkver` reads. The 3.9 betas drop the 32-bit build; when a 3.9 stable release comes out without it, the manifest's `32bit` entry has to go.
+The package follows the latest **stable** release, 3.8.7, as Scoop's Extras and winget do. Upstream also publishes 3.9.x builds, but its own history marks them *Beta* (3.9.2.1, 21 November 2026), and GitHub's *latest release* stays on 3.8.7, which is what `checkver` reads. The 3.9 betas drop the 32-bit build; when a 3.9 stable release comes out without it, the manifest's `32bit` entry has to go. The betas are packaged separately as [`simplewall-beta`](simplewall-beta.md); only one of the two can be installed.
 
 ## Settings
 
