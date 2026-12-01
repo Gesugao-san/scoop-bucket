@@ -271,11 +271,13 @@ Install one: two firewalls stack their rules, so a connection one allows can sti
 | Package | Upstream | About |
 |---|---|---|
 | [`simplewall`](docs/packages/simplewall.md) | [henrypp/simplewall](https://github.com/henrypp/simplewall) | Small WFP firewall without a driver: rules per program, service and Store app; portable settings |
+| [`simplewall-beta`](docs/packages/simplewall-beta.md) | [henrypp/simplewall](https://github.com/henrypp/simplewall) | simplewall's beta builds (3.9.x); only one of simplewall and simplewall-beta can be installed |
 | [`Fort-Firewall`](docs/packages/fort-firewall.md) | [tnodir/fort](https://github.com/tnodir/fort) | Firewall with its own driver: program groups, Ask to Connect, speed limits, blocklists, DNS forwarder |
 | [`Portmaster`](docs/packages/portmaster.md) | [safing.io](https://safing.io/) ([safing/portmaster](https://github.com/safing/portmaster)) | Application firewall with connection monitor, tracker blocking and secure DNS for every app |
 
 ```powershell
 scoop install gesu/simplewall      # runs elevated (UAC prompt)
+scoop install gesu/simplewall-beta # beta builds; instead of simplewall, not next to it
 scoop install -g gesu/Fort-Firewall # global, elevated shell; needs Memory Integrity (HVCI) off
 scoop install -g gesu/Portmaster    # global, elevated shell
 ```

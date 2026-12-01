@@ -14,7 +14,7 @@
   - an entry in Settings > Apps (Uninstall keys in HKLM, its 32-bit view and HKCU);
   - its service;
   - for simplewall, which is portable: a running simplewall process or a Scoop install of it in any
-    bucket (user or global).
+    bucket (user or global), gesu/simplewall-beta included.
 
   Windows Defender Firewall is not reported: it is part of Windows, and these programs work next to it.
 
@@ -78,9 +78,13 @@ function Find-Firewall {
     $(if ($env:SCOOP) { $env:SCOOP } else { Join-Path $env:USERPROFILE 'scoop' }),
     $(if ($env:SCOOP_GLOBAL) { $env:SCOOP_GLOBAL } else { Join-Path $env:ProgramData 'scoop' })
   )
+  # gesu/simplewall-beta counts as simplewall too.
   foreach ($root in $scoopRoots) {
-    if (Test-Path -LiteralPath (Join-Path $root 'apps\simplewall\current')) {
-      return "simplewall is installed with Scoop ($((Join-Path $root 'apps\simplewall') -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'))."
+    foreach ($package in 'simplewall', 'simplewall-beta') {
+      $appDir = Join-Path $root "apps\$package"
+      if (Test-Path -LiteralPath (Join-Path $appDir 'current')) {
+        return "simplewall is installed with Scoop ($($appDir -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'))."
+      }
     }
   }
 }
