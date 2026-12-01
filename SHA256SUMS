@@ -6,6 +6,8 @@ f8026c1b7e78c80e8e85ddbbfe96f76cae6fc0bf3d09fb06a85c68aefadc8a6a  Borderless-Gam
 1ab75c8fdb88cfc8c05012ef21136f35e7c477bb58b7f69d7d3b4495179c5dc3  Bulk-Crap-Uninstaller@6.3.0/64bit/BCUninstaller_6.3.0_portable.7z
 1ab75c8fdb88cfc8c05012ef21136f35e7c477bb58b7f69d7d3b4495179c5dc3  Bulk-Crap-Uninstaller@6.3.0/arm64/BCUninstaller_6.3.0_portable.7z
 b89846b197f8b55a99cbe44dbf38dafa1a69655cbd3b2f96a14d6160664bd5a0  Chocolate4U-Iran-v2ray-rules@202611301605/geoip.dat
+a4d4343abf3ec546f9b3620cf223db50e24b590da9ae57674ce8d7598aaada39  Chocolate4U-Iran-v2ray-rules@202611301605/Country.mmdb
+7d296cf0f5f2f28afee8a20541a5e24baa8ad11d9925bd0fdbf44273f557d773  Chocolate4U-Iran-v2ray-rules@202611301605/Country-lite.mmdb
 7921376f40ffab1151192638022182026a9c7623c5cc09b2c46c68bb779ad946  Chocolate4U-Iran-v2ray-rules@202611301605/Services.mmdb
 1f48b1dbe99e7eaca090a7c0568eab305e5c525ad0c6c72d4c2fb3b29799d1d5  Chocolate4U-Iran-v2ray-rules@202611301605/Security-ip.mmdb
 f8dfced35767eab1a3def7590109bf2b878add97fb4f151ebabdd97359b002d8  Chocolate4U-Iran-v2ray-rules@202611301605/geosite.dat
@@ -14,8 +16,6 @@ f8dfced35767eab1a3def7590109bf2b878add97fb4f151ebabdd97359b002d8  Chocolate4U-Ir
 26ce5ffed1415824a75452f11e95a338006ed9ff05cb44c405a8d30457fd0c25  Chocolate4U-Iran-v2ray-rules@202611301605/geoip-services.dat
 ba24d7ee1e0d24c8df71d41c0f27ed6ac7db09bedf829596aeed0e0e173eb49e  Chocolate4U-Iran-v2ray-rules@202611301605/security.dat
 03ebeb2cd6d027f95ffa065e4d0ed271cf0e8028df8d80d0a44f670ae65ee84e  Chocolate4U-Iran-v2ray-rules@202611301605/security-ip.dat
-a4d4343abf3ec546f9b3620cf223db50e24b590da9ae57674ce8d7598aaada39  Chocolate4U-Iran-v2ray-rules@202611301605/Country.mmdb
-7d296cf0f5f2f28afee8a20541a5e24baa8ad11d9925bd0fdbf44273f557d773  Chocolate4U-Iran-v2ray-rules@202611301605/Country-lite.mmdb
 7748082cdfcf2dbb5f502261b18afc85003193894c60427d04b0ac7a8dfef7de  CKAN-NetFx@1.36.4/ckan.exe
 2b5ae365540766cd338e1b55bc82b696f7186d93a8bef647fa6825eaefa84656  CKAN@1.36.4/64bit/ckan-windows.exe
 c95d1c679142a421df7de2cab090539ccb4158f69410dc1878735fb8f60e0fab  Cromite@153.0.8010.37/64bit/chrome-win.zip
@@ -73,8 +73,8 @@ b1b41974520c669bb72cf7edadad854d1db6d353725f49df7b7beb3551d2af52  Loyalsoldier-G
 8ec0c925336c835659e681a0bc6e7bc80d2a9766feb57d7f3f1ee102db11d1a0  Loyalsoldier-GeoIP@202611260018/geoip-asn.dat
 c83b36bf731e20855e4ced8816510d1cfefbe89812727c85c4de943132e0d7ba  Loyalsoldier-GeoIP@202611260018/cn.dat
 4acc277c0425871bf1171a06302a60fec1d7ced5db204bb5b4090a5b6e0efe99  Loyalsoldier-GeoIP@202611260018/private.dat
-9dc8e7de8db8300ce27b606f4a30632265713d2f33bcc568c0d2c44c825c8687  Loyalsoldier-v2ray-rules-dat@202611302204/geoip.dat
-a7e6e8ff119ac19cc364cb1709083a9f821f5582992f83eee57a011278d61364  Loyalsoldier-v2ray-rules-dat@202611302204/geosite.dat
+9dc8e7de8db8300ce27b606f4a30632265713d2f33bcc568c0d2c44c825c8687  Loyalsoldier-v2ray-rules-dat@202612012205/geoip.dat
+080c7d6bc0244218f978c0cf9f09f170f583ef4929c1b5a35b771b18255e20be  Loyalsoldier-v2ray-rules-dat@202612012205/geosite.dat
 2ee42a738516abcb7df1c70aff48ebdb629021b8c6840b8eddf3e05da4bd533a  MCHPRS@0.5.3/64bit/mchprs-x86_64-pc-windows-msvc.zip
 a498cd406d5e314261c0777bc62ca37a28de5177ca23b90bd409f5e4b73a99cd  MCHPRS@0.5.3/arm64/mchprs-aarch64-pc-windows-msvc.zip
 6bb390bddaaff3e75a6a2b1ecafa3f49bf6e4d93747302a6870698fb26285a32  Mi-Unlock@7.6.727.43/miflash_unlock_en_7.6.727.43.zip
@@ -94,10 +94,10 @@ c0ca2e0c9cd18a24a0a77369a13fae2c2c4e8bc83355dd24e5ddc00f9d791fe3  NetFx-4@4.8.1/
 5e3a5cd4e7ce99c8a5701cbe50344cd0516bc9984681de56f15abde414d9dbde  NetTime@3.14/NetTimeSetup-314.exe
 22e5928d1738a1b94ffd3643014f52cb87d467dbec4cff9e5f721fe0b3782f1b  Nmap@7.993/nmap-7.993-setup.exe
 682b57e1c05ef375931975c9d6ded40888f4bfdf9f4b11571e654f962f1199b6  Npcap@1.90/npcap-1.90.exe
-924f33fa6fc609159178fc9925b9b66b9cbb710c50310a1a96fa1412769f7877  OCCT@17.2.4/os:Windows
-c09a9f04955e1b711424ec5b0236b064ce53bd20cd8c9ca7de1c9687ec8bd850  OpenSSL-Light@4.1.0/32bit/Win32OpenSSL_Light-4_1_0.exe
-7d1d4022eea9b89c5c6b691b01145f2e0f69aeaf6668635c8010a5f3f1c8c25d  OpenSSL-Light@4.1.0/64bit/Win64OpenSSL_Light-4_1_0.exe
-c8c78294710f7dced49f125d5f2d9b9892789c8dbab44aa41b32de9c9793b968  OpenSSL-Light@4.1.0/arm64/Win64ARMOpenSSL_Light-4_1_0.exe
+1cd8c64c711281187930d616acf524157078b1b5f78c3d9d330974f8d8e2d970  OCCT@17.2.5/os:Windows
+8616a2bce36a3e7c3df885ae82a6d47f417e24a28deac4e238d4549f1b305277  OpenSSL-Light@4.1.1/32bit/Win32OpenSSL_Light-4_1_1.exe
+8622028041d7ce39cf60da276a0601c383d2efae2e16d2631f053952c12f25a6  OpenSSL-Light@4.1.1/64bit/Win64OpenSSL_Light-4_1_1.exe
+21d06270956589e1f0cdb91ad2b199b978d97c3dab887c3fd538b8aa72f342d6  OpenSSL-Light@4.1.1/arm64/Win64ARMOpenSSL_Light-4_1_1.exe
 b584b648c650e317fa506490317a57f38d1cf9b71d94656c717ce8ed395ea5e2  OrcaSlicer@2.5.3/64bit/OrcaSlicer_Windows_V2.5.3_x64_portable.zip
 a5ec688b22de39c0e5b1a5147a03e9adf4a8404c490ba1fe486759364b29e785  OrcaSlicer@2.5.3/arm64/OrcaSlicer_Windows_V2.5.3_arm64_portable.zip
 a4d1e12e2ff22c5db931aaa0161b609d76ceb78d85e42c4caf4ce69dd4753676  PlanetSide-2-LaunchPad@2026.05.26/PS2_setup.exe
@@ -119,8 +119,8 @@ bd3a8e6eb9d7d14e0a7d7e9b461a1fca70211f032c2b5ff2b16e5952867930f6  PuTTY@0.85/arm
 7bd0fcfe06d6d5bc5b45357739e33d2a13dd3cd9225b8f0d5d4b1df37b3ff58f  RealiTLScanner-GUI@3.0/64bit/RealiTLScannerGUI_v3.0.zip
 03d4b8fa92cbc23e92d1af70ca74f90f650f1f51d19a5d769016dd71964559e4  RealiTLScanner@0.2.3/64bit/RealiTLScanner-windows-64.exe
 5933d59f591e1e68ce7819904f8cb1118fc935bdfe89581599d0560ec9b97cd6  Regshot@1.9.1-beta_r321/Regshot-1.9.1-beta_r321.7z
-2220d58f2808589d074577fcd1df1386fc7683dca8f28c963bf4b76782a46db5  runetfreedom-russia-v2ray-rules-dat@202611301414/geoip.dat
-564fd4758f2d541c1801de3087266b693600df97dadb6233999289d7af9384b2  runetfreedom-russia-v2ray-rules-dat@202611301414/geosite.dat
+cf874d483a12922464ff0485bf5c46f59c63f0bb82a10c97c1ae1ce8b5060c06  runetfreedom-russia-v2ray-rules-dat@202612010559/geoip.dat
+74d504b8ddcd030b81b3179a7bad4ae11433a458f28a0e10a42a191a80982691  runetfreedom-russia-v2ray-rules-dat@202612010559/geosite.dat
 645cc9f19e411645cc3d8c862359b8a41c8cc53c7b1c1d262c25caed67f46624  Samsung-Magician@9.0.2.500/Samsung_Magician_Installer_Official_9.0.2.500.exe
 020bae61260ad59b1f4b812affa2ae62161a790d8fa899f469f5d5fd900035cf  simplewall-beta@3.9.2.1/simplewall-3.9.2.1-bin.7z
 9f5bd16936decf1ace052a0120452cdeef004d5f6563f99bef180e7ae874e2a3  simplewall@3.8.7/simplewall-3.8.7-bin.7z
