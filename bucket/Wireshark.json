@@ -54,9 +54,7 @@
         "  [IO.File]::WriteAllText($preferences, \"gui.update.enabled: FALSE`r`n\")",
         "}"
     ],
-    "post_install": [
-        "if (!(Get-Service -Name npcap -ErrorAction SilentlyContinue)) { warn \"Npcap is not installed, so Wireshark can open captures but not capture: run 'scoop install -g gesu/Npcap' from an elevated shell.\" }"
-    ],
+    "post_install": "if (!(Get-Service -Name npcap -ErrorAction SilentlyContinue)) { warn \"Npcap is not installed, so Wireshark can open captures but not capture: run 'scoop install -g gesu/Npcap' from an elevated shell.\" }",
     "bin": [
         "tshark.exe",
         "dumpcap.exe",
