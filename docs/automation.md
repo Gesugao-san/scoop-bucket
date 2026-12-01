@@ -22,7 +22,7 @@ Notes:
 - Manifests use Scoop's own format (4-space JSON) because Excavator rewrites a manifest with Scoop's formatter whenever it updates it. Run `.\bin\formatjson.ps1` after editing by hand.
 - `.gitattributes` gives text files CRLF in working copies, which the tests require; the repository itself stores LF.
 - GitHub turns off scheduled workflows in public repositories after 60 days without activity; re-enable Excavator on the Actions tab if that happens.
-- [`bin/`](../bin) holds `Use-Mirror.ps1` ([see above](mirrors.md#installing-from-a-mirror)), `Test-Tls.ps1` ([see below](#checking-tls)), `Test-Hashes.ps1` ([see below](#checking-hashes)), `Test-NetMetadata.ps1` ([see below](#checking-eve-iph-builds)), `Watch-Tiers.ps1` ([see below](#update-tiers)) and the usual helper wrappers (`checkver.ps1`, `checkurls.ps1`, `checkhashes.ps1`, `formatjson.ps1`, `missing-checkver.ps1`, `auto-pr.ps1`, `test.ps1`) for running Scoop's maintainer scripts against this bucket locally.
+- [`bin/`](../bin) holds `Use-Mirror.ps1` ([see above](mirrors.md#installing-from-a-mirror)), `Test-Tls.ps1` ([see below](#checking-tls)), `Test-Hashes.ps1` ([see below](#checking-hashes)), `Test-NetMetadata.ps1` ([see below](#checking-eve-iph-builds)), `Watch-Tiers.ps1` ([see below](#update-tiers)), `Repair-BucketHistory.ps1` (for users, after a history rewrite: [CHANGELOG](../CHANGELOG.md#2026-11-28-history-of-main-rewritten)) and the usual helper wrappers (`checkver.ps1`, `checkurls.ps1`, `checkhashes.ps1`, `formatjson.ps1`, `missing-checkver.ps1`, `auto-pr.ps1`, `test.ps1`) for running Scoop's maintainer scripts against this bucket locally.
 
 ## Running workflows by hand
 

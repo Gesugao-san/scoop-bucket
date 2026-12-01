@@ -51,7 +51,16 @@ The bucket's history was rewritten and force-pushed, to give that day's commits 
 
 **Affects:** everyone who added the bucket before 28 November 2026. `scoop update` may fail to pull it (a git error such as *divergent branches* or *Not possible to fast-forward*) or merge the old history back into your copy.
 
-**What to do:** reset your copy to GitHub's (use your own bucket name instead of `gesu` if you chose another):
+**What to do:** run [`bin/Repair-BucketHistory.ps1`](bin/Repair-BucketHistory.ps1). It finds every copy of this bucket in Scoop's buckets folder (by its GitHub address, whatever name you gave the bucket), saves the copy's current state as a branch `backup/<date>-<time>`, aborts a merge that a failed `scoop update` left half-done, and resets the copy to GitHub's `main`; a copy that is only behind is just fast-forwarded, one that already matches is left alone. It needs git; Scoop is optional (`-Path` repairs any clone). It stops on a copy with uncommitted changes unless you add `-Force`, which stashes them first. Your copy may be the broken one, so download the script first:
+
+```powershell
+$script = Join-Path $env:TEMP 'Repair-BucketHistory.ps1'
+Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/main/bin/Repair-BucketHistory.ps1' -OutFile $script
+powershell -NoProfile -ExecutionPolicy Bypass -File $script -WhatIf   # shows what it would do
+powershell -NoProfile -ExecutionPolicy Bypass -File $script
+```
+
+Or by hand: reset your copy to GitHub's (use your own bucket name instead of `gesu` if you chose another):
 
 ```cmd
 git -C "%USERPROFILE%\scoop\buckets\gesu" fetch origin

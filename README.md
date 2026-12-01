@@ -68,7 +68,7 @@ scoop bucket add gesu https://github.com/Gesugao-san/scoop-bucket
 `gesu` is only a local name for the bucket; any other name works too.
 
 > [!WARNING]
-> This bucket's history is occasionally rewritten (force-pushed), most recently on 28 November 2026. After that, `scoop update` may fail to pull the bucket (a git error such as *divergent branches* or *Not possible to fast-forward*) or merge the old history back into your copy. Either way, reset your copy to GitHub's:
+> This bucket's history is occasionally rewritten (force-pushed), most recently on 28 November 2026. After that, `scoop update` may fail to pull the bucket (a git error such as *divergent branches* or *Not possible to fast-forward*) or merge the old history back into your copy. Either way, [`bin/Repair-BucketHistory.ps1`](bin/Repair-BucketHistory.ps1) fixes it (see the [CHANGELOG](CHANGELOG.md#2026-11-28-history-of-main-rewritten) for how to run it), or reset your copy to GitHub's by hand:
 >
 > ```powershell
 > git -C "$env:USERPROFILE\scoop\buckets\gesu" fetch origin

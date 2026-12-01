@@ -8,6 +8,7 @@ Maintainer scripts, run from the bucket root.
 | [`Test-Tls.ps1`](Test-Tls.ps1) | Checks TLS of every host the manifests use, see [Checking TLS](../docs/automation.md#checking-tls) |
 | [`Test-Hashes.ps1`](Test-Hashes.ps1) | Lists the manifests whose hash comes from upstream, downloads the others and compares their hashes, or updates [`SHA256SUMS`](../SHA256SUMS), see [Checking hashes](../docs/automation.md#checking-hashes) |
 | [`Test-NetMetadata.ps1`](Test-NetMetadata.ps1) | Compares .NET assemblies with a snapshot, see [Checking EVE-IPH builds](../docs/automation.md#checking-eve-iph-builds) |
+| [`Repair-BucketHistory.ps1`](Repair-BucketHistory.ps1) | Brings a user's copy of the bucket back in line with GitHub after a history rewrite (backup branch first; Scoop optional, git required), see the [CHANGELOG](../CHANGELOG.md#2026-11-28-history-of-main-rewritten) |
 | [`Watch-Tiers.ps1`](Watch-Tiers.ps1) | Sorts manifests into the 4-hour, daily and monthly (EOL) update schedules, see [Update tiers](../docs/automation.md#update-tiers) |
 | [`check-adblock.py`](check-adblock.py) | Checks that ad blockers will not hide the images the bucket's Markdown shows |
 | [`update-host-notes.py`](update-host-notes.py) | Refreshes the host survey in [`docs/research/`](../docs/research/README.md) |
