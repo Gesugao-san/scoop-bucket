@@ -271,9 +271,11 @@ Install one: two firewalls stack their rules, so a connection one allows can sti
 | Package | Upstream | About |
 |---|---|---|
 | [`simplewall`](docs/packages/simplewall.md) | [henrypp/simplewall](https://github.com/henrypp/simplewall) | Small WFP firewall without a driver: rules per program, service and Store app; portable settings |
+| [`Fort-Firewall`](docs/packages/fort-firewall.md) | [tnodir/fort](https://github.com/tnodir/fort) | Firewall with its own driver: program groups, Ask to Connect, speed limits, blocklists, DNS forwarder |
 
 ```powershell
 scoop install gesu/simplewall      # runs elevated (UAC prompt)
+scoop install -g gesu/Fort-Firewall # global, elevated shell; needs Memory Integrity (HVCI) off
 ```
 
 #### Censorship circumvention
