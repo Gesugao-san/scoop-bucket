@@ -83,7 +83,7 @@ Then install packages from it by name:
 scoop install gesu/<Package>
 ```
 
-The install command for every package is under its category in [Packages](#packages). Packages marked `-g` install globally and need an elevated shell.
+The install command for every package is under its category in [Packages](#packages). To replace a copy you installed without Scoop, see [Moving from a standalone install](docs/migrating.md). Packages marked `-g` install globally and need an elevated shell.
 
 > [!TIP]
 > **[UniGetUI](https://github.com/Devolutions/UniGetUI) is strongly recommended** for using this bucket. It is a window for Scoop and other package managers: it shows updates for everything installed in one list and updates it in a few clicks, and it shows the package icons this bucket provides. Add the bucket in UniGetUI's Scoop settings (or with the command above), then search for the package.
@@ -513,6 +513,7 @@ scoop install gesu/EDLClient-Loaders                    # Qualcomm Firehose load
 ## Documentation
 
 - [Conventions](docs/conventions.md): programs installed outside Scoop, shortcuts, running programs, shared components, paths in notes and messages, manifest names, licenses, file associations
+- [Moving from a standalone install](docs/migrating.md) to the package from this bucket, with Bulk Crap Uninstaller
 - [Installing from a mirror](docs/mirrors.md)
 - [Automation](docs/automation.md): workflows, update tiers, TLS check, EVE-IPH build check
 - [Icons and screenshots](docs/icons.md) for UniGetUI
