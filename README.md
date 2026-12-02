@@ -370,9 +370,11 @@ scoop install gesu/Wireshark   # conflicts with extras/wireshark; capturing need
 | Package | Upstream | About |
 |---|---|---|
 | [`KeePassXC`](docs/packages/keepassxc.md) | [keepassxc.org](https://keepassxc.org/) ([keepassxreboot/keepassxc](https://github.com/keepassxreboot/keepassxc), GPL-2.0 or GPL-3.0) | Password manager for KeePass databases: browser integration, SSH agent, TOTP, passkeys; portable, settings in persist |
+| [`KeePassXC-Beta`](docs/packages/keepassxc-beta.md) | [keepassxreboot/keepassxc](https://github.com/keepassxreboot/keepassxc) | KeePassXC's beta builds (newest release, beta or stable); only one of KeePassXC and KeePassXC-Beta can be installed |
 
 ```powershell
 scoop install gesu/KeePassXC   # needs the Visual C++ runtime: scoop install -g gesu/VCRedist-14
+scoop install gesu/KeePassXC-Beta   # instead of KeePassXC
 ```
 
 ### Documents
