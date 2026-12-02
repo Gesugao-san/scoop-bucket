@@ -32,6 +32,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Impactor`](impactor.md)
 - [`jEveAssets`](jeveassets.md)
 - [`JkDefrag`](jkdefrag.md)
+- [`KeePassXC`](keepassxc.md)
 - [`King-Arthurs-Gold`](king-arthurs-gold.md)
 - [`KML`](kml.md)
 - [`KSP-Mod-Admin`](ksp-mod-admin.md)

@@ -221,4 +221,12 @@
       url         = 'https://downloads.sourceforge.net/project/libusb/libusb-1.0/libusb-$version/libusb-$version.7z'
     }
   )
+  KeePassXC = @(
+    @{
+      name        = 'sourceforge'
+      description = "SourceForge's automatic copy of the GitHub releases (project keepassxc.mirror), not run by the developers; same SHA-256 as GitHub for the x64 zip of 2.8.0 (ARM64 not compared)"
+      '64bit'     = 'https://downloads.sourceforge.net/project/keepassxc.mirror/$version/KeePassXC-$version-x64.zip'
+      arm64       = 'https://downloads.sourceforge.net/project/keepassxc.mirror/$version/KeePassXC-$version-ARM64.zip'
+    }
+  )
 }

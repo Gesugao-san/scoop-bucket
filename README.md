@@ -29,6 +29,7 @@ Breaking changes (renamed or removed packages and what to do about them) are lis
     - [Terminals](#terminals)
     - [CLI](#cli)
     - [Scanning and capture](#scanning-and-capture)
+  - [Security](#security)
   - [Documents](#documents)
   - [OS maintenance](#os-maintenance)
   - [Hardware tools](#hardware-tools)
@@ -362,6 +363,16 @@ scoop install gesu/OpenSSL-Light   # conflicts with main/openssl*
 ```powershell
 scoop install gesu/Nmap        # conflicts with main/nmap; capturing needs gesu/Npcap
 scoop install gesu/Wireshark   # conflicts with extras/wireshark; capturing needs gesu/Npcap
+```
+
+### Security
+
+| Package | Upstream | About |
+|---|---|---|
+| [`KeePassXC`](docs/packages/keepassxc.md) | [keepassxc.org](https://keepassxc.org/) ([keepassxreboot/keepassxc](https://github.com/keepassxreboot/keepassxc), GPL-2.0 or GPL-3.0) | Password manager for KeePass databases: browser integration, SSH agent, TOTP, passkeys; portable, settings in persist |
+
+```powershell
+scoop install gesu/KeePassXC   # needs the Visual C++ runtime: scoop install -g gesu/VCRedist-14
 ```
 
 ### Documents
