@@ -88,6 +88,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`UAD-ng`](uad-ng.md)
 - [`UltraDefrag`](ultradefrag.md)
 - [`UsbDk`](usbdk.md)
+- [`VCRedist-14`](vcredist-14.md)
 - [`Victoria`](victoria.md)
 - [`WinDirStat`](windirstat.md)
 - [`WinMX`](winmx.md)

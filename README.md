@@ -486,10 +486,12 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 |---|---|---|
 | [`NetFx-4`](docs/packages/netfx-4.md) | [Microsoft](https://dotnet.microsoft.com/download/dotnet-framework) (proprietary) | Newest .NET Framework 4.x runtime (4.8.1), installed only where Windows lacks it |
 | [`Cygwin-Runtime`](docs/packages/cygwin-runtime.md) | [cygwin.com](https://cygwin.com) (LGPL-3.0 or later) | `cygwin1.dll` without installing Cygwin; for zapret's `winws` |
+| [`VCRedist-14`](docs/packages/vcredist-14.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ v14 runtime (2015 to 2026), installed only where Windows lacks this version; for KeePassXC |
 
 ```powershell
 scoop install -g gesu/NetFx-4   # global, elevated shell; for CKAN-NetFx on older Windows
 scoop install gesu/Cygwin-Runtime
+scoop install -g gesu/VCRedist-14   # global, elevated shell; for KeePassXC
 ```
 
 ### Databases
