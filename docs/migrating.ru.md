@@ -107,6 +107,6 @@ scoop install gesu/<Пакет>
 Remove-Item Env:GESU_ALLOW_EXISTING
 ```
 
-Тогда Scoop начинает управлять существующей установкой вместе с данными, а будущий `scoop uninstall` её удалит. Другие пакеты, принимающие `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `YubiKey-Manager`, `KeePass`, `RustDesk`, `RustDesk-Server`; в их сообщении сказано *to keep both copies*), лишь разрешают держать обе копии рядом; это не переезд, так что старую копию удаляйте, как описано выше. Пакеты без такого обхода (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`, `RustDesk-Service`, `RustDesk-Server-Service`, `Kontur-Talk`) не ставятся, пока старая копия на месте.
+Тогда Scoop начинает управлять существующей установкой вместе с данными, а будущий `scoop uninstall` её удалит. Другие пакеты, принимающие `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `Android-CLI`, `YubiKey-Manager`, `KeePass`, `RustDesk`, `RustDesk-Server`; в их сообщении сказано *to keep both copies*), лишь разрешают держать обе копии рядом; это не переезд, так что старую копию удаляйте, как описано выше. Пакеты без такого обхода (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`, `RustDesk-Service`, `RustDesk-Server-Service`, `Kontur-Talk`) не ставятся, пока старая копия на месте.
 
 [Назад к документации](README.md)

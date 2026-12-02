@@ -188,6 +188,7 @@ scoop install gesu/Impactor
 
 | Package | Upstream | About |
 |---|---|---|
+| [`Android-CLI`](docs/packages/android-cli.md) | [developer.android.com](https://developer.android.com/tools/agents/android-cli) (Google, proprietary) | Google's `android` command: projects, builds, SDK, devices, skills for coding agents |
 | [`EDLClient`](docs/packages/edlclient.md) | [bkerler/edl](https://github.com/bkerler/edl) | Qualcomm EDL client (Sahara/Firehose): read, write, erase; tracks upstream master |
 | [`Mi-Unlock`](docs/packages/mi-unlock.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | Xiaomi bootloader unlock tool |
 | [`MiFlash`](docs/packages/miflash.md) | Xiaomi (freeware), [download links](https://xiaomirom.com/en/download-xiaomi-flash-tool-miflash/) | Xiaomi flash tool for fastboot ROMs, last build on Xiaomi's server (2020.3.14) |
@@ -201,6 +202,7 @@ scoop install gesu/Impactor
 | [`XiaoMiTool-V2`](docs/packages/xiaomitool-v2.md) | [francescotescari/XiaoMiToolV2](https://github.com/francescotescari/XiaoMiToolV2) (Francesco Tescari) | Xiaomi modding tool: unlock, ROMs, TWRP, root; abandoned upstream |
 
 ```powershell
+scoop install gesu/Android-CLI         # without Google's self-updating launcher; sets no ANDROID_HOME
 scoop install gesu/EDLClient           # builds with uv, needs internet; installs the loaders
 scoop install gesu/Mi-Unlock
 scoop install gesu/MiFlash             # last official build, 2020.3.14

@@ -105,6 +105,6 @@ scoop install gesu/<Package>
 Remove-Item Env:GESU_ALLOW_EXISTING
 ```
 
-Scoop then manages the existing installation, data included, and a later `scoop uninstall` removes it. Other packages that accept `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `YubiKey-Manager`, `KeePass`, `RustDesk`, `RustDesk-Server`; their message says *to keep both copies*) only let both copies exist side by side; that is not a migration, so uninstall the old copy as above. Packages without the override (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`, `RustDesk-Service`, `RustDesk-Server-Service`, `Kontur-Talk`) cannot be installed while the old copy is there.
+Scoop then manages the existing installation, data included, and a later `scoop uninstall` removes it. Other packages that accept `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `Android-CLI`, `YubiKey-Manager`, `KeePass`, `RustDesk`, `RustDesk-Server`; their message says *to keep both copies*) only let both copies exist side by side; that is not a migration, so uninstall the old copy as above. Packages without the override (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`, `RustDesk-Service`, `RustDesk-Server-Service`, `Kontur-Talk`) cannot be installed while the old copy is there.
 
 [Back to the docs](README.md)

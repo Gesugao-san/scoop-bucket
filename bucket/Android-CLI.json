@@ -1,0 +1,102 @@
+{
+    "version": "1.1.16919734",
+    "description": "Android CLI from Google: creates, builds and runs Android apps, manages the SDK and devices, and gives coding agents Android skills and docs.",
+    "homepage": "https://developer.android.com/tools/agents/android-cli",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://developer.android.com/studio/terms"
+    },
+    "notes": [
+        "Command: android. The 'Android CLI' shortcut in Scoop Apps shows its commands and waits for a key.",
+        "",
+        "Update with 'scoop update Android-CLI', not 'android update': this package ships the CLI itself",
+        "without Google's self-updating launcher.",
+        "",
+        "Unlike main/android-cli, this package sets no ANDROID_HOME or ANDROID_USER_HOME: the CLI keeps its data",
+        "in %USERPROFILE%\\.android\\cli (shared with Android Studio and adb's %USERPROFILE%\\.android) and uses the",
+        "SDK Android Studio uses. 'scoop uninstall' leaves both; 'android info' shows where they are.",
+        "",
+        "The CLI sends usage statistics to Google; add --no-metrics to a command to opt out."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://dl.google.com/android/cli/1.1.16919734/windows_x86_64/android-cli.exe",
+            "hash": "4b7d9dc15b3609ac7c952edff6b26fc131dff531a864692903676a886ea9b5b2"
+        }
+    },
+    "pre_install": [
+        "# Google's own installers put a self-updating android.exe launcher on the PATH: install.cmd in",
+        "# %USERPROFILE%\\AppData\\AndroidCLI, install_admin.cmd in %ProgramData%\\AndroidCLI, winget under its Packages folder.",
+        "# main/android-cli needs no check: it has the same app name, so Scoop itself refuses a second copy.",
+        "if ($cmd -eq 'install' -and $env:GESU_ALLOW_EXISTING -ne '1') {",
+        "  $found = @(@(\"$env:USERPROFILE\\AppData\\AndroidCLI\\android.exe\", \"$env:ProgramData\\AndroidCLI\\android.exe\") | Where-Object { Test-Path $_ })",
+        "  $found += @(Get-ChildItem \"$env:LOCALAPPDATA\\Microsoft\\WinGet\\Packages\" -Directory -Filter 'Google.AndroidCLI_*' -ErrorAction SilentlyContinue | ForEach-Object FullName)",
+        "  if ($found) {",
+        "    $where = ($found -join ', ') -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "    error \"Android CLI is already installed without Scoop ($where), and both copies would answer 'android'. Remove that copy first (winget: 'winget uninstall Google.AndroidCLI'; install.cmd: delete its folder and remove it from the user PATH), or run `$env:GESU_ALLOW_EXISTING = '1' and install again to keep both copies (whichever comes first on the PATH answers 'android'). Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "    break",
+        "  }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "# android-cli.exe prints help and exits at once, so the shortcut opens this micro-launcher instead.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: Android CLI: shows the commands of Google''s android tool, then waits for a key.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'ECHO Android CLI from Google: builds, runs and inspects Android apps from the terminal or a coding agent.',",
+            "  'ECHO Run it from any console as android.',",
+            "  'ECHO.',",
+            "  'CALL \"%~dp0android-cli.exe\" help',",
+            "  'ECHO.',",
+            "  'ECHO Examples:',",
+            "  'ECHO   android info',",
+            "  'ECHO       Shows the SDK location, connected devices and settings',",
+            "  'ECHO   android init',",
+            "  'ECHO       Sets up the CLI and installs its skill for coding agents',",
+            "  'ECHO   android sdk list',",
+            "  'ECHO       Lists available and installed SDK packages',",
+            "  'ECHO   android create --help',",
+            "  'ECHO       Shows how to create a project from a template',",
+            "  'ECHO   android run',",
+            "  'ECHO       Builds, deploys and starts the app on a phone or emulator',",
+            "  'ECHO   android docs search ^<query^>',",
+            "  'ECHO       Searches the Android Knowledge Base',",
+            "  'ECHO.',",
+            "  'ECHO Add --no-metrics to a command to keep it out of Google''s usage statistics.',",
+            "  'ECHO Update with scoop update Android-CLI rather than android update.',",
+            "  'ECHO.',",
+            "  'PAUSE',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\Android-CLI.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+        ]
+    },
+    "bin": [
+        [
+            "android-cli.exe",
+            "android"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Android-CLI.cmd",
+            "Android CLI"
+        ]
+    ],
+    "checkver": {
+        "url": "https://dl.google.com/android/cli/latest/windows_x86_64/METADATA",
+        "regex": "version=([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://dl.google.com/android/cli/$version/windows_x86_64/android-cli.exe"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}

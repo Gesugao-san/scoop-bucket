@@ -14,6 +14,8 @@ Non-portable packages (`NetTime`, `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-
 
 `platform-tools` stops a fresh install while `adb` from Scoop's Main bucket is installed: both put `adb` and `fastboot` on the `PATH`. `GESU_ALLOW_EXISTING` lets both be installed; the one installed last owns the shims.
 
+`Android-CLI` stops a fresh install while Google's own copy is installed (by `install.cmd`, `install_admin.cmd` or winget): both answer `android`. `GESU_ALLOW_EXISTING` lets both be installed; the one first on the `PATH` wins.
+
 ## Firewalls
 
 `simplewall`, `Fort-Firewall` and `Portmaster` warn on a fresh install when another third-party firewall is found (installed, its service present, or for the portable simplewall, running or installed with Scoop from any bucket); they do not stop, since replacing one firewall with another means having both for a moment. Two firewalls stack their rules, so a connection one allows can still be blocked by the other. [`scripts/common/Find-OtherFirewall.ps1`](../scripts/common/Find-OtherFirewall.ps1) does the search; Windows Defender Firewall is not reported.
