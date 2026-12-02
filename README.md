@@ -345,9 +345,11 @@ scoop install gesu/Tabby
 | Package | Upstream | About |
 |---|---|---|
 | [`RustDesk`](docs/packages/rustdesk.md) | [rustdesk.com](https://rustdesk.com/) ([rustdesk/rustdesk](https://github.com/rustdesk/rustdesk), AGPL-3.0) | Remote desktop, portable: outgoing and attended incoming connections, no service |
+| [`RustDesk-Service`](docs/packages/rustdesk-service.md) | [rustdesk.com](https://rustdesk.com/) ([rustdesk/rustdesk](https://github.com/rustdesk/rustdesk), AGPL-3.0) | RustDesk with its service for unattended access; only one of RustDesk and RustDesk-Service |
 
 ```powershell
 scoop install gesu/RustDesk
+scoop install -g gesu/RustDesk-Service   # global, elevated shell; instead of RustDesk
 ```
 
 #### CLI
