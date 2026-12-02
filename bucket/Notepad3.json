@@ -1,0 +1,151 @@
+{
+    "version": "7.26.602.1",
+    "description": "Notepad-like text editor based on Scintilla: syntax highlighting, regex find and replace, code folding, encodings, dark mode; with the MiniPath file browser and grepWin (Find in Files).",
+    "homepage": "https://www.rizonesoft.com/downloads/notepad3/",
+    "license": {
+        "identifier": "BSD-3-Clause",
+        "url": "https://github.com/rizonesoft/Notepad3/blob/HEAD/Build/Docs/License.txt"
+    },
+    "notes": [
+        "Runs in portable mode: settings (Notepad3.ini, minipath.ini), Favorites, Themes and grepWin's settings and",
+        "bookmarks are kept in %USERPROFILE%\\scoop\\persist\\Notepad3. On the first install, the settings of an installed",
+        "Notepad3 (%APPDATA%\\Rizonesoft\\Notepad3) are copied there. Every install and update refreshes the bundled themes",
+        "(Dark, Obsidian, Sombra); a changed copy is kept as <name>.ini.bak. Keep your own themes under other names.",
+        "",
+        "To offer Notepad3 in Settings > Apps > Default apps and in 'Open with', and to add 'Edit with Notepad3' to",
+        "Explorer's context menu, run either or both:",
+        "reg import \"%USERPROFILE%\\scoop\\apps\\Notepad3\\current\\install-associations.reg\"   (cmd)",
+        "reg import \"%USERPROFILE%\\scoop\\apps\\Notepad3\\current\\install-context-menu.reg\"   (cmd)",
+        "reg import \"$env:USERPROFILE\\scoop\\apps\\Notepad3\\current\\install-associations.reg\"   (PowerShell)",
+        "reg import \"$env:USERPROFILE\\scoop\\apps\\Notepad3\\current\\install-context-menu.reg\"   (PowerShell)",
+        "",
+        "To replace Windows Notepad with Notepad3, run from an elevated PowerShell:",
+        "& \"$env:USERPROFILE\\scoop\\apps\\Notepad3\\current\\Set-NotepadReplacement.ps1\" -Enable",
+        "(-Disable undoes it). 'scoop uninstall Notepad3' removes all of these entries; the Notepad replacement needs",
+        "an elevated shell for that, otherwise it says how."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/rizonesoft/Notepad3/releases/download/RELEASE_7.26.602.1/Notepad3_7.26.602.1_x64_Portable.zip",
+            "hash": "4f8d02c5c1d5943cd0495c4322ee2e3d07c4734f15d29e2e24ae6f5fcbc1a9eb"
+        },
+        "32bit": {
+            "url": "https://github.com/rizonesoft/Notepad3/releases/download/RELEASE_7.26.602.1/Notepad3_7.26.602.1_x86_Portable.zip",
+            "hash": "08ba4efd7dbbb014e7605ca2d3348ea1d4320a7b168826e1e6fbf510fec88147"
+        }
+    },
+    "pre_install": [
+        "# Settings live next to the exe. On the first install only, take those of a Notepad3 installed with upstream's",
+        "# installer, which keeps them in %APPDATA%\\Rizonesoft\\Notepad3; after that the persisted copies are used.",
+        "$installedDir = Join-Path $env:APPDATA 'Rizonesoft\\Notepad3'",
+        "foreach ($ini in 'Notepad3.ini', 'minipath.ini') {",
+        "  $installed = Join-Path $installedDir $ini",
+        "  if ((Test-Path -LiteralPath \"$persist_dir\\$ini\") -or !(Test-Path -LiteralPath $installed -PathType Leaf)) { continue }",
+        "  Copy-Item -LiteralPath $installed -Destination \"$dir\\$ini\" -Force",
+        "  info \"Copied the settings of the installed Notepad3 from '$($installed -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')'.\"",
+        "}",
+        "",
+        "# The persisted Themes folder replaces the bundled one, so copy upstream's themes into it: updates then reach",
+        "# them. A theme that differs from the new one (edited in Notepad3, or the old version) is kept as <name>.ini.bak.",
+        "$themes = \"$persist_dir\\Themes\"",
+        "if (Test-Path -LiteralPath $themes -PathType Container) {",
+        "  Get-ChildItem -LiteralPath \"$dir\\Themes\" -Filter '*.ini' -File | ForEach-Object {",
+        "    $target = Join-Path $themes $_.Name",
+        "    if ((Test-Path -LiteralPath $target) -and ((Get-FileHash -LiteralPath $target).Hash -ne (Get-FileHash -LiteralPath $_.FullName).Hash)) {",
+        "      Copy-Item -LiteralPath $target -Destination \"$target.bak\" -Force",
+        "      info \"Theme '$($_.Name)' updated; the previous copy is kept as '$($_.Name).bak'.\"",
+        "    }",
+        "    Copy-Item -LiteralPath $_.FullName -Destination $target -Force",
+        "  }",
+        "}",
+        "",
+        "# grepWin (Find in Files) keeps grepwin.ini and bookmarks next to its exe. They are not in the zip, so create",
+        "# them once: Scoop would otherwise make folders with these names.",
+        "foreach ($file in 'grepwin.ini', 'bookmarks') {",
+        "  if (!(Test-Path -LiteralPath \"$persist_dir\\grepWin\\$file\")) { New-Item -Path \"$dir\\grepWin\\$file\" -ItemType File -Force | Out-Null }",
+        "}",
+        "",
+        "# Micro-launcher for the np3encrypt shortcut: what the tool is, its usage, and the window stays open.",
+        "$lines = @(",
+        "  '@ECHO OFF',",
+        "  ':: np3encrypt: encrypts and decrypts files in Notepad3''s encrypted format. Shows the usage and leaves the window open.',",
+        "  'ECHO np3encrypt is on the PATH: run it from any console.',",
+        "  'ECHO   ef / df - encrypt / decrypt with the file passphrase',",
+        "  'ECHO   em / dm - encrypt with the file and master passphrases / decrypt with the master passphrase',",
+        "  'ECHO Example: np3encrypt ef notes.txt notes.txt.enc \"file passphrase\"',",
+        "  'CALL \"%~dp0np3encrypt.exe\"',",
+        "  'PAUSE'",
+        ")",
+        "[IO.File]::WriteAllText(\"$dir\\np3encrypt-usage.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+    ],
+    "post_install": [
+        "$scripts = Join-Path (Find-BucketDirectory -Name $bucket -Root) \"scripts\\$($app.ToLowerInvariant())\"",
+        "if (!(Test-Path -LiteralPath $scripts -PathType Container)) {",
+        "  warn \"Scripts not found in '$($scripts -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')': file associations, the context menu and the Notepad replacement are unavailable.\"",
+        "  return",
+        "}",
+        "$app_dir = $dir -replace '\\\\', '\\\\'",
+        "Get-ChildItem -Path $scripts -Filter '*.reg' -File | ForEach-Object {",
+        "  $content = Get-Content -Path $_.FullName -Encoding utf8",
+        "  if ($global) { $content = $content -replace 'HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE' }",
+        "  $content -replace '{{notepad3_dir}}', $app_dir | Set-Content -Path \"$dir\\$($_.Name)\" -Encoding unicode",
+        "}",
+        "Copy-Item -LiteralPath \"$scripts\\Set-NotepadReplacement.ps1\" -Destination $dir -Force"
+    ],
+    "bin": [
+        "Notepad3.exe",
+        "minipath.exe",
+        "np3encrypt.exe"
+    ],
+    "shortcuts": [
+        [
+            "Notepad3.exe",
+            "Notepad3"
+        ],
+        [
+            "minipath.exe",
+            "MiniPath"
+        ],
+        [
+            "np3encrypt-usage.cmd",
+            "np3encrypt",
+            "",
+            "np3encrypt.exe"
+        ]
+    ],
+    "persist": [
+        "Notepad3.ini",
+        "minipath.ini",
+        "Favorites",
+        "Themes",
+        "grepWin\\grepwin.ini",
+        "grepWin\\bookmarks"
+    ],
+    "uninstaller": {
+        "script": [
+            "# Only on 'scoop uninstall': the entries point at 'current', which stays valid across updates.",
+            "if ($cmd -ne 'uninstall') { return }",
+            "foreach ($reg in 'uninstall-associations.reg', 'uninstall-context-menu.reg') {",
+            "  if (Test-Path -LiteralPath \"$dir\\$reg\") { reg import \"$dir\\$reg\" *> $null }",
+            "}",
+            "if (Test-Path -LiteralPath \"$dir\\Set-NotepadReplacement.ps1\") {",
+            "  & \"$dir\\Set-NotepadReplacement.ps1\" -Disable -Quiet -Path \"$dir\\Notepad3.exe\"",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://api.github.com/repos/rizonesoft/Notepad3/releases/latest",
+        "jsonpath": "$.assets[*].browser_download_url",
+        "regex": "RELEASE_([\\d.]+)/Notepad3_[\\d.]+_x64_Portable\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/rizonesoft/Notepad3/releases/download/RELEASE_$version/Notepad3_$version_x64_Portable.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/rizonesoft/Notepad3/releases/download/RELEASE_$version/Notepad3_$version_x86_Portable.zip"
+            }
+        }
+    }
+}

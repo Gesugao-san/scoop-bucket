@@ -57,6 +57,7 @@
 | [`total-registry-alt.svg`](../icons/total-registry-alt.svg) | vector | Redrawn icon in the spirit of the upstream one, whose largest frame ([`regexp.ico`](https://github.com/zodiacon/TotalRegistry/blob/0312a1bd96f2d78f44ad2febe3c3c6ee18f3eaed/RegExp/Icons/regexp.ico), MIT) is 32×32: the same green cube of 2×2×2 blocks with the front top block raised and turned, new artwork in isometric view (the block tipped up on its back edge and turned a little). Written by [`scripts/total-registry/make_icon.py`](../scripts/total-registry/make_icon.py) |
 | [`total-registry-alt.png`](../icons/total-registry-alt.png) | 192×192 | PNG render of `total-registry-alt.svg`, used for UniGetUI. UniGetUI has an empty entry `totalregistry`, not `total-registry` |
 | [`miflash-192.png`](../icons/miflash-192.png) | 192×192 | Upstream icon: `Source\mi.ico` from the MiFlash 2020.3.14 archive (the same 48×48 image is the exe's icon, its only size), scaled up with Lanczos. The Mi logo is Xiaomi's trademark; this bucket is not affiliated with Xiaomi. Also used for `miflash-2022`: its `Source\mi.ico` is the same file. |
+| [`notepad3-192.png`](../icons/notepad3-192.png) | 192×192 | Upstream icon: the 256×256 frame of [`Notepad3.ico`](https://github.com/rizonesoft/Notepad3/blob/69b6bd3be4fa5bbdc337139865cae5cdf8a1cf8a/res/Notepad3.ico) (the exe's icon; part of Notepad3, BSD-3-Clause), scaled down with Lanczos |
 
 File names: `<package>[-<variant>][-<size>].<ext>`. Upstream-based icons carry their size; `alt` is the redrawn one.
 

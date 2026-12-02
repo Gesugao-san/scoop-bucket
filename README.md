@@ -411,9 +411,11 @@ scoop install gesu/YubiKey-Manager   # ykman; FIDO commands need an elevated con
 | Package | Upstream | About |
 |---|---|---|
 | [`SumatraPDF`](docs/packages/sumatrapdf.md) | [sumatrapdfreader.org](https://www.sumatrapdfreader.org/free-pdf-reader) ([sumatrapdfreader/sumatrapdf](https://github.com/sumatrapdfreader/sumatrapdf)) | Small, fast PDF, eBook, comic book and DjVu reader; portable, settings in persist |
+| [`Notepad3`](docs/packages/notepad3.md) | [rizonesoft.com](https://www.rizonesoft.com/downloads/notepad3/) ([rizonesoft/Notepad3](https://github.com/rizonesoft/Notepad3), BSD-3-Clause) | Notepad-like text editor with syntax highlighting, MiniPath and grepWin; portable, settings in persist, optional "Open with", context menu and Notepad replacement |
 
 ```powershell
 scoop install gesu/SumatraPDF   # conflicts with extras/sumatrapdf; optional file associations
+scoop install gesu/Notepad3     # conflicts with extras/notepad3; optional "Open with", context menu, Notepad replacement
 ```
 
 ### OS maintenance

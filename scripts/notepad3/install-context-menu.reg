@@ -1,0 +1,11 @@
+Windows Registry Editor Version 5.00
+
+; "Edit with Notepad3" in Explorer's context menu for every file (on Windows 11 under
+; "Show more options"). Written by make_reg.py.
+
+[HKEY_CURRENT_USER\Software\Classes\*\shell\Notepad3.Scoop]
+@="Edit with Notepad3"
+"Icon"="{{notepad3_dir}}\\Notepad3.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\*\shell\Notepad3.Scoop\command]
+@="\"{{notepad3_dir}}\\Notepad3.exe\" \"%1\""

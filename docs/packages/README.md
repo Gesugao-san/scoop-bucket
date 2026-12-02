@@ -55,6 +55,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`NetFx-4`](netfx-4.md)
 - [`NetTime`](nettime.md)
 - [`Nmap`](nmap.md)
+- [`Notepad3`](notepad3.md)
 - [`Npcap`](npcap.md)
 - [`OCCT`](occt.md)
 - [`OpenSSL-Light`](openssl-light.md)

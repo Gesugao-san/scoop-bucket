@@ -11,6 +11,7 @@ Files that manifests use at install, update or uninstall time, and helpers for t
 | [`gale/`](gale) | `Gale`: registry templates for the `.r2z` [file association](../docs/conventions.md#file-associations) |
 | [`loyalsoldier-geoip/`](loyalsoldier-geoip) | `Loyalsoldier-GeoIP`: `make_icon.py` draws the original [icon](../docs/icons.md) for UniGetUI and renders its PNG |
 | [`nbt-studio/`](nbt-studio) | `NBT-Studio`: registry templates for [file associations](../docs/conventions.md#file-associations) |
+| [`notepad3/`](notepad3) | `Notepad3`: registry templates for "Open with", *Default apps* and the context menu ([file associations](../docs/conventions.md#file-associations)), written by `make_reg.py`; `Set-NotepadReplacement.ps1` replaces Windows Notepad through Image File Execution Options and undoes it |
 | [`planetside-2/`](planetside-2) | `PlanetSide-2`: the `PlanetSide-2` command, which starts the game through Steam |
 | [`realitlscanner/`](realitlscanner) | `RealiTLScanner`: the `realitlscanner` command, which runs the scanner with the [GeoIP database](../docs/packages/realitlscanner.md#geoip) from `Loyalsoldier-GeoIP`, `realitlscanner-scan`, which scans one range once into the persisted `results` folder, and `make_icon.py`, which writes the [icon](../docs/icons.md) |
 | [`stm32cubeide/`](stm32cubeide) | `STM32CubeIDE`: `Install-STM32CubeIDE.ps1` finds the zip the user downloaded from st.com, checks ST's signature and unpacks the installer with 7-Zip; `Scoop-README.txt` is the placeholder the manifest downloads |
