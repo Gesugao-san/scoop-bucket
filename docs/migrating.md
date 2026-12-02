@@ -13,7 +13,7 @@ Open the package's page in [`packages/`](packages/README.md) (or its notes: `sco
 | Scoop copy keeps data | Examples | What to do with the old data |
 |---|---|---|
 | In the same place in your profile as the standalone copy (`%APPDATA%\...`, `%LOCALAPPDATA%\...`, the registry under `HKCU\Software\...`) | `Tixati`, `Fopnu`, `DarkMX`, `Horizon-Launcher` | Nothing: keep it when uninstalling, and the Scoop copy picks it up |
-| In Scoop's persist folder, and the package copies the old data there itself on install | `Halloy` (from `%APPDATA%\halloy`) | Keep it when uninstalling; the page or the notes say where it is taken from |
+| In Scoop's persist folder, and the package copies the old data there itself on install | `Halloy` (from `%APPDATA%\halloy`), `KeePassXC` (from `%APPDATA%\KeePassXC` and `%LOCALAPPDATA%\KeePassXC`), `KeePass` (settings from `%APPDATA%\KeePass`) | Keep it when uninstalling; the page or the notes say where it is taken from |
 | In Scoop's persist folder, `%USERPROFILE%\scoop\persist\<Package>` (`%ProgramData%\scoop\persist\<Package>` for global packages) | `Bulk-Crap-Uninstaller`, most portable packages | Copy it there before installing ([step 4](#4-put-the-data-into-persist)) |
 | The package can take over the existing installation | `Radmin-VPN`, `Samsung-Magician`, `Fort-Firewall`, `Portmaster` | No need to uninstall at all: see [Taking over without uninstalling](#taking-over-without-uninstalling) |
 
@@ -103,6 +103,6 @@ scoop install gesu/<Package>
 Remove-Item Env:GESU_ALLOW_EXISTING
 ```
 
-Scoop then manages the existing installation, data included, and a later `scoop uninstall` removes it. Other packages that accept `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`; their message says *to keep both copies*) only let both copies exist side by side; that is not a migration, so uninstall the old copy as above. Packages without the override (`NetTime`, `Gale`) cannot be installed while the old copy is there.
+Scoop then manages the existing installation, data included, and a later `scoop uninstall` removes it. Other packages that accept `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `YubiKey-Manager`, `KeePass`; their message says *to keep both copies*) only let both copies exist side by side; that is not a migration, so uninstall the old copy as above. Packages without the override (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`) cannot be installed while the old copy is there.
 
 [Back to the docs](README.md)
