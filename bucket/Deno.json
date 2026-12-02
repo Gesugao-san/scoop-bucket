@@ -1,0 +1,107 @@
+{
+    "version": "2.9.8",
+    "description": "Deno: secure runtime for JavaScript and TypeScript with built-in tools (formatter, linter, test runner, compiler to a single exe). yt-dlp uses it to solve the JavaScript challenges of YouTube.",
+    "homepage": "https://deno.com",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/denoland/deno/blob/HEAD/LICENSE.md"
+    },
+    "notes": [
+        "Command: deno. The 'Deno' shortcut in Scoop Apps shows the version and common commands and waits for a key.",
+        "Update with 'scoop update Deno', not 'deno upgrade': that replaces deno.exe inside the Scoop folder behind Scoop's back.",
+        "",
+        "Deno keeps its cache (remote modules, npm packages, compiled code) in %LOCALAPPDATA%\\deno (DENO_DIR changes it),",
+        "outside the Scoop folder: it survives updates, and 'scoop uninstall' leaves it.",
+        "",
+        "Only one of gesu/Deno and main/deno can be installed: Scoop treats them as the same app."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-pc-windows-msvc.zip",
+            "hash": "cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf"
+        },
+        "arm64": {
+            "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-pc-windows-msvc.zip",
+            "hash": "b413b92b735b50c198e8fe3b85af1aa50e29d5f72e229aab701d132286e14cef"
+        }
+    },
+    "pre_install": [
+        "# Other copies of deno (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'deno' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (deno). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "# deno.exe without arguments opens its interactive shell, so the shortcut opens this micro-launcher instead.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: Deno: shows the version and common commands, then waits for a key.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'ECHO Deno is a secure runtime for JavaScript and TypeScript with its own formatter, linter and test runner.',",
+            "  'ECHO Run it from any console as deno.',",
+            "  'ECHO.',",
+            "  'CALL \"%~dp0deno.exe\" --version',",
+            "  'ECHO.',",
+            "  'ECHO Examples:',",
+            "  'ECHO   deno run main.ts',",
+            "  'ECHO       Runs a script; it asks before it reads files or uses the network',",
+            "  'ECHO   deno run --allow-net server.ts',",
+            "  'ECHO       Runs a script that may use the network without asking',",
+            "  'ECHO   deno repl',",
+            "  'ECHO       Interactive shell',",
+            "  'ECHO   deno fmt, deno lint, deno test',",
+            "  'ECHO       Format, lint and test the current project',",
+            "  'ECHO   deno compile --output app.exe main.ts',",
+            "  'ECHO       Builds a standalone exe',",
+            "  'ECHO.',",
+            "  'ECHO Update with scoop update Deno, not deno upgrade.',",
+            "  'ECHO Run deno --help for every command.',",
+            "  'ECHO.',",
+            "  'PAUSE',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\Deno.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+        ]
+    },
+    "bin": "deno.exe",
+    "shortcuts": [
+        [
+            "Deno.cmd",
+            "Deno"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/denoland/deno"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/denoland/deno/releases/download/v$version/deno-x86_64-pc-windows-msvc.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/denoland/deno/releases/download/v$version/deno-aarch64-pc-windows-msvc.zip"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256sum",
+            "regex": "$sha256"
+        }
+    }
+}

@@ -23,6 +23,8 @@ c95d1c679142a421df7de2cab090539ccb4158f69410dc1878735fb8f60e0fab  Cromite@153.0.
 b5115799f46d4b10864aaff7a8a1b5e3e7b1bce03727c774f94d678c8dd69275  Cygwin-Runtime@3.6.12-1/64bit/cygwin-3.6.12-1-x86_64.tar.xz
 9babeb509903e3501663131e3bfcf4d184edc16eb3a78a06bb101a23b486350b  DarkMX@1.42/32bit/darkmx-1.42-win32.zip
 7771c877bab6c9f981fdaba1c558bbfee79011672d63b7b66230cc9e94e104ba  DarkMX@1.42/64bit/darkmx-1.42-win64.zip
+cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf  Deno@2.9.8/64bit/deno-x86_64-pc-windows-msvc.zip
+b413b92b735b50c198e8fe3b85af1aa50e29d5f72e229aab701d132286e14cef  Deno@2.9.8/arm64/deno-aarch64-pc-windows-msvc.zip
 731bb87b1e97535565945821500e7e1b7e53765fe764f2557cdd745837e4951d  dnslookup@1.12.0/32bit/dnslookup-windows-386-v1.12.0.zip
 eed786e7dd4e7b9b89913ed1c4eb8b62304d895fe8e0ffa6b9eb5f7aa4972593  dnslookup@1.12.0/64bit/dnslookup-windows-amd64-v1.12.0.zip
 6ec1271aabb6503985e4d6299b0929aaa72f995a17a68d3233d5a3363092cdca  dnSpyEx@6.6.0/32bit/dnSpy-net-win32.zip

@@ -11,6 +11,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`CKAN-NetFx`](ckan-netfx.md)
 - [`CKAN`](ckan.md)
 - [`DarkMX`](darkmx.md)
+- [`Deno`](deno.md)
 - [`dnslookup`](dnslookup.md)
 - [`dnSpyEx`](dnspyex.md)
 - [`doggo`](doggo.md)

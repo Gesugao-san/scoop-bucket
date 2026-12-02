@@ -16,6 +16,8 @@ Non-portable packages (`NetTime`, `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-
 
 `Android-CLI` stops a fresh install while Google's own copy is installed (by `install.cmd`, `install_admin.cmd` or winget): both answer `android`. `GESU_ALLOW_EXISTING` lets both be installed; the one first on the `PATH` wins.
 
+`Deno`, `FFmpeg-yt-dlp`, `yt-dlp` and `yt-dlp-nightly` are portable command-line tools that register nothing, so a copy installed without Scoop (pip, winget, an install script, an unpacked zip) found on the `PATH` only gets a warning: both work, and the one first on the `PATH` answers. A fresh install stops only while another Scoop app owns a shim of the same name, since Scoop overwrites the shim with the app installed last and uninstalling either one deletes it. [`scripts/common/Find-CommandConflict.ps1`](../scripts/common/Find-CommandConflict.ps1) does both checks.
+
 ## Firewalls
 
 `simplewall`, `Fort-Firewall` and `Portmaster` warn on a fresh install when another third-party firewall is found (installed, its service present, or for the portable simplewall, running or installed with Scoop from any bucket); they do not stop, since replacing one firewall with another means having both for a moment. Two firewalls stack their rules, so a connection one allows can still be blocked by the other. [`scripts/common/Find-OtherFirewall.ps1`](../scripts/common/Find-OtherFirewall.ps1) does the search; Windows Defender Firewall is not reported.
