@@ -27,6 +27,7 @@ Breaking changes (renamed or removed packages and what to do about them) are lis
     - [Censorship circumvention](#censorship-circumvention)
     - [Services](#services)
     - [Terminals](#terminals)
+    - [Remote desktop](#remote-desktop)
     - [CLI](#cli)
     - [Scanning and capture](#scanning-and-capture)
   - [Security](#security)
@@ -337,6 +338,16 @@ scoop install gesu/Tftpd64
 ```powershell
 scoop install gesu/PuTTY
 scoop install gesu/Tabby
+```
+
+#### Remote desktop
+
+| Package | Upstream | About |
+|---|---|---|
+| [`RustDesk`](docs/packages/rustdesk.md) | [rustdesk.com](https://rustdesk.com/) ([rustdesk/rustdesk](https://github.com/rustdesk/rustdesk), AGPL-3.0) | Remote desktop, portable: outgoing and attended incoming connections, no service |
+
+```powershell
+scoop install gesu/RustDesk
 ```
 
 #### CLI

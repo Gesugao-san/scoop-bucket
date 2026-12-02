@@ -1,0 +1,80 @@
+{
+    "version": "1.5.3",
+    "description": "RustDesk: open-source remote desktop with its own or self-hosted ID and relay servers, end-to-end encryption, file transfer, TCP tunnels. Portable: no service, for outgoing and attended incoming connections.",
+    "homepage": "https://rustdesk.com/",
+    "license": {
+        "identifier": "AGPL-3.0-only",
+        "url": "https://github.com/rustdesk/rustdesk/blob/HEAD/LICENCE"
+    },
+    "notes": [
+        "Portable RustDesk: no service. Others can connect only while RustDesk is open, and they cannot see",
+        "or answer UAC prompts. For unattended access install gesu/RustDesk-Service instead (global, elevated);",
+        "only one of the two can be installed. Do not press 'Install' inside RustDesk: that installs a second",
+        "copy into %ProgramFiles%\\RustDesk, outside Scoop.",
+        "",
+        "Your ID, password, settings and address book are in %APPDATA%\\RustDesk\\config, outside the Scoop",
+        "folder; they survive updates, and 'scoop uninstall' leaves them.",
+        "",
+        "Update with 'scoop update RustDesk', not from inside RustDesk.",
+        "Own server: gesu/RustDesk-Server; enter its address and key in Settings > Network > ID/Relay server."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.msi",
+            "hash": "27f6bfb48a93d524860dd7f4a79e349be14b6dc71295746cf132a060ba4869c8",
+            "extract_dir": "PFiles64\\RustDesk"
+        },
+        "32bit": {
+            "url": "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86-sciter.exe#/RustDesk.exe",
+            "hash": "5f4a42c16d0326efee52a3bb84649f2d7d08352193266e94bdc10d6a0fd75dc0"
+        },
+        "arm64": {
+            "url": "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-aarch64.msi",
+            "hash": "b41893aed2cf411d557babc3cd02b74836dd199fc152a3b63147591f52f981aa",
+            "extract_dir": "PFiles64\\RustDesk"
+        }
+    },
+    "pre_install": [
+        "if ($cmd -eq 'install') {",
+        "  # RustDesk-Service registers the same app as installed (InstallState key, service): only one of the two.",
+        "  if (installed 'RustDesk-Service') { error \"$app conflicts with RustDesk-Service, which is installed and already includes the RustDesk window. Run 'scoop uninstall -g RustDesk-Service' first (your ID and settings stay). Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"; break }",
+        "  # A copy installed with upstream's MSI or with RustDesk's own 'Install' button owns the RustDesk service,",
+        "  # and this portable copy would act as its window instead of on its own.",
+        "  $roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "  $other = $roots | ForEach-Object { Get-ChildItem -LiteralPath $_ -ErrorAction SilentlyContinue } | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'RustDesk*' } | Select-Object -First 1",
+        "  if ($other -and $env:GESU_ALLOW_EXISTING -ne '1') {",
+        "    error \"RustDesk $($other.DisplayVersion) is already installed without Scoop$(if ($other.InstallLocation) { \" in '$($other.InstallLocation -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')'\" }). Uninstall it first in Settings > Apps (your ID and settings in %APPDATA%\\RustDesk stay), or run `$env:GESU_ALLOW_EXISTING = '1' and install again to keep both copies side by side. For unattended access through Scoop use gesu/RustDesk-Service instead. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "    break",
+        "  }",
+        "  # A fresh install stops if RustDesk runs from anywhere (scripts/common/Test-AppBusy.ps1).",
+        "  $busyCheck = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Test-AppBusy.ps1'",
+        "  if (!(Test-Path -LiteralPath $busyCheck)) { error \"Cannot check whether RustDesk is running: '$($busyCheck -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing.\"; break }",
+        "  $busy = @(& $busyCheck -ProcessName 'RustDesk')",
+        "  if ($busy -and !$other) { error \"RustDesk is running. Close it (also from the tray) and try again:`n  $($busy -join \"`n  \")\"; break }",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "RustDesk.exe",
+            "RustDesk"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/rustdesk/rustdesk"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/rustdesk/rustdesk/releases/download/$version/rustdesk-$version-x86_64.msi",
+                "extract_dir": "PFiles64\\RustDesk"
+            },
+            "32bit": {
+                "url": "https://github.com/rustdesk/rustdesk/releases/download/$version/rustdesk-$version-x86-sciter.exe#/RustDesk.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/rustdesk/rustdesk/releases/download/$version/rustdesk-$version-aarch64.msi",
+                "extract_dir": "PFiles64\\RustDesk"
+            }
+        }
+    }
+}
