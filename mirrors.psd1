@@ -229,4 +229,12 @@
       arm64       = 'https://downloads.sourceforge.net/project/keepassxc.mirror/$version/KeePassXC-$version-ARM64.zip'
     }
   )
+  'yt-dlp' = @(
+    @{
+      name        = 'sourceforge'
+      description = "SourceForge's automatic copy of the GitHub releases (project yt-dlp.mirror), not run by the developers; same SHA-256 as GitHub for the x64 zip of 2026.11.23 (ARM64 not compared)"
+      '64bit'     = 'https://downloads.sourceforge.net/project/yt-dlp.mirror/$version/yt-dlp_win.zip'
+      arm64       = 'https://downloads.sourceforge.net/project/yt-dlp.mirror/$version/yt-dlp_win_arm64.zip'
+    }
+  )
 }
