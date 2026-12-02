@@ -6,6 +6,7 @@ Documentation of the bucket.
 |---|---|
 | [`packages/`](packages/README.md) | One page per package: requirements, what the manifest does, known issues |
 | [Conventions](conventions.md) | Programs installed outside Scoop, shortcuts, running programs, manifest names, licenses, file associations |
+| [Getting started](getting-started.md) | Scoop and UniGetUI for those who have never used a package manager |
 | [Moving from a standalone install](migrating.md) | Replacing a copy installed without Scoop with the package, keeping its data, with Bulk Crap Uninstaller |
 | [Installing from a mirror](mirrors.md) | `bin/Use-Mirror.ps1` and `mirrors.psd1` |
 | [Automation](automation.md) | GitHub workflows, TLS check, EVE-IPH build check |
