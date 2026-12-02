@@ -6,7 +6,7 @@
 | Upstream | [librewolf.net](https://librewolf.net/) ([librewolf/bsys6](https://librewolf.dev/librewolf/bsys6), MPL-2.0; [portable launcher](https://librewolf.dev/librewolf/portable), GPL-3.0) |
 | Install | `scoop install gesu/LibreWolf` |
 
-Firefox fork focused on privacy: no telemetry, uBlock Origin built in, hardened defaults (resist fingerprinting, strict tracking protection, no Pocket or sponsored content). The manifest installs upstream's official portable zip for x64 and ARM64 (there is no 32-bit build). It contains the browser itself in `LibreWolf\`, an empty `Profiles\Default` and the portable launcher `LibreWolf-Portable.exe` by ltGuillaume (an AutoHotkey script compiled to a 32-bit exe). *LibreWolf* shortcut in Scoop Apps and the `librewolf` command, both starting the launcher.
+Firefox fork focused on privacy: no telemetry, uBlock Origin built in, hardened defaults (resist fingerprinting, strict tracking protection, no Pocket or sponsored content). The manifest installs upstream's official portable zip for x64 and ARM64 (there is no 32-bit build). It contains the browser itself in `LibreWolf\`, an empty `Profiles\Default` and the portable launcher `LibreWolf-Portable.exe` by ltGuillaume (an AutoHotkey script compiled to a 32-bit x86 exe, the same file in both zips; on ARM64 it runs under Windows' x86 emulation, while the browser itself is native). *LibreWolf* shortcut in Scoop Apps and the `librewolf` command, both starting the launcher.
 
 The launcher starts `librewolf.exe -profile Profiles\Default`, rewrites absolute paths stored in the profile (`extensions.json`, `addonStartup.json.lz4`, `pkcs11.txt`, `prefs.js`) when the folder has moved, and after the browser closes, removes what Windows recorded about it (recent-items and icon-cache entries, `AppUserModelId` keys, compatibility-assistant records). Because it is AutoHotkey-based, some anti-cheat software flags it (see upstream's [Issues](https://github.com/ltguillaume/librewolf-portable#anti-cheat-software)).
 
@@ -70,6 +70,6 @@ Upstream states that portable copies run alongside each other and alongside an i
 
 ## Mirror
 
-`librewolf.dev` serves the same files from its package registry (`/api/packages/librewolf/generic/librewolf/<version>/`), which extras/librewolf downloads from; its x64 zip for 161.0-1 has the same SHA-256 as `dl.librewolf.net`. Both hosts belong to the LibreWolf project. See [Installing from a mirror](../mirrors.md).
+`librewolf.dev` serves the same files from its package registry (`/api/packages/librewolf/generic/librewolf/<version>/`), which extras/librewolf downloads from; for 161.0-1 both zips have the same SHA-256 there as on `dl.librewolf.net` and in `sha256sums.txt`. Both hosts belong to the LibreWolf project. See [Installing from a mirror](../mirrors.md).
 
 [All packages](../../README.md#packages)

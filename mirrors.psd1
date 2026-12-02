@@ -55,7 +55,7 @@
   LibreWolf = @(
     @{
       name        = 'librewolf.dev'
-      description = "Package registry on librewolf.dev, run by the LibreWolf project and used by extras/librewolf; same SHA-256 as dl.librewolf.net for the x64 zip of 161.0-1 (ARM64 not compared)"
+      description = "Package registry on librewolf.dev, run by the LibreWolf project and used by extras/librewolf; same SHA-256 as dl.librewolf.net for both zips of 161.0-1"
       '64bit'     = 'https://librewolf.dev/api/packages/librewolf/generic/librewolf/$version/librewolf-$version-windows-x86_64-portable.zip'
       arm64       = 'https://librewolf.dev/api/packages/librewolf/generic/librewolf/$version/librewolf-$version-windows-arm64-portable.zip'
     }
