@@ -8,6 +8,8 @@
 
 Flowseal's ready-made setup of [zapret](zapret.md) for Windows: about twenty strategies (`general.bat`, `general (ALT).bat` ... `general (FAKE TLS AUTO).bat`) that start `winws.exe` with tuned options for Discord (including voice), YouTube, Google and the sites in its lists; domain and IP lists (`lists\`); fake packets (`bin\*.bin`); and `service.bat`, a menu that installs a strategy as the Windows service `zapret`, removes it, checks the status, switches the Game Filter and IPSet Filter, updates the IP list and the `hosts` entries for Telegram's web version, runs diagnostics (Adguard, Killer, Intel Connectivity, Check Point, SmartByte, VPNs, secure DNS, conflicting bypasses) and tests every strategy against a list of sites. Flowseal's README (Russian) explains each of them.
 
+Stable releases only. Flowseal's 2.x line, which runs `winws2.exe` from [zapret2](zapret2.md) with strategies in Lua, is still in release candidates: those are [`zapret-discord-youtube-rc`](zapret-discord-youtube-rc.md). Only one of the two can be installed (same service, same command); each refuses to install next to the other, and on install copies your lists and the Game Filter setting from the other's persist folder when it has none of its own (see [Switching](zapret-discord-youtube-rc.md#switching-between-the-two-packages)). This manifest is built for the 1.x layout (`bin\winws.exe`), so its `checkver` accepts only 1.x tags of Flowseal's latest release: when 2.0.0 becomes the latest release, Excavator stops finding versions here instead of updating the package into a broken install, and the manifest is then moved to the 2.x layout by hand (as `zapret-discord-youtube-rc` has it).
+
 Downloads `zapret-discord-youtube-<version>.zip` from the GitHub release; its SHA-256 matches the digest GitHub shows and the SourceForge copy (checked for 1.10.4). Flowseal also publishes `.rar` and `.tar.gz` with the same content. Flowseal says he runs no other pages, groups or channels; the release on GitHub is the source.
 
 ## Components as packages
@@ -54,7 +56,7 @@ Everything except `status`, `folder` and `help` asks for administrator rights an
 
 Scoop refuses to update or uninstall an app while a program runs from its folder, and the `zapret` service is such a program. So `scoop update -g zapret-discord-youtube` stops with *"The following instances of zapret-discord-youtube are still running"* until the bypass is stopped, before any hook of the manifest could stop it. `zapret-discord-youtube update` does the three steps in order. By hand: `zapret-discord-youtube stop`, `scoop update -g zapret-discord-youtube`, `zapret-discord-youtube start`.
 
-The service manager's own update check (*Auto-Update Check*, on by default upstream) is turned off at install: it would open the release page to download a zip, which does not fit a Scoop install. *10. Check for Updates* still works if you want to look. `checkver` follows Flowseal's latest release.
+The service manager's own update check (*Auto-Update Check*, on by default upstream) is turned off at install: it would open the release page to download a zip, which does not fit a Scoop install. *10. Check for Updates* still works if you want to look. `checkver` follows Flowseal's latest release, 1.x only (see above).
 
 ## Data
 
