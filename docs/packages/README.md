@@ -37,6 +37,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`KeePassXC-Beta`](keepassxc-beta.md)
 - [`King-Arthurs-Gold`](king-arthurs-gold.md)
 - [`KML`](kml.md)
+- [`Kontur-Talk`](kontur-talk.md)
 - [`KSP-Mod-Admin`](ksp-mod-admin.md)
 - [`libusb`](libusb.md)
 - [`Loyalsoldier-GeoIP`](loyalsoldier-geoip.md)

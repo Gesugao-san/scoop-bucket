@@ -8,6 +8,8 @@ Non-portable packages (`NetTime`, `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-
 
 `Gale` is portable, but stops too if upstream's MSI copy is installed (two copies would fight over the `ror2mm://` links), with no override: Scoop cannot take over an MSI install.
 
+`Kontur-Talk` is portable too, and stops if Kontur's own installer (per-user NSIS or the MSI) has installed it: both copies would share `%APPDATA%\ktalk` and take `ktalk://` links and autostart from each other. No override either; the data stays when that copy is removed, and the Scoop copy uses it.
+
 `zapret-discord-youtube` is portable too, but stops if a `zapret` service from another copy (Flowseal's zip unpacked elsewhere) is installed: two copies would fight over the traffic. `GESU_ALLOW_EXISTING` lets it install anyway; its service manager's *Install Service* then replaces that service.
 
 `platform-tools` stops a fresh install while `adb` from Scoop's Main bucket is installed: both put `adb` and `fastboot` on the `PATH`. `GESU_ALLOW_EXISTING` lets both be installed; the one installed last owns the shims.
