@@ -1,5 +1,7 @@
 # Getting started with Scoop and UniGetUI
 
+**English** | [Русский](getting-started.ru.md)
+
 For those who have never used a package manager. By the end you will install, update and remove programs with a few clicks, without hunting for installers on websites, and you will be able to use this bucket.
 
 ## What this is about
