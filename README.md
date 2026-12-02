@@ -32,6 +32,7 @@ Breaking changes (renamed or removed packages and what to do about them) are lis
     - [Scanning and capture](#scanning-and-capture)
   - [Security](#security)
   - [Documents](#documents)
+  - [Media](#media)
   - [OS maintenance](#os-maintenance)
   - [Hardware tools](#hardware-tools)
   - [3D printing](#3d-printing)
@@ -416,6 +417,16 @@ scoop install gesu/YubiKey-Manager   # ykman; FIDO commands need an elevated con
 ```powershell
 scoop install gesu/SumatraPDF   # conflicts with extras/sumatrapdf; optional file associations
 scoop install gesu/Notepad3     # conflicts with extras/notepad3; optional "Open with", context menu, Notepad replacement
+```
+
+### Media
+
+| Package | Upstream | About |
+|---|---|---|
+| [`FFmpeg-yt-dlp`](docs/packages/ffmpeg-yt-dlp.md) | [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds) (GPL) | FFmpeg (ffmpeg, ffprobe, ffplay) built by the yt-dlp team, daily builds of master, shared libraries |
+
+```powershell
+scoop install gesu/FFmpeg-yt-dlp   # conflicts with other ffmpeg packages
 ```
 
 ### OS maintenance
