@@ -371,10 +371,12 @@ scoop install gesu/Wireshark   # conflicts with extras/wireshark; capturing need
 |---|---|---|
 | [`KeePassXC`](docs/packages/keepassxc.md) | [keepassxc.org](https://keepassxc.org/) ([keepassxreboot/keepassxc](https://github.com/keepassxreboot/keepassxc), GPL-2.0 or GPL-3.0) | Password manager for KeePass databases: browser integration, SSH agent, TOTP, passkeys; portable, settings in persist |
 | [`KeePassXC-Beta`](docs/packages/keepassxc-beta.md) | [keepassxreboot/keepassxc](https://github.com/keepassxreboot/keepassxc) | KeePassXC's beta builds (newest release, beta or stable); only one of KeePassXC and KeePassXC-Beta can be installed |
+| [`YubiKey-Manager`](docs/packages/yubikey-manager.md) | [Yubico/yubikey-manager](https://github.com/Yubico/yubikey-manager) (BSD-2-Clause) | YubiKey Manager CLI (`ykman`): FIDO2 PIN and passkeys, OATH, PIV, OpenPGP, OTP |
 
 ```powershell
 scoop install gesu/KeePassXC   # needs the Visual C++ runtime: scoop install -g gesu/VCRedist-14
 scoop install gesu/KeePassXC-Beta   # instead of KeePassXC
+scoop install gesu/YubiKey-Manager   # ykman; FIDO commands need an elevated console
 ```
 
 ### Documents

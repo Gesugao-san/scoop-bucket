@@ -98,6 +98,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`x64dbg`](x64dbg.md)
 - [`XiaoMiTool-V2`](xiaomitool-v2.md)
 - [`Xray-core`](xray-core.md)
+- [`YubiKey-Manager`](yubikey-manager.md)
 - [`Zadig`](zadig.md)
 
 ## Not packaged
