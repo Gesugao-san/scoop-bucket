@@ -78,6 +78,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`RustDesk-Server`](rustdesk-server.md)
 - [`RustDesk-Service`](rustdesk-service.md)
 - [`Samsung-Magician`](samsung-magician.md)
+- [`Shawl`](shawl.md)
 - [`simplewall`](simplewall.md)
 - [`simplewall-beta`](simplewall-beta.md)
 - [`SteelMC`](steelmc.md)

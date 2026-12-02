@@ -1,0 +1,80 @@
+{
+    "version": "1.9.0",
+    "description": "Shawl: wraps any command as a Windows service, with a working folder, restart on failure, log files and a clean stop (Ctrl-C first). Used by RustDesk-Server-Service.",
+    "homepage": "https://github.com/mtkennerly/shawl",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/mtkennerly/shawl/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Command: shawl. The 'Shawl' shortcut in Scoop Apps shows its help and an example, and waits for a key.",
+        "Services you create run shawl.exe from %USERPROFILE%\\scoop\\apps\\Shawl\\current (%ProgramData%\\scoop\\apps\\Shawl\\current",
+        "for a global install, which is the one to use for services: only administrators can change its files).",
+        "Scoop refuses to update Shawl while such a service runs: stop those services first ('sc.exe stop <name>').",
+        "'scoop uninstall' stops if a service still uses this Shawl."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mtkennerly/shawl/releases/download/v1.9.0/shawl-v1.9.0-win64.zip",
+            "hash": "f883c5d09c9beae2efaeabd8513e7d3f57cd1d0864cec3df4f4a7b6ee904351c"
+        },
+        "32bit": {
+            "url": "https://github.com/mtkennerly/shawl/releases/download/v1.9.0/shawl-v1.9.0-win32.zip",
+            "hash": "981608dd6530a688208a9d6b0669ce8c75d12f844e7ecbbdcf19266cdfb6803b"
+        }
+    },
+    "installer": {
+        "script": [
+            "# shawl.exe prints its help and exits at once, so the shortcut opens this micro-launcher instead.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: Shawl: says what Shawl is, prints its help and an example, then waits for a key.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'ECHO Shawl (mtkennerly/shawl): runs any command as a Windows service. Run it from any console as shawl.',",
+            "  'ECHO.',",
+            "  'CALL \"%~dp0shawl.exe\" --version',",
+            "  'CALL \"%~dp0shawl.exe\" add --help',",
+            "  'ECHO.',",
+            "  'ECHO Example, from an elevated console:',",
+            "  'ECHO   shawl add --name my-app --cwd C:\\my-app -- C:\\my-app\\my-app.exe --port 8080',",
+            "  'ECHO   sc.exe config my-app start= auto',",
+            "  'ECHO   sc.exe start my-app',",
+            "  'ECHO Remove it: sc.exe stop my-app, then sc.exe delete my-app',",
+            "  'ECHO.',",
+            "  'PAUSE',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\Shawl.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+        ]
+    },
+    "pre_uninstall": [
+        "if ($cmd -ne 'uninstall') { return }",
+        "# Services registered with this Shawl would point at deleted files. (Scoop itself already refuses while one runs.)",
+        "$appRoot = Split-Path $dir",
+        "$users = Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services' -ErrorAction SilentlyContinue | ForEach-Object {",
+        "  $imagePath = (Get-ItemProperty -LiteralPath $_.PSPath -Name ImagePath -ErrorAction SilentlyContinue).ImagePath",
+        "  if ($imagePath -like \"*$appRoot\\*\") { $_.PSChildName }",
+        "}",
+        "if ($users) { error \"These services run through this Shawl and would stop working: $($users -join ', '). Uninstall the packages that registered them first (such as RustDesk-Server-Service), or remove the services with 'sc.exe delete <name>'.\"; break }"
+    ],
+    "bin": "shawl.exe",
+    "shortcuts": [
+        [
+            "Shawl.cmd",
+            "Shawl"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/mtkennerly/shawl"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mtkennerly/shawl/releases/download/v$version/shawl-v$version-win64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/mtkennerly/shawl/releases/download/v$version/shawl-v$version-win32.zip"
+            }
+        }
+    }
+}
