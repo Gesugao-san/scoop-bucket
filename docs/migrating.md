@@ -1,5 +1,7 @@
 # Moving from a standalone install to Scoop
 
+**English** | [Русский](migrating.ru.md)
+
 How to replace a copy of a program installed with its own installer (or unpacked by hand) with the package from this bucket, keeping its settings and data, and removing the old copy with [Bulk Crap Uninstaller](packages/bulk-crap-uninstaller.md) (BCU).
 
 Why bother: a program from Scoop updates with `scoop update` (or in one list in UniGetUI) instead of its own updater, and `scoop uninstall` removes it cleanly. Why BCU rather than *Settings > Apps*: it shows where the old copy lives, offers a restore point, and after the vendor's uninstaller has run it looks for what was left behind (folders, registry keys, shortcuts) and rates how sure it is that each item belongs to the program.

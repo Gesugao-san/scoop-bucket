@@ -45,7 +45,7 @@ Breaking changes (renamed or removed packages and what to do about them) are lis
 
 ## Usage
 
-New to package managers? [Getting started](docs/getting-started.md) explains Scoop and UniGetUI step by step.
+New to package managers? [Getting started](docs/getting-started.md) ([на русском](docs/getting-started.ru.md)) explains Scoop and UniGetUI step by step.
 
 However much you want to, you cannot use this repository for its intended purpose without [Scoop](https://scoop.sh), so install it first (and it's cool, I promise!). Run this from a regular (non-admin) PowerShell, as [Scoop's README](https://github.com/ScoopInstaller/Scoop#installation) says:
 
@@ -534,8 +534,8 @@ scoop install gesu/EDLClient-Loaders                    # Qualcomm Firehose load
 ## Documentation
 
 - [Conventions](docs/conventions.md): programs installed outside Scoop, shortcuts, running programs, shared components, paths in notes and messages, manifest names, licenses, file associations
-- [Getting started](docs/getting-started.md) with Scoop and UniGetUI, for those new to package managers
-- [Moving from a standalone install](docs/migrating.md) to the package from this bucket, with Bulk Crap Uninstaller
+- [Getting started](docs/getting-started.md) with Scoop and UniGetUI, for those new to package managers ([на русском](docs/getting-started.ru.md))
+- [Moving from a standalone install](docs/migrating.md) to the package from this bucket, with Bulk Crap Uninstaller ([на русском](docs/migrating.ru.md))
 - [Installing from a mirror](docs/mirrors.md)
 - [Automation](docs/automation.md): workflows, update tiers, TLS check, EVE-IPH build check
 - [Icons and screenshots](docs/icons.md) for UniGetUI
