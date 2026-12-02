@@ -90,8 +90,10 @@ How each Excavator sees only its own tier: its first step runs `Watch-Tiers.ps1 
 |---|---|
 | `MITM` | only with `-Baseline` or `-CompareWithCI`: the chain ends in another root than in the baseline run ([see below](#comparing-with-github)) |
 | `FAIL` | no TCP connection, no TLS handshake, an expired certificate, or one Windows does not trust |
-| `WARN` | plain HTTP, TLS older than 1.2, or a certificate that expires within 21 days (`-WarnDays`) |
+| `WARN` | plain HTTP, TLS older than 1.2, a certificate that expires within 21 days (`-WarnDays`), or any `FAIL` of a host that manifests use only as their `homepage` |
 | `OK` | everything else |
+
+A host used only as a `homepage` cannot break an install or an update: Scoop never downloads from it. Its failure is shown as a `WARN` with the note *homepage only*, so a project site that is down for days (as `www.cromite.org` was in December 2026) does not turn the run red every day. When `checkver` reads the homepage itself (a regex without a `url`), the host is also listed as used by `checkver`, and a failure there stays a `FAIL`.
 
 The *TLS* workflow runs it once a day: the table goes to the run summary, failures and warnings appear as annotations, and the run turns red when a host fails. It is a workflow of its own, not a job in Excavator, so a failure shows up as "TLS failed" (in GitHub's notifications too) and never as "Excavator failed". There the timeout is 30 s (`-TimeoutSec`, 15 s by default), and a host that gives no connection or no handshake is tried 2 more times, 60 s apart (`-Retries`, `-RetryDelaySec`), because a single dropped connection from a runner is common; the note says when a host needed a retry. Certificates are warned about 21 days ahead, so once a day is enough. A GitHub runner is outside Russia, so comparing with a run on your own PC tells where a problem is: a host that fails on both is broken on its own side; a host that fails only at home is blocked or filtered on the way.
 

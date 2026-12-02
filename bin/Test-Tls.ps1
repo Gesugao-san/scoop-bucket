@@ -10,7 +10,9 @@
 
   Each host gets a status:
     FAIL  no connection, no handshake, an expired certificate or one Windows does not trust
-    WARN  plain HTTP, TLS older than 1.2, or a certificate that expires within -WarnDays days
+    WARN  plain HTTP, TLS older than 1.2, a certificate that expires within -WarnDays days, or
+          any FAIL of a host that manifests use only as their homepage (Scoop never downloads
+          from it, so installs and updates still work)
     OK    everything else
 
   The results are written to the pipeline. On GitHub Actions they also go to the job summary as a
@@ -251,7 +253,11 @@ $checkverHosts = [ordered]@{
 
 <#
 .SYNOPSIS
-  Returns the URL that checkver queries, unless it is the homepage, which is already listed.
+  Returns the URL that checkver queries.
+.DESCRIPTION
+  When checkver reads the homepage itself (a regex without a url or a shorthand), the homepage is
+  returned again with the field 'checkver': the host is then known to matter for updates, and a
+  failure there is not taken for a homepage-only one (see Test-HomepageOnly).
 #>
 function Get-CheckverUrl {
   param (
@@ -260,10 +266,12 @@ function Get-CheckverUrl {
 
   if (-not $Manifest.PSObject.Properties['checkver']) { return }
   $checkver = $Manifest.checkver
+  $homepage = if ($Manifest.PSObject.Properties['homepage']) { $Manifest.homepage }
 
   # A string is either 'github' or a regex applied to the homepage.
   if ($checkver -is [string]) {
-    if ($checkver -eq 'github') { [pscustomobject]@{ Field = 'checkver'; Url = $checkverHosts.github } }
+    $url = if ($checkver -eq 'github') { $checkverHosts.github } else { $homepage }
+    if ($url) { [pscustomobject]@{ Field = 'checkver'; Url = $url } }
     return
   }
 
@@ -271,10 +279,14 @@ function Get-CheckverUrl {
     [pscustomobject]@{ Field = 'checkver'; Url = $checkver.url }
     return
   }
-  foreach ($shorthand in $checkverHosts.Keys) {
-    if ($checkver.PSObject.Properties[$shorthand]) {
-      [pscustomobject]@{ Field = 'checkver'; Url = $checkverHosts[$shorthand] }
-    }
+
+  $shorthands = @($checkverHosts.Keys | Where-Object { $checkver.PSObject.Properties[$_] })
+  foreach ($shorthand in $shorthands) {
+    [pscustomobject]@{ Field = 'checkver'; Url = $checkverHosts[$shorthand] }
+  }
+  # No url and no shorthand: Scoop applies the regex to the homepage.
+  if ($shorthands.Count -eq 0 -and $homepage) {
+    [pscustomobject]@{ Field = 'checkver'; Url = $homepage }
   }
 }
 
@@ -377,6 +389,24 @@ $severity = @{ OK = 0; WARN = 1; FAIL = 2; MITM = 3 }
 
 <#
 .SYNOPSIS
+  Tells whether every manifest uses this endpoint only as its homepage.
+.DESCRIPTION
+  Such a host breaks no install or update when it fails: Scoop never downloads from it. Its
+  failure is then a WARN, still shown in the table and the annotations, but it does not fail the
+  run (a project site that is down for days would otherwise turn the workflow red every day).
+#>
+function Test-HomepageOnly {
+  param (
+    [Parameter(Mandatory = $true)] $Endpoint
+  )
+
+  $uses = @($Endpoint.Uses)
+  if ($uses.Count -eq 0) { return $false }
+  @($uses | Where-Object { $_ -notlike '* (homepage)' }).Count -eq 0
+}
+
+<#
+.SYNOPSIS
   Probes one endpoint and returns its row for the report.
 #>
 function Test-Endpoint {
@@ -428,6 +458,10 @@ function Test-Endpoint {
   # Say when a host needed more than one try: a host that keeps needing retries is worth a look.
   if ($attempts -gt 1) {
     $notes = @($notes) + $(if ($probe.Handshake) { "passed on attempt $attempts" } else { "all $attempts attempts" })
+  }
+  if ($row.Status -eq 'FAIL' -and (Test-HomepageOnly $Endpoint)) {
+    $row.Status = 'WARN'
+    $notes = @($notes) + 'homepage only: installs and updates are not affected'
   }
   $row.Note = @($notes) -join '; '
   [pscustomobject] $row
