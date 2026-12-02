@@ -347,11 +347,13 @@ scoop install gesu/Tabby
 | [`RustDesk`](docs/packages/rustdesk.md) | [rustdesk.com](https://rustdesk.com/) ([rustdesk/rustdesk](https://github.com/rustdesk/rustdesk), AGPL-3.0) | Remote desktop, portable: outgoing and attended incoming connections, no service |
 | [`RustDesk-Service`](docs/packages/rustdesk-service.md) | [rustdesk.com](https://rustdesk.com/) ([rustdesk/rustdesk](https://github.com/rustdesk/rustdesk), AGPL-3.0) | RustDesk with its service for unattended access; only one of RustDesk and RustDesk-Service |
 | [`RustDesk-Server`](docs/packages/rustdesk-server.md) | [rustdesk/rustdesk-server](https://github.com/rustdesk/rustdesk-server) (AGPL-3.0) | Self-hosted ID (hbbs) and relay (hbbr) servers for RustDesk clients |
+| [`RustDesk-Server-Service`](docs/packages/rustdesk-server-service.md) | [rustdesk/rustdesk-server](https://github.com/rustdesk/rustdesk-server) (AGPL-3.0) | hbbs and hbbr as Windows services through Shawl (Local Service account); only one of RustDesk-Server and RustDesk-Server-Service |
 
 ```powershell
 scoop install gesu/RustDesk
 scoop install -g gesu/RustDesk-Service   # global, elevated shell; instead of RustDesk
 scoop install gesu/RustDesk-Server
+scoop install -g gesu/RustDesk-Server-Service   # global, elevated shell; instead of RustDesk-Server
 ```
 
 #### CLI

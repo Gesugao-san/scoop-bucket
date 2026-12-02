@@ -76,6 +76,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`runetfreedom-russia-v2ray-rules-dat`](runetfreedom-russia-v2ray-rules-dat.md)
 - [`RustDesk`](rustdesk.md)
 - [`RustDesk-Server`](rustdesk-server.md)
+- [`RustDesk-Server-Service`](rustdesk-server-service.md)
 - [`RustDesk-Service`](rustdesk-service.md)
 - [`Samsung-Magician`](samsung-magician.md)
 - [`Shawl`](shawl.md)
