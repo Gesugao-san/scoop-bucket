@@ -39,7 +39,7 @@ Some programs ship copies of other projects' files that this bucket has as packa
 | Script | Copies | Into | When |
 |---|---|---|---|
 | [`scripts/3x-ui/Start-3XUI.ps1`](../scripts/3x-ui/Start-3XUI.ps1) | Xray, mtg-multi, geo files | `3X-UI`'s persisted `bin` | each start of the panel |
-| [`scripts/zapret/Sync-ZapretComponents.ps1`](../scripts/zapret/Sync-ZapretComponents.ps1) | `winws.exe` (zapret), `cygwin1.dll` (Cygwin-Runtime), WinDivert or WinDivert-hide | `zapret`, `zapret2`, `zapret-discord-youtube\bin` | `post_install` of each of these packages and of each component |
+| [`scripts/zapret/Sync-ZapretComponents.ps1`](../scripts/zapret/Sync-ZapretComponents.ps1) | `winws.exe` (zapret), `winws2.exe` with `zapret-lib.lua` and `zapret-antidpi.lua` (zapret2), `cygwin1.dll` (Cygwin-Runtime), WinDivert or WinDivert-hide | `zapret`, `zapret2`, `zapret-discord-youtube\bin`, `zapret-discord-youtube-rc\bin` and `\lua` | `post_install` of each of these packages and of each component |
 
 Copies, not links: a running program then holds only its own copies open, so the component packages update while it runs, and the program gets the new files at its next start (3X-UI) or at the next copy (the zapret packages, whose `winws` keeps them open while it runs). The zapret packages and their components install only globally, and the script copies only from the same Scoop folder: a binary that ends up in a service running as SYSTEM must never come from a folder a non-admin user can change.
 

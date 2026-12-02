@@ -1,12 +1,14 @@
 @ECHO OFF
 :: zapret-discord-youtube: opens Flowseal's service manager (service.bat) with administrator rights.
 :: Copied into the app folder by the gesu Scoop bucket; the 'zapret-discord-youtube' shortcut in
-:: Scoop Apps opens it. ZapretDiscordYoutube.ps1 copies winws.exe, cygwin1.dll and WinDivert from
-:: their gesu packages into bin first, then starts service.bat in an administrator window.
+:: Scoop Apps opens it (zapret-discord-youtube-rc for the -rc package). ZapretDiscordYoutube.ps1
+:: copies winws.exe (winws2.exe and its Lua library for -rc), cygwin1.dll and WinDivert from their
+:: gesu packages into the app folder first, then starts service.bat in an administrator window.
 SETLOCAL
 TITLE zapret-discord-youtube
 ECHO zapret-discord-youtube (Flowseal): DPI bypass strategies for Discord, YouTube and more,
-ECHO run by winws.exe from bol-van/zapret through the WinDivert driver.
+ECHO run by winws.exe from bol-van/zapret (2.x: winws2.exe from bol-van/zapret2) through
+ECHO the WinDivert driver.
 ECHO.
 ECHO Service manager: Install Service (pick a strategy), Remove Services, Check Status,
 ECHO Game Filter, IPSet Filter, Run Diagnostics, Run Tests (finds a working strategy).

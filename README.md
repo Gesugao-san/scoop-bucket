@@ -304,6 +304,7 @@ For getting past the [GFW](https://enwp.org/Great_Firewall) and its imitators.
 | [`Xray-core`](docs/packages/xray-core.md) | [XTLS/Xray-core](https://github.com/XTLS/Xray-core) | Proxy core: VLESS, XTLS Vision, REALITY, VMess, Trojan, Shadowsocks |
 | [`mtg-multi`](docs/packages/mtg-multi.md) | [mhsanaei/mtg-multi](https://github.com/mhsanaei/mtg-multi) | Telegram MTProto proxy with FakeTLS for many users |
 | [`zapret-discord-youtube`](docs/packages/zapret-discord-youtube.md) | [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) | zapret strategies for Discord, YouTube and more, with a service manager; components from their own packages |
+| [`zapret-discord-youtube-rc`](docs/packages/zapret-discord-youtube-rc.md) | [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) | Release candidates of the 2.x line on zapret2 (`winws2`, strategies in Lua); not alongside the stable package |
 | [`zapret`](docs/packages/zapret.md) | [bol-van/zapret](https://github.com/bol-van/zapret) | DPI circumvention engine `winws` (fake packets, splitting) through WinDivert |
 | [`zapret2`](docs/packages/zapret2.md) | [bol-van/zapret2](https://github.com/bol-van/zapret2) | Next zapret: `winws2` with strategies in Lua |
 | [`TG-WS-Proxy`](docs/packages/tg-ws-proxy.md) | [Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) | Local MTProto proxy that tunnels Telegram Desktop over WebSocket |
@@ -315,6 +316,7 @@ scoop install gesu/3X-UI                # Xray panel; brings Xray-core, mtg-mult
 scoop install gesu/Xray-core            # command xray; conflicts with main/xray
 scoop install gesu/mtg-multi
 scoop install -g gesu/zapret-discord-youtube   # global, elevated shell; brings zapret, WinDivert, Cygwin-Runtime
+scoop install -g gesu/zapret-discord-youtube-rc   # 2.x release candidates instead; brings zapret2
 scoop install -g gesu/zapret                   # global, elevated shell; command winws
 scoop install -g gesu/zapret2                  # global, elevated shell; command winws2
 scoop install gesu/TG-WS-Proxy

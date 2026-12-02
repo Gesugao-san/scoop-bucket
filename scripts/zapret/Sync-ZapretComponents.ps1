@@ -2,7 +2,8 @@
 .SYNOPSIS
   Copies the files that winws.exe and winws2.exe need from their own gesu packages into the folders
   the zapret packages run them from: cygwin1.dll from Cygwin-Runtime, WinDivert from WinDivert (or
-  WinDivert-hide), and for zapret-discord-youtube also winws.exe from zapret.
+  WinDivert-hide), for zapret-discord-youtube also winws.exe from zapret, and for
+  zapret-discord-youtube-rc winws2.exe with its Lua library from zapret2.
 
 .DESCRIPTION
   winws.exe and winws2.exe load cygwin1.dll and WinDivert.dll from their own folder, and WinDivert.dll
@@ -10,18 +11,24 @@
   all of them. In the gesu bucket each of them is a package of its own, and this script puts the
   current files next to each program:
 
-  | Package (consumer)     | Folder | Gets                                                      |
-  |------------------------|--------|-----------------------------------------------------------|
-  | zapret                 | (app)  | cygwin1.dll, WinDivert.dll + driver                       |
-  | zapret2                | (app)  | cygwin1.dll, WinDivert.dll + driver                       |
-  | zapret-discord-youtube | bin    | winws.exe (from zapret), cygwin1.dll, WinDivert + driver  |
+  | Package (consumer)        | Folder | Gets                                                       |
+  |---------------------------|--------|------------------------------------------------------------|
+  | zapret                    | (app)  | cygwin1.dll, WinDivert.dll + driver                        |
+  | zapret2                   | (app)  | cygwin1.dll, WinDivert.dll + driver                        |
+  | zapret-discord-youtube    | bin    | winws.exe (from zapret), cygwin1.dll, WinDivert + driver   |
+  | zapret-discord-youtube-rc | bin    | winws2.exe (from zapret2), cygwin1.dll, WinDivert + driver |
+  |                           | lua    | zapret-lib.lua, zapret-antidpi.lua (from zapret2)          |
+
+  winws2.exe refuses Lua scripts from another zapret2 release (NFQWS2_COMPAT_VER), so the library
+  always comes with the winws2.exe it belongs to. Flowseal's own Lua files (blobs.lua, wssize-*.lua,
+  quic-upgrade.lua) are not part of zapret2 and stay as the release ships them.
 
   The driver is WinDivert64.sys from gesu/WinDivert or, when gesu/WinDivert-hide is installed,
   Monkey64.sys with its patched WinDivert.dll; the file of the other variant is removed.
 
-  zapret-discord-youtube can keep Flowseal's own winws.exe and cygwin1.dll (the pair its strategies
-  were tested with): when 'settings\use-bundled' exists in its app folder, those two come from its
-  'bundled' folder instead ('zapret-discord-youtube bundled on').
+  zapret-discord-youtube(-rc) can keep Flowseal's own winws.exe (winws2.exe with its Lua library) and
+  cygwin1.dll, the files its strategies were tested with: when 'settings\use-bundled' exists in its
+  app folder, those come from its 'bundled' folder instead ('zapret-discord-youtube bundled on').
 
   Copies, not links: a running winws keeps only the consumer's copies open, so the component
   packages update freely; a consumer picks the new files up the next time this script runs for it.
@@ -52,7 +59,7 @@
 #>
 [CmdletBinding()]
 param(
-  [ValidateSet('zapret', 'zapret2', 'zapret-discord-youtube')]
+  [ValidateSet('zapret', 'zapret2', 'zapret-discord-youtube', 'zapret-discord-youtube-rc')]
   [string[]] $App = @(),
 
   [Parameter(Mandatory)]
@@ -63,11 +70,27 @@ param(
 
 Set-StrictMode -Version 2.0
 
-# Folder: where the consumer runs winws from, relative to its app folder. Winws: also gets winws.exe.
+# Folder: where the consumer runs winws from, relative to its app folder.
+# Engine: the zapret package whose program (and Lua library) it also gets, or '' for none.
 $Consumers = [ordered]@{
-  'zapret'                 = @{ Folder = ''; Winws = $false }
-  'zapret2'                = @{ Folder = ''; Winws = $false }
-  'zapret-discord-youtube' = @{ Folder = 'bin'; Winws = $true }
+  'zapret'                    = @{ Folder = ''; Engine = '' }
+  'zapret2'                   = @{ Folder = ''; Engine = '' }
+  'zapret-discord-youtube'    = @{ Folder = 'bin'; Engine = 'zapret' }
+  'zapret-discord-youtube-rc' = @{ Folder = 'bin'; Engine = 'zapret2' }
+}
+
+# Files of each engine package: Target relative to the consumer's Folder, Source relative to the
+# engine's app folder. Flowseal's copies of the same files sit in 'bundled' under the Target's path
+# without the leading '..' (bundled\winws2.exe, bundled\lua\zapret-lib.lua).
+$Engines = @{
+  'zapret'  = @(
+    @{ Target = 'winws.exe'; Source = 'winws.exe' }
+  )
+  'zapret2' = @(
+    @{ Target = 'winws2.exe'; Source = 'winws2.exe' }
+    @{ Target = '..\lua\zapret-lib.lua'; Source = 'lua\zapret-lib.lua' }
+    @{ Target = '..\lua\zapret-antidpi.lua'; Source = 'lua\zapret-antidpi.lua' }
+  )
 }
 
 <#
@@ -120,22 +143,28 @@ function Get-PackageVersion([string] $PackageDir) {
   Hashtable per file (Target, Source, Label), plus 'Remove' entries for driver files of the other
   WinDivert variant. Writes a problem for every component that is missing.
 #>
-function Get-ComponentPlan([string] $ConsumerDir, [bool] $WithWinws) {
-  $useBundled = $WithWinws -and (Test-Path -LiteralPath (Join-Path $ConsumerDir 'settings\use-bundled'))
+function Get-ComponentPlan([string] $ConsumerName, [string] $ConsumerDir, [string] $Engine) {
+  $useBundled = $Engine -and (Test-Path -LiteralPath (Join-Path $ConsumerDir 'settings\use-bundled'))
   $bundledDir = Join-Path $ConsumerDir 'bundled'
+  $engineFiles = if ($Engine) { $Engines[$Engine] } else { @() }
 
-  # Guard: Flowseal's own pair, when chosen, replaces winws.exe and cygwin1.dll from the packages.
+  # Guard: Flowseal's own files, when chosen, replace winws and cygwin1.dll from the packages.
   if ($useBundled) {
-    foreach ($name in 'winws.exe', 'cygwin1.dll') {
-      @{ Target = $name; Source = (Join-Path $bundledDir $name); Label = "bundled with zapret-discord-youtube (settings\use-bundled)" }
+    $label = "bundled with $ConsumerName (settings\use-bundled)"
+    foreach ($file in $engineFiles) {
+      @{ Target = $file.Target; Source = (Join-Path $bundledDir ($file.Target -replace '^\.\.\\', '')); Label = $label }
     }
+    @{ Target = 'cygwin1.dll'; Source = (Join-Path $bundledDir 'cygwin1.dll'); Label = $label }
   } else {
-    if ($WithWinws) {
-      $zapretDir = Get-PackageDir 'zapret'
-      if ($zapretDir) {
-        @{ Target = 'winws.exe'; Source = (Join-Path $zapretDir 'winws.exe'); Label = "zapret $(Get-PackageVersion $zapretDir)" }
+    if ($Engine) {
+      $engineDir = Get-PackageDir $Engine
+      if ($engineDir) {
+        $label = "$Engine $(Get-PackageVersion $engineDir)"
+        foreach ($file in $engineFiles) {
+          @{ Target = $file.Target; Source = (Join-Path $engineDir $file.Source); Label = $label }
+        }
       } else {
-        Write-Problem "winws.exe: gesu/zapret is not installed in '$AppsDir'."
+        Write-Problem "$($engineFiles[0].Target): gesu/$Engine is not installed in '$AppsDir'."
       }
     }
 
@@ -192,7 +221,7 @@ function Invoke-PlanEntry([hashtable] $Entry, [string] $TargetDir) {
     if (-not (Test-Path -LiteralPath $target -PathType Leaf)) { return }
     try {
       Remove-Item -LiteralPath $target -Force -ErrorAction Stop
-      return ('  {0,-16} removed: {1}' -f $Entry.Target, $Entry.Label)
+      return ('  {0,-26} removed: {1}' -f $Entry.Target, $Entry.Label)
     } catch {
       Write-Problem "$($Entry.Target) in '$TargetDir' could not be removed (stop winws first): $($_.Exception.Message)"
       return
@@ -205,12 +234,12 @@ function Invoke-PlanEntry([hashtable] $Entry, [string] $TargetDir) {
   }
 
   if (Test-SameFile $Entry.Source $target) {
-    return ('  {0,-16} {1}' -f $Entry.Target, $Entry.Label)
+    return ('  {0,-26} {1}' -f $Entry.Target, $Entry.Label)
   }
 
   try {
     Copy-Item -LiteralPath $Entry.Source -Destination $target -Force -ErrorAction Stop
-    return ('  {0,-16} {1} (updated)' -f $Entry.Target, $Entry.Label)
+    return ('  {0,-26} {1} (updated)' -f $Entry.Target, $Entry.Label)
   } catch {
     Write-Problem "$($Entry.Target) in '$TargetDir' was not updated, it is probably in use (stop winws first): $($_.Exception.Message)"
   }
@@ -236,7 +265,7 @@ foreach ($name in $selected) {
   New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
 
   Hide-UserProfile "$name, components in ${targetDir}:"
-  foreach ($entry in @(Get-ComponentPlan $consumerDir $consumer.Winws)) {
+  foreach ($entry in @(Get-ComponentPlan -ConsumerName $name -ConsumerDir $consumerDir -Engine $consumer.Engine)) {
     $line = Invoke-PlanEntry $entry $targetDir
     if ($line) { Hide-UserProfile $line }
   }

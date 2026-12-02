@@ -5,24 +5,28 @@
   Scoop.
 
 .DESCRIPTION
-  The gesu/zapret-discord-youtube manifest copies this script into the app folder and makes it the
-  'zapret-discord-youtube' command; the shortcut in Scoop Apps (zapret-discord-youtube.cmd) runs it
-  without a command. Every command except 'status' and 'help' needs administrator rights: the
+  The gesu/zapret-discord-youtube and gesu/zapret-discord-youtube-rc manifests copy this script into
+  the app folder and make it the 'zapret-discord-youtube' command (only one of the two packages can
+  be installed); the shortcut in Scoop Apps (zapret-discord-youtube.cmd) runs it without a command.
+  The package is told by the app folder's name: zapret-discord-youtube runs winws.exe from
+  gesu/zapret, zapret-discord-youtube-rc (Flowseal's 2.x release candidates) winws2.exe from
+  gesu/zapret2. Every command except 'status', 'folder' and 'help' needs administrator rights: the
   script asks for them itself (UAC) and runs again in a new window.
 
   Commands:
     menu       (default) Copy the components into bin (Sync-ZapretComponents.ps1), then open
                Flowseal's service.bat: Install Service, Remove Services, Game Filter, Run Tests...
-    status     Component versions, the 'zapret' service and its strategy, running winws.exe.
-    stop       Stop the 'zapret' service and every winws.exe started from this app's folder.
+    status     Component versions, the 'zapret' service and its strategy, running winws.
+    stop       Stop the 'zapret' service and every winws started from this app's folder.
     start      Start the 'zapret' service again.
     update     stop, 'scoop update' this package and its components, start again if it ran.
-               Scoop itself refuses to update the package while winws.exe runs from its folder.
+               Scoop itself refuses to update the package while winws runs from its folder.
     sync       Copy the components into bin again (after 'scoop update' of a component, when
                winws was running at that moment).
     bundled on|off
-               on:  use Flowseal's own winws.exe and cygwin1.dll (the pair its strategies were
-                    tested with) instead of gesu/zapret and gesu/Cygwin-Runtime.
+               on:  use Flowseal's own winws.exe (winws2.exe with its Lua library) and
+                    cygwin1.dll, the files its strategies were tested with, instead of
+                    gesu/zapret (gesu/zapret2) and gesu/Cygwin-Runtime.
                off: back to the packages (default). Restarts the service when it runs.
     folder     Open the app folder (the general*.bat strategies, lists, utils) in Explorer.
     cleanup    For 'scoop uninstall' (pre_uninstall): remove the 'zapret' service and the WinDivert
@@ -55,7 +59,17 @@ $AppRoot = Split-Path -Parent $AppDir            # ...\apps\zapret-discord-youtu
 $AppsDir = Split-Path -Parent $AppRoot           # ...\apps
 $ServiceName = 'zapret'
 $DriverServices = @('WinDivert', 'WinDivert14', 'Monkey')
-$Components = @('WinDivert', 'WinDivert-hide', 'Cygwin-Runtime', 'zapret')
+
+# The package this copy belongs to, by its app folder: which winws it runs and which package brings it.
+$Variants = @{
+  'zapret-discord-youtube'    = @{ Engine = 'zapret'; Winws = 'winws' }
+  'zapret-discord-youtube-rc' = @{ Engine = 'zapret2'; Winws = 'winws2' }
+}
+$AppName = Split-Path -Leaf $AppRoot
+if (-not $Variants.ContainsKey($AppName)) { $AppName = 'zapret-discord-youtube' }
+$Engine = $Variants[$AppName].Engine
+$Winws = $Variants[$AppName].Winws
+$Components = @('WinDivert', 'WinDivert-hide', 'Cygwin-Runtime', $Engine)
 
 <#
 .SYNOPSIS
@@ -118,7 +132,7 @@ function Test-InApp([string] $Path) {
 
 <#
 .SYNOPSIS
-  Returns the 'zapret' service when it runs winws.exe from this app's folder, else $null.
+  Returns the 'zapret' service when it runs winws from this app's folder, else $null.
 #>
 function Get-OwnService {
   $service = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
@@ -129,10 +143,10 @@ function Get-OwnService {
 
 <#
 .SYNOPSIS
-  Lists winws.exe processes started from this app's folder.
+  Lists winws (winws2) processes started from this app's folder.
 #>
 function Get-OwnWinwsProcess {
-  @(Get-Process -Name winws -ErrorAction SilentlyContinue | Where-Object { Test-InApp $_.Path })
+  @(Get-Process -Name $Winws -ErrorAction SilentlyContinue | Where-Object { Test-InApp $_.Path })
 }
 
 <#
@@ -142,15 +156,15 @@ function Get-OwnWinwsProcess {
 function Invoke-Sync {
   $sync = Join-Path $AppDir 'Sync-ZapretComponents.ps1'
   if (-not (Test-Path -LiteralPath $sync)) {
-    Write-Warning "Sync-ZapretComponents.ps1 is missing from the app folder; reinstall: scoop install -g gesu/zapret-discord-youtube"
+    Write-Warning "Sync-ZapretComponents.ps1 is missing from the app folder; reinstall: scoop install -g gesu/$AppName"
     return
   }
-  & $sync -App 'zapret-discord-youtube' -AppsDir $AppsDir | ForEach-Object { Write-Host $_ }
+  & $sync -App $AppName -AppsDir $AppsDir | ForEach-Object { Write-Host $_ }
 }
 
 <#
 .SYNOPSIS
-  Stops the bypass: the own 'zapret' service, own winws.exe processes, then idle driver services.
+  Stops the bypass: the own 'zapret' service, own winws processes, then idle driver services.
 .OUTPUTS
   System.Boolean: whether the service was running, so that it can be started again.
 #>
@@ -164,7 +178,7 @@ function Stop-Bypass {
   }
 
   foreach ($process in Get-OwnWinwsProcess) {
-    Write-Host "Stopping winws.exe (PID $($process.Id))..."
+    Write-Host "Stopping $Winws.exe (PID $($process.Id))..."
     Stop-Process -Id $process.Id -Force -ErrorAction Continue
   }
 
@@ -193,19 +207,19 @@ function Start-Bypass {
 
 <#
 .SYNOPSIS
-  Shows component versions, the service, its strategy and running winws.exe.
+  Shows component versions, the service, its strategy and running winws.
 #>
 function Show-Status {
-  Write-Host "zapret-discord-youtube in $(Hide-UserProfile $AppDir)"
+  Write-Host "$AppName in $(Hide-UserProfile $AppDir)"
   Write-Host ''
   Write-Host 'Packages:'
-  foreach ($name in @('zapret-discord-youtube') + $Components) {
+  foreach ($name in @($AppName) + $Components) {
     $manifest = Join-Path $AppsDir "$name\current\manifest.json"
     $version = if (Test-Path -LiteralPath $manifest) { (Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json).version } else { 'not installed' }
     Write-Host ('  {0,-24} {1}' -f $name, $version)
   }
   $bundled = Test-Path -LiteralPath (Join-Path $AppDir 'settings\use-bundled')
-  Write-Host "  winws.exe, cygwin1.dll    $(if ($bundled) { "Flowseal's bundled pair (bundled on)" } else { 'from the packages (bundled off)' })"
+  Write-Host ('  {0,-24} {1}' -f "$Winws.exe, cygwin1.dll", $(if ($bundled) { "Flowseal's bundled files (bundled on)" } else { 'from the packages (bundled off)' }))
   Write-Host ''
 
   $service = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
@@ -218,14 +232,15 @@ function Show-Status {
     if ($strategy) { Write-Host "  strategy: $strategy" }
   }
 
-  $running = @(Get-Process -Name winws -ErrorAction SilentlyContinue)
+  # Both programs: the other one from another copy would fight this one over the traffic too.
+  $running = @(Get-Process -Name winws, winws2 -ErrorAction SilentlyContinue)
   if (-not $running) {
-    Write-Host 'winws.exe: not running'
+    Write-Host 'winws.exe, winws2.exe: not running'
     return
   }
   foreach ($process in $running) {
     $where = if ($process.Path) { Hide-UserProfile $process.Path } else { 'path not readable without admin rights' }
-    Write-Host "winws.exe: running, PID $($process.Id), $where"
+    Write-Host "$($process.Name).exe: running, PID $($process.Id), $where"
   }
 }
 
@@ -244,7 +259,7 @@ function Update-Bypass {
   $installed = @($Components | Where-Object { Test-Path -LiteralPath (Join-Path $AppsDir "$_\current") })
   $global = $AppsDir.StartsWith((Join-Path $env:ProgramData ''), [StringComparison]::OrdinalIgnoreCase) -or
     ($env:SCOOP_GLOBAL -and $AppsDir.StartsWith($env:SCOOP_GLOBAL, [StringComparison]::OrdinalIgnoreCase))
-  $arguments = @('update') + $(if ($global) { @('-g') } else { @() }) + $installed + @('zapret-discord-youtube')
+  $arguments = @('update') + $(if ($global) { @('-g') } else { @() }) + $installed + @($AppName)
 
   # Leave the app folder first: Scoop relinks 'current' while this runs.
   Push-Location $env:SystemRoot
@@ -262,7 +277,7 @@ function Update-Bypass {
 
 <#
 .SYNOPSIS
-  Switches between Flowseal's bundled winws.exe + cygwin1.dll and the packages' ones.
+  Switches between Flowseal's bundled winws + cygwin1.dll and the packages' ones.
 #>
 function Set-Bundled([string] $State) {
   if (-not $State) {
