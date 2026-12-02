@@ -109,6 +109,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`XiaoMiTool-V2`](xiaomitool-v2.md)
 - [`Xray-core`](xray-core.md)
 - [`yt-dlp`](yt-dlp.md)
+- [`yt-dlp-nightly`](yt-dlp-nightly.md)
 - [`YubiKey-Manager`](yubikey-manager.md)
 - [`Zadig`](zadig.md)
 
