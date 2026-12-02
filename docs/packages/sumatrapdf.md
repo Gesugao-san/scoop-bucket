@@ -6,7 +6,7 @@
 | Upstream | [sumatrapdfreader.org](https://www.sumatrapdfreader.org/free-pdf-reader) ([sumatrapdfreader/sumatrapdf](https://github.com/sumatrapdfreader/sumatrapdf), GPL-3.0 with BSD-2-Clause parts) |
 | Install | `scoop install gesu/SumatraPDF` |
 
-Small, fast reader for PDF, ePub, MOBI, FB2, CHM, XPS, DjVu and comic book archives (CBZ, CBR, CB7, CBT), with tabs and a command palette. The manifest installs upstream's official portable zip for x64, x86 and ARM64; each holds a single `SumatraPDF-<version>[-64|-arm64].exe`, which `pre_install` renames to `SumatraPDF.exe`, so the *SumatraPDF* shortcut in Scoop Apps, the `SumatraPDF` command and the registry entries below keep the same path across updates.
+Small, fast reader for PDF, ePub, MOBI, FB2, CHM, XPS, DjVu and comic book archives (CBZ, CBR, CB7, CBT), with tabs and a command palette. The manifest installs upstream's official portable zip for x64, x86 and ARM64; each holds a single `SumatraPDF-<version>-<64|32|arm64>.exe`, which `pre_install` renames to `SumatraPDF.exe`, so the *SumatraPDF* shortcut in Scoop Apps, the `SumatraPDF` command and the registry entries below keep the same path across updates.
 
 Upstream's license: most of `src` is GPL-3.0 ([`COPYING`](https://github.com/sumatrapdfreader/sumatrapdf/blob/HEAD/COPYING)), `src/utils` and `src/mui` are Simplified BSD ([`COPYING.BSD`](https://github.com/sumatrapdfreader/sumatrapdf/blob/HEAD/COPYING.BSD)), and per [`AUTHORS`](https://github.com/sumatrapdfreader/sumatrapdf/blob/HEAD/AUTHORS) section 13 of the AGPL-3.0 applies too, through MuPDF.
 
@@ -76,6 +76,6 @@ A SumatraPDF installed with upstream's installer (`%LOCALAPPDATA%\SumatraPDF` or
 
 ## Mirror
 
-None found: upstream links its downloads only on `sumatrapdfreader.org`; GitHub has the `3.6.1rel` tag but no file at the release download URL, and SourceForge has no copy. winget downloads from the same host.
+None found: upstream links its downloads only on `sumatrapdfreader.org` (the `/dl/rel/` links redirect to `files.sumatrapdfreader.org`); GitHub has the `3.6.1rel` tag but no file at the release download URL, and SourceForge has no copy. winget downloads from the same host.
 
 [All packages](../../README.md#packages)

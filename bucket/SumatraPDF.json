@@ -34,7 +34,7 @@
         }
     },
     "pre_install": [
-        "# The zip holds SumatraPDF-<version>[-64|-arm64].exe; a fixed name keeps the shortcut, the command",
+        "# The zip holds SumatraPDF-<version>-<64|32|arm64>.exe; a fixed name keeps the shortcut, the command",
         "# and the paths in the registry templates the same across updates.",
         "Get-ChildItem -Path \"$dir\\SumatraPDF-*.exe\" | Rename-Item -NewName 'SumatraPDF.exe'",
         "",
