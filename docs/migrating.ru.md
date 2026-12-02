@@ -18,7 +18,7 @@
 |---|---|---|
 | Там же в профиле, что и отдельная копия (`%APPDATA%\...`, `%LOCALAPPDATA%\...`, реестр в `HKCU\Software\...`) | `Tixati`, `Fopnu`, `DarkMX`, `Horizon-Launcher`, `RustDesk`, `RustDesk-Service` | Ничего: сохраните их при удалении, и копия из Scoop их подхватит |
 | В папке persist Scoop, и пакет сам переносит туда старые данные при установке | `Halloy` (из `%APPDATA%\halloy`), `KeePassXC` (из `%APPDATA%\KeePassXC` и `%LOCALAPPDATA%\KeePassXC`), `KeePass` (настройки из `%APPDATA%\KeePass`) | Сохраните их при удалении; откуда они берутся, сказано на странице или в заметках |
-| В папке persist Scoop, `%USERPROFILE%\scoop\persist\<Пакет>` (`%ProgramData%\scoop\persist\<Пакет>` для глобальных пакетов) | `Bulk-Crap-Uninstaller`, большинство портативных пакетов | Скопируйте их туда до установки ([шаг 4](#4-положить-данные-в-persist)) |
+| В папке persist Scoop, `%USERPROFILE%\scoop\persist\<Пакет>` (`%ProgramData%\scoop\persist\<Пакет>` для глобальных пакетов) | `Bulk-Crap-Uninstaller`, `RustDesk-Server`, большинство портативных пакетов | Скопируйте их туда до установки ([шаг 4](#4-положить-данные-в-persist)) |
 | Пакет может забрать существующую установку себе | `Radmin-VPN`, `Samsung-Magician`, `Fort-Firewall`, `Portmaster` | Удалять вообще не нужно: см. [Перехват без удаления](#перехват-без-удаления) |
 
 Устройство папки persist видно в поле `persist` манифеста: `"persist": "data"` означает `persist\<Пакет>\data` и так далее. Если на странице ничего не сказано о данных, прежде чем продолжать, посмотрите манифест и документацию самой программы.
@@ -107,6 +107,6 @@ scoop install gesu/<Пакет>
 Remove-Item Env:GESU_ALLOW_EXISTING
 ```
 
-Тогда Scoop начинает управлять существующей установкой вместе с данными, а будущий `scoop uninstall` её удалит. Другие пакеты, принимающие `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `YubiKey-Manager`, `KeePass`, `RustDesk`; в их сообщении сказано *to keep both copies*), лишь разрешают держать обе копии рядом; это не переезд, так что старую копию удаляйте, как описано выше. Пакеты без такого обхода (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`, `RustDesk-Service`) не ставятся, пока старая копия на месте.
+Тогда Scoop начинает управлять существующей установкой вместе с данными, а будущий `scoop uninstall` её удалит. Другие пакеты, принимающие `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `YubiKey-Manager`, `KeePass`, `RustDesk`, `RustDesk-Server`; в их сообщении сказано *to keep both copies*), лишь разрешают держать обе копии рядом; это не переезд, так что старую копию удаляйте, как описано выше. Пакеты без такого обхода (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`, `RustDesk-Service`) не ставятся, пока старая копия на месте.
 
 [Назад к документации](README.md)

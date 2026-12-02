@@ -16,7 +16,7 @@ Open the package's page in [`packages/`](packages/README.md) (or its notes: `sco
 |---|---|---|
 | In the same place in your profile as the standalone copy (`%APPDATA%\...`, `%LOCALAPPDATA%\...`, the registry under `HKCU\Software\...`) | `Tixati`, `Fopnu`, `DarkMX`, `Horizon-Launcher`, `RustDesk`, `RustDesk-Service` | Nothing: keep it when uninstalling, and the Scoop copy picks it up |
 | In Scoop's persist folder, and the package copies the old data there itself on install | `Halloy` (from `%APPDATA%\halloy`), `KeePassXC` (from `%APPDATA%\KeePassXC` and `%LOCALAPPDATA%\KeePassXC`), `KeePass` (settings from `%APPDATA%\KeePass`) | Keep it when uninstalling; the page or the notes say where it is taken from |
-| In Scoop's persist folder, `%USERPROFILE%\scoop\persist\<Package>` (`%ProgramData%\scoop\persist\<Package>` for global packages) | `Bulk-Crap-Uninstaller`, most portable packages | Copy it there before installing ([step 4](#4-put-the-data-into-persist)) |
+| In Scoop's persist folder, `%USERPROFILE%\scoop\persist\<Package>` (`%ProgramData%\scoop\persist\<Package>` for global packages) | `Bulk-Crap-Uninstaller`, `RustDesk-Server`, most portable packages | Copy it there before installing ([step 4](#4-put-the-data-into-persist)) |
 | The package can take over the existing installation | `Radmin-VPN`, `Samsung-Magician`, `Fort-Firewall`, `Portmaster` | No need to uninstall at all: see [Taking over without uninstalling](#taking-over-without-uninstalling) |
 
 The persist folder layout is in the manifest's `persist` field: `"persist": "data"` means `persist\<Package>\data`, and so on. If the page says nothing about data, look at the manifest and at the program's own documentation before going on.
@@ -105,6 +105,6 @@ scoop install gesu/<Package>
 Remove-Item Env:GESU_ALLOW_EXISTING
 ```
 
-Scoop then manages the existing installation, data included, and a later `scoop uninstall` removes it. Other packages that accept `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `YubiKey-Manager`, `KeePass`, `RustDesk`; their message says *to keep both copies*) only let both copies exist side by side; that is not a migration, so uninstall the old copy as above. Packages without the override (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`, `RustDesk-Service`) cannot be installed while the old copy is there.
+Scoop then manages the existing installation, data included, and a later `scoop uninstall` removes it. Other packages that accept `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `YubiKey-Manager`, `KeePass`, `RustDesk`, `RustDesk-Server`; their message says *to keep both copies*) only let both copies exist side by side; that is not a migration, so uninstall the old copy as above. Packages without the override (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`, `RustDesk-Service`) cannot be installed while the old copy is there.
 
 [Back to the docs](README.md)
