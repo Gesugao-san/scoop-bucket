@@ -6,7 +6,9 @@
 | Upstream | [keepass.info](https://keepass.info/) (Dominik Reichl, GPL-2.0 or later; files on [SourceForge](https://sourceforge.net/projects/keepass/files/KeePass%202.x/)) |
 | Install | `scoop install gesu/KeePass` |
 
-KeePass Password Safe 2, the original KeePass, of which [`KeePassXC`](keepassxc.md) is a reimplementation. It runs on .NET Framework 4.x (part of Windows 10 and 11) and is extended with plugins; the one that matters for SSH is [KeeAgent](https://lechnology.com/software/keeagent/), which offers the keys in a database to Windows' OpenSSH agent and to Pageant, as KeePassXC does on its own. KeePass and KeePassXC read and write the same `.kdbx` databases, so both can be installed and used on the same files (not open for writing at once).
+> **[`KeePassXC`](keepassxc.md) is the default here.** It has browser integration, an SSH agent, TOTP and passkeys built in, without plugins. Use KeePass when you need a plugin KeePassXC has no equivalent for.
+
+KeePass Password Safe 2, the original KeePass, of which KeePassXC is a reimplementation. It runs on .NET Framework 4.x (part of Windows 10 and 11) and is extended with plugins; the one that matters for SSH is [KeeAgent](https://lechnology.com/software/keeagent/), which offers the keys in a database to Windows' OpenSSH agent and to Pageant, as KeePassXC does on its own. KeePass and KeePassXC read and write the same `.kdbx` databases, so both can be installed and used on the same files (not open for writing at once).
 
 The package installs upstream's portable zip (`KeePass-<version>.zip`), not the installer. `KeePass` is on the `PATH` (for its [command line](https://keepass.info/help/base/cmdline.html), e.g. `KeePass "%USERPROFILE%\Documents\Passwords.kdbx"`), and the shortcut *KeePass* is in *Scoop Apps*.
 

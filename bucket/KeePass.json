@@ -1,12 +1,15 @@
 {
     "version": "2.62",
-    "description": "KeePass Password Safe 2: the original open-source password manager by Dominik Reichl, with a large plugin ecosystem (such as KeeAgent for SSH keys). Portable edition.",
+    "description": "KeePass Password Safe 2: the original open-source password manager by Dominik Reichl, for its plugins (such as KeeAgent for SSH keys). gesu/KeePassXC is the default here. Portable edition.",
     "homepage": "https://keepass.info/",
     "license": {
         "identifier": "GPL-2.0-or-later",
         "url": "https://keepass.info/help/v2/license.html"
     },
     "notes": [
+        "gesu/KeePassXC is this bucket's default password manager: it has browser integration and an SSH agent",
+        "built in. KeePass is here for its plugins; both open the same .kdbx databases.",
+        "",
         "Portable edition: KeePass's settings (KeePass.config.xml), plugins and languages are kept in",
         "%USERPROFILE%\\scoop\\persist\\KeePass and survive updates. Your databases (.kdbx) stay wherever you save them.",
         "",
