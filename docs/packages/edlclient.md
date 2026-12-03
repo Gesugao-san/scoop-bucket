@@ -23,7 +23,7 @@ The `Loaders` submodule (bkerler/Loaders, ~230 MB) is not in GitHub's archive of
 
 ## USB access
 
-Windows gives the EDL device (`05c6:9008`) Qualcomm's serial driver (or the generic COM port one), which libusb cannot open. Either bind WinUSB to it with [`Zadig`](zadig.md), or install [`UsbDk`](usbdk.md) and keep the serial driver, as upstream's README recommends; the manifest suggests both. With only the serial driver, `edl --serial` (or `--portname=\\.\COM5`) talks to the COM port.
+Windows gives the EDL device (`05c6:9008`) Qualcomm's serial driver (or the generic COM port one), which libusb cannot open. Either bind WinUSB to it with [`Zadig`](zadig.md), or install [`UsbDk`](usbdk.md) and keep the serial driver, as upstream's README recommends; the manifest suggests both, and [`Qualcomm-QDLoader-Driver`](qualcomm-qdloader-driver.md) for the serial driver itself. With only the serial driver, `edl --serial` (or `--portname=\\.\COM5`) talks to the COM port.
 
 Writing and erasing change the device and can brick it: back up first (`edl rl dumps --genxml`). Not in Scoop's official buckets.
 
