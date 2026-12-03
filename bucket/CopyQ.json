@@ -1,0 +1,117 @@
+{
+    "version": "17.0.0",
+    "description": "CopyQ: clipboard manager with searchable and editable history, tabs, tags, notes, images and a command line, scriptable with its own commands.",
+    "homepage": "https://hluk.github.io/CopyQ/",
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/hluk/CopyQ/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "CopyQ runs in portable mode: its settings, clipboard history (tabs and items), commands and logs are kept in",
+        "%USERPROFILE%\\scoop\\persist\\CopyQ\\config and %USERPROFILE%\\scoop\\persist\\CopyQ\\logs and survive updates.",
+        "'scoop uninstall -p CopyQ' deletes them, history included.",
+        "",
+        "'copyq' is on the PATH for scripting (copyq add, copyq read, copyq show...); CopyQ itself must be running.",
+        "",
+        "Preferences > General > Autostart puts 'copyq.lnk' into your Startup folder, pointing to",
+        "%USERPROFILE%\\scoop\\apps\\CopyQ\\current, so it keeps working after updates; 'scoop uninstall' removes it.",
+        "",
+        "Coming from extras/copyq: 'scoop uninstall copyq', then 'scoop install gesu/CopyQ'.",
+        "Both use the same persist folder, so your history stays."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/hluk/CopyQ/releases/download/v17.0.0/copyq-17.0.0.zip",
+            "hash": "sha512:711df4bd3338cc46f2e60392df01be63bb0a9851ca845556d3e3981626c6603215a2610549b3f83c16956fb973e4f9557dba29d56f2dc73ac16727fa977f2f38",
+            "extract_dir": "copyq-17.0.0"
+        }
+    },
+    "pre_install": [
+        "if ($cmd -eq 'install') {",
+        "  # Upstream's installer (Inno Setup, per user or for all users) cannot be taken over by Scoop, and two copies",
+        "  # would fight over the clipboard, the global shortcuts, the autostart shortcut and the single-instance server.",
+        "  $roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "  $other = $roots | ForEach-Object { Get-Item -LiteralPath \"$_\\{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1\" -ErrorAction SilentlyContinue } | Get-ItemProperty -ErrorAction SilentlyContinue | Select-Object -First 1",
+        "  if ($other) {",
+        "    $where = if ($other.InstallLocation) { \" in '$($other.InstallLocation.TrimEnd('\\') -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')'\" } else { '' }",
+        "    error \"$($other.DisplayName) is already installed with upstream's installer$where. Uninstall it first in Settings > Apps; its settings and history in %APPDATA%\\copyq and %LOCALAPPDATA%\\copyq stay and are copied into Scoop's persist folder on install. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "    break",
+        "  }",
+        "  # A fresh install stops if CopyQ runs from anywhere (scripts/common/Test-AppBusy.ps1): both would watch the",
+        "  # clipboard. Updates are checked in pre_uninstall, which Scoop runs before it removes the old version.",
+        "  $busyCheck = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Test-AppBusy.ps1'",
+        "  if (!(Test-Path -LiteralPath $busyCheck)) { error \"Cannot check whether CopyQ is running: '$($busyCheck -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing.\"; break }",
+        "  $busy = @(& $busyCheck -ProcessName 'copyq')",
+        "  if ($busy) { error \"CopyQ is running. Close it (tray icon > Exit, or 'copyq exit') and try again:`n  $($busy -join \"`n  \")\"; break }",
+        "}",
+        "",
+        "# The zip ships state files of upstream's test session ('__COPYQ_TEST') and an empty logs folder in config;",
+        "# without this they would end up in the persist folder.",
+        "Get-ChildItem -LiteralPath \"$dir\\config\" -Filter 'copyq-__COPYQ_TEST*' -File -ErrorAction SilentlyContinue | Remove-Item -Force",
+        "Remove-Item -LiteralPath \"$dir\\config\\logs\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "",
+        "# Settings and history of a copy from upstream's installer go into the empty persist folder; the originals stay.",
+        "# Portable mode keeps everything in config: settings (%APPDATA%\\copyq), tab data, state and items",
+        "# (%LOCALAPPDATA%\\copyq\\copyq since 17.0.0, %APPDATA%\\copyq before). Old logs are not copied.",
+        "$config = \"$persist_dir\\config\"",
+        "if (!$global -and !(Test-Path -LiteralPath \"$config\\copyq.ini\")) {",
+        "  foreach ($source in \"$env:APPDATA\\copyq\", \"$env:LOCALAPPDATA\\copyq\\copyq\") {",
+        "    if (!(Test-Path -LiteralPath $source -PathType Container)) { continue }",
+        "    $items = @(Get-ChildItem -LiteralPath $source -Force | Where-Object { $_.Name -ne 'logs' -and $_.Name -notlike 'copyq-*.log*' })",
+        "    if (!$items) { continue }",
+        "    ensure $config | Out-Null",
+        "    info \"Copying CopyQ's settings and history from '$($source -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' (the originals stay in place).\"",
+        "    $items | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $config -Recurse -Force }",
+        "  }",
+        "}"
+    ],
+    "pre_uninstall": [
+        "# 'scoop update' and 'scoop uninstall' stop here, before anything is removed, if CopyQ is running",
+        "# (scripts/common/Test-AppBusy.ps1).",
+        "$busyCheck = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Test-AppBusy.ps1'",
+        "# Without the helper (e.g. the bucket was removed) only warn: uninstalling must stay possible.",
+        "if (!(Test-Path -LiteralPath $busyCheck)) { warn \"Cannot check whether CopyQ is running: '$($busyCheck -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing.\"; return }",
+        "$busy = @(& $busyCheck -ProcessName 'copyq')",
+        "if ($busy) { error \"CopyQ is running. Close it (tray icon > Exit, or 'copyq exit') and try again:`n  $($busy -join \"`n  \")\"; break }"
+    ],
+    "bin": "copyq.exe",
+    "shortcuts": [
+        [
+            "copyq.exe",
+            "CopyQ"
+        ]
+    ],
+    "persist": [
+        "config",
+        "logs"
+    ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -ne 'uninstall') { return }",
+            "# The autostart shortcut points into this app's folder; without the app it would only fail.",
+            "# A shortcut of another copy (pointing elsewhere) is left alone.",
+            "$shortcut = Join-Path ([Environment]::GetFolderPath('Startup')) 'copyq.lnk'",
+            "if (Test-Path -LiteralPath $shortcut -PathType Leaf) {",
+            "  $target = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut).TargetPath",
+            "  if ($target -and $target.IndexOf((Split-Path $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) -ge 0) {",
+            "    Remove-Item -LiteralPath $shortcut -Force",
+            "    info 'Removed the autostart shortcut of CopyQ.'",
+            "  }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/hluk/CopyQ"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/hluk/CopyQ/releases/download/v$version/copyq-$version.zip",
+                "extract_dir": "copyq-$version"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/hluk/CopyQ/releases/download/v$version/checksums-sha512.txt"
+        }
+    }
+}

@@ -244,4 +244,11 @@
       '64bit'     = 'https://downloads.sourceforge.net/project/sharex.mirror/v$version/ShareX-$version-portable-x64.zip'
     }
   )
+  CopyQ = @(
+    @{
+      name        = 'sourceforge'
+      description = "Upstream's own SourceForge project (copyq), where every release is uploaded too; same SHA-256 as GitHub for 17.0.0"
+      '64bit'     = 'https://downloads.sourceforge.net/project/copyq/copyq-$version/copyq-$version.zip'
+    }
+  )
 }

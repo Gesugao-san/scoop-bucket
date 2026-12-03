@@ -439,9 +439,11 @@ scoop install gesu/yt-dlp-nightly  # nightly; install one of the two; installs g
 | Package | Upstream | About |
 |---|---|---|
 | [`ShareX`](docs/packages/sharex.md) | [getsharex.com](https://getsharex.com/) ([ShareX/ShareX](https://github.com/ShareX/ShareX), GPL-3.0 or later) | Screen capture, recording, OCR and uploads with hotkeys and workflows; portable, data in persist, imports a standalone copy's settings |
+| [`CopyQ`](docs/packages/copyq.md) | [hluk.github.io/CopyQ](https://hluk.github.io/CopyQ/) ([hluk/CopyQ](https://github.com/hluk/CopyQ), GPL-3.0 or later) | Clipboard manager with tabs, editable and searchable history and scripting (`copyq`); portable, history in persist |
 
 ```powershell
 scoop install gesu/ShareX   # conflicts with extras/sharex; per user only
+scoop install gesu/CopyQ    # conflicts with extras/copyq
 ```
 
 ### OS maintenance

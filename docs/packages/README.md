@@ -10,6 +10,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Chocolate4U-Iran-v2ray-rules`](chocolate4u-iran-v2ray-rules.md)
 - [`CKAN-NetFx`](ckan-netfx.md)
 - [`CKAN`](ckan.md)
+- [`CopyQ`](copyq.md)
 - [`DarkMX`](darkmx.md)
 - [`Deno`](deno.md)
 - [`dnslookup`](dnslookup.md)
