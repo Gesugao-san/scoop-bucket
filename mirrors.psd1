@@ -258,4 +258,12 @@
       '64bit'     = 'https://gitcode.com/ksp1retooled/launcher/releases/download/$tag/KSPRetooled.Launcher-windows-x64-Portable.zip'
     }
   )
+  Deno = @(
+    @{
+      name        = 'sourceforge'
+      description = "SourceForge's automatic copy of the GitHub releases (project deno.mirror), not run by the developers; same SHA-256 as GitHub for both zips of 2.9.8"
+      '64bit'     = 'https://downloads.sourceforge.net/project/deno.mirror/v$version/deno-x86_64-pc-windows-msvc.zip'
+      arm64       = 'https://downloads.sourceforge.net/project/deno.mirror/v$version/deno-aarch64-pc-windows-msvc.zip'
+    }
+  )
 }

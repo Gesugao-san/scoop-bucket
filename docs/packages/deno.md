@@ -12,7 +12,7 @@ In this bucket it is mainly here for [`yt-dlp`](yt-dlp.md) and [`yt-dlp-nightly`
 
 Downloads the official zips from the GitHub release: `deno-x86_64-pc-windows-msvc.zip` and `deno-aarch64-pc-windows-msvc.zip`, each a single `deno.exe`. Upstream ships no 32-bit Windows build, so the package has none (and neither do the yt-dlp packages, which depend on it). Autoupdate takes the hashes from the `.sha256sum` file next to each zip (output of PowerShell's `Get-FileHash`). Same files and hashes as Scoop's Main bucket ([`deno`](https://github.com/ScoopInstaller/Main/blob/master/bucket/deno.json), 2.9.8 as of December 2026).
 
-Mirror: deno.land serves the same zips at `https://dl.deno.land/release/v<version>/<file>`; SourceForge has a copy of the releases (project `deno.mirror`). Neither is in [`mirrors.psd1`](../../mirrors.psd1) yet: when this package was added, dl.deno.land was not reachable from the environment it was written in, and the SourceForge download did not finish in time to compare its hash.
+Mirror: SourceForge's copy of the releases (project `deno.mirror`) has the same SHA-256 as GitHub for both zips of 2.9.8, so it is in [`mirrors.psd1`](../../mirrors.psd1) (see [Installing from a mirror](../mirrors.md)). deno.land's own download host is not a mirror of these files: `https://dl.deno.land/release/v2.9.8/<file>` serves zips with other hashes (its own `.sha256sum` files agree with them, GitHub's do not). For x64 the `deno.exe` inside has the same size and version as GitHub's but differs in its resource section and Authenticode signature, so it is a separate build or signing run of the same release; [`bin/Use-Mirror.ps1`](../../bin/Use-Mirror.ps1) would reject it, since it checks the manifest's hash.
 
 ## Commands and shortcuts
 
