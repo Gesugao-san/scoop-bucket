@@ -38,6 +38,12 @@
         "    error \"yubikey-manager-qt from Scoop's Extras bucket is installed and puts its own, older ykman on the PATH. Run 'scoop uninstall yubikey-manager-qt' first, or run `$env:GESU_ALLOW_EXISTING = '1' and install again to keep both (the one installed last owns the ykman shim). Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
         "    break",
         "  }",
+        "  # main/yubikey-manager-cli unpacks the same MSI and adds the same ykman shim: the app installed last owns it,",
+        "  # and uninstalling either one deletes it.",
+        "  if (installed 'yubikey-manager-cli') {",
+        "    error \"yubikey-manager-cli from Scoop's Main bucket is installed and adds the same ykman command. Run 'scoop uninstall yubikey-manager-cli' first, or run `$env:GESU_ALLOW_EXISTING = '1' and install again to keep both (the one installed last owns the ykman shim, and uninstalling either one removes it). Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "    break",
+        "  }",
         "}"
     ],
     "installer": {

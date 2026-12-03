@@ -22,7 +22,8 @@ Yubico's old graphical YubiKey Manager ([Extras' `yubikey-manager-qt`](https://g
 A fresh install stops (see [Programs installed outside Scoop](../conventions.md#programs-installed-outside-scoop)):
 
 - when Yubico's MSI is installed (found by its uninstall entry, *YubiKey Manager CLI*): it adds its folder to the system `PATH`, which Windows searches before the user `PATH` with Scoop's shims, so its `ykman` would win;
-- when Extras' `yubikey-manager-qt` is installed: it puts its own, older `ykman` on the `PATH` too.
+- when Extras' `yubikey-manager-qt` is installed: it puts its own, older `ykman` on the `PATH` too;
+- when Main's `yubikey-manager-cli` is installed: it adds the same `ykman` shim, which the package installed last would own, and uninstalling either one would delete it.
 
 `$env:GESU_ALLOW_EXISTING = '1'` only lets both copies exist side by side; it does not take the other copy over, and Scoop never manages it. To move from Yubico's MSI, uninstall it in *Settings > Apps* (see [Moving from a standalone install](../migrating.md)); `ykman` keeps nothing in its install folder, so there is nothing to carry over.
 

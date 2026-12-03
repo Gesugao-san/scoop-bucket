@@ -51,7 +51,7 @@ Checked on 2026-12-03 against Main `fb6015a`, Extras `0344177`, Games `60086b1`,
 | [`WinDirStat`](packages/windirstat.md) | `extras/windirstat` | Same archive. Persists `WinDirStat.ini`, so settings survive updates | |
 | [`Wireshark`](packages/wireshark.md) | `extras/wireshark` | Same installer. Does not set `WIRESHARK_DATA_DIR`, which is meant for Wireshark's global data files | Sets `WIRESHARK_DATA_DIR` to its settings folder |
 | [`Xray-core`](packages/xray-core.md) | `main/xray` | Same program and persisted `config.json`. Shortcut; hash from upstream's `.dgst` files | No autoupdate hash |
-| [`YubiKey-Manager`](packages/yubikey-manager.md) | `main/yubikey-manager-cli` | Same MSI, unpacked. Micro-launcher shortcut showing the connected keys; stops while Yubico's MSI or `extras/yubikey-manager-qt` is installed | |
+| [`YubiKey-Manager`](packages/yubikey-manager.md) | `main/yubikey-manager-cli` | Same MSI, unpacked. Micro-launcher shortcut showing the connected keys; stops while Yubico's MSI, `extras/yubikey-manager-qt` or `main/yubikey-manager-cli` is installed | |
 | [`Zadig`](packages/zadig.md) | `nonportable/zadig-np` | Persisted `zadig.ini`, read from the app folder | Turns off the update check in the registry (`HKCU\SOFTWARE\Akeo Consulting\Zadig`) |
 | [`dnSpyEx`](packages/dnspyex.md) | `extras/dnspyex` | Both the GUI (`dnSpy`) and `dnSpy.Console` are commands; stops while the old `extras/dnspy` is installed | Only `dnSpy.Console` is a command |
 | [`dnslookup`](packages/dnslookup.md) | `main/dnslookup` | Same files and hashes. Micro-launcher shortcut | |
