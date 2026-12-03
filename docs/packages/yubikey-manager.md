@@ -10,7 +10,7 @@ YubiKey Manager CLI, `ykman`: Yubico's command-line tool for every interface of 
 
 The package unpacks upstream's x64 MSI (`yubikey-manager-<version>-win64.msi`, the only Windows build) with lessmsi instead of running it: `ykman.exe` and its `_internal` folder (PyInstaller). `ykman` is on the `PATH`; the shortcut *YubiKey Manager* in *Scoop Apps* opens a micro-launcher that shows the version, the connected keys (`ykman list`) and common commands, and waits for a key.
 
-Yubico's old graphical YubiKey Manager ([Extras' `yubikey-manager-qt`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/yubikey-manager-qt.json), 1.2.6) is no longer developed; Yubico's graphical tool is now Yubico Authenticator. Neither Main nor Extras has the CLI.
+Yubico's old graphical YubiKey Manager ([Extras' `yubikey-manager-qt`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/yubikey-manager-qt.json), 1.2.6) is no longer developed; Yubico's graphical tool is now Yubico Authenticator. [Main](https://github.com/ScoopInstaller/Main) has the CLI too, as [`yubikey-manager-cli`](https://github.com/ScoopInstaller/Main/blob/master/bucket/yubikey-manager-cli.json): the same MSI, with `ykman` on the `PATH` and no shortcut (see [Compared with other buckets](../compared.md)).
 
 ## Notes
 

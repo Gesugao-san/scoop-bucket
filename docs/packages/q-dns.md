@@ -14,6 +14,8 @@ Downloads the official zips from the GitHub release: `q_<version>_windows_amd64.
 
 The program is called `q`, but Scoop's [Main](https://github.com/ScoopInstaller/Main) bucket already has a [`q`](https://github.com/ScoopInstaller/Main/blob/master/bucket/q.json): [harelba/q](https://github.com/harelba/q), an unrelated tool that runs SQL on CSV files and also adds a `q` command. So this package is named `q-DNS` (shown as "Q DNS" in UniGetUI) and adds the command **`qdns`**, never `q`. Both packages can be installed at once without clashing.
 
+Main also has this program, as [`q-dns`](https://github.com/ScoopInstaller/Main/blob/master/bucket/q-dns.json), but with the command `q`, which clashes with Main's `q`. Scoop ignores case, so `main/q-dns` and `gesu/q-DNS` are the same app: `scoop uninstall q-dns` first, then `scoop install gesu/q-DNS`. See [Compared with other buckets](../compared.md).
+
 ## Default server
 
 Without an `@server` argument, q uses `Q_DEFAULT_SERVER`, then the first server in `/etc/resolv.conf` ([`main.go`](https://github.com/natesales/q/blob/v0.19.12/main.go)). Windows has no `/etc/resolv.conf`, so **`qdns example.com` asks Cloudflare over DNS-over-HTTPS** (`https://cloudflare-dns.com/dns-query`), not the network's DNS server. To ask the router, name it (`qdns example.com @192.168.1.1`), or set a default for the session:

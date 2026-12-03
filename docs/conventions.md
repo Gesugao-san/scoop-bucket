@@ -2,6 +2,10 @@
 
 Rules that several manifests in this bucket follow.
 
+## Packages in other buckets
+
+This bucket keeps its own manifest even when Scoop's official buckets have the same program. [Compared with other buckets](compared.md) has one row per such package: what this manifest does differently, and what the other one has that this one lacks, both stated plainly. A new package with a counterpart elsewhere gets its row in the same commit, and a change that adds or removes a difference updates the row. The package page keeps the details and how to switch.
+
 ## Programs installed outside Scoop
 
 Non-portable packages (`NetTime`, `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-2-LaunchPad`, `WinMX`) check before installing whether the program is already installed on the system without Scoop, and stop instead of silently taking it over (a later `scoop uninstall` would remove that copy too). `scoop update` is not affected. For `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-2-LaunchPad` and `WinMX`, whose installers can install over an existing copy, run `$env:GESU_ALLOW_EXISTING = '1'` in the same shell to let Scoop take over; the variable stays set until you close the shell or run `Remove-Item Env:GESU_ALLOW_EXISTING`. `NetTime` has no such override: its regular installer registers its own `NetTimeSvc`, which a Scoop copy cannot share. [Moving from a standalone install](migrating.md) walks through removing the old copy and keeping its data.

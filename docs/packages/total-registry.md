@@ -28,7 +28,7 @@ reg delete "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Executi
 
 ## Updates
 
-`checkver` reads the latest GitHub release. Upstream's tags are inconsistent (`v0,6`, `v0.97.1` before `v0.9.7.2`), so a sort by tag would pick `v0.97.1`; the *Latest* release is `v0.9.8` of January 2025. The `master` branch has moved on since then (snapshot comparison and a registry monitor, October 2026) without a new release, so this package lags behind `master` until upstream publishes one. Upstream publishes no hashes, so Excavator computes them from the download. No other Scoop bucket in [Main](https://github.com/ScoopInstaller/Main) or [Extras](https://github.com/ScoopInstaller/Extras) has this program.
+`checkver` reads the latest GitHub release. Upstream's tags are inconsistent (`v0,6`, `v0.97.1` before `v0.9.7.2`), so a sort by tag would pick `v0.97.1`; the *Latest* release is `v0.9.8` of January 2025. The `master` branch has moved on since then (snapshot comparison and a registry monitor, October 2026) without a new release, so this package lags behind `master` until upstream publishes one. Upstream publishes no hashes, so Excavator computes them from the download. [Extras](https://github.com/ScoopInstaller/Extras) has it too, as [`total-registry`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/total-registry.json), without persisted settings (see [Compared with other buckets](../compared.md)). Scoop ignores case, so the two are the same app: `scoop uninstall total-registry` first, then `scoop install gesu/Total-Registry`.
 
 Icon for UniGetUI: [`total-registry-alt.png`](../../icons/total-registry-alt.png), see [icons](../icons.md).
 
