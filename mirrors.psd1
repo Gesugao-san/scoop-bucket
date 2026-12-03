@@ -251,4 +251,11 @@
       '64bit'     = 'https://downloads.sourceforge.net/project/copyq/copyq-$version/copyq-$version.zip'
     }
   )
+  'KSP-Retooled-Launcher' = @(
+    @{
+      name        = 'gitcode'
+      description = "Upstream's own copy of every release on GitCode (gitcode.com/ksp1retooled/launcher), uploaded by its release workflow; same SHA-256 as GitHub for 0.2.7 and 0.2.8"
+      '64bit'     = 'https://gitcode.com/ksp1retooled/launcher/releases/download/$tag/KSPRetooled.Launcher-windows-x64-Portable.zip'
+    }
+  )
 }

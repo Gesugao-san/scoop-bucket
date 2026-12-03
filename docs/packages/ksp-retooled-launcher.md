@@ -18,7 +18,15 @@ Upstream builds the launcher with [Velopack](https://velopack.io) and ships, for
 
 Without `Update.exe` next to it, Velopack should report the launcher as not installed (as for a copy started with `dotnet run`), so the launcher's own update check only shows that a newer launcher exists instead of downloading it and swapping `current\` on the next start (which it does on Windows when it can update itself). Update with `scoop update KSP-Retooled-Launcher`. Retooled releases (the game patches) are still downloaded and applied from inside the launcher; only the launcher itself is left to Scoop. Velopack's uninstall hook, which deletes the launcher's data, does not exist here either.
 
-`checkver` follows the launcher's GitHub releases. Upstream publishes no hash for the zip, so autoupdate computes it from the download. Releases are not code-signed on Windows (only the macOS builds are signed and notarized). Upstream's workflow also copies each release to GitCode (`gitcode.com/ksp1retooled/launcher`); that copy has not been checked from here yet, so it is not in [`mirrors.psd1`](../../mirrors.psd1).
+`checkver` follows the launcher's GitHub releases. Upstream publishes no hash for the zip, so autoupdate computes it from the download. Releases are not code-signed on Windows (only the macOS builds are signed and notarized).
+
+## Mirror
+
+Upstream's release workflow uploads every release to [GitCode](https://gitcode.com/ksp1retooled/launcher/releases) as well; its 0.2.7 and 0.2.8 zips have the same SHA-256 as the GitHub files. The download there redirects to `file-cdn.gitcode.com`. See [Installing from a mirror](../mirrors.md):
+
+```powershell
+.\bin\Use-Mirror.ps1 gesu/KSP-Retooled-Launcher gitcode
+```
 
 ## Data
 
