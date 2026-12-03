@@ -5,6 +5,7 @@
 | Manifest | [`bucket/Total-Registry.json`](../../bucket/Total-Registry.json) |
 | Upstream | [zodiacon/TotalRegistry](https://github.com/zodiacon/TotalRegistry) (Pavel Yosifovich, MIT) |
 | Install | `scoop install gesu/Total-Registry` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Total-Registry` |
 
 Total Registry is a registry editor meant to replace Regedit. It can browse the real registry (`\REGISTRY`, with hives Regedit does not show) as well as the standard view, search everything at once (*Find All*, Ctrl+Shift+F), undo and redo, copy and paste keys and values, edit binary values in a hex editor, and show each key's last write time and the open handles to it. It also connects to a remote registry. It was called Registry Explorer (`RegExp`) until v0.95: the old repository `zodiacon/RegExp` redirects here, and the exe is still built from the `RegExp` project. The command is `TotalReg`. Upstream ships a single unsigned x64 `TotalReg.exe`, with no ARM64 or x86 build.
 

@@ -5,6 +5,7 @@
 | Manifest | [`bucket/MiFlash-2022.json`](../../bucket/MiFlash-2022.json) |
 | Upstream | Xiaomi (freeware), never published by Xiaomi; archive repacked by [xiaomiflashtool.com](https://xiaomiflashtool.com/download/xiaomi-flash-tool-20220507/) |
 | Install | `scoop install gesu/MiFlash-2022` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=MiFlash-2022` |
 
 MiFlash (Xiaomi Flash Tool, `XiaoMiFlash.exe`) 20220507, the newest build in circulation; *MiFlash 2022* shortcut in Scoop Apps. What MiFlash does, the ***clean all and lock*** default that relocks the bootloader, drivers, settings, logs and the turned-off self-updater are the same as in [`MiFlash`](miflash.md), the last build on Xiaomi's own server (2020.3.14); read that page first. The two packages share no commands or files and can be installed side by side, for example to try the other build when one fails on a phone.
 

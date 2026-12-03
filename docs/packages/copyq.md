@@ -5,6 +5,7 @@
 | Manifest | [`bucket/CopyQ.json`](../../bucket/CopyQ.json) |
 | Upstream | [hluk.github.io/CopyQ](https://hluk.github.io/CopyQ/) ([hluk/CopyQ](https://github.com/hluk/CopyQ), GPL-3.0 or later) |
 | Install | `scoop install gesu/CopyQ` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=CopyQ` |
 
 Clipboard manager: keeps a searchable history of text, HTML and images in tabs, lets you edit, tag, pin and annotate items, and paste them from a tray menu or a hotkey. Commands (Preferences > Commands) and the [scripting API](https://copyq.readthedocs.io/en/latest/scripting-api.html) automate it. The shortcut *CopyQ* is in *Scoop Apps*; `copyq` is on the `PATH` for its command line (`copyq add "text"`, `copyq read 0`, `copyq show`, `copyq exit`), which talks to the running CopyQ.
 

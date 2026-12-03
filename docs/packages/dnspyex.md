@@ -5,6 +5,7 @@
 | Manifest | [`bucket/dnSpyEx.json`](../../bucket/dnSpyEx.json) |
 | Upstream | [dnSpyEx/dnSpy](https://github.com/dnSpyEx/dnSpy) (GPL-3.0-or-later) |
 | Install | `scoop install gesu/dnSpyEx` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=dnSpyEx` |
 
 .NET debugger, decompiler and assembly editor: opens .NET Framework, .NET and Unity (Mono) assemblies, decompiles them to C# or Visual Basic, debugs them without source code and edits their IL and metadata. dnSpyEx is the community continuation of [dnSpy](https://github.com/dnSpy/dnSpy), whose original author archived it in 2020 at 6.1.8.
 

@@ -5,6 +5,7 @@
 | Manifest | [`bucket/STM32CubeIDE.json`](../../bucket/STM32CubeIDE.json) |
 | Upstream | [st.com](https://www.st.com/en/development-tools/stm32cubeide.html) (STMicroelectronics, free, [SLA0048](https://www.st.com/resource/en/license_agreement/dm00218346.pdf)) |
 | Install | `scoop install gesu/STM32CubeIDE   # download the zip from st.com first` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=STM32CubeIDE` |
 
 STMicroelectronics' Eclipse-based C/C++ IDE for STM32 microcontrollers and microprocessors, with GCC and Clang toolchains and debugging through ST-LINK, J-Link and OpenOCD.
 

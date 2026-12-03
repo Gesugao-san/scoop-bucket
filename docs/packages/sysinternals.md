@@ -5,6 +5,7 @@
 | Manifest | [`bucket/Sysinternals.json`](../../bucket/Sysinternals.json) |
 | Upstream | [Sysinternals Suite](https://learn.microsoft.com/sysinternals/downloads/sysinternals-suite) (Microsoft, [freeware](https://learn.microsoft.com/sysinternals/license-terms)) |
 | Install | `scoop install gesu/Sysinternals` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Sysinternals` |
 
 The whole Sysinternals Suite in one package: Process Explorer, Process Monitor, Autoruns, the PsTools, TCPView, Sysmon, ZoomIt, RDCMan and about 70 other tools. x64 machines get `SysinternalsSuite.zip` (375 MB: x64 and x86 builds of every tool), ARM64 machines get `SysinternalsSuite-ARM64.zip` (79 MB: ARM64 builds only). Every exe in both zips carries a valid Microsoft signature (checked on 2026-11-30, see [`sysinternals-info.txt`](../../scripts/sysinternals/sysinternals-info.txt)). The suite is free but not open source.
 

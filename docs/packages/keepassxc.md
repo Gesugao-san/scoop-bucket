@@ -5,6 +5,7 @@
 | Manifest | [`bucket/KeePassXC.json`](../../bucket/KeePassXC.json) |
 | Upstream | [keepassxc.org](https://keepassxc.org/) ([keepassxreboot/keepassxc](https://github.com/keepassxreboot/keepassxc), GPL-2.0 or GPL-3.0) |
 | Install | `scoop install gesu/KeePassXC` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=KeePassXC` |
 
 Cross-platform, community-driven password manager for KeePass databases (`.kdbx`), a fork of KeePassX. Besides passwords it keeps TOTP codes, passkeys, attachments and SSH keys, unlocks databases with a key file or a YubiKey (challenge-response), and fills logins in browsers through the [KeePassXC-Browser](https://keepassxc.org/download/#browser) extension. `keepassxc-cli` is on the `PATH`; the shortcut *KeePassXC* is in *Scoop Apps*.
 

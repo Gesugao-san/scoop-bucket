@@ -5,6 +5,7 @@
 | Manifest | [`bucket/MCHPRS.json`](../../bucket/MCHPRS.json) |
 | Upstream | [MCHPR/MCHPRS](https://github.com/MCHPR/MCHPRS) (MIT) |
 | Install | `scoop install gesu/MCHPRS` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=MCHPRS` |
 
 Minecraft High-Performance Redstone Server: a Minecraft 1.20.4 creative server in Rust, made for computational redstone (CPUs, logic circuits). The world is split into plots, each on its own thread, and Redpiler, its redstone compiler, runs builds far faster than vanilla ticks allow. Many things a vanilla server does (survival, mobs, world generation) are deliberately missing. Clients must be Minecraft 1.20.4.
 

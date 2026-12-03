@@ -5,6 +5,7 @@
 | Manifest | [`bucket/Loyalsoldier-GeoIP.json`](../../bucket/Loyalsoldier-GeoIP.json) |
 | Upstream | [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip) (data CC-BY-SA-4.0, tool GPL-3.0; includes MaxMind GeoLite2 data) |
 | Install | `scoop install gesu/Loyalsoldier-GeoIP` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Loyalsoldier-GeoIP` |
 
 IP-to-country databases, rebuilt by upstream's [workflow](https://github.com/Loyalsoldier/geoip/blob/HEAD/.github/workflows/build.yml) every Thursday (00:00 UTC) from [MaxMind GeoLite2 Country](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data). Upstream replaces mainland China's ranges with those from [gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip) and adds lists for services and CDNs: `CLOUDFLARE`, `CLOUDFRONT`, `FACEBOOK`, `FASTLY`, `GOOGLE`, `NETFLIX`, `TELEGRAM`, `TWITTER`, `TOR`, plus `PRIVATE` for local and reserved ranges.
 

@@ -5,6 +5,7 @@
 | Manifest | [`bucket/RustDesk.json`](../../bucket/RustDesk.json) |
 | Upstream | [rustdesk.com](https://rustdesk.com/) ([rustdesk/rustdesk](https://github.com/rustdesk/rustdesk), AGPL-3.0) |
 | Install | `scoop install gesu/RustDesk` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=RustDesk` |
 
 Open-source remote desktop: control another PC by its RustDesk ID, or let someone control yours, with end-to-end encryption, file transfer, clipboard sync and TCP tunnels. By default it finds peers through RustDesk's public ID and relay servers; with [`RustDesk-Server`](rustdesk-server.md) it can use your own.
 

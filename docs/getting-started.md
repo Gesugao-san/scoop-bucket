@@ -91,6 +91,8 @@ scoop search halloy          # which buckets have it
 scoop install gesu/Halloy    # bucket/program: install from this bucket
 ```
 
+**Or from a link:** every [package page](packages/README.md) of this bucket has a *UniGetUI* line such as `unigetui://package?manager=scoop&source=gesu&id=Halloy`. Paste it into *Run* (`Win+R`) or the address bar of a browser: UniGetUI opens with that package's details, and you install it from there. The link only finds the package once this bucket is added (step 3), and needs a UniGetUI version that knows these links; an older one does nothing with it. GitHub does not make such links clickable, so they are shown as text to copy.
+
 Without `bucket/`, Scoop takes the first bucket that has a program with that name. Read what Scoop prints at the end: the *Notes* tell you where settings are kept and what to do next.
 
 Packages marked `-g` in this bucket's list install for all users and need an administrator shell: open PowerShell with *(Admin)* for them and run `scoop install -g gesu/<Package>`.

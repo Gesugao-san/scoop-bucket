@@ -5,6 +5,7 @@
 | Manifest | [`bucket/runetfreedom-russia-v2ray-rules-dat.json`](../../bucket/runetfreedom-russia-v2ray-rules-dat.json) |
 | Upstream | [runetfreedom/russia-v2ray-rules-dat](https://github.com/runetfreedom/russia-v2ray-rules-dat) (GPL-3.0) |
 | Install | `scoop install gesu/runetfreedom-russia-v2ray-rules-dat` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=runetfreedom-russia-v2ray-rules-dat` |
 
 `geoip.dat` and `geosite.dat` for Xray and V2Ray with the IP ranges and domains blocked in Russia, built from [antifilter.download](https://antifilter.download/), its community list and [re:filter](https://github.com/1andrevich/Re-filter-lists), plus the Russian mobile-internet whitelist. Upstream's README calls it the official source of the Russian geo files for v2rayN. Rebuilt by upstream's [workflow](https://github.com/runetfreedom/russia-v2ray-rules-dat/blob/HEAD/.github/workflows/build.yml) four times a day (03:30, 09:30, 15:30 and 21:30 UTC). [`3X-UI`](3x-ui.md) uses the files as `geoip_RU.dat` and `geosite_RU.dat`.
 

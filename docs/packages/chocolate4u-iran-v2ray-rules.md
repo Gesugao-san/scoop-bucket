@@ -5,6 +5,7 @@
 | Manifest | [`bucket/Chocolate4U-Iran-v2ray-rules.json`](../../bucket/Chocolate4U-Iran-v2ray-rules.json) |
 | Upstream | [Chocolate4U/Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules) (GPL-3.0; built from MaxMind GeoLite2 and IP2Location LITE data, CC BY-SA 4.0) |
 | Install | `scoop install gesu/Chocolate4U-Iran-v2ray-rules` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Chocolate4U-Iran-v2ray-rules` |
 
 Geo files for Xray and V2Ray tuned for users in Iran: `geoip:ir` with the ranges of Iranian CDNs (ArvanCloud, Derak, IranServer, ParsPack) and messengers, `geosite:ir` with Iranian domains outside `.ir`, Persian ad lists, and block lists for malware, phishing and cryptominers. Rebuilt by upstream's [workflow](https://github.com/Chocolate4U/Iran-v2ray-rules/blob/HEAD/.github/workflows/release.yml) every day at 04:40 UTC. [`3X-UI`](3x-ui.md) uses `geoip.dat` and `geosite.dat` from here as `geoip_IR.dat` and `geosite_IR.dat`.
 

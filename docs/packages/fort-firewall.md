@@ -5,6 +5,7 @@
 | Manifest | [`bucket/Fort-Firewall.json`](../../bucket/Fort-Firewall.json) |
 | Upstream | [tnodir/fort](https://github.com/tnodir/fort) (Nodir Temirkhodjaev, GPL-3.0) |
 | Install | `scoop install -g gesu/Fort-Firewall` (elevated shell) |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Fort-Firewall` |
 
 Fort Firewall filters with its own kernel driver, independently of Windows Defender Firewall. It has rules per program (by path, wildcard, parent process or service name), per address, port and protocol, groups of programs switchable from the tray or by time, filter modes from *Auto-Learn* to *Ask to Connect*, per-program speed limits, blocklists (*Zones*) updated from URLs, a DNS forwarder with DNS-over-HTTPS, a connection log and traffic statistics.
 

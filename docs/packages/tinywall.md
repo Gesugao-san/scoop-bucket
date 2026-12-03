@@ -5,6 +5,7 @@
 | Manifest | [`bucket/TinyWall.json`](../../bucket/TinyWall.json) |
 | Upstream | [tinywall.pados.hu](https://tinywall.pados.hu/) ([pylorak/TinyWall](https://github.com/pylorak/TinyWall), Károly Pados, GPL-3.0) |
 | Install | `scoop install -g gesu/TinyWall` (elevated shell) |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=TinyWall` |
 
 TinyWall is a small firewall that blocks every program you have not allowed. It filters through the Windows Filtering Platform (WFP) from its own service, without a kernel driver, and has no pop-ups: exceptions are added from the tray icon (by window, process or service, also for a limited time), and modes switch between *Normal*, *Block all*, *Allow outgoing* and *Disable*. It also has a hosts-file blocklist, a connection list, and a password lock for its settings.
 

@@ -5,6 +5,7 @@
 | Manifest | [`bucket/Horizon-Launcher.json`](../../bucket/Horizon-Launcher.json) |
 | Upstream | [horizon-rust/horizon](https://github.com/horizon-rust/horizon) (Ludovic Marie and the Horizon Team, LGPL-3.0-or-later) |
 | Install | `scoop install gesu/Horizon-Launcher` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Horizon-Launcher` |
 
 The launcher of Horizon, a rewrite of Minecraft: Java Edition 26.3 in Rust that aims at one-to-one vanilla behaviour. Upstream measures that with differential tests against the real game; its own caveat is that the score covers only what those tests compare. Horizon contains no Mojang code or assets: the launcher builds its files from your own copy of Minecraft 26.3, which must have been started once in the official launcher. It installs and updates game builds, runs singleplayer (vanilla world generation, mobs, redstone, commands) and a dedicated server. It cannot sign in to Microsoft accounts, so multiplayer works only on offline-mode servers; Java mods do not run, mods use Horizon's own WebAssembly system. A GPU with Vulkan is required.
 

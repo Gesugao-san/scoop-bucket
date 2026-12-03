@@ -5,6 +5,7 @@
 | Manifest | [`bucket/TG-WS-Proxy.json`](../../bucket/TG-WS-Proxy.json) |
 | Upstream | [Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) (MIT) |
 | Install | `scoop install gesu/TG-WS-Proxy` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=TG-WS-Proxy` |
 
 TG WS Proxy, by the author of [zapret-discord-youtube](zapret-discord-youtube.md): a local MTProto proxy for Telegram Desktop. Telegram connects to it on `127.0.0.1:1443`, and it carries the traffic to Telegram's data centres over WebSocket (optionally through Cloudflare), which helps where Telegram is slowed down or blocked. It is a tray app with a settings window; Flowseal's README describes the options (Cloudflare proxy and workers, fake TLS, test DCs).
 

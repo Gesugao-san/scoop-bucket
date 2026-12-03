@@ -5,6 +5,7 @@
 | Manifest | [`bucket/Borderless-Gaming.json`](../../bucket/Borderless-Gaming.json) |
 | Upstream | [legacy.borderlessgam.ing](https://legacy.borderlessgam.ing) ([andrewmd5/Borderless-Gaming](https://github.com/andrewmd5/Borderless-Gaming), GPL-2.0) |
 | Install | `scoop install gesu/Borderless-Gaming` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Borderless-Gaming` |
 
 Turns windowed games into borderless fullscreen windows, so Alt-Tab is instant. This is the free **legacy** edition: [9.6.0](https://github.com/andrewmd5/Borderless-Gaming/releases/tag/9.6.0) is its final, code-signed "sunset" release, with the built-in updater and Steam integration removed. The maintained rewrite (10.x) is paid and sold only on [Steam (app 388080)](https://store.steampowered.com/app/388080/Borderless_Gaming/); it is not packaged here. GitHub has no binaries for 9.6.0 (only source archives), and upstream asks users to download from the legacy site rather than mirrors, so the manifest uses that site. [`mirrors.psd1`](../../mirrors.psd1) lists one fallback, the Dropbox copy from the [gaming](https://github.com/starise/scoop-gaming) bucket, byte-identical to the official file (checked for 9.6.0, same SHA-256 `f8026c1b…a6a`; Inno Setup 6.5.0, code-signed); it is pinned to 9.6.0.
 

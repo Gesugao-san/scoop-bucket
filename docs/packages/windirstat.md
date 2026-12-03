@@ -5,6 +5,7 @@
 | Manifest | [`bucket/WinDirStat.json`](../../bucket/WinDirStat.json) |
 | Upstream | [windirstat/windirstat](https://github.com/windirstat/windirstat) (GPL-2.0) |
 | Install | `scoop install gesu/WinDirStat` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=WinDirStat` |
 
 WinDirStat shows where disk space goes: a directory tree, a list of file types and a treemap of every file, with duplicate, large-file and old-file search and cleanup actions. Version 2.x is a maintained rewrite of the classic tool (releases every few weeks in 2026). The release's `WinDirStat.7z` holds `x64`, `x86` and `arm64` builds; Scoop takes the one for the machine. Upstream also publishes MSI and MSIX packages, which are not used.
 

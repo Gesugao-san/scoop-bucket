@@ -5,6 +5,7 @@
 | Manifest | [`bucket/Kontur-Talk.json`](../../bucket/Kontur-Talk.json) |
 | Upstream | [kontur.ru/talk](https://kontur.ru/talk) (SKB Kontur, proprietary, [license agreement](https://kontur.ru/talk/oferta)) |
 | Install | `scoop install gesu/Kontur-Talk` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Kontur-Talk` |
 
 Desktop client of Kontur.Talk (*Толк*), SKB Kontur's platform for video meetings, webinars, team chats and whiteboards: it signs in to a `*.ktalk.ru` space or to an on-premise server, and adds what the browser version lacks, such as drawing on a shared screen and remote control of another participant's desktop. It is an Electron app (`ktalk.exe`); command `ktalk`, *Kontur.Talk* shortcut in Scoop Apps.
 

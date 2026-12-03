@@ -5,6 +5,7 @@
 | Manifest | [`bucket/zapret2.json`](../../bucket/zapret2.json) |
 | Upstream | [bol-van/zapret2](https://github.com/bol-van/zapret2) (MIT) |
 | Install | `scoop install -g gesu/zapret2   # global, from an elevated shell` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=zapret2` |
 
 The next generation of [zapret](zapret.md) by the same author: the packet engine (`winws2.exe` on Windows, `nfqws2` elsewhere) runs strategies written in Lua instead of a fixed set of options, so new tricks need a script rather than a new release. The library comes with it in `lua\`: `zapret-lib.lua` (helpers, packet dissection), `zapret-antidpi.lua` (the classic desync methods), `zapret-auto.lua`, `zapret-obfs.lua`, `zapret-pcap.lua` and `zapret-tests.lua`. The manual is `docs\manual.en.md` (`manual.md` in Russian). [`zapret-discord-youtube`](zapret-discord-youtube.md) does not use zapret2; its 2.x release candidates, [`zapret-discord-youtube-rc`](zapret-discord-youtube-rc.md), run `winws2.exe`, `zapret-lib.lua` and `zapret-antidpi.lua` from this package.
 

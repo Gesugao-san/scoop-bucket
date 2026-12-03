@@ -5,6 +5,7 @@
 | Manifest | [`bucket/EDLClient.json`](../../bucket/EDLClient.json) |
 | Upstream | [bkerler/edl](https://github.com/bkerler/edl) (Bjoern Kerler, GPL-3.0) |
 | Install | `scoop install gesu/EDLClient              # builds with uv, needs internet; installs gesu/EDLClient-Loaders` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=EDLClient` |
 
 EDLClient (`edl`, the *Qualcomm Sahara / Firehose Attack Client* by the author of [`MTKClient`](mtkclient.md)) talks to Qualcomm phones and boards in EDL mode (USB `05c6:9008`): it uploads a Firehose loader, then reads, writes and erases partitions, LUNs and whole flash, prints the GPT, runs Firehose XML, peeks and pokes memory and can set the OEM unlock flag (`edl modules oemunlock enable`). It is a FLOSS alternative to QFIL; [`QDL`](qdl.md) is Qualcomm's own open-source flasher for flat builds. Commands: `edl`, `qc_diag` (Qualcomm DIAG), `sierrakeygen` (Sierra Wireless modems), and the helper tools as `edl_boottodwnload`, `edl_enableadb`, `edl_fhloaderparse` and `edl_beagle_to_loader` (prefixed, since the plain names say little outside edl). The *EDLClient* shortcut in Scoop Apps opens a micro-launcher (`EDLClient.cmd`, written by `post_install`) with examples and the USB options, and waits for a key.
 

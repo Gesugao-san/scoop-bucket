@@ -5,6 +5,7 @@
 | Manifest | [`bucket/MTKClient.json`](../../bucket/MTKClient.json) |
 | Upstream | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) |
 | Install | `scoop install gesu/MTKClient                # latest release; builds with uv, needs internet` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=MTKClient` |
 
 MTKClient: reads and writes the flash of MediaTek phones and boards over BROM, preloader and DA, unlocks the bootloader (`da seccfg unlock`), dumps keys and RPMB. Commands `mtk`, `mtk_gui`, `mtk_stage2`, `mtk_da_parser`, `mtk_brom_to_offs`; *MTKClient* shortcut in Scoop Apps for the GUI.
 

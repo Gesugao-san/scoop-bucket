@@ -5,6 +5,7 @@
 | Manifest | [`bucket/WinDivert-hide.json`](../../bucket/WinDivert-hide.json) |
 | Upstream | [bol-van/zapret-win-bundle, `windivert-hide`](https://github.com/bol-van/zapret-win-bundle/tree/master/windivert-hide) (WinDivert: LGPL-3.0 or GPL-2.0) |
 | Install | `scoop install -g gesu/WinDivert-hide   # global, from an elevated shell` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=WinDivert-hide` |
 
 [WinDivert](windivert.md) under another name, for games and anti-cheats that refuse to run while WinDivert is loaded: zapret-discord-youtube's FAQ sends people here. bol-van's build renames the driver service to `Monkey` and the driver file to `Monkey64.sys`. Per its `README.txt` (in the app folder), `Monkey64.sys` is an exact copy of `WinDivert64.sys` 2.2.2 (the same SHA-256 as WinDivert's release, so the author's signature is intact) and `WinDivert.dll` is rebuilt with small patches. It only helps against checks for the service name `WinDivert` or the file name `WinDivert64.sys`; a check for the driver's device or anything else still finds it.
 

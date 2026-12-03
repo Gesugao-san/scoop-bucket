@@ -5,6 +5,7 @@
 | Manifest | [`bucket/yt-dlp.json`](../../bucket/yt-dlp.json) |
 | Upstream | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) |
 | Install | `scoop install gesu/yt-dlp` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=yt-dlp` |
 
 Command-line downloader of video and audio from YouTube and [thousands of other sites](https://github.com/yt-dlp/yt-dlp/blob/HEAD/supportedsites.md), a fork of youtube-dl that has long since replaced it: format selection and sorting, playlists and channels, subtitles, chapters, SponsorBlock, cookies from browsers, post-processing with ffmpeg, plugins. This package follows stable releases; [`yt-dlp-nightly`](yt-dlp-nightly.md) follows upstream's daily builds.
 

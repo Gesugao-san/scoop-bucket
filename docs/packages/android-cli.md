@@ -5,6 +5,7 @@
 | Manifest | [`bucket/Android-CLI.json`](../../bucket/Android-CLI.json) |
 | Upstream | [developer.android.com](https://developer.android.com/tools/agents/android-cli) (Google, proprietary) |
 | Install | `scoop install gesu/Android-CLI` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Android-CLI` |
 
 Android CLI is Google's `android` command for building Android apps outside Android Studio, by hand, in scripts and CI, or through a coding agent (Claude Code, Codex, Gemini, Antigravity). It creates projects from templates (`android create`), builds, deploys and starts them (`android run`), installs and updates SDK packages (`android sdk`), manages emulators (`android emulator`; Google lists it as disabled on Windows), inspects and drives the UI of a running app (`android layout`, `android input`), searches the Android Knowledge Base (`android docs`), talks to a running Android Studio (`android studio`) and installs Android skills for agents (`android init`, `android skills`). Version 1.0 was announced as stable at Google I/O on 2026-05-19 ([Android Developers Blog](https://android-developers.googleblog.com/2026/05/android-cli-stable-1-0-agent-development.html)); this is 1.1.16919734 of 2026-11-13. Run `android help` or `android help <command>` for the options, or see Google's [command reference](https://developer.android.com/tools/agents/android-cli/commands).
 

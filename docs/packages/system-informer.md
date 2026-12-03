@@ -5,6 +5,7 @@
 | Manifest | [`bucket/System-Informer.json`](../../bucket/System-Informer.json) |
 | Upstream | [winsiderss/systeminformer](https://github.com/winsiderss/systeminformer) (Winsider Seminars & Solutions, MIT) |
 | Install | `scoop install gesu/System-Informer        # stable; install one of the two` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=System-Informer` |
 
 System Informer, formerly Process Hacker, is a FLOSS alternative to Process Explorer: processes, services, network connections, disk and GPU use, handles, modules, memory and threads, with tools to find hidden processes and malware. `peview` (PE Viewer) inspects executables. Both have shortcuts in Scoop Apps.
 

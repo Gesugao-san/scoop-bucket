@@ -5,6 +5,7 @@
 | Manifest | [`bucket/Halloy.json`](../../bucket/Halloy.json) |
 | Upstream | [halloy.chat](https://halloy.chat) ([squidowl/halloy](https://github.com/squidowl/halloy), GPL-3.0) |
 | Install | `scoop install gesu/Halloy` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Halloy` |
 
 Open-source IRC client written in Rust with the [iced](https://iced.rs) GUI library: several servers at once, IRCv3 (chathistory, typing notifications, reactions), SASL PLAIN and EXTERNAL, themes, split panes. Extracted from the official x64 Inno Setup installer (`halloy-installer.exe`, signed through SignPath), which holds a single `halloy.exe`; upstream ships no ARM64 or portable Windows build. *Halloy* shortcut in Scoop Apps. `checkver` follows GitHub releases. Upstream publishes `checksums.txt` only when its maintainers run the checksum workflow by hand (not for 2026.10), so autoupdate computes the hash from the download.
 

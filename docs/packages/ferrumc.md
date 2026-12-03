@@ -5,6 +5,7 @@
 | Manifest | [`bucket/FerrumC.json`](../../bucket/FerrumC.json) |
 | Upstream | [ferrumc.com](https://www.ferrumc.com/) ([ferrumc-rs/ferrumc](https://github.com/ferrumc-rs/ferrumc), MIT) |
 | Install | `scoop install gesu/FerrumC` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=FerrumC` |
 
 A Minecraft 1.21.8 server written from the ground up in Rust: fully multithreaded, built on an entity component system, with low memory use and fast world loading. It imports vanilla worlds. Its authors do not aim at a perfect copy of the vanilla server; there is no plugin system yet. Clients must be Minecraft 1.21.8.
 
