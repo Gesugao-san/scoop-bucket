@@ -29,13 +29,13 @@ A fresh install stops (see [Programs installed outside Scoop](../conventions.md#
 
 ## Updates
 
-`checkver` follows upstream's latest GitHub release (prereleases such as `6.0.0-beta.0` are skipped). Upstream publishes no hash, only a GPG signature (`.msi.sig`, signed by key `20EE 325B 86A8 1BCB D3E5  6798 F043 6709 6FBA 95E8`); the hash comes from downloading the file. The signature of 5.9.2 was not checked: the key servers were not reachable from where the manifest was written. To check it yourself:
+`checkver` follows upstream's latest GitHub release (prereleases such as `6.0.0-beta.0` are skipped). Upstream publishes no hash, only a GPG signature (`.msi.sig`, signed by key `20EE 325B 86A8 1BCB D3E5  6798 F043 6709 6FBA 95E8`); the hash comes from downloading the file. The signature of 5.9.2 is good: the key is Dain Nilsson's (Yubico), listed on [Yubico's software signing page](https://developers.yubico.com/Software_Projects/Software_Signing.html) and fetched from keys.openpgp.org. To check it yourself:
 
 ```powershell
-gpg --recv-keys 20EE325B86A81BCBD3E56798F04367096FBA95E8
+gpg --keyserver hkps://keys.openpgp.org --recv-keys 20EE325B86A81BCBD3E56798F04367096FBA95E8
 gpg --verify yubikey-manager-5.9.2-win64.msi.sig yubikey-manager-5.9.2-win64.msi
 ```
 
-Yubico also publishes the files on [developers.yubico.com](https://developers.yubico.com/yubikey-manager/Releases/), not added as a mirror: that site could not be reached either, so its copy was not compared.
+Mirror: Yubico also publishes the files on [developers.yubico.com](https://developers.yubico.com/yubikey-manager/Releases/); its copy of 5.9.2 has the same SHA-256 as GitHub's, so it is in [`mirrors.psd1`](../../mirrors.psd1) (see [Installing from a mirror](../mirrors.md)).
 
 [All packages](../../README.md#packages)

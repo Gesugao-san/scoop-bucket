@@ -266,4 +266,11 @@
       arm64       = 'https://downloads.sourceforge.net/project/deno.mirror/v$version/deno-aarch64-pc-windows-msvc.zip'
     }
   )
+  'YubiKey-Manager' = @(
+    @{
+      name        = 'developers.yubico.com'
+      description = "Yubico's own download site, next to the .msi.sig signatures; same SHA-256 as GitHub for 5.9.2"
+      '64bit'     = 'https://developers.yubico.com/yubikey-manager/Releases/yubikey-manager-$version-win64.msi'
+    }
+  )
 }
