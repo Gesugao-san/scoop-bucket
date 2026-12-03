@@ -12,7 +12,7 @@ QDL (Qualcomm Download) is Qualcomm's own open-source flasher for devices in EDL
 
 QDL reaches the device through one of two backends (`--backend`, default `auto`, whichever answers first):
 
-- `qud`: the COM port of Qualcomm's own QDLoader 9008 driver; no driver change needed.
+- `qud`: the COM port of Qualcomm's own QDLoader 9008 driver; no driver change needed. Windows Update often installs that driver by itself; otherwise [`Qualcomm-QDLoader-Driver`](qualcomm-qdloader-driver.md) (suggested) adds it.
 - `usb`: libusb (bundled), which needs WinUSB bound to the EDL device, e.g. with [`Zadig`](zadig.md) (suggested). That replaces the Qualcomm driver for that device.
 
 ## Builds
