@@ -75,6 +75,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`PuTTY`](putty.md)
 - [`q-DNS`](q-dns.md)
 - [`QDL`](qdl.md)
+- [`Qualcomm-QDLoader-Driver`](qualcomm-qdloader-driver.md)
 - [`Radmin-VPN`](radmin-vpn.md)
 - [`Regshot`](regshot.md)
 - [`RealiTLScanner`](realitlscanner.md)
