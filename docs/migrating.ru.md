@@ -16,7 +16,7 @@
 
 | Копия из Scoop хранит данные | Примеры | Что делать со старыми данными |
 |---|---|---|
-| Там же в профиле, что и отдельная копия (`%APPDATA%\...`, `%LOCALAPPDATA%\...`, реестр в `HKCU\Software\...`) | `Tixati`, `Fopnu`, `DarkMX`, `Horizon-Launcher`, `KSP-Retooled-Launcher`, `RustDesk`, `RustDesk-Service`, `Kontur-Talk` | Ничего: сохраните их при удалении, и копия из Scoop их подхватит |
+| Там же в профиле, что и отдельная копия (`%APPDATA%\...`, `%LOCALAPPDATA%\...`, реестр в `HKCU\Software\...`) | `Tixati`, `Fopnu`, `DarkMX`, `Horizon-Launcher`, `KSP-Retooled-Launcher`, `RustDesk`, `RustDesk-Service`, `Kontur-Talk`, `TinyWall` (`%ProgramData%\TinyWall`) | Ничего: сохраните их при удалении, и копия из Scoop их подхватит |
 | В папке persist Scoop, и пакет сам переносит туда старые данные при установке | `Halloy` (из `%APPDATA%\halloy`), `KeePassXC` (из `%APPDATA%\KeePassXC` и `%LOCALAPPDATA%\KeePassXC`), `KeePass` (настройки из `%APPDATA%\KeePass`), `ShareX` (из `Documents\ShareX` или папки из его `PersonalPath.cfg`, без скриншотов), `CopyQ` (из `%APPDATA%\copyq` и `%LOCALAPPDATA%\copyq`), `RustDesk-Server-Service` (пара ключей из `RustDesk-Server`) | Сохраните их при удалении; откуда они берутся, сказано на странице или в заметках |
 | В папке persist Scoop, `%USERPROFILE%\scoop\persist\<Пакет>` (`%ProgramData%\scoop\persist\<Пакет>` для глобальных пакетов) | `Bulk-Crap-Uninstaller`, `RustDesk-Server`, большинство портативных пакетов | Скопируйте их туда до установки ([шаг 4](#4-положить-данные-в-persist)) |
 | Пакет может забрать существующую установку себе | `Radmin-VPN`, `Samsung-Magician`, `Fort-Firewall`, `Portmaster` | Удалять вообще не нужно: см. [Перехват без удаления](#перехват-без-удаления) |

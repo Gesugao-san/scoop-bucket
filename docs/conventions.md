@@ -8,7 +8,7 @@ This bucket keeps its own manifest even when Scoop's official buckets have the s
 
 ## Programs installed outside Scoop
 
-Non-portable packages (`NetTime`, `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-2-LaunchPad`, `WinMX`) check before installing whether the program is already installed on the system without Scoop, and stop instead of silently taking it over (a later `scoop uninstall` would remove that copy too). `scoop update` is not affected. For `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-2-LaunchPad` and `WinMX`, whose installers can install over an existing copy, run `$env:GESU_ALLOW_EXISTING = '1'` in the same shell to let Scoop take over; the variable stays set until you close the shell or run `Remove-Item Env:GESU_ALLOW_EXISTING`. `NetTime` has no such override: its regular installer registers its own `NetTimeSvc`, which a Scoop copy cannot share. [Moving from a standalone install](migrating.md) walks through removing the old copy and keeping its data.
+Non-portable packages (`NetTime`, `TinyWall`, `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-2-LaunchPad`, `WinMX`) check before installing whether the program is already installed on the system without Scoop, and stop instead of silently taking it over (a later `scoop uninstall` would remove that copy too). `scoop update` is not affected. For `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-2-LaunchPad` and `WinMX`, whose installers can install over an existing copy, run `$env:GESU_ALLOW_EXISTING = '1'` in the same shell to let Scoop take over; the variable stays set until you close the shell or run `Remove-Item Env:GESU_ALLOW_EXISTING`. `NetTime` and `TinyWall` have no such override: their regular installers register their own service (`NetTimeSvc`, `TinyWall`), which a Scoop copy cannot share. [Moving from a standalone install](migrating.md) walks through removing the old copy and keeping its data.
 
 `Gale` is portable, but stops too if upstream's MSI copy is installed (two copies would fight over the `ror2mm://` links), with no override: Scoop cannot take over an MSI install.
 
@@ -24,7 +24,7 @@ Non-portable packages (`NetTime`, `Radmin-VPN`, `Samsung-Magician`, `PlanetSide-
 
 ## Firewalls
 
-`simplewall`, `Fort-Firewall` and `Portmaster` warn on a fresh install when another third-party firewall is found (installed, its service present, or for the portable simplewall, running or installed with Scoop from any bucket); they do not stop, since replacing one firewall with another means having both for a moment. Two firewalls stack their rules, so a connection one allows can still be blocked by the other. [`scripts/common/Find-OtherFirewall.ps1`](../scripts/common/Find-OtherFirewall.ps1) does the search; Windows Defender Firewall is not reported.
+`simplewall`, `Fort-Firewall`, `Portmaster` and `TinyWall` warn on a fresh install when another third-party firewall is found (installed, its service present, or for the portable simplewall, running or installed with Scoop from any bucket); they do not stop, since replacing one firewall with another means having both for a moment. Two firewalls stack their rules, so a connection one allows can still be blocked by the other. [`scripts/common/Find-OtherFirewall.ps1`](../scripts/common/Find-OtherFirewall.ps1) does the search; Windows Defender Firewall is not reported.
 
 ## Shortcuts to programs outside the app folder
 

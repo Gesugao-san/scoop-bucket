@@ -97,6 +97,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`System-Informer-Canary`](system-informer-canary.md)
 - [`Tabby`](tabby.md)
 - [`Tftpd64`](tftpd64.md)
+- [`TinyWall`](tinywall.md)
 - [`Tixati`](tixati.md)
 - [`Total-Registry`](total-registry.md)
 - [`TrueConf`](trueconf.md)

@@ -7,7 +7,7 @@
   Two firewalls that both filter through the Windows Filtering Platform (WFP) or their own drivers apply
   their rules on top of each other: a connection one of them allows can still be blocked by the other, and
   which one asks first is not defined. This helper reports the firewalls it knows, so that the firewall
-  packages of this bucket (simplewall, Fort-Firewall, Portmaster) can warn on install. It only reports;
+  packages of this bucket (simplewall, Fort-Firewall, Portmaster, TinyWall) can warn on install. It only reports;
   it never stops anything.
 
   A firewall counts as found when one of these exists:
