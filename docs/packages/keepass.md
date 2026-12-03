@@ -37,6 +37,6 @@ A fresh install stops (see [Programs installed outside Scoop](../conventions.md#
 
 ## Updates
 
-`checkver` reads the RSS feed of the `KeePass 2.x` folder on SourceForge, where upstream publishes its files (keepass.info links there), and takes the newest `KeePass-<version>.zip`. The SHA-1 SourceForge lists for 2.62 matches the downloaded zip; the SHA-256 in the manifest comes from that download. Upstream also publishes hashes and OpenPGP signatures on [keepass.info/integrity.html](https://keepass.info/integrity.html), which could not be reached from where the manifest was written. No mirror: SourceForge is upstream's own download host.
+`checkver` reads the RSS feed of the `KeePass 2.x` folder on SourceForge, where upstream publishes its files (keepass.info links there), and takes the newest `KeePass-<version>.zip`. The SHA-1 SourceForge lists for 2.62 matches the downloaded zip; the SHA-256 in the manifest comes from that download. Upstream also publishes hashes and OpenPGP signatures on [keepass.info/integrity.html](https://keepass.info/integrity.html): for 2.62 the SHA-256 there matches the manifest, and the zip's signature (`integrity/v2/KeePass-2.62.zip.asc`) is good, made by Dominik Reichl's key `D950 4428 3EE9 48D9 11E8  B606 A4F7 62DC 58C6 F98E` (`integrity/DominikReichl.asc`). Autoupdate cannot read the hash from that page, because it prints hashes in groups of eight digits separated by spaces; Excavator takes the hash from the download instead. No mirror: SourceForge is upstream's own download host.
 
 [All packages](../../README.md#packages)
