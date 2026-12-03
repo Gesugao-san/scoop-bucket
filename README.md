@@ -33,6 +33,7 @@ Breaking changes (renamed or removed packages and what to do about them) are lis
   - [Security](#security)
   - [Documents](#documents)
   - [Media](#media)
+  - [Desktop tools](#desktop-tools)
   - [OS maintenance](#os-maintenance)
   - [Hardware tools](#hardware-tools)
   - [3D printing](#3d-printing)
@@ -431,6 +432,16 @@ scoop install gesu/Notepad3     # conflicts with extras/notepad3; optional "Open
 scoop install gesu/FFmpeg-yt-dlp   # conflicts with other ffmpeg packages
 scoop install gesu/yt-dlp          # stable; install one of the two; installs gesu/Deno
 scoop install gesu/yt-dlp-nightly  # nightly; install one of the two; installs gesu/Deno
+```
+
+### Desktop tools
+
+| Package | Upstream | About |
+|---|---|---|
+| [`ShareX`](docs/packages/sharex.md) | [getsharex.com](https://getsharex.com/) ([ShareX/ShareX](https://github.com/ShareX/ShareX), GPL-3.0 or later) | Screen capture, recording, OCR and uploads with hotkeys and workflows; portable, data in persist, imports a standalone copy's settings |
+
+```powershell
+scoop install gesu/ShareX   # conflicts with extras/sharex; per user only
 ```
 
 ### OS maintenance

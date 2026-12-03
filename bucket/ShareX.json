@@ -1,0 +1,94 @@
+{
+    "version": "22.5.0",
+    "description": "ShareX: screen capture, screen recording, OCR and file sharing tool with an image editor, uploads to dozens of services and custom workflows on hotkeys.",
+    "homepage": "https://getsharex.com/",
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/ShareX/ShareX/blob/HEAD/LICENSE.txt"
+    },
+    "notes": [
+        "ShareX runs in portable mode: its settings, hotkeys, uploaders, history and screenshots are kept in",
+        "%USERPROFILE%\\scoop\\persist\\ShareX\\ShareX and survive updates. 'scoop uninstall -p ShareX' deletes them,",
+        "screenshots included; to keep screenshots elsewhere, set Application settings > Paths > Use custom screenshots folder.",
+        "",
+        "Updates come through Scoop: ShareX's own update check only opens the download page. Turn it off in",
+        "Application settings > General > 'Automatically check for updates'.",
+        "",
+        "Everything on Application settings > Integration (start with Windows, context menu, Send To, file types,",
+        "browser extension support) points to %USERPROFILE%\\scoop\\apps\\ShareX\\current, so they keep working",
+        "after updates; 'scoop uninstall' removes them.",
+        "",
+        "Coming from extras/sharex: 'scoop uninstall sharex', then 'scoop install gesu/ShareX'.",
+        "Both use the same persist folder, so your data stays."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-portable-x64.zip",
+            "hash": "52c398b3fc544c5ee37530f6272f52913aec0ea1dc7666ee50de2ab78bf0df4e"
+        }
+    },
+    "pre_install": [
+        "# The persisted ShareX folder would be in %ProgramData%\\scoop, which ordinary users cannot write to.",
+        "if ($global) { error \"$app installs only per user: run 'scoop install gesu/$app' without -g. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall -g $app' or install again, which cleans that up.\"; break }",
+        "if ($cmd -eq 'install') {",
+        "  # Upstream's installer (Inno Setup, per user or for all users) and the Steam edition cannot be taken over",
+        "  # by Scoop, and two copies would fight over the single-instance lock, the hotkeys, the context menu and autostart.",
+        "  $roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "  $other = $roots | ForEach-Object { Get-Item -LiteralPath \"$_\\82E6AC09-0FEF-4390-AD9F-0DD3F5561EFC_is1\", \"$_\\Steam App 400040\" -ErrorAction SilentlyContinue } | Get-ItemProperty -ErrorAction SilentlyContinue | Select-Object -First 1",
+        "  if ($other) {",
+        "    $where = if ($other.InstallLocation) { \" in '$($other.InstallLocation.TrimEnd('\\') -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')'\" } else { '' }",
+        "    $how = if ($other.PSChildName -like 'Steam App *') { 'Uninstall it in Steam first' } else { 'Uninstall it in Settings > Apps first' }",
+        "    error \"$($other.DisplayName) $($other.DisplayVersion) is already installed outside Scoop$where. $how; its settings, hotkeys, uploaders and history (Documents\\ShareX by default) stay and are copied into Scoop's persist folder on install, its screenshots stay where they are. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "    break",
+        "  }",
+        "  # A fresh install stops if ShareX runs from anywhere (scripts/common/Test-AppBusy.ps1): the new copy would only",
+        "  # hand its arguments to the running one. Updates are checked in pre_uninstall, which Scoop runs before it removes the old version.",
+        "  $busyCheck = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Test-AppBusy.ps1'",
+        "  if (!(Test-Path -LiteralPath $busyCheck)) { error \"Cannot check whether ShareX is running: '$($busyCheck -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing.\"; break }",
+        "  $busy = @(& $busyCheck -ProcessName 'ShareX', 'ShareX_NativeMessagingHost')",
+        "  if ($busy) { error \"ShareX is running. Close it (tray icon > Exit) and try again:`n  $($busy -join \"`n  \")\"; break }",
+        "}",
+        "",
+        "# The data of a removed installed or Steam copy (Documents\\ShareX, or where PersonalPath.cfg pointed) goes into",
+        "# the empty persist folder, without Screenshots, Logs and Backup; the originals stay.",
+        "$copyData = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\sharex\\Copy-StandaloneData.ps1'",
+        "if (Test-Path -LiteralPath $copyData) { & $copyData -Destination \"$persist_dir\\ShareX\" | ForEach-Object { info $_ } }"
+    ],
+    "pre_uninstall": [
+        "# 'scoop update' and 'scoop uninstall' stop here, before anything is removed, if ShareX is running",
+        "# (scripts/common/Test-AppBusy.ps1).",
+        "$busyCheck = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Test-AppBusy.ps1'",
+        "# Without the helper (e.g. the bucket was removed) only warn: uninstalling must stay possible.",
+        "if (!(Test-Path -LiteralPath $busyCheck)) { warn \"Cannot check whether ShareX is running: '$($busyCheck -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing.\"; return }",
+        "$busy = @(& $busyCheck -ProcessName 'ShareX', 'ShareX_NativeMessagingHost')",
+        "if ($busy) { error \"ShareX is running. Close it (tray icon > Exit, and the browser if its ShareX extension is in use) and try again:`n  $($busy -join \"`n  \")\"; break }"
+    ],
+    "bin": "ShareX.exe",
+    "shortcuts": [
+        [
+            "ShareX.exe",
+            "ShareX"
+        ]
+    ],
+    "persist": "ShareX",
+    "uninstaller": {
+        "script": [
+            "if ($cmd -ne 'uninstall') { return }",
+            "# Integration entries point into this app's folder; without the app they would only fail.",
+            "# Entries of another copy (pointing elsewhere) are left alone.",
+            "$cleanup = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\sharex\\Remove-Integration.ps1'",
+            "if (!(Test-Path -LiteralPath $cleanup)) { warn \"Cannot remove ShareX's context menu entries and shortcuts: '$($cleanup -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing. Turn them off in Application settings > Integration before uninstalling, or remove them by hand.\"; return }",
+            "& $cleanup -AppRoot (Split-Path $dir) | ForEach-Object { info $_ }"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/ShareX/ShareX"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ShareX/ShareX/releases/download/v$version/ShareX-$version-portable-x64.zip"
+            }
+        }
+    }
+}

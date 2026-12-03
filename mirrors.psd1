@@ -237,4 +237,11 @@
       arm64       = 'https://downloads.sourceforge.net/project/yt-dlp.mirror/$version/yt-dlp_win_arm64.zip'
     }
   )
+  ShareX = @(
+    @{
+      name        = 'sourceforge'
+      description = "SourceForge's automatic copy of the GitHub releases (project sharex.mirror), not run by the developers; same SHA-256 as GitHub for 22.5.0"
+      '64bit'     = 'https://downloads.sourceforge.net/project/sharex.mirror/v$version/ShareX-$version-portable-x64.zip'
+    }
+  )
 }
