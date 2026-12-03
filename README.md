@@ -163,6 +163,7 @@ scoop install gesu/King-Arthurs-Gold        # asks: Steam or standalone
 | [`CKAN-NetFx`](docs/packages/ckan-netfx.md) | [KSP-CKAN/CKAN](https://github.com/KSP-CKAN/CKAN) | Mod manager for Kerbal Space Program, small .NET Framework 4.8.1 build |
 | [`KML`](docs/packages/kml.md) | [my-th-os/KML](https://github.com/my-th-os/KML) | Save file editor for Kerbal Space Program (Kerbal Markup Lister) |
 | [`KSP-Mod-Admin`](docs/packages/ksp-mod-admin.md) | [MacTee/KSP-Mod-Admin-aOS](https://github.com/MacTee/KSP-Mod-Admin-aOS) (CC BY-NC-SA 3.0 DE) | Mod manager for Kerbal Space Program from archives and URLs (abandoned since 2019) |
+| [`KSP-Retooled-Launcher`](docs/packages/ksp-retooled-launcher.md) | [KSP1Retooled/launcher](https://github.com/KSP1Retooled/launcher) | Installs KSP Retooled, the community continuation of Kerbal Space Program 1, by patching a stock KSP 1.12.5 |
 | [`Borderless-Gaming`](docs/packages/borderless-gaming.md) | [legacy.borderlessgam.ing](https://legacy.borderlessgam.ing) ([andrewmd5/Borderless-Gaming](https://github.com/andrewmd5/Borderless-Gaming), GPL-2.0) | Borderless fullscreen for windowed games (free legacy edition) |
 
 ```powershell
@@ -171,6 +172,7 @@ scoop install gesu/CKAN            # KSP mod manager, .NET 10 build
 scoop install gesu/CKAN-NetFx      # KSP mod manager, .NET Framework build; one of the two
 scoop install gesu/KML             # KSP save file editor
 scoop install gesu/KSP-Mod-Admin   # KSP mod manager, abandoned
+scoop install gesu/KSP-Retooled-Launcher   # KSP Retooled, needs a stock KSP 1.12.5
 scoop install gesu/Borderless-Gaming
 ```
 

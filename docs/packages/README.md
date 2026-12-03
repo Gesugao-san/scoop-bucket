@@ -42,6 +42,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`KML`](kml.md)
 - [`Kontur-Talk`](kontur-talk.md)
 - [`KSP-Mod-Admin`](ksp-mod-admin.md)
+- [`KSP-Retooled-Launcher`](ksp-retooled-launcher.md)
 - [`libusb`](libusb.md)
 - [`Loyalsoldier-GeoIP`](loyalsoldier-geoip.md)
 - [`Loyalsoldier-v2ray-rules-dat`](loyalsoldier-v2ray-rules-dat.md)
