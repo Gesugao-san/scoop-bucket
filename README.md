@@ -424,11 +424,13 @@ scoop install gesu/YubiKey-Manager   # ykman; FIDO commands need an elevated con
 | [`SumatraPDF`](docs/packages/sumatrapdf.md) | [sumatrapdfreader.org](https://www.sumatrapdfreader.org/free-pdf-reader) ([sumatrapdfreader/sumatrapdf](https://github.com/sumatrapdfreader/sumatrapdf)) | Small, fast PDF, eBook, comic book and DjVu reader; portable, settings in persist |
 | [`Notepad3`](docs/packages/notepad3.md) | [rizonesoft.com](https://www.rizonesoft.com/downloads/notepad3/) ([rizonesoft/Notepad3](https://github.com/rizonesoft/Notepad3), BSD-3-Clause) | Notepad-like text editor with syntax highlighting, MiniPath and grepWin; portable, settings in persist, optional "Open with", context menu and Notepad replacement |
 | [`Twine`](docs/packages/twine.md) | [twinery.org](https://twinery.org) ([klembot/twinejs](https://github.com/klembot/twinejs), GPL-3.0) | Twine 2, editor for interactive, nonlinear stories published as HTML |
+| [`Twine-1`](docs/packages/twine-1.md) | [tweecode/twine](https://github.com/tweecode/twine) (GPL-3.0) | Twine 1, the classic desktop Twine for .tws stories (no longer developed); needs the Visual C++ 2008 runtime |
 
 ```powershell
 scoop install gesu/SumatraPDF   # conflicts with extras/sumatrapdf; optional file associations
 scoop install gesu/Notepad3     # conflicts with extras/notepad3; optional "Open with", context menu, Notepad replacement
 scoop install gesu/Twine        # conflicts with extras/twine; stories stay in Documents\Twine
+scoop install gesu/Twine-1      # needs the Visual C++ 2008 runtime: scoop install -g gesu/VCRedist-2008
 ```
 
 ### Media

@@ -7,7 +7,7 @@
 | Install | `scoop install gesu/Twine` |
 | UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Twine` |
 
-[Twine](https://en.wikipedia.org/wiki/Twine_(software)) 2, a tool for interactive, nonlinear stories: a story is a map of passages joined by links, written in a story format's markup (Harlowe by default, SugarCube, Snowman or Chapbook), and published as a single HTML file that plays in any browser. This is the desktop (Electron) edition of the app that also runs [in the browser](https://twinery.org/2). For the classic Twine 1, see [`TODO.md`](../../TODO.md); for compiling stories written as text files, [`Tweego`](tweego.md).
+[Twine](https://en.wikipedia.org/wiki/Twine_(software)) 2, a tool for interactive, nonlinear stories: a story is a map of passages joined by links, written in a story format's markup (Harlowe by default, SugarCube, Snowman or Chapbook), and published as a single HTML file that plays in any browser. This is the desktop (Electron) edition of the app that also runs [in the browser](https://twinery.org/2). For the classic Twine 1, see [`Twine-1`](twine-1.md); for compiling stories written as text files, [`Tweego`](tweego.md).
 
 Downloads the official installer from the GitHub release (`Twine-2.12.1-Windows.exe`, electron-builder NSIS) and unpacks the app from it (`$PLUGINSDIR\app-64.7z`) without running it. Upstream builds Windows for x64 only ([`electron-builder.config.js`](https://github.com/klembot/twinejs/blob/2.12.1/electron-builder.config.js)); on ARM64 Windows it runs emulated. Upstream publishes no checksums, so autoupdate hashes the download itself. No mirror: twinery.org links to the same GitHub release.
 

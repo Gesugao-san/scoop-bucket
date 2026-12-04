@@ -6,7 +6,6 @@ Packages planned for the bucket, not added yet. When one is added, remove it fro
 
 [Twine](https://en.wikipedia.org/wiki/Twine_(software)) is a tool for interactive, nonlinear stories; Twee is its plain-text source notation, compiled into a playable HTML story.
 
-- [ ] **`Twine-1`**: classic Twine 1, development stopped ([tweecode/twine](https://github.com/tweecode/twine), GPL-3.0). Decided: version 1.4.3, the last build (tag `v1.4.3`, 1 Jan 2022: `twine-1.4.3-win.exe`, 32-bit NSIS installer with Python 2.7 and wxPython 2.9). 1.4.2 on the [IF Archive](https://ifarchive.org/indexes/if-archive/programming/twine) is an older version, not a mirror. Settings live in the registry (`HKCU\Software\Twine`) and stories wherever the user saves them, so no `persist`. To check: whether the bundled `vcredist_x86.exe` (2013) is really needed or Python's own runtime suffices; whether it runs side by side with `Twine`.
 - [ ] **`Extwee`**: Twee 3 compiler and decompiler ([videlais/extwee](https://github.com/videlais/extwee), MIT; 2.4.3 on npm, Node.js 18.18 or later). Decided to add it for [Twee 3](https://github.com/iftechfoundation/twine-specs/blob/master/twee-3-specification.md) (a specification, nothing to install by itself). To decide: how to install an npm-only package with Scoop (`depends` on Node.js and `npm install` into `$dir`, or a bundled build if upstream ships one).
 
 ## Development
