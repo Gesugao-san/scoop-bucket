@@ -591,6 +591,19 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 
 | Package | Upstream | About |
 |---|---|---|
+| [`DotNet-All`](docs/packages/dotnet-all.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet) (MIT) | Every .NET runtime line below at once (2.0 to 11), through their packages |
+| [`DotNet-Desktop-11`](docs/packages/dotnet-desktop-11.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0) (MIT) | .NET Desktop Runtime 11.0 (11.0.0, supported), installed only where Windows lacks it |
+| [`DotNet-Desktop-10`](docs/packages/dotnet-desktop-10.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) (MIT) | .NET Desktop Runtime 10.0 (10.0.15, supported), installed only where Windows lacks it |
+| [`DotNet-Desktop-9`](docs/packages/dotnet-desktop-9.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/9.0) (MIT) | .NET Desktop Runtime 9.0 (9.0.23, out of support), installed only where Windows lacks it |
+| [`DotNet-Desktop-8`](docs/packages/dotnet-desktop-8.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/8.0) (MIT) | .NET Desktop Runtime 8.0 (8.0.34, out of support), installed only where Windows lacks it |
+| [`DotNet-Desktop-7`](docs/packages/dotnet-desktop-7.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/7.0) (MIT) | .NET Desktop Runtime 7.0 (7.0.20, out of support), installed only where Windows lacks it |
+| [`DotNet-Desktop-6`](docs/packages/dotnet-desktop-6.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/6.0) (MIT) | .NET Desktop Runtime 6.0 (6.0.36, out of support), installed only where Windows lacks it |
+| [`DotNet-Desktop-5`](docs/packages/dotnet-desktop-5.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/5.0) (MIT) | .NET Desktop Runtime 5.0 (5.0.17, out of support), installed only where Windows lacks it |
+| [`DotNet-Desktop-3.1`](docs/packages/dotnet-desktop-3.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/3.1) (MIT) | .NET Core Desktop Runtime 3.1 (3.1.32, out of support), installed only where Windows lacks it |
+| [`DotNet-Desktop-3.0`](docs/packages/dotnet-desktop-3.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/3.0) (MIT) | .NET Core Desktop Runtime 3.0 (3.0.3, out of support), installed only where Windows lacks it |
+| [`DotNet-Runtime-2.1`](docs/packages/dotnet-runtime-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | .NET Core Runtime 2.1 (2.1.30, out of support), installed only where Windows lacks it |
+| [`DotNet-Runtime-2.2`](docs/packages/dotnet-runtime-2.2.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.2) (MIT) | .NET Core Runtime 2.2 (2.2.8, out of support), installed only where Windows lacks it |
+| [`DotNet-Runtime-2.0`](docs/packages/dotnet-runtime-2.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) (MIT) | .NET Core Runtime 2.0 (2.0.9, out of support), installed only where Windows lacks it |
 | [`NetFx-4`](docs/packages/netfx-4.md) | [Microsoft](https://dotnet.microsoft.com/download/dotnet-framework) (proprietary) | Newest .NET Framework 4.x runtime (4.8.1), installed only where Windows lacks it |
 | [`Cygwin-Runtime`](docs/packages/cygwin-runtime.md) | [cygwin.com](https://cygwin.com) (LGPL-3.0 or later) | `cygwin1.dll` without installing Cygwin; for zapret's `winws` |
 | [`OpenAL`](docs/packages/openal.md) | [openal.org](https://www.openal.org/downloads/) (Creative Labs, freeware) | OpenAL 1.1 runtime (router `OpenAL32.dll`, last release), installed only where Windows lacks it; for games
@@ -611,6 +624,19 @@ scoop install -g gesu/NetFx-4   # global, elevated shell; for CKAN-NetFx on olde
 scoop install gesu/Cygwin-Runtime
 scoop install -g gesu/OpenAL      # global, elevated shell
 scoop install -g gesu/OpenAL-Soft # global, elevated shell; installs OpenAL
+scoop install -g gesu/DotNet-All    # global, elevated shell; every .NET line below
+scoop install -g gesu/DotNet-Desktop-11
+scoop install -g gesu/DotNet-Desktop-10
+scoop install -g gesu/DotNet-Desktop-9
+scoop install -g gesu/DotNet-Desktop-8
+scoop install -g gesu/DotNet-Desktop-7
+scoop install -g gesu/DotNet-Desktop-6
+scoop install -g gesu/DotNet-Desktop-5
+scoop install -g gesu/DotNet-Desktop-3.1
+scoop install -g gesu/DotNet-Desktop-3.0
+scoop install -g gesu/DotNet-Runtime-2.1
+scoop install -g gesu/DotNet-Runtime-2.2
+scoop install -g gesu/DotNet-Runtime-2.0
 scoop install -g gesu/VCRedist-AIO  # global, elevated shell; unofficial, newest builds; not with VCRedist-*
 scoop install -g gesu/VCRedist-All  # global, elevated shell; every runtime below
 scoop install -g gesu/VCRedist-14   # global, elevated shell; for KeePassXC
