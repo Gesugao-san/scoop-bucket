@@ -668,6 +668,10 @@ Every other runtime; [`Runtimes-All`](docs/packages/runtimes-all.md) installs al
 
 | Package | Upstream | About |
 |---|---|---|
+| [`Steamworks-Common-Redistributables`](docs/packages/steamworks-common-redistributables.md) | Microsoft, NVIDIA, OpenAL | Phantom of Steam's App 228980: every runtime Steam installs for games, from official sources |
+| [`PhysX-All`](docs/packages/physx-all.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx-system-software/) (proprietary) | PhysX and PhysX-Legacy at once |
+| [`PhysX`](docs/packages/physx.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx-system-software/) (proprietary) | NVIDIA PhysX System Software, for PhysX games (SDK 2.7.1 and later) |
+| [`PhysX-Legacy`](docs/packages/physx-legacy.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx/9_13_0604/physx-9-13-0604-legacy-driver/) (proprietary) | PhysX runtimes for games from 2007 and earlier |
 | [`Runtimes-All`](docs/packages/runtimes-all.md) | Microsoft (proprietary) | Every runtime below at once: VCRedist-All, DotNet-All, NetFx-All, XNA-All, DirectX-June2010, VSTOR-2010 |
 | [`DirectX-June2010`](docs/packages/directx-june2010.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=8109) (proprietary) | Legacy DirectX extras for older games (D3DX, XInput 1.3, XAudio 2.7) |
 | [`VSTOR-2010`](docs/packages/vstor-2010.md) | [Microsoft](https://learn.microsoft.com/visualstudio/vsto/visual-studio-tools-for-office-runtime) (proprietary) | Visual Studio Tools for Office runtime, for Office add-ins |
@@ -685,6 +689,10 @@ Every other runtime; [`Runtimes-All`](docs/packages/runtimes-all.md) installs al
 scoop install gesu/Cygwin-Runtime
 scoop install -g gesu/OpenAL      # global, elevated shell
 scoop install -g gesu/OpenAL-Soft # global, elevated shell; installs OpenAL
+scoop install -g gesu/Steamworks-Common-Redistributables  # global, elevated shell; everything Steam installs
+scoop install -g gesu/PhysX-All
+scoop install -g gesu/PhysX
+scoop install -g gesu/PhysX-Legacy
 scoop install -g gesu/Runtimes-All  # global, elevated shell; every runtime below
 scoop install -g gesu/DirectX-June2010
 scoop install -g gesu/VSTOR-2010
