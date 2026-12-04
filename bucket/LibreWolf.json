@@ -1,5 +1,5 @@
 {
-    "version": "161.0-1",
+    "version": "161.0.1-1",
     "description": "Firefox fork focused on privacy, security and freedom: no telemetry, uBlock Origin built in, hardened defaults.",
     "homepage": "https://librewolf.net/",
     "license": {
@@ -24,15 +24,15 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://dl.librewolf.net/librewolf/161.0-1/librewolf-161.0-1-windows-x86_64-portable.zip",
-            "hash": "b035e5d10beb6291fe7033e4479d8e6c79a8281c29c5904ec9fbe6fab3d83c0a"
+            "url": "https://dl.librewolf.net/librewolf/161.0.1-1/librewolf-161.0.1-1-windows-x86_64-portable.zip",
+            "hash": "ce829b951a0852af7f8697944ab3180b184309822c7c6dde3359463bb0d8a845"
         },
         "arm64": {
-            "url": "https://dl.librewolf.net/librewolf/161.0-1/librewolf-161.0-1-windows-arm64-portable.zip",
-            "hash": "ccd59cf41c80653471d84dd06d8f738ac62aaca542b55a9e18db6998a9e4bc16"
+            "url": "https://dl.librewolf.net/librewolf/161.0.1-1/librewolf-161.0.1-1-windows-arm64-portable.zip",
+            "hash": "f014b5670b1e7c36e4c3b72323907af7ec29e612ed53d79106d3f3978a3e400b"
         }
     },
-    "extract_dir": "librewolf-161.0-1",
+    "extract_dir": "librewolf-161.0.1-1",
     "pre_install": [
         "# Scoop updates LibreWolf; WinUpdater would replace files inside the versioned app folder",
         "Get-ChildItem -Path \"$dir\\*\" -Include 'LibreWolf-WinUpdater*', 'ScheduledTask-*.ps1' -File | Remove-Item -Force",
