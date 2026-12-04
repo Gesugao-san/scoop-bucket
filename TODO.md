@@ -8,10 +8,6 @@ Packages planned for the bucket, not added yet. When one is added, remove it fro
 
 - [ ] **`Extwee`**: Twee 3 compiler and decompiler ([videlais/extwee](https://github.com/videlais/extwee), MIT; 2.4.3 on npm, Node.js 18.18 or later). Decided to add it for [Twee 3](https://github.com/iftechfoundation/twine-specs/blob/master/twee-3-specification.md) (a specification, nothing to install by itself). To decide: how to install an npm-only package with Scoop (`depends` on Node.js and `npm install` into `$dir`, or a bundled build if upstream ships one).
 
-## Development
-
-- [ ] **`NodeJS`** and **`NodeJS-LTS`**: [Node.js](https://nodejs.org/) (MIT), the current branch and the LTS branch, one package each; they cannot be installed together (both provide `node`, `npm` and `npx`). Needed by `Extwee`, which depends on `NodeJS-LTS`. Decided: global npm packages (`npm install -g`) and the npm cache stay where npm puts them by default (`%APPDATA%\npm`, `%LOCALAPPDATA%\npm-cache`), not in `persist` as in main/nodejs. To check: nodejs.org was blocked for research on 4 Dec 2026; main/nodejs and main/nodejs-lts both showed 26.14.0 that day, so find out whether 26 is LTS already or one checkver is wrong; the check for a copy installed outside Scoop (the official MSI).
-
 ## Hardware tools
 
 - [ ] **Hard Disk Sentinel**: HDD/SSD health monitor ([hdsentinel.com](https://www.hdsentinel.com/), proprietary). All editions, one package each: Standard, Pro, Pro Portable and Trial. To decide: names (`Hard-Disk-Sentinel`, `-Pro`, `-Pro-Portable`, `-Trial`?), which editions are installers and which are archives, where the licence key and settings live (`persist`), whether they can be installed side by side.

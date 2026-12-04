@@ -522,6 +522,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`STM32CubeIDE`](docs/packages/stm32cubeide.md) | [st.com](https://www.st.com/en/development-tools/stm32cubeide.html) (STMicroelectronics, free, myST login to download) | Eclipse-based IDE for STM32 microcontrollers; installs from the zip you download yourself |
 | [`libusb`](docs/packages/libusb.md) | [libusb.info](https://libusb.info) ([libusb/libusb](https://github.com/libusb/libusb), LGPL-2.1-or-later) | USB access library (header, DLL, libraries for Visual Studio and MinGW) with its tools listdevs, testlibusb, xusb, hotplugtest and fxload |
 | [`Deno`](docs/packages/deno.md) | [denoland/deno](https://github.com/denoland/deno) ([deno.com](https://deno.com), MIT) | JavaScript and TypeScript runtime with built-in tools; yt-dlp's runtime for YouTube |
+| [`NodeJS`](docs/packages/nodejs.md) | [nodejs.org](https://nodejs.org) ([nodejs/node](https://github.com/nodejs/node), MIT) | Node.js, npm and npx, newest stable line; global npm packages in %APPDATA%\npm |
 | [`Tweego`](docs/packages/tweego.md) | [motoslave.net/tweego](https://www.motoslave.net/tweego/) ([tmedwards/tweego](https://github.com/tmedwards/tweego), BSD-2-Clause) | Command-line compiler for Twine stories in Twee into playable HTML; your own story formats in persist |
 
 ```powershell
