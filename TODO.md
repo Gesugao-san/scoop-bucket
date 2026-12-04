@@ -2,12 +2,6 @@
 
 Packages planned for the bucket, not added yet. When one is added, remove it from here (its page in [`docs/packages/`](docs/packages/README.md) and the [README](README.md) take over).
 
-## Interactive fiction: Twine and Twee
-
-[Twine](https://en.wikipedia.org/wiki/Twine_(software)) is a tool for interactive, nonlinear stories; Twee is its plain-text source notation, compiled into a playable HTML story.
-
-- [ ] **`Extwee`**: Twee 3 compiler and decompiler ([videlais/extwee](https://github.com/videlais/extwee), MIT; 2.4.3 on npm, Node.js 18.18 or later). Decided to add it for [Twee 3](https://github.com/iftechfoundation/twine-specs/blob/master/twee-3-specification.md) (a specification, nothing to install by itself). To decide: how to install an npm-only package with Scoop (`depends` on Node.js and `npm install` into `$dir`, or a bundled build if upstream ships one).
-
 ## Hardware tools
 
 - [ ] **Hard Disk Sentinel**: HDD/SSD health monitor ([hdsentinel.com](https://www.hdsentinel.com/), proprietary). All editions, one package each: Standard, Pro, Pro Portable and Trial. To decide: names (`Hard-Disk-Sentinel`, `-Pro`, `-Pro-Portable`, `-Trial`?), which editions are installers and which are archives, where the licence key and settings live (`persist`), whether they can be installed side by side.
