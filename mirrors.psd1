@@ -273,4 +273,13 @@
       '64bit'     = 'https://developers.yubico.com/yubikey-manager/Releases/yubikey-manager-$version-win64.msi'
     }
   )
+  mpv = @(
+    @{
+      name        = 'sourceforge'
+      description = "SourceForge's automatic copy of the GitHub releases (project mpv.mirror), not run by the developers; files not compared with GitHub (the download did not finish)"
+      '64bit'     = 'https://downloads.sourceforge.net/project/mpv.mirror/v$version/mpv-v$version-x86_64-w64-mingw32-full.zip'
+      '32bit'     = 'https://downloads.sourceforge.net/project/mpv.mirror/v$version/mpv-v$version-i686-w64-mingw32.zip'
+      arm64       = 'https://downloads.sourceforge.net/project/mpv.mirror/v$version/mpv-v$version-aarch64-w64-mingw32-full.zip'
+    }
+  )
 }

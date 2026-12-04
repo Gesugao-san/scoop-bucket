@@ -1,0 +1,100 @@
+{
+    "version": "0.42.0",
+    "description": "mpv: free and open-source media player for the command line, with a minimal on-screen controller; plays nearly every format, scriptable in Lua and JavaScript, streams sites through yt-dlp. Official Windows builds.",
+    "homepage": "https://mpv.io",
+    "license": {
+        "identifier": "GPL-2.0-or-later",
+        "url": "https://github.com/mpv-player/mpv/blob/HEAD/Copyright"
+    },
+    "notes": [
+        "Command: mpv. 'mpv <file or URL>' plays it; the 'mpv' shortcut in Scoop Apps opens an empty window that plays files dropped on it.",
+        "Settings: the portable_config folder next to mpv.exe (mpv.conf, input.conf, scripts, script-opts), kept in %USERPROFILE%\\scoop\\persist\\mpv\\portable_config.",
+        "mpv then ignores %APPDATA%\\mpv; on the first install the package copies that folder in, if it exists.",
+        "",
+        "File associations: run as administrator",
+        "  cmd:        \"%USERPROFILE%\\scoop\\apps\\mpv\\current\\mpv-register.bat\"",
+        "  PowerShell: & \"$env:USERPROFILE\\scoop\\apps\\mpv\\current\\mpv-register.bat\"",
+        "and mpv-unregister.bat in the same folder to remove them; run it before 'scoop uninstall mpv'.",
+        "",
+        "Playing URLs (YouTube and others) needs yt-dlp on the PATH: scoop install gesu/yt-dlp",
+        "Skipping chapters by title (SponsorBlock segments from yt-dlp --sponsorblock-mark): scoop install gesu/mpv-chapterskip",
+        "",
+        "extras/mpv has the same name, so Scoop treats it as the same app; only one of them can be installed."
+    ],
+    "suggest": {
+        "yt-dlp": "gesu/yt-dlp",
+        "chapterskip": "gesu/mpv-chapterskip"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-x86_64-w64-mingw32-full.zip",
+            "hash": "c7d4ff6a67dd33659f71d81efa56335fea2213c7522fd67235f3abf0d9ea1dbd"
+        },
+        "32bit": {
+            "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-i686-w64-mingw32.zip",
+            "hash": "af2e344e617f6af3ac7d9e03c55251b22e9797c354ad9ebc6d3b6c13bd39b2d9"
+        },
+        "arm64": {
+            "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-aarch64-w64-mingw32-full.zip",
+            "hash": "6ea73a506a9c4372b253494c84b1a58d7b2cd09bcd290e4521cddee1f74401c6"
+        }
+    },
+    "pre_install": [
+        "# Other copies of mpv (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shim",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'mpv' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same command (mpv). Run 'scoop uninstall $list' first; copy its portable_config folder from its persist folder to keep the settings. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}",
+        "# mpv reads only portable_config next to mpv.exe once that folder exists, and ignores %APPDATA%\\mpv.",
+        "# On the first install, bring the settings of a standalone copy along, so nothing is lost.",
+        "$userConfig = Join-Path $env:APPDATA 'mpv'",
+        "if (-not (Test-Path \"$persist_dir\\portable_config\") -and (Test-Path -LiteralPath $userConfig)) {",
+        "  Copy-Item -LiteralPath $userConfig -Destination \"$dir\\portable_config\" -Recurse",
+        "  info \"Copied the settings from %APPDATA%\\mpv into this package's portable_config; mpv now reads them from there.\"",
+        "}"
+    ],
+    "bin": [
+        [
+            "mpv.com",
+            "mpv"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "mpv.exe",
+            "mpv"
+        ]
+    ],
+    "persist": "portable_config",
+    "checkver": {
+        "github": "https://github.com/mpv-player/mpv"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mpv-player/mpv/releases/download/v$version/mpv-v$version-x86_64-w64-mingw32-full.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/mpv-player/mpv/releases/download/v$version/mpv-v$version-i686-w64-mingw32.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/mpv-player/mpv/releases/download/v$version/mpv-v$version-aarch64-w64-mingw32-full.zip"
+            }
+        }
+    }
+}

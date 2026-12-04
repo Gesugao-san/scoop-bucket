@@ -438,11 +438,13 @@ scoop install gesu/Twine-1      # needs the Visual C++ 2008 runtime: scoop insta
 | Package | Upstream | About |
 |---|---|---|
 | [`FFmpeg-yt-dlp`](docs/packages/ffmpeg-yt-dlp.md) | [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds) (GPL) | FFmpeg (ffmpeg, ffprobe, ffplay) built by the yt-dlp team, daily builds of master, shared libraries |
+| [`mpv`](docs/packages/mpv.md) | [mpv-player/mpv](https://github.com/mpv-player/mpv) ([mpv.io](https://mpv.io), GPL-2.0-or-later) | Media player for the command line with a minimal on-screen controller; official Windows builds, plays URLs through yt-dlp |
 | [`yt-dlp`](docs/packages/yt-dlp.md) | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) | Downloads video and audio from YouTube and thousands of other sites; stable releases, installs Deno |
 | [`yt-dlp-nightly`](docs/packages/yt-dlp-nightly.md) | [yt-dlp/yt-dlp-nightly-builds](https://github.com/yt-dlp/yt-dlp-nightly-builds) (Unlicense) | yt-dlp nightly builds, upstream's recommendation for regular users; fixes arrive sooner |
 
 ```powershell
 scoop install gesu/FFmpeg-yt-dlp   # conflicts with other ffmpeg packages
+scoop install gesu/mpv             # conflicts with extras/mpv; settings in portable_config
 scoop install gesu/yt-dlp          # stable; install one of the two; installs gesu/Deno
 scoop install gesu/yt-dlp-nightly  # nightly; install one of the two; installs gesu/Deno
 ```
