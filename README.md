@@ -591,6 +591,10 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 
 | Package | Upstream | About |
 |---|---|---|
+| [`Runtimes-All`](docs/packages/runtimes-all.md) | Microsoft (proprietary) | Every runtime below at once: VCRedist-All, DotNet-All, XNA-4, DirectX-June2010, VSTOR-2010 |
+| [`DirectX-June2010`](docs/packages/directx-june2010.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=8109) (proprietary) | Legacy DirectX extras for older games (D3DX, XInput 1.3, XAudio 2.7) |
+| [`VSTOR-2010`](docs/packages/vstor-2010.md) | [Microsoft](https://learn.microsoft.com/visualstudio/vsto/visual-studio-tools-for-office-runtime) (proprietary) | Visual Studio Tools for Office runtime, for Office add-ins |
+| [`XNA-4`](docs/packages/xna-4.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=27598) (proprietary) | XNA Framework 4.0 Refresh, for XNA games |
 | [`DotNet-All`](docs/packages/dotnet-all.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet) (MIT) | Every .NET runtime line below at once (2.0 to 11), through their packages |
 | [`DotNet-Desktop-11`](docs/packages/dotnet-desktop-11.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0) (MIT) | .NET Desktop Runtime 11.0 (11.0.0, supported), installed only where Windows lacks it |
 | [`DotNet-Desktop-10`](docs/packages/dotnet-desktop-10.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) (MIT) | .NET Desktop Runtime 10.0 (10.0.15, supported), installed only where Windows lacks it |
@@ -624,6 +628,10 @@ scoop install -g gesu/NetFx-4   # global, elevated shell; for CKAN-NetFx on olde
 scoop install gesu/Cygwin-Runtime
 scoop install -g gesu/OpenAL      # global, elevated shell
 scoop install -g gesu/OpenAL-Soft # global, elevated shell; installs OpenAL
+scoop install -g gesu/Runtimes-All  # global, elevated shell; every runtime below
+scoop install -g gesu/DirectX-June2010
+scoop install -g gesu/VSTOR-2010
+scoop install -g gesu/XNA-4
 scoop install -g gesu/DotNet-All    # global, elevated shell; every .NET line below
 scoop install -g gesu/DotNet-Desktop-11
 scoop install -g gesu/DotNet-Desktop-10
