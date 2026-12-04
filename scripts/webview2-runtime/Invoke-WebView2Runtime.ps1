@@ -108,8 +108,12 @@ function Get-EvergreenVersion {
     "HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$EvergreenGuid"
     "HKCU:\Software\Microsoft\EdgeUpdate\Clients\$EvergreenGuid"
   )
+  # StrictMode: a key without 'pv' (left behind by an uninstall) must not throw, so read the property by name.
   $paths |
-    ForEach-Object { (Get-ItemProperty -Path $_ -Name pv -ErrorAction SilentlyContinue).pv } |
+    ForEach-Object { Get-ItemProperty -Path $_ -ErrorAction SilentlyContinue } |
+    ForEach-Object { $_.PSObject.Properties['pv'] } |
+    Where-Object { $_ } |
+    ForEach-Object { $_.Value } |
     Where-Object { $_ -and $_ -ne '0.0.0.0' } |
     Select-Object -First 1
 }
@@ -228,7 +232,7 @@ function Invoke-Debloat {
     Where-Object { !(Get-ChildItem -LiteralPath $_.FullName -Force) } |
     ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force }
 
-  $left = @(Get-ChildItem -LiteralPath $locales -Filter '*.pak' -File -ErrorAction SilentlyContinue).BaseName -join ', '
+  $left = (@(Get-ChildItem -LiteralPath $locales -Filter '*.pak' -File -ErrorAction SilentlyContinue) | ForEach-Object BaseName) -join ', '
   ConvertTo-Message info ('Debloated: removed {0} files and folders ({1:N0} MB); languages kept: {2}.' -f $count, ($freed / 1MB), $left)
 }
 
