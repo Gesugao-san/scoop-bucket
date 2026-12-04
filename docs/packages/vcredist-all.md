@@ -7,7 +7,9 @@
 | Install | `scoop install -g gesu/VCRedist-All           # global, elevated shell` |
 | UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=VCRedist-All` |
 
-Every Microsoft Visual C++ Redistributable at once, each in its last release: a package with no files of its own that `depends` on [`VCRedist-2005`](vcredist-2005.md), [`VCRedist-2008`](vcredist-2008.md), [`VCRedist-2010`](vcredist-2010.md), [`VCRedist-2012`](vcredist-2012.md), [`VCRedist-2013`](vcredist-2013.md) and [`VCRedist-14`](vcredist-14.md) (2015 to 2026). Each of them installs only what Windows does not have yet, for x64 and x86 (on 64-bit and ARM64 Windows) or x86 alone (on 32-bit Windows). Useful on a fresh Windows, before old programs and games ask for a runtime one at a time.
+Every Microsoft Visual C++ Redistributable at once, each in its last release: a package that `depends` on [`VCRedist-2005`](vcredist-2005.md), [`VCRedist-2008`](vcredist-2008.md), [`VCRedist-2010`](vcredist-2010.md), [`VCRedist-2012`](vcredist-2012.md), [`VCRedist-2013`](vcredist-2013.md) and [`VCRedist-14`](vcredist-14.md) (2015 to 2026). Each of them installs only what Windows does not have yet, for x64 and x86 (on 64-bit and ARM64 Windows) or x86 alone (on 32-bit Windows). Useful on a fresh Windows, before old programs and games ask for a runtime one at a time.
+
+Scoop installs nothing without a download for the current architecture (`Get-SupportedArchitecture` in its `lib/manifest.ps1` stops with *doesn't support current architecture*), so the package downloads one file: this page, pinned to the commit that added the package, saved as `README.md` in the app folder.
 
 **Global install only** (`scoop install -g`, elevated shell), like the packages it installs; Scoop installs the dependencies globally too. Installed without `-g`, the first dependency stops with that message.
 
