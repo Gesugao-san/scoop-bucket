@@ -668,9 +668,12 @@ Every other runtime; [`Runtimes-All`](docs/packages/runtimes-all.md) installs al
 
 | Package | Upstream | About |
 |---|---|---|
-| [`Runtimes-All`](docs/packages/runtimes-all.md) | Microsoft (proprietary) | Every runtime below at once: VCRedist-All, DotNet-All, NetFx-All, XNA-4, DirectX-June2010, VSTOR-2010 |
+| [`Runtimes-All`](docs/packages/runtimes-all.md) | Microsoft (proprietary) | Every runtime below at once: VCRedist-All, DotNet-All, NetFx-All, XNA-All, DirectX-June2010, VSTOR-2010 |
 | [`DirectX-June2010`](docs/packages/directx-june2010.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=8109) (proprietary) | Legacy DirectX extras for older games (D3DX, XInput 1.3, XAudio 2.7) |
 | [`VSTOR-2010`](docs/packages/vstor-2010.md) | [Microsoft](https://learn.microsoft.com/visualstudio/vsto/visual-studio-tools-for-office-runtime) (proprietary) | Visual Studio Tools for Office runtime, for Office add-ins |
+| [`XNA-All`](docs/packages/xna-all.md) | Microsoft (proprietary) | Every XNA Framework runtime below at once (3.0, 3.1, 4.0 Refresh) |
+| [`XNA-3.0`](docs/packages/xna-3.0.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=22588) (proprietary) | XNA Framework 3.0, for XNA 3.0 games |
+| [`XNA-3.1`](docs/packages/xna-3.1.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=15163) (proprietary) | XNA Framework 3.1, for XNA 3.1 games |
 | [`XNA-4`](docs/packages/xna-4.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=27598) (proprietary) | XNA Framework 4.0 Refresh, for XNA games |
 | [`Cygwin-Runtime`](docs/packages/cygwin-runtime.md) | [cygwin.com](https://cygwin.com) (LGPL-3.0 or later) | `cygwin1.dll` without installing Cygwin; for zapret's `winws` |
 | [`OpenAL`](docs/packages/openal.md) | [openal.org](https://www.openal.org/downloads/) (Creative Labs, freeware) | OpenAL 1.1 runtime (router `OpenAL32.dll`, last release), installed only where Windows lacks it; for games
@@ -685,6 +688,9 @@ scoop install -g gesu/OpenAL-Soft # global, elevated shell; installs OpenAL
 scoop install -g gesu/Runtimes-All  # global, elevated shell; every runtime below
 scoop install -g gesu/DirectX-June2010
 scoop install -g gesu/VSTOR-2010
+scoop install -g gesu/XNA-All      # global, elevated shell; 3.0, 3.1 and 4.0
+scoop install -g gesu/XNA-3.0
+scoop install -g gesu/XNA-3.1
 scoop install -g gesu/XNA-4
 scoop install -g gesu/WebView2-Runtime            # global, elevated shell; replaces Evergreen for apps
 scoop install -g gesu/WebView2-Runtime-Debloated  # global, elevated shell; or this one
