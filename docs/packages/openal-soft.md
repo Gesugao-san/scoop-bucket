@@ -25,6 +25,6 @@ OpenAL Soft, the software implementation of the OpenAL 3D audio API: HRTF for he
 
 `checkver` reads the latest GitHub release; autoupdate builds the URL from the version. Upstream publishes no hash, so Excavator computes it. The SHA256 of 1.25.2 matched the copy on [openal-soft.org](https://openal-soft.org/openal-binaries/), which is in [`mirrors.psd1`](../../mirrors.psd1). Release 1.25.0 has no binary archive: not every tag is a release with Windows binaries.
 
-Not in Scoop's official buckets.
+Not in Scoop's official buckets. `anderlli0053_DEV-tools` has an `OpenAL-Soft` too (see [Compared with other buckets](../compared.md)); with both buckets added, install this one by its full name, `gesu/OpenAL-Soft`, or Scoop may pick the other.
 
 [All packages](../../README.md#packages)
