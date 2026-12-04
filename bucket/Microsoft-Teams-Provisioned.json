@@ -20,8 +20,12 @@
         "Scoop tracks it from then on, and 'scoop uninstall' removes it.",
         "",
         "Each user's sign-in, cache and settings are in their %LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe;",
-        "Windows deletes it on uninstall (chats and files stay in the Microsoft account). Needs the Edge",
-        "WebView2 Runtime, which Windows 11 has built in."
+        "Windows deletes it on uninstall (chats and files stay in the Microsoft account).",
+        "",
+        "Needs the Microsoft Edge WebView2 Runtime (Evergreen) 128 or later: built into Windows 11, often",
+        "already there on Windows 10 (Edge and Office bring it). Install stops if it is missing; get it from",
+        "https://go.microsoft.com/fwlink/p/?LinkId=2124703. Not extras/webview2: that Fixed Version runtime",
+        "overrides WebView2 for every app of your account, and Teams' sandboxed parts may not be able to read it."
     ],
     "architecture": {
         "64bit": {
@@ -58,6 +62,17 @@
     "pre_install": [
         "if (!(is_admin) -or !$global) { error \"$app provisions Teams for every user of the machine: install it globally from an elevated shell: scoop install -g gesu/$app. For the current user only: scoop install gesu/Microsoft-Teams\"; break }",
         "if ($cmd -eq 'install' -and (installed 'Microsoft-Teams' $false)) { error \"$app conflicts with Microsoft-Teams, which is installed for this user. Run 'scoop uninstall Microsoft-Teams' first (from a normal shell of that user). Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall -g $app' or simply install again, which cleans that up.\"; break }",
+        "# Teams renders through the Edge WebView2 Runtime (Evergreen), which Windows 11 has built in; Windows 10 may lack it.",
+        "# The MSIX asks for 128.0.2739.67 or later. The runtime registers its version ('pv') under EdgeUpdate\\Clients.",
+        "$webView2 = 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}', 'HKLM:\\SOFTWARE\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}', 'HKCU:\\Software\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' |",
+        "  ForEach-Object { (Get-ItemProperty -Path $_ -Name pv -ErrorAction SilentlyContinue).pv } |",
+        "  Where-Object { $_ -match '^\\d+(\\.\\d+){3}$' -and $_ -ne '0.0.0.0' } |",
+        "  Sort-Object { [version]$_ } | Select-Object -Last 1",
+        "if (!$webView2 -or [version]$webView2 -lt [version]'128.0.2739.67') {",
+        "  $found = if ($webView2) { \"only $webView2 is installed\" } else { 'it is not installed' }",
+        "  error \"Microsoft Teams needs the Microsoft Edge WebView2 Runtime 128.0.2739.67 or later, and $found. Install it with Microsoft's Evergreen installer (https://go.microsoft.com/fwlink/p/?LinkId=2124703), then install $app again. Do not use extras/webview2 for this: it is a Fixed Version runtime that overrides WebView2 for every app of your account, and Teams' sandboxed parts may not be able to read it. Scoop has already downloaded and unpacked ${app}: the next install cleans that up.\"",
+        "  break",
+        "}",
         "# Teams is an MSIX app with no exe Scoop could link to: the Scoop Apps shortcut opens this micro-launcher,",
         "# which starts Teams through its app ID, with the icon taken from the MSIX itself.",
         "$lines = @(",

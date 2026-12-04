@@ -15,6 +15,10 @@ Teams ships only as an MSIX package; why it cannot be portable is on the [`Micro
 
 The *Microsoft Teams* shortcut in Scoop Apps opens `Microsoft-Teams-Provisioned.cmd`, a micro-launcher that starts the app by its ID, with an icon built from the MSIX, as in `Microsoft-Teams`.
 
+## WebView2 Runtime
+
+Teams renders through the Microsoft Edge WebView2 Runtime (Evergreen); the MSIX asks for 128.0.2739.67 or later. Windows 11 has it built in, and on Windows 10 Edge or Office have usually installed it. `pre_install` reads the runtime's version (`pv`) from `EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}` (per machine, 32- and 64-bit registry views, and per user) and stops if it is missing or older, pointing to [Microsoft's Evergreen installer](https://go.microsoft.com/fwlink/p/?LinkId=2124703). The package does not depend on [`extras/webview2`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/webview2.json) on purpose: that is a Fixed Version runtime that sets `WEBVIEW2_BROWSER_EXECUTABLE_FOLDER` for the whole account, overriding WebView2 for every app, and Teams' sandboxed part (`MSTeamsRemoteModuleContainer`, an AppContainer) may not be able to read a folder in the Scoop directory. Not tested on Windows.
+
 ## Download and updates
 
 Version and downloads come from Microsoft's Teams build configuration, as described on the [`Microsoft-Teams`](microsoft-teams.md#download-and-updates) page. The bootstrapper is downloaded from its fixed address (`statics.teams.cdn.office.net/production-teamsprovision/lkg/teamsbootstrapper.exe`, 1.0.2508703 on 2026-12-04, 32-bit, runs on every architecture); Microsoft has no versioned link for it. If Microsoft replaces it between two Teams releases, its hash no longer matches until the next Teams version, which Excavator re-hashes; the monthly [hash check](../automation.md#checking-hashes) opens an issue in that case.
