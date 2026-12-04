@@ -282,4 +282,11 @@
       arm64       = 'https://downloads.sourceforge.net/project/mpv.mirror/v$version/mpv-v$version-aarch64-w64-mingw32-full.zip'
     }
   )
+  'OpenAL-Soft' = @(
+    @{
+      name        = 'openal-soft.org'
+      description = "Upstream's own site, which keeps every binary release; same SHA-256 as GitHub for 1.25.2"
+      url         = 'https://openal-soft.org/openal-binaries/openal-soft-$version-bin.zip'
+    }
+  )
 }

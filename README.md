@@ -590,6 +590,7 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 | [`NetFx-4`](docs/packages/netfx-4.md) | [Microsoft](https://dotnet.microsoft.com/download/dotnet-framework) (proprietary) | Newest .NET Framework 4.x runtime (4.8.1), installed only where Windows lacks it |
 | [`Cygwin-Runtime`](docs/packages/cygwin-runtime.md) | [cygwin.com](https://cygwin.com) (LGPL-3.0 or later) | `cygwin1.dll` without installing Cygwin; for zapret's `winws` |
 | [`OpenAL`](docs/packages/openal.md) | [openal.org](https://www.openal.org/downloads/) (Creative Labs, freeware) | OpenAL 1.1 runtime (router `OpenAL32.dll`, last release), installed only where Windows lacks it; for games
+| [`OpenAL-Soft`](docs/packages/openal-soft.md) | [kcat/openal-soft](https://github.com/kcat/openal-soft) (LGPL-2.0 or later) | Software OpenAL with HRTF and surround, added to the system router; `openal-info`, `alsoft-config`
 | [`VCRedist-All`](docs/packages/vcredist-all.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Every Visual C++ runtime below at once (2005 to v14), through their packages |
 | [`VCRedist-14`](docs/packages/vcredist-14.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ v14 runtime (2015 to 2026), installed only where Windows lacks this version; for KeePassXC |
 | [`VCRedist-2005`](docs/packages/vcredist-2005.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2005 SP1 runtime (8.0, last release), installed only where Windows lacks it |
@@ -602,6 +603,7 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 scoop install -g gesu/NetFx-4   # global, elevated shell; for CKAN-NetFx on older Windows
 scoop install gesu/Cygwin-Runtime
 scoop install -g gesu/OpenAL      # global, elevated shell
+scoop install -g gesu/OpenAL-Soft # global, elevated shell; installs OpenAL
 scoop install -g gesu/VCRedist-All  # global, elevated shell; every runtime below
 scoop install -g gesu/VCRedist-14   # global, elevated shell; for KeePassXC
 scoop install -g gesu/VCRedist-2005 # global, elevated shell
