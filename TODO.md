@@ -40,6 +40,10 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 
 - [ ] **BCU icons for Scoop apps**: Bulk Crap Uninstaller takes a Scoop app's icon only from shortcut targets that are `.ico` or `.exe` (`source/UninstallTools/Factory/ScoopFactory.cs`), so the 66 packages here whose shortcut opens a `.cmd` micro-launcher get the console icon, and the fourth shortcut field (icon) is ignored. Suggest a small PR to [Klocman/Bulk-Crap-Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller): also try `x[3]` of each shortcut before its target. Show the diff and text before opening it. Put off on 4 Dec 2026.
 
+## Redistributables
+
+- [ ] **`NetFx-1.1`**: .NET Framework 1.1 (1.1.4322), the last runtime the user removed from Chocolatey (`dotnet1.1`) without a package in the bucket. Not supported on Windows 8 and later; installed in three steps (`dotnetfx.exe`, SP1 `NDP1.1sp1-KB867460-X86.exe`, then the last security update), as Chocolatey's script did. To check: whether the files are still on download.microsoft.com, the silent switches, detection (`HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v1.1.4322`), and a warning in the notes. Put off on 5 Dec 2026.
+
 ## Icons for UniGetUI
 
 - [ ] **`Tweego`**: no logo upstream, so an own SVG (see [Icons and screenshots](docs/icons.md)). Put off on 4 Dec 2026.
