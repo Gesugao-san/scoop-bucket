@@ -234,12 +234,14 @@ scoop install gesu/XiaoMiTool-V2       # abandoned upstream, last release 2020
 | [`Halloy`](docs/packages/halloy.md) | [halloy.chat](https://halloy.chat) ([squidowl/halloy](https://github.com/squidowl/halloy), GPL-3.0) | IRC client; history and config kept across updates |
 | [`Kontur-Talk`](docs/packages/kontur-talk.md) | [kontur.ru/talk](https://kontur.ru/talk) (SKB Kontur, proprietary) | Video meetings, webinars, team chats and whiteboards (*Толк*); sign-in kept in `%APPDATA%` |
 | [`Microsoft-Teams`](docs/packages/microsoft-teams.md) | [microsoft.com/microsoft-teams](https://www.microsoft.com/microsoft-teams/download-app) (Microsoft, proprietary) | New Teams (MSIX) for the current user, no admin; self-updating copies taken over, never downgraded |
+| [`Microsoft-Teams-Provisioned`](docs/packages/microsoft-teams-provisioned.md) | [microsoft.com/microsoft-teams](https://www.microsoft.com/microsoft-teams/download-app) (Microsoft, proprietary) | New Teams provisioned for every user with Microsoft's `teamsbootstrapper.exe` (global); only one of Microsoft-Teams and Microsoft-Teams-Provisioned |
 | [`TrueConf`](docs/packages/trueconf.md) | [trueconf.com](https://trueconf.com/downloads/windows.html) (TrueConf, proprietary) | Video conferencing client; Russian (potentially, and surely, government and private corporate spy) software. I had never heard of this program until she asked me to install it for work, when this year, for the first time in my life, after so many years of talking, friendship, love and literally growing up together since we were kids at school, she asked me to fix her computer. That is exactly why I, with pride, confusion and unbearable pain, dedicate this package manifest to my beloved, who either doesn't care about me or really is so busy that she can't answer me more often than once every six months. Please make it stop. |
 
 ```powershell
 scoop install gesu/Halloy        # IRC client
 scoop install gesu/Kontur-Talk   # Video meetings, chats, whiteboards
 scoop install gesu/Microsoft-Teams                 # Current user
+scoop install -g gesu/Microsoft-Teams-Provisioned  # Every user, elevated shell
 scoop install gesu/TrueConf
 ```
 

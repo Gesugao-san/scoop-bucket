@@ -48,6 +48,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Loyalsoldier-v2ray-rules-dat`](loyalsoldier-v2ray-rules-dat.md)
 - [`MCHPRS`](mchprs.md)
 - [`Microsoft-Teams`](microsoft-teams.md)
+- [`Microsoft-Teams-Provisioned`](microsoft-teams-provisioned.md)
 - [`Mi-Unlock`](mi-unlock.md)
 - [`MiFlash`](miflash.md)
 - [`MiFlash-2022`](miflash-2022.md)

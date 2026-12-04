@@ -93,6 +93,12 @@ c4f471822b8d3e94f9bcbaa48fea555850c032d0374592dbfa54b9af83a19489  Loyalsoldier-G
 2ee42a738516abcb7df1c70aff48ebdb629021b8c6840b8eddf3e05da4bd533a  MCHPRS@0.5.3/64bit/mchprs-x86_64-pc-windows-msvc.zip
 a498cd406d5e314261c0777bc62ca37a28de5177ca23b90bd409f5e4b73a99cd  MCHPRS@0.5.3/arm64/mchprs-aarch64-pc-windows-msvc.zip
 6bb390bddaaff3e75a6a2b1ecafa3f49bf6e4d93747302a6870698fb26285a32  Mi-Unlock@7.6.727.43/miflash_unlock_en_7.6.727.43.zip
+47aec4d71a5866e8c354846db6db5b546125f30abb4002e3c0417241cd401a92  Microsoft-Teams-Provisioned@26304.1207.5384.858/32bit/MSTeams-x86.msix
+c9d1c68b1f9048e6d04bc4313a4036f91c255df0988c4d876f687b5c1140440d  Microsoft-Teams-Provisioned@26304.1207.5384.858/32bit/teamsbootstrapper.exe
+25118cfe0a79554cc4b0e22c9c4e4e599c9dc0623a41f4202fab191c3ad7d978  Microsoft-Teams-Provisioned@26304.1207.5384.858/64bit/MSTeams-x64.msix
+c9d1c68b1f9048e6d04bc4313a4036f91c255df0988c4d876f687b5c1140440d  Microsoft-Teams-Provisioned@26304.1207.5384.858/64bit/teamsbootstrapper.exe
+a634263aa24290198f2b65a1ea01dbd1f4c24f4a0f9859acc0a38a0dbb4da574  Microsoft-Teams-Provisioned@26304.1207.5384.858/arm64/MSTeams-arm64.msix
+c9d1c68b1f9048e6d04bc4313a4036f91c255df0988c4d876f687b5c1140440d  Microsoft-Teams-Provisioned@26304.1207.5384.858/arm64/teamsbootstrapper.exe
 47aec4d71a5866e8c354846db6db5b546125f30abb4002e3c0417241cd401a92  Microsoft-Teams@26304.1207.5384.858/32bit/MSTeams-x86.msix
 25118cfe0a79554cc4b0e22c9c4e4e599c9dc0623a41f4202fab191c3ad7d978  Microsoft-Teams@26304.1207.5384.858/64bit/MSTeams-x64.msix
 a634263aa24290198f2b65a1ea01dbd1f4c24f4a0f9859acc0a38a0dbb4da574  Microsoft-Teams@26304.1207.5384.858/arm64/MSTeams-arm64.msix
