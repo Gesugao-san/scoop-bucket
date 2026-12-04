@@ -19,7 +19,7 @@ The version is 9.0.30729.6161, the *MFC Security Update* of 2011 and the last re
 | ARM64 | the same two, for x64 and x86 programs running emulated (there is no ARM64 runtime for 2008) |
 | 32-bit | `vcredist_x86.exe` |
 
-For each one, the installer script looks for `<x86|amd64>_microsoft.vc90.crt_1fc8b3b9a1e18e3b_<version>_*` in `%WINDIR%\WinSxS`. If that runtime is the same version or newer, Scoop installs nothing for it and only records the package; otherwise it runs the installer with `/q /norestart` (exit codes as for [`VCRedist-14`](vcredist-14.md): 3010 and 1641 ask for a restart, 1618 means another installation is running). The installers are deleted from the app folder afterwards; Scoop's cache keeps a copy. The *VCRedist 2008* shortcut in Scoop Apps opens a micro-launcher that lists the 9.0 runtimes in WinSxS.
+For each one, the installer script looks for `<x86|amd64>_microsoft.vc90.crt_1fc8b3b9a1e18e3b_<version>_*` in `%WINDIR%\WinSxS`. If that runtime is the same version or newer, Scoop installs nothing for it and only records the package; otherwise it runs the installer with `/q` (the 2008 bootstrapper has no `/norestart`) (exit codes as for [`VCRedist-14`](vcredist-14.md): 3010 and 1641 ask for a restart, 1618 means another installation is running). The installers are deleted from the app folder afterwards; Scoop's cache keeps a copy. The *VCRedist 2008* shortcut in Scoop Apps opens a micro-launcher that lists the 9.0 runtimes in WinSxS.
 
 `scoop uninstall` leaves the runtime in place, because other programs use it. It appears in *Settings > Apps > Installed apps* as *Microsoft Visual C++ 2008 Redistributable - x86* (and *- x64*) and can be removed there.
 

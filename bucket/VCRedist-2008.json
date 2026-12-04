@@ -63,7 +63,7 @@
             "    info \"Visual C++ 2008 runtime ($arch) $installed is already installed: nothing to do.\"",
             "  } else {",
             "    info \"Installing the Visual C++ 2008 runtime ($arch) $version silently...\"",
-            "    $rc = (Start-Process -FilePath $_.FullName -ArgumentList '/q', '/norestart' -Wait -PassThru).ExitCode",
+            "    $rc = (Start-Process -FilePath $_.FullName -ArgumentList '/q' -Wait -PassThru).ExitCode",
             "    # 0: done; 3010 and 1641: done, a restart is needed; 1638: a newer version is installed; 1618: another install is running.",
             "    if ($rc -eq 1618) { error 'Another installation is running (Windows Installer is busy). Wait for it to finish and try again.'; break }",
             "    if ($rc -notin 0, 1638, 1641, 3010) { error \"The Visual C++ 2008 runtime ($arch) setup failed with exit code $rc. Its log is in %TEMP% (a file named 'dd_vcredist*').\"; break }",
