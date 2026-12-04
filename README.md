@@ -605,8 +605,8 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 | [`DotNet-Desktop-5`](docs/packages/dotnet-desktop-5.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/5.0) (MIT) | .NET Desktop Runtime 5.0 (5.0.17, out of support), installed only where Windows lacks it |
 | [`DotNet-Desktop-3.1`](docs/packages/dotnet-desktop-3.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/3.1) (MIT) | .NET Core Desktop Runtime 3.1 (3.1.32, out of support), installed only where Windows lacks it |
 | [`DotNet-Desktop-3.0`](docs/packages/dotnet-desktop-3.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/3.0) (MIT) | .NET Core Desktop Runtime 3.0 (3.0.3, out of support), installed only where Windows lacks it |
-| [`DotNet-Runtime-2.1`](docs/packages/dotnet-runtime-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | .NET Core Runtime 2.1 (2.1.30, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.2`](docs/packages/dotnet-runtime-2.2.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.2) (MIT) | .NET Core Runtime 2.2 (2.2.8, out of support), installed only where Windows lacks it |
+| [`DotNet-Runtime-2.1`](docs/packages/dotnet-runtime-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | .NET Core Runtime 2.1 (2.1.30, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.0`](docs/packages/dotnet-runtime-2.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) (MIT) | .NET Core Runtime 2.0 (2.0.9, out of support), installed only where Windows lacks it |
 | [`NetFx-4`](docs/packages/netfx-4.md) | [Microsoft](https://dotnet.microsoft.com/download/dotnet-framework) (proprietary) | Newest .NET Framework 4.x runtime (4.8.1), installed only where Windows lacks it |
 | [`Cygwin-Runtime`](docs/packages/cygwin-runtime.md) | [cygwin.com](https://cygwin.com) (LGPL-3.0 or later) | `cygwin1.dll` without installing Cygwin; for zapret's `winws` |
@@ -642,8 +642,8 @@ scoop install -g gesu/DotNet-Desktop-6
 scoop install -g gesu/DotNet-Desktop-5
 scoop install -g gesu/DotNet-Desktop-3.1
 scoop install -g gesu/DotNet-Desktop-3.0
-scoop install -g gesu/DotNet-Runtime-2.1
 scoop install -g gesu/DotNet-Runtime-2.2
+scoop install -g gesu/DotNet-Runtime-2.1
 scoop install -g gesu/DotNet-Runtime-2.0
 scoop install -g gesu/VCRedist-AIO  # global, elevated shell; unofficial, newest builds; not with VCRedist-*
 scoop install -g gesu/VCRedist-All  # global, elevated shell; every runtime below
