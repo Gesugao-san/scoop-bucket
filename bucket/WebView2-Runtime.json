@@ -88,7 +88,9 @@
     "shortcuts": [
         [
             "WebView2-Runtime.cmd",
-            "WebView2 Runtime"
+            "WebView2 Runtime",
+            "",
+            "msedgewebview2.exe"
         ]
     ],
     "checkver": {

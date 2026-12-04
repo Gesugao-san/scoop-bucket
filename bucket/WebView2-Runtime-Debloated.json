@@ -100,7 +100,9 @@
     "shortcuts": [
         [
             "WebView2-Runtime-Debloated.cmd",
-            "WebView2 Runtime Debloated"
+            "WebView2 Runtime Debloated",
+            "",
+            "msedgewebview2.exe"
         ]
     ],
     "checkver": {
