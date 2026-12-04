@@ -42,7 +42,7 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 
 ## Redistributables
 
-- [ ] **`NetFx-1.1`**: .NET Framework 1.1 (1.1.4322), the last runtime the user removed from Chocolatey (`dotnet1.1`) without a package in the bucket. Not supported on Windows 8 and later; installed in three steps (`dotnetfx.exe`, SP1 `NDP1.1sp1-KB867460-X86.exe`, then the last security update), as Chocolatey's script did. To check: whether the files are still on download.microsoft.com, the silent switches, detection (`HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v1.1.4322`), and a warning in the notes. Put off on 5 Dec 2026.
+- [ ] **`NetFx-1.1`**: .NET Framework 1.1 (1.1.4322), the last runtime the user removed from Chocolatey (`dotnet1.1`) without a package. Researched on 5 Dec 2026, see [docs/research/netfx-1.1.md](docs/research/netfx-1.1.md): Microsoft no longer serves the files (only archive.org copies, signed by Microsoft) and does not support 1.1 on Windows 8 and later. The user decided not to make the package for now.
 
 ## Icons for UniGetUI
 
