@@ -171,7 +171,7 @@ scoop uninstall Halloy
 
 Сторонние статьи на русском, не от авторов этого бакета:
 
-- [Вышел UniGetUI (WingetUI) 3.3 — Хабр](https://habr.com/ru/articles/929358/)
+- [Вышел UniGetUI (WingetUI) 3.3 — Хабр](https://habr.com/ru/articles/929358/) (о версии 3.3; в новых версиях интерфейс может отличаться)
 - [UniGetUI — графический интерфейс менеджеров пакетов для Windows — remontka.pro](https://remontka.pro/unigetui/)
 
 [Назад к документации](README.md)
