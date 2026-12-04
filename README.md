@@ -598,6 +598,8 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 
 | Package | Upstream | About |
 |---|---|---|
+| [`DotNet`](docs/packages/dotnet.md) | see DotNet-Desktop-11 | Alias: the newest .NET line (now DotNet-Desktop-11) |
+| [`NetFx`](docs/packages/netfx.md) | see NetFx-4 | Alias: the newest .NET Framework (NetFx-4) |
 | [`DotNet-All`](docs/packages/dotnet-all.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet) (MIT) | Every .NET runtime line below at once (2.0 to 11), through their packages |
 | [`DotNet-Desktop-11`](docs/packages/dotnet-desktop-11.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0) (MIT) | .NET Desktop Runtime 11.0 (11.0.0, supported), installed only where Windows lacks it |
 | [`DotNet-Desktop-10`](docs/packages/dotnet-desktop-10.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) (MIT) | .NET Desktop Runtime 10.0 (10.0.15, supported), installed only where Windows lacks it |
@@ -621,6 +623,8 @@ scoop install -g gesu/NetFx-All    # global, elevated shell; 3.5 and 4.x
 scoop install -g gesu/NetFx-3      # global, elevated shell; alias of NetFx-3.5
 scoop install -g gesu/NetFx-3.5    # global, elevated shell; Windows feature, from Windows Update
 scoop install -g gesu/NetFx-4   # global, elevated shell; for CKAN-NetFx on older Windows
+scoop install -g gesu/DotNet      # global, elevated shell; alias of the newest line
+scoop install -g gesu/NetFx       # global, elevated shell; alias of NetFx-4
 scoop install -g gesu/DotNet-All    # global, elevated shell; every .NET line below
 scoop install -g gesu/DotNet-Desktop-11
 scoop install -g gesu/DotNet-Desktop-10
@@ -642,6 +646,7 @@ Visual C++ Redistributables, one package per version, and abbodi1406's unofficia
 
 | Package | Upstream | About |
 |---|---|---|
+| [`VCRedist`](docs/packages/vcredist.md) | see VCRedist-14 | Alias: the newest Visual C++ runtime (VCRedist-14); not with extras/vcredist |
 | [`VCRedist-AIO`](docs/packages/vcredist-aio.md) | [abbodi1406/vcredist](https://github.com/abbodi1406/vcredist) (Unlicense) | Unofficial all-in-one repack: every Visual C++ runtime in its newest build, VSTOR and VB runtimes; not with VCRedist-* |
 | [`VCRedist-All`](docs/packages/vcredist-all.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Every Visual C++ runtime below at once (2005 to v14), through their packages |
 | [`VCRedist-14`](docs/packages/vcredist-14.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ v14 runtime (2015 to 2026), installed only where Windows lacks this version; for KeePassXC |
@@ -652,6 +657,7 @@ Visual C++ Redistributables, one package per version, and abbodi1406's unofficia
 | [`VCRedist-2013`](docs/packages/vcredist-2013.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2013 runtime (12.0, last standalone installer), installed only where Windows lacks it |
 
 ```powershell
+scoop install -g gesu/VCRedist    # global, elevated shell; alias of VCRedist-14
 scoop install -g gesu/VCRedist-AIO  # global, elevated shell; unofficial, newest builds; not with VCRedist-*
 scoop install -g gesu/VCRedist-All  # global, elevated shell; every runtime below
 scoop install -g gesu/VCRedist-14   # global, elevated shell; for KeePassXC
@@ -675,6 +681,7 @@ Every other runtime; [`Runtimes-All`](docs/packages/runtimes-all.md) installs al
 | [`Runtimes-All`](docs/packages/runtimes-all.md) | Microsoft (proprietary) | Every runtime below at once: VCRedist-All, DotNet-All, NetFx-All, XNA-All, DirectX-June2010, VSTOR-2010 |
 | [`DirectX-June2010`](docs/packages/directx-june2010.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=8109) (proprietary) | Legacy DirectX extras for older games (D3DX, XInput 1.3, XAudio 2.7) |
 | [`VSTOR-2010`](docs/packages/vstor-2010.md) | [Microsoft](https://learn.microsoft.com/visualstudio/vsto/visual-studio-tools-for-office-runtime) (proprietary) | Visual Studio Tools for Office runtime, for Office add-ins |
+| [`XNA`](docs/packages/xna.md) | see XNA-4 | Alias: the newest XNA Framework (XNA-4) |
 | [`XNA-All`](docs/packages/xna-all.md) | Microsoft (proprietary) | Every XNA Framework runtime below at once (3.0, 3.1, 4.0 Refresh) |
 | [`XNA-3.0`](docs/packages/xna-3.0.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=22588) (proprietary) | XNA Framework 3.0, for XNA 3.0 games |
 | [`XNA-3.1`](docs/packages/xna-3.1.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=15163) (proprietary) | XNA Framework 3.1, for XNA 3.1 games |
@@ -696,6 +703,7 @@ scoop install -g gesu/PhysX-Legacy
 scoop install -g gesu/Runtimes-All  # global, elevated shell; every runtime below
 scoop install -g gesu/DirectX-June2010
 scoop install -g gesu/VSTOR-2010
+scoop install -g gesu/XNA         # global, elevated shell; alias of XNA-4
 scoop install -g gesu/XNA-All      # global, elevated shell; 3.0, 3.1 and 4.0
 scoop install -g gesu/XNA-3.0
 scoop install -g gesu/XNA-3.1
