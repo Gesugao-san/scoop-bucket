@@ -129,7 +129,7 @@ The WebView2 Runtime is the Edge engine that Teams, Office, Windows' widgets and
    Remove-Item "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application\SetupMetrics" -Recurse -Force
    ```
 
-   The Scoop packages have no such folder: they are unpacked from a cab, without an installer.
+   The Scoop packages have no such folder: they are unpacked from a cab, without an installer. `WebView2-Runtime-Debloated` deletes Evergreen's folder itself on every install and update.
 
 To go back, `scoop uninstall -g WebView2-Runtime` (or `-Debloated`): the policy goes, and apps use Evergreen again, if it is still installed. If an app misbehaves with the debloated runtime, switch to the unchanged one before reporting it.
 

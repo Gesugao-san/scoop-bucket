@@ -22,7 +22,9 @@
         "telclient.dll), crash reporting (msedge_wer.dll), IE mode, Application Guard, Edge's notification and",
         "'platform experiences' helpers, on-device AI models, the PDF preview handler, ad attestations and every",
         "language but en-US and the machine's and the installing user's. The Experimentation and Configuration",
-        "Service is turned off by policy (Microsoft does not recommend that). If an app misbehaves, try",
+        "Service is turned off by policy (Microsoft does not recommend that), and the Evergreen runtime's",
+        "SetupMetrics folder (its installer's metrics) is deleted on every install and update of this package;",
+        "it comes back with each Evergreen update. If an app misbehaves, try",
         "gesu/WebView2-Runtime, which is Microsoft's runtime unchanged. To keep another language, reinstall from a",
         "shell of a user with that display language."
     ],

@@ -30,6 +30,10 @@ The install is global, from an elevated shell, so "the installing user" is usual
 
 `ExperimentationAndConfigurationServiceControl = 0` in `HKLM\SOFTWARE\Policies\Microsoft\Edge\WebView2`: no communication with Microsoft's Experimentation and Configuration Service, which otherwise downloads configurations and feature experiments. Microsoft documents the value and does not recommend it ([policy reference](https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies#experimentationandconfigurationservicecontrol)). `scoop uninstall` removes it (when it is still 0). WebView2 has no policy that turns off diagnostic data as such: that follows Windows' own diagnostic data setting.
 
+## Evergreen's SetupMetrics
+
+The Evergreen runtime stays installed next to this package (see [`WebView2-Runtime`](webview2-runtime.md#next-to-the-evergreen-runtime)), and its installer leaves `SetupMetrics\*.pma` in `%ProgramFiles(x86)%\Microsoft\EdgeWebView\Application`: its own metrics, which the runtime adds to the usage statistics it may report to Microsoft. After registering the runtime, the installer step deletes that folder (also under `%ProgramFiles%` and `%LOCALAPPDATA%`, where per-user or 64-bit copies put it), on every install and update of this package. MicrosoftEdgeUpdate recreates it with each Evergreen update until EdgeUpdate is turned off; then nothing writes it any more. The package itself has no such folder: it is unpacked from a cab, without an installer.
+
 ## Other packages
 
 None of Scoop's official buckets has a debloated WebView2 runtime (checked on 2026-12-04); `extras/webview2` is Microsoft's cab unchanged, see [`WebView2-Runtime`](webview2-runtime.md#other-packages).

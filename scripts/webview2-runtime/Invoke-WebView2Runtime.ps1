@@ -20,7 +20,8 @@
     Debloat     Removes the files listed in debloat.psd1 and every Locales\*.pak except en-US and the
                 languages of the machine and of the installing user.
     Register    Sets the rights and the policy; with -Debloated also turns off the Experimentation and
-                Configuration Service (ExperimentationAndConfigurationServiceControl = 0).
+                Configuration Service (ExperimentationAndConfigurationServiceControl = 0) and deletes the
+                Evergreen runtime's SetupMetrics folders (its installer's metrics).
     Unregister  Removes the policy values this package set (only when they still point into it).
     Status      Prints what WebView2 apps on this machine will load; the Scoop Apps shortcut shows it.
 
@@ -148,6 +149,27 @@ function Invoke-ItemRemoval {
   [long]$size
 }
 
+<#
+.SYNOPSIS
+  Deletes the SetupMetrics folders of the Evergreen runtime, if any, and returns a message.
+
+.DESCRIPTION
+  Evergreen's installer (setup.exe, run by MicrosoftEdgeUpdate) writes its own metrics there as
+  *.pma files, which the runtime adds to the usage statistics it may report to Microsoft. The folder
+  comes back with each Evergreen update; this package deletes it on each of its own installs and updates.
+#>
+function Remove-EvergreenSetupMetric {
+  $folders = @(
+    "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application\SetupMetrics"
+    "$env:ProgramFiles\Microsoft\EdgeWebView\Application\SetupMetrics"
+    "$env:LOCALAPPDATA\Microsoft\EdgeWebView\Application\SetupMetrics"
+  ) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Sort-Object -Unique
+  foreach ($folder in $folders) {
+    Remove-Item -LiteralPath $folder -Recurse -Force
+    ConvertTo-Message info "Deleted the Evergreen runtime's installer metrics: $folder"
+  }
+}
+
 function Invoke-Check {
   $machineEnv = [Environment]::GetEnvironmentVariable($EnvName, 'Machine')
   $userEnv = [Environment]::GetEnvironmentVariable($EnvName, 'User')
@@ -225,6 +247,7 @@ function Invoke-Register {
   if ($Debloated) {
     $root = [Microsoft.Win32.Registry]::LocalMachine.CreateSubKey($PolicyRoot)
     try { $root.SetValue($EcsValue, 0, 'DWord') } finally { $root.Dispose() }
+    Remove-EvergreenSetupMetric
   }
   ConvertTo-Message info "WebView2 apps on this machine now load the runtime in '$current' (policy BrowserExecutableFolder, '*'). Apps that are running keep their runtime until restarted."
 }

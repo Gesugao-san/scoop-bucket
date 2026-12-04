@@ -131,7 +131,7 @@ WebView2 Runtime — это движок Edge, которым Teams, Office, в�
    Remove-Item "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application\SetupMetrics" -Recurse -Force
    ```
 
-   У пакетов из Scoop такой папки нет: они распаковываются из cab, без установщика.
+   У пакетов из Scoop такой папки нет: они распаковываются из cab, без установщика. `WebView2-Runtime-Debloated` сам удаляет эту папку Evergreen при каждой установке и обновлении.
 
 Чтобы вернуть как было: `scoop uninstall -g WebView2-Runtime` (или `-Debloated`): политика удаляется, и программы снова берут Evergreen, если он ещё стоит. Если с урезанным рантаймом программа ведёт себя странно, перед тем как сообщать об ошибке, попробуйте неизменённый.
 
