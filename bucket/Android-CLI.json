@@ -1,5 +1,5 @@
 {
-    "version": "1.1.16919734",
+    "version": "1.1.17123800",
     "description": "Android CLI from Google: creates, builds and runs Android apps, manages the SDK and devices, and gives coding agents Android skills and docs.",
     "homepage": "https://developer.android.com/tools/agents/android-cli",
     "license": {
@@ -20,8 +20,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://dl.google.com/android/cli/1.1.16919734/windows_x86_64/android-cli.exe",
-            "hash": "4b7d9dc15b3609ac7c952edff6b26fc131dff531a864692903676a886ea9b5b2"
+            "url": "https://dl.google.com/android/cli/1.1.17123800/windows_x86_64/android-cli.exe",
+            "hash": "ab6e6a17a700c377561d0e34ddfd14703ce12edc9434224033bfd544326e005b"
         }
     },
     "pre_install": [
