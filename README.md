@@ -523,12 +523,15 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`libusb`](docs/packages/libusb.md) | [libusb.info](https://libusb.info) ([libusb/libusb](https://github.com/libusb/libusb), LGPL-2.1-or-later) | USB access library (header, DLL, libraries for Visual Studio and MinGW) with its tools listdevs, testlibusb, xusb, hotplugtest and fxload |
 | [`Deno`](docs/packages/deno.md) | [denoland/deno](https://github.com/denoland/deno) ([deno.com](https://deno.com), MIT) | JavaScript and TypeScript runtime with built-in tools; yt-dlp's runtime for YouTube |
 | [`NodeJS`](docs/packages/nodejs.md) | [nodejs.org](https://nodejs.org) ([nodejs/node](https://github.com/nodejs/node), MIT) | Node.js, npm and npx, newest stable line; global npm packages in %APPDATA%\npm |
+| [`NodeJS-LTS`](docs/packages/nodejs-lts.md) | [nodejs.org](https://nodejs.org) ([nodejs/node](https://github.com/nodejs/node), MIT) | Node.js, npm and npx, newest LTS line; global npm packages in %APPDATA%\npm |
 | [`Tweego`](docs/packages/tweego.md) | [motoslave.net/tweego](https://www.motoslave.net/tweego/) ([tmedwards/tweego](https://github.com/tmedwards/tweego), BSD-2-Clause) | Command-line compiler for Twine stories in Twee into playable HTML; your own story formats in persist |
 
 ```powershell
 scoop install gesu/STM32CubeIDE   # download STM32CubeIDE-Win from st.com into Downloads first
 scoop install gesu/libusb
 scoop install gesu/Deno           # conflicts with main/deno; used by yt-dlp
+scoop install gesu/NodeJS         # conflicts with main/nodejs; not with NodeJS-LTS installed
+scoop install gesu/NodeJS-LTS     # conflicts with main/nodejs-lts; not with NodeJS installed
 scoop install gesu/Tweego
 ```
 
