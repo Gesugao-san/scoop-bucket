@@ -594,7 +594,7 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 
 #### .NET
 
-[.NET](https://dotnet.microsoft.com) runtimes, one package per line, and .NET Framework.
+[.NET](https://dotnet.microsoft.com) runtimes, one package per line, and .NET Framework 3.5 and 4.x.
 
 | Package | Upstream | About |
 |---|---|---|
@@ -611,9 +611,13 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 | [`DotNet-Runtime-2.2`](docs/packages/dotnet-runtime-2.2.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.2) (MIT) | .NET Core Runtime 2.2 (2.2.8, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.1`](docs/packages/dotnet-runtime-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | .NET Core Runtime 2.1 (2.1.30, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.0`](docs/packages/dotnet-runtime-2.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) (MIT) | .NET Core Runtime 2.0 (2.0.9, out of support), installed only where Windows lacks it |
+| [`NetFx-All`](docs/packages/netfx-all.md) | [Microsoft](https://learn.microsoft.com/dotnet/framework/install/) (proprietary) | Every .NET Framework current Windows runs: 3.5 SP1 and the newest 4.x |
+| [`NetFx-3.5`](docs/packages/netfx-3.5.md) | [Microsoft](https://learn.microsoft.com/dotnet/framework/install/dotnet-35-windows) (proprietary) | .NET Framework 3.5 SP1 (with 2.0 and 3.0): turns on the Windows feature |
 | [`NetFx-4`](docs/packages/netfx-4.md) | [Microsoft](https://dotnet.microsoft.com/download/dotnet-framework) (proprietary) | Newest .NET Framework 4.x runtime (4.8.1), installed only where Windows lacks it |
 
 ```powershell
+scoop install -g gesu/NetFx-All    # global, elevated shell; 3.5 and 4.x
+scoop install -g gesu/NetFx-3.5    # global, elevated shell; Windows feature, from Windows Update
 scoop install -g gesu/NetFx-4   # global, elevated shell; for CKAN-NetFx on older Windows
 scoop install -g gesu/DotNet-All    # global, elevated shell; every .NET line below
 scoop install -g gesu/DotNet-Desktop-11
@@ -662,7 +666,7 @@ Every other runtime; [`Runtimes-All`](docs/packages/runtimes-all.md) installs al
 
 | Package | Upstream | About |
 |---|---|---|
-| [`Runtimes-All`](docs/packages/runtimes-all.md) | Microsoft (proprietary) | Every runtime below at once: VCRedist-All, DotNet-All, XNA-4, DirectX-June2010, VSTOR-2010 |
+| [`Runtimes-All`](docs/packages/runtimes-all.md) | Microsoft (proprietary) | Every runtime below at once: VCRedist-All, DotNet-All, NetFx-All, XNA-4, DirectX-June2010, VSTOR-2010 |
 | [`DirectX-June2010`](docs/packages/directx-june2010.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=8109) (proprietary) | Legacy DirectX extras for older games (D3DX, XInput 1.3, XAudio 2.7) |
 | [`VSTOR-2010`](docs/packages/vstor-2010.md) | [Microsoft](https://learn.microsoft.com/visualstudio/vsto/visual-studio-tools-for-office-runtime) (proprietary) | Visual Studio Tools for Office runtime, for Office add-ins |
 | [`XNA-4`](docs/packages/xna-4.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=27598) (proprietary) | XNA Framework 4.0 Refresh, for XNA games |

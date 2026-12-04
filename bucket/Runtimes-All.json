@@ -1,6 +1,6 @@
 {
     "version": "1.0",
-    "description": "Every runtime in this bucket at once: Visual C++ (VCRedist-All), .NET (DotNet-All), XNA Framework 4.0, DirectX June 2010 and VSTO 2010, all official.",
+    "description": "Every runtime in this bucket at once: Visual C++ (VCRedist-All), .NET (DotNet-All), .NET Framework (NetFx-All), XNA Framework 4.0, DirectX June 2010 and VSTO 2010, all official.",
     "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/runtimes-all.md",
     "license": {
         "identifier": "Proprietary",
@@ -9,7 +9,7 @@
     "notes": [
         "Global install only, from an elevated shell: scoop install -g gesu/Runtimes-All",
         "",
-        "Installs gesu/VCRedist-All, DotNet-All, XNA-4, DirectX-June2010 and VSTOR-2010; each installs only what is missing.",
+        "Installs gesu/VCRedist-All, DotNet-All, NetFx-All, XNA-4, DirectX-June2010 and VSTOR-2010; each installs only what is missing.",
         "Its only file is the bucket's LICENSE. 'scoop uninstall Runtimes-All' leaves them installed."
     ],
     "url": "https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE",
@@ -17,6 +17,7 @@
     "depends": [
         "gesu/VCRedist-All",
         "gesu/DotNet-All",
+        "gesu/NetFx-All",
         "gesu/XNA-4",
         "gesu/DirectX-June2010",
         "gesu/VSTOR-2010"
