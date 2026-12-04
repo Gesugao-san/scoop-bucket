@@ -1,0 +1,30 @@
+# VCRedist-2012
+
+| | |
+|---|---|
+| Manifest | [`bucket/VCRedist-2012.json`](../../bucket/VCRedist-2012.json) |
+| Upstream | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) |
+| Install | `scoop install -g gesu/VCRedist-2012           # global, elevated shell` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=VCRedist-2012` |
+
+The Microsoft Visual C++ 2012 Redistributable: the C and C++ runtime of Visual Studio 2012 (MSVC 11.0: `msvcr110.dll`, `msvcp110.dll`, MFC and ATL, in `System32` (and `SysWOW64` for x86)), for programs built with Visual Studio 2012 that do not carry it themselves. The version is 11.0.61030.0, Visual Studio 2012 Update 4, and the last release of this runtime. Microsoft no longer supports it, so it gets no fixes any more: install it only for programs that need it, or with all the others through [`VCRedist-All`](vcredist-all.md). Each Visual C++ version up to 2013 is a separate product: the newer runtimes ([`VCRedist-14`](vcredist-14.md)) do not replace it.
+
+**Global install only** (`scoop install -g`, elevated shell), like the other `VCRedist-*` packages: the runtime is installed for the whole machine, so a dependent package installed per user can only `suggest` it.
+
+| Windows | Installers |
+|---|---|
+| 64-bit | `vcredist_x64.exe` and `vcredist_x86.exe` (for 32-bit programs) |
+| ARM64 | the same two, for x64 and x86 programs running emulated |
+| 32-bit | `vcredist_x86.exe` |
+
+For each one, the installer script reads `Major`, `Minor`, `Bld` and `Rbld` under `HKLM\SOFTWARE\Microsoft\VisualStudio\11.0\VC\Runtimes\<arch>` (the x86 key in the 32-bit registry view). If that runtime is the same version or newer, Scoop installs nothing for it and only records the package; otherwise it runs the installer with `/install /quiet /norestart` (exit codes as for [`VCRedist-14`](vcredist-14.md): 3010 and 1641 ask for a restart, 1618 means another installation is running). The installers are deleted from the app folder afterwards; Scoop's cache keeps a copy. The *VCRedist 2012* shortcut in Scoop Apps opens a micro-launcher that shows the installed 2012 runtimes.
+
+`scoop uninstall` leaves the runtime in place, because other programs use it. It appears in *Settings > Apps > Installed apps* as *Microsoft Visual C++ 2012 Redistributable* and can be removed there.
+
+## Updates
+
+None: Microsoft will publish no newer 2012 runtime, so the manifest has no `checkver` or `autoupdate`. The downloads come from `download.microsoft.com`; the hashes were computed from them.
+
+Scoop's Extras bucket has [`vcredist2012`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/vcredist2012.json) (see [Compared with other buckets](../compared.md)).
+
+[All packages](../../README.md#packages)

@@ -1,0 +1,18 @@
+# VCRedist-All
+
+| | |
+|---|---|
+| Manifest | [`bucket/VCRedist-All.json`](../../bucket/VCRedist-All.json) |
+| Upstream | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) |
+| Install | `scoop install -g gesu/VCRedist-All           # global, elevated shell` |
+| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=VCRedist-All` |
+
+Every Microsoft Visual C++ Redistributable at once, each in its last release: a package with no files of its own that `depends` on [`VCRedist-2005`](vcredist-2005.md), [`VCRedist-2008`](vcredist-2008.md), [`VCRedist-2010`](vcredist-2010.md), [`VCRedist-2012`](vcredist-2012.md), [`VCRedist-2013`](vcredist-2013.md) and [`VCRedist-14`](vcredist-14.md) (2015 to 2026). Each of them installs only what Windows does not have yet, for x64 and x86 (on 64-bit and ARM64 Windows) or x86 alone (on 32-bit Windows). Useful on a fresh Windows, before old programs and games ask for a runtime one at a time.
+
+**Global install only** (`scoop install -g`, elevated shell), like the packages it installs; Scoop installs the dependencies globally too. Installed without `-g`, the first dependency stops with that message.
+
+The runtimes update with their own packages (`scoop update *`); only `VCRedist-14` still gets new versions. `scoop uninstall VCRedist-All` removes only this package: the `VCRedist-*` packages and the runtimes stay. Remove the packages one by one if you want; the runtimes stay even then (see their pages).
+
+Scoop's Extras bucket has [`vcredist`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/vcredist.json), which does the same with its own packages (see [Compared with other buckets](../compared.md)).
+
+[All packages](../../README.md#packages)
