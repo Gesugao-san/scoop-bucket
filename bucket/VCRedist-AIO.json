@@ -1,0 +1,94 @@
+{
+    "version": "0.107.0",
+    "description": "Visual C++ Redistributable Runtimes All-in-One (abbodi1406): an unofficial repack of every Visual C++ runtime in its newest build (2005 to 2026), plus VSTOR 2010 and the Visual Basic runtimes, installed silently in one go.",
+    "homepage": "https://github.com/abbodi1406/vcredist",
+    "license": {
+        "identifier": "Unlicense",
+        "url": "https://github.com/abbodi1406/vcredist/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Global install only, from an elevated shell: scoop install -g gesu/VCRedist-AIO",
+        "",
+        "Unofficial: a repack of Microsoft's runtimes by abbodi1406. It installs the newest builds, which Microsoft",
+        "ships only through Windows Update, and before that removes runtimes it considers outdated, including ones",
+        "installed by Microsoft's own setups. So it cannot be installed next to gesu/VCRedist-* (stop) and replaces",
+        "what those installed. 'scoop update VCRedist-AIO' runs it again with the newer release.",
+        "",
+        "'scoop uninstall' leaves the runtimes in place: other programs use them. They can be removed in",
+        "Settings > Apps > Installed apps, or all at once with 'vcredist-aio /aiR'. 'vcredist-aio /?' lists every switch."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/abbodi1406/vcredist/releases/download/v0.107.0/VisualCppRedist_AIO_x86_x64.exe#/vcredist-aio.exe",
+            "hash": "1990ebb978d80b7a2abdd76fa6562f5969e39b775dc4a846ca9398a354d27b6b"
+        },
+        "32bit": {
+            "url": "https://github.com/abbodi1406/vcredist/releases/download/v0.107.0/VisualCppRedist_AIO_x86only.exe#/vcredist-aio.exe",
+            "hash": "22c656cae8243d7a58d4e253e4373d244c2ae7ae5c5c85529aa4d73f7fc180bd"
+        },
+        "arm64": {
+            "url": "https://github.com/abbodi1406/vcredist/releases/download/v0.107.0/VisualCppRedist_AIO-arm64.exe#/vcredist-aio.exe",
+            "hash": "9fe33bc4521fa565dcb87c7cf7bafb8c442c12c6de21df242d0ea57c2af43bd6"
+        }
+    },
+    "pre_install": [
+        "if (!(is_admin)) { error \"$app installs Windows components: run this from an elevated shell.\"; break }",
+        "if (!$global) { error \"The Visual C++ runtimes are installed for the whole machine; install it globally: scoop install -g $app\"; break }",
+        "# The repack removes runtimes installed by Microsoft's own setups, which is what the gesu VCRedist-* packages run:",
+        "# they would stay recorded in Scoop while their runtimes are replaced. Stop a fresh install while any of them is installed.",
+        "if ($cmd -eq 'install') {",
+        "  $others = @('VCRedist-All', 'VCRedist-14', 'VCRedist-2005', 'VCRedist-2008', 'VCRedist-2010', 'VCRedist-2012', 'VCRedist-2013') | Where-Object { (installed $_ $true) -or (installed $_ $false) }",
+        "  if ($others) {",
+        "    $list = $others -join ' '",
+        "    error \"$app replaces the runtimes that $($others -join ', ') installed. Run 'scoop uninstall -g $list' first (the runtimes stay), then install $app. Scoop has already downloaded ${app}: run 'scoop uninstall -g $app' or simply install again, which cleans that up.\"",
+        "    break",
+        "  }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "# /ai installs every package silently; /gm2 hides the self-extractor's dialog (switches from the repack's README).",
+            "$setup = Get-Item -LiteralPath \"$dir\\vcredist-aio.exe\"",
+            "info 'Installing the Visual C++ runtimes silently (this takes a few minutes)...'",
+            "$rc = (Start-Process -FilePath $setup.FullName -ArgumentList '/ai', '/gm2' -Wait -PassThru).ExitCode",
+            "if ($rc -notin 0, 3010) { warn \"The repack ended with exit code $rc. For a debug log, run from an elevated shell: vcredist-aio /aiD\" }",
+            "if ($rc -eq 3010) { warn 'Restart Windows to finish installing the Visual C++ runtimes.' }",
+            "# The repack stays in the app folder, as the vcredist-aio command, for its other switches (vcredist-aio /? lists them)."
+        ]
+    },
+    "bin": "vcredist-aio.exe",
+    "uninstaller": {
+        "script": [
+            "if ($cmd -ne 'uninstall') { return }",
+            "info 'The Visual C++ runtimes stay installed: other programs use them.'"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/abbodi1406/vcredist"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/abbodi1406/vcredist/releases/download/v$version/VisualCppRedist_AIO_x86_x64.exe#/vcredist-aio.exe",
+                "hash": {
+                    "url": "https://github.com/abbodi1406/vcredist/releases/v$version",
+                    "regex": "File: $basename[\\S\\s]*?SHA-256: $sha256"
+                }
+            },
+            "32bit": {
+                "url": "https://github.com/abbodi1406/vcredist/releases/download/v$version/VisualCppRedist_AIO_x86only.exe#/vcredist-aio.exe",
+                "hash": {
+                    "url": "https://github.com/abbodi1406/vcredist/releases/v$version",
+                    "regex": "File: $basename[\\S\\s]*?SHA-256: $sha256"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/abbodi1406/vcredist/releases/download/v$version/VisualCppRedist_AIO-arm64.exe#/vcredist-aio.exe",
+                "hash": {
+                    "url": "https://github.com/abbodi1406/vcredist/releases/v$version",
+                    "regex": "File: $basename[\\S\\s]*?SHA-256: $sha256"
+                }
+            }
+        }
+    }
+}
