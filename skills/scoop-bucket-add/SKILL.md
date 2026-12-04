@@ -111,5 +111,5 @@ Without Windows, do steps 1 to 6 by hand as far as possible: parse the JSON, req
   - several related manifests: `<app(*)>: <short description>`;
   - maintenance not tied to one manifest: `(chore): <short description>`.
 
-  One manifest per commit, with its package page, README row, icon and scripts. The body stays detailed: what changed and why, the choices made and what was checked, wrapped at about 72 characters, then the attribution lines. Otherwise follow the user's own rules for commits; never push without their explicit consent.
+  One manifest per commit, with its package page, README row, icon and scripts. The body stays detailed: what changed and why, the choices made and what was checked, wrapped at about 72 characters, then the attribution lines. Otherwise follow the user's own rules for commits; never push without their explicit consent, except a commit that changes only `TODO.md`, which is pushed at once without asking.
 - Summarise: what was added, which choices were made, what the user should check on Windows, and whether an icon pull request is pending.
