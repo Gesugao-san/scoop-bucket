@@ -205,6 +205,12 @@ fd0a0cf3fa9b3b1c3b0bac8f93c4a6f79b7e53b2860fc6bb1dfc5a75cd3afb67  UAD-ng@1.3.1/6
 9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9  VCRedist-14@14.52.37029.0/arm64/VC_redist.x64.exe
 7b0117e6e20e9e349029c000a8a2715a52cf37c15b6bb697b2908e8bc7066cdf  VCRedist-14@14.52.37029.0/arm64/VC_redist.x86.exe
 a66b7869d59bbf90b5994332bac57bcbc0b377cee9f0c59c078795ea7b4c99d1  Victoria@5.37/Victoria537.zip
+32685106d3f53e933bf986d2f99e53b54af42528624fa8121b8e9f76efec3cc2  WebView2-Runtime-Debloated@158.0.4370.61/32bit/Microsoft.WebView2.FixedVersionRuntime.158.0.4370.61.x86.cab
+46f5d06fa2d0709513f0e92df5ece1d95acd22b2748bb17385bd35e8b0514567  WebView2-Runtime-Debloated@158.0.4370.61/64bit/Microsoft.WebView2.FixedVersionRuntime.158.0.4370.61.x64.cab
+1b89fbc88ac2da3ce2fb58644efd30fcff63366c7befc53a688f8438ccbb52ba  WebView2-Runtime-Debloated@158.0.4370.61/arm64/Microsoft.WebView2.FixedVersionRuntime.158.0.4370.61.arm64.cab
+32685106d3f53e933bf986d2f99e53b54af42528624fa8121b8e9f76efec3cc2  WebView2-Runtime@158.0.4370.61/32bit/Microsoft.WebView2.FixedVersionRuntime.158.0.4370.61.x86.cab
+46f5d06fa2d0709513f0e92df5ece1d95acd22b2748bb17385bd35e8b0514567  WebView2-Runtime@158.0.4370.61/64bit/Microsoft.WebView2.FixedVersionRuntime.158.0.4370.61.x64.cab
+1b89fbc88ac2da3ce2fb58644efd30fcff63366c7befc53a688f8438ccbb52ba  WebView2-Runtime@158.0.4370.61/arm64/Microsoft.WebView2.FixedVersionRuntime.158.0.4370.61.arm64.cab
 e0509718e588ffae76e93f3db6bebaba48b93fa1b9972275de85876229806977  WinDirStat@2.9.3/WinDirStat.7z
 944368b7a6eb0a97701e152a9171267db66377cc31bde415ab5da22c7a09cc43  WinDivert-hide@2.2.2-20261125.0842/64bit/WinDivert.dll
 8da085332782708d8767bcace5327a6ec7283c17cfb85e40b03cd2323a90ddc2  WinDivert-hide@2.2.2-20261125.0842/64bit/Monkey64.sys

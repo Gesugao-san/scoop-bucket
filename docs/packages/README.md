@@ -109,6 +109,8 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`UsbDk`](usbdk.md)
 - [`VCRedist-14`](vcredist-14.md)
 - [`Victoria`](victoria.md)
+- [`WebView2-Runtime`](webview2-runtime.md)
+- [`WebView2-Runtime-Debloated`](webview2-runtime-debloated.md)
 - [`WinDirStat`](windirstat.md)
 - [`WinMX`](winmx.md)
 - [`Wireshark`](wireshark.md)

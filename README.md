@@ -602,6 +602,8 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 | [`VCRedist-2010`](docs/packages/vcredist-2010.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2010 SP1 runtime (10.0, last release), installed only where Windows lacks it |
 | [`VCRedist-2012`](docs/packages/vcredist-2012.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2012 Update 4 runtime (11.0, last release), installed only where Windows lacks it |
 | [`VCRedist-2013`](docs/packages/vcredist-2013.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2013 runtime (12.0, last release), installed only where Windows lacks it |
+| [`WebView2-Runtime`](docs/packages/webview2-runtime.md) | [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) (proprietary) | Edge WebView2 Runtime (Fixed Version, unchanged) updated by Scoop instead of MicrosoftEdgeUpdate; every WebView2 app on the machine gets it through Microsoft's policy, sandboxed apps such as Teams included; Evergreen stays, overridden |
+| [`WebView2-Runtime-Debloated`](docs/packages/webview2-runtime-debloated.md) | [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) (proprietary) | The same without Copilot, telemetry clients, crash reports, unused Edge parts and other languages (en-US plus the machine's and user's), and with Microsoft's experimentation service off; only one of the two |
 
 ```powershell
 scoop install -g gesu/NetFx-4   # global, elevated shell; for CKAN-NetFx on older Windows
@@ -615,6 +617,8 @@ scoop install -g gesu/VCRedist-2008 # global, elevated shell; for Twine-1
 scoop install -g gesu/VCRedist-2010 # global, elevated shell
 scoop install -g gesu/VCRedist-2012 # global, elevated shell
 scoop install -g gesu/VCRedist-2013 # global, elevated shell
+scoop install -g gesu/WebView2-Runtime            # global, elevated shell; replaces Evergreen for apps
+scoop install -g gesu/WebView2-Runtime-Debloated  # global, elevated shell; or this one
 ```
 
 ### Databases

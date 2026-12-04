@@ -105,6 +105,32 @@ scoop install gesu/<Package>
 Remove-Item Env:GESU_ALLOW_EXISTING
 ```
 
-Scoop then manages the existing installation, data included, and a later `scoop uninstall` removes it. Other packages that accept `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `KSP-Retooled-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `Android-CLI`, `YubiKey-Manager`, `KeePass`, `RustDesk`, `RustDesk-Server`; their message says *to keep both copies*) only let both copies exist side by side; that is not a migration, so uninstall the old copy as above. Packages without the override (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`, `RustDesk-Service`, `RustDesk-Server-Service`, `Kontur-Talk`, `ShareX`, `CopyQ`) cannot be installed while the old copy is there. `Microsoft-Teams` and `Microsoft-Teams-Provisioned` need no variable: Teams is the same MSIX package however it was installed, so they take an existing copy over on their own.
+Scoop then manages the existing installation, data included, and a later `scoop uninstall` removes it. Other packages that accept `GESU_ALLOW_EXISTING` (`Horizon-Launcher`, `KSP-Retooled-Launcher`, `Pomme`, `Nmap`, `Wireshark`, `zapret-discord-youtube`, `platform-tools`, `Android-CLI`, `YubiKey-Manager`, `KeePass`, `RustDesk`, `RustDesk-Server`, `WebView2-Runtime`, `WebView2-Runtime-Debloated`; their message says *to keep both copies*) only let both copies exist side by side; that is not a migration, so uninstall the old copy as above. Packages without the override (`NetTime`, `Gale`, `KeePassXC`, `KeePassXC-Beta`, `RustDesk-Service`, `RustDesk-Server-Service`, `Kontur-Talk`, `ShareX`, `CopyQ`) cannot be installed while the old copy is there. `Microsoft-Teams` and `Microsoft-Teams-Provisioned` need no variable: Teams is the same MSIX package however it was installed, so they take an existing copy over on their own.
+
+## Moving from the Evergreen WebView2 Runtime
+
+The WebView2 Runtime is the Edge engine that Teams, Office, Windows' widgets and many other apps draw their windows with. Windows normally has the *Evergreen* runtime, which MicrosoftEdgeUpdate installs and updates; [`WebView2-Runtime`](packages/webview2-runtime.md) and [`WebView2-Runtime-Debloated`](packages/webview2-runtime-debloated.md) replace it with a runtime that Scoop updates. This is not a BCU migration: Evergreen stays where it is, and a machine-wide policy makes every app use the Scoop copy instead.
+
+1. Close the apps that use WebView2: Teams, Office, and anything else you can; widgets restart on their own.
+2. If [`extras/webview2`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/webview2.json) is installed, remove it: `scoop uninstall webview2`. It sets `WEBVIEW2_BROWSER_EXECUTABLE_FOLDER` for your account, and the install stops while that variable is set, since Microsoft does not document whether the variable or the policy wins. Open a new shell and check that `echo %WEBVIEW2_BROWSER_EXECUTABLE_FOLDER%` prints the name back unexpanded.
+3. From an elevated shell, install one of the two (they cannot be installed together):
+
+   ```powershell
+   scoop install -g gesu/WebView2-Runtime              # Microsoft's runtime unchanged
+   scoop install -g gesu/WebView2-Runtime-Debloated    # without Copilot, telemetry, unused parts and other languages
+   ```
+
+   The debloated one keeps `en-US` and the languages of the machine and of the user who runs the install; install it from a shell of the user whose language you need.
+4. Open the *WebView2 Runtime* shortcut in Scoop Apps: the machine policy line must show this package's `current` folder and a version. Then start the apps again.
+5. Leave the Evergreen runtime installed. Windows 11 treats it as part of Windows and does not support removing it, and Windows Update or app installers bring it back; the policy already keeps apps off it. It stays in Settings > Apps as *Microsoft Edge WebView2 Runtime* and MicrosoftEdgeUpdate keeps updating it until EdgeUpdate is turned off, which is a later step of the [plan](../TODO.md#microsoft-edge-without-edgeupdate).
+6. Optional: Evergreen's installer leaves `SetupMetrics\*.pma` in `%ProgramFiles(x86)%\Microsoft\EdgeWebView\Application`. As in Chromium, these files hold the installer's own metrics (install and update results and timings), which the runtime adds to the usage statistics it reports to Microsoft if diagnostic data allows it. They are safe to delete, from an elevated PowerShell, and come back with the next Evergreen update:
+
+   ```powershell
+   Remove-Item "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application\SetupMetrics" -Recurse -Force
+   ```
+
+   The Scoop packages have no such folder: they are unpacked from a cab, without an installer.
+
+To go back, `scoop uninstall -g WebView2-Runtime` (or `-Debloated`): the policy goes, and apps use Evergreen again, if it is still installed. If an app misbehaves with the debloated runtime, switch to the unchanged one before reporting it.
 
 [Back to the docs](README.md)
