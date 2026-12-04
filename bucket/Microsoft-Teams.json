@@ -1,0 +1,107 @@
+{
+    "version": "26304.1207.5384.858",
+    "description": "Microsoft Teams (new Teams, work, school and personal accounts) for the current user: Microsoft's MSIX package, registered with Windows without admin rights.",
+    "homepage": "https://www.microsoft.com/microsoft-teams/download-app",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.microsoft.com/servicesagreement"
+    },
+    "notes": [
+        "Microsoft Teams is an MSIX app: Scoop registers Microsoft's signed package for the current user",
+        "(like MSTeamsSetup.exe does) and removes it on 'scoop uninstall'. It lives in Windows' app store",
+        "folder, not in the Scoop folder, and shows up in Settings > Apps as 'Microsoft Teams'.",
+        "For every user of the machine instead, from an elevated shell: scoop install -g gesu/Microsoft-Teams-Provisioned",
+        "",
+        "Teams updates itself, so it is often newer than this package; Scoop never downgrades it.",
+        "A Teams that is already installed (MSTeamsSetup.exe, Microsoft Store, winget) is taken over:",
+        "Scoop tracks it from then on, and 'scoop uninstall' removes it.",
+        "",
+        "Sign-in, cache and settings are in %LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe; Windows deletes",
+        "that folder on uninstall (chats and files stay in your Microsoft account). Needs the Edge WebView2",
+        "Runtime, which Windows 11 has built in."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://teamsinstaller.public.onecdn.static.microsoft/production-windows-x64/26304.1207.5384.858/MSTeams-x64.msix",
+            "hash": "25118cfe0a79554cc4b0e22c9c4e4e599c9dc0623a41f4202fab191c3ad7d978"
+        },
+        "32bit": {
+            "url": "https://teamsinstaller.public.onecdn.static.microsoft/production-windows-x86/26304.1207.5384.858/MSTeams-x86.msix",
+            "hash": "47aec4d71a5866e8c354846db6db5b546125f30abb4002e3c0417241cd401a92"
+        },
+        "arm64": {
+            "url": "https://teamsinstaller.public.onecdn.static.microsoft/production-windows-arm64/26304.1207.5384.858/MSTeams-arm64.msix",
+            "hash": "a634263aa24290198f2b65a1ea01dbd1f4c24f4a0f9859acc0a38a0dbb4da574"
+        }
+    },
+    "pre_install": [
+        "if ($global) { error \"$app installs Teams for the current user only. For every user of the machine, from an elevated shell: scoop install -g gesu/Microsoft-Teams-Provisioned\"; break }",
+        "if ($cmd -eq 'install' -and (installed 'Microsoft-Teams-Provisioned')) { error \"$app conflicts with Microsoft-Teams-Provisioned, which already gives Teams to every user here. Keep that one, or run 'scoop uninstall -g Microsoft-Teams-Provisioned' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"; break }",
+        "# Teams is an MSIX app with no exe Scoop could link to: the Scoop Apps shortcut opens this micro-launcher,",
+        "# which starts Teams through its app ID, with the icon taken from the MSIX itself.",
+        "$lines = @(",
+        "  '@ECHO OFF',",
+        "  ':: Microsoft Teams: starts the Teams app (MSIX package MSTeams_8wekyb3d8bbwe).',",
+        "  ':: Written by the gesu Scoop bucket at install time.',",
+        "  'START \"\" \"shell:AppsFolder\\MSTeams_8wekyb3d8bbwe!MSTeams\"',",
+        "  ''",
+        ")",
+        "[IO.File]::WriteAllText(\"$dir\\Microsoft-Teams.cmd\", ($lines -join \"`r`n\"))",
+        "$icon = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\New-IconFromArchive.ps1'",
+        "$msix = (Get-ChildItem \"$dir\\MSTeams-*.msix\" | Select-Object -First 1).FullName",
+        "& $icon -Archive $msix -Destination \"$dir\\Microsoft-Teams.ico\" -Entry 'Images/TeamsForWorkNewAppList.targetsize-16_altform-unplated.png', 'Images/TeamsForWorkNewAppList.targetsize-24_altform-unplated.png', 'Images/TeamsForWorkNewAppList.targetsize-32_altform-unplated.png', 'Images/TeamsForWorkNewAppList.targetsize-48_altform-unplated.png', 'Images/TeamsForWorkNewAppList.targetsize-64_altform-unplated.png', 'Images/TeamsForWorkNewAppList.targetsize-96_altform-unplated.png' | Out-Null"
+    ],
+    "installer": {
+        "script": [
+            "$tool = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\microsoft-teams\\Invoke-Teams.ps1'",
+            "$msix = (Get-ChildItem \"$dir\\MSTeams-*.msix\" | Select-Object -First 1).FullName",
+            "try {",
+            "    info (& $tool -Action Install -Scope User -MsixPath $msix -Version $version)",
+            "} catch {",
+            "    error $_.Exception.Message",
+            "    break",
+            "}",
+            "# Windows keeps its own copy of the package; Scoop's cache keeps the download.",
+            "Remove-Item -LiteralPath $msix -Force"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "# On update the new version's installer upgrades the package in place; only a real uninstall removes it.",
+            "if ($cmd -ne 'uninstall') { return }",
+            "$tool = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\microsoft-teams\\Invoke-Teams.ps1'",
+            "try {",
+            "    info (& $tool -Action Uninstall -Scope User)",
+            "} catch {",
+            "    error $_.Exception.Message",
+            "    break",
+            "}"
+        ]
+    },
+    "shortcuts": [
+        [
+            "Microsoft-Teams.cmd",
+            "Microsoft Teams",
+            "",
+            "Microsoft-Teams.ico"
+        ]
+    ],
+    "checkver": {
+        "url": "https://config.teams.microsoft.com/config/v1/MicrosoftTeams/1415_1.0.0.0?environment=prod&audienceGroup=general&teamsRing=general&agent=TeamsBuilds",
+        "jsonpath": "$.BuildSettings.WebView2Canary.x64.buildLink",
+        "regex": "https://(?<host>[^/]+)/production-windows-x64/([\\d.]+)/MSTeams-x64\\.msix"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://$matchHost/production-windows-x64/$version/MSTeams-x64.msix"
+            },
+            "32bit": {
+                "url": "https://$matchHost/production-windows-x86/$version/MSTeams-x86.msix"
+            },
+            "arm64": {
+                "url": "https://$matchHost/production-windows-arm64/$version/MSTeams-arm64.msix"
+            }
+        }
+    }
+}
