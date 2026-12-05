@@ -256,12 +256,14 @@ scoop install gesu/TrueConf
 | [`Fopnu`](docs/packages/fopnu.md) | [fopnu.com](https://www.fopnu.com) (Tixati Software, freeware) | Decentralized file sharing from Tixati's author |
 | [`DarkMX`](docs/packages/darkmx.md) | [darkmx.app](https://darkmx.app) (Tixati Software, freeware) | Anonymous file sharing and chat over Tor |
 | [`WinMX`](docs/packages/winmx.md) | [WinMX Community Patch](https://patch.winmxconex.com) ([WinMXWorld](https://www.winmxworld.com)) | WinMX 3.54 with the community patch |
+| [`LocalSend`](docs/packages/localsend.md) | [localsend.org](https://localsend.org/) ([localsend/localsend](https://github.com/localsend/localsend), Apache-2.0) | Send files and text to nearby devices over the LAN, an open-source AirDrop; portable, settings in persist |
 
 ```powershell
 scoop install gesu/Tixati
 scoop install gesu/Fopnu
 scoop install gesu/DarkMX
 scoop install gesu/WinMX   # setup wizard, elevated shell
+scoop install gesu/LocalSend   # conflicts with extras/localsend
 ```
 
 ### Network

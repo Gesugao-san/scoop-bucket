@@ -1,0 +1,117 @@
+{
+    "version": "1.19.0",
+    "description": "LocalSend: send files and text to nearby devices over the local network, without internet or an account; an open-source alternative to AirDrop.",
+    "homepage": "https://localsend.org/",
+    "license": {
+        "identifier": "Apache-2.0",
+        "url": "https://github.com/localsend/localsend/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "LocalSend runs in portable mode: its settings (alias, device key, received-files folder, favourites) are kept in",
+        "%USERPROFILE%\\scoop\\persist\\LocalSend\\settings.json and survive updates; 'scoop uninstall -p LocalSend' deletes them.",
+        "Received files go to your Downloads folder unless you pick another one in Settings.",
+        "",
+        "LocalSend listens on port 53317 (TCP and UDP): allow localsend_app.exe in Windows Firewall when Windows asks.",
+        "'localsend' starts it from a console; 'localsend --hidden' starts it in the tray.",
+        "",
+        "Coming from extras/localsend: 'scoop uninstall localsend', then 'scoop install gesu/LocalSend'.",
+        "Both use the same persist folder, so your settings stay."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-windows-x86-64.zip",
+            "hash": "1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc"
+        },
+        "arm64": {
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-windows-arm-64.zip",
+            "hash": "581f4daa9bc2a8ae1015abd0090d0b3f434a805ce7bf578eae67265866678309"
+        }
+    },
+    "pre_install": [
+        "if ($cmd -eq 'install') {",
+        "  # Upstream's installer (Inno Setup, per user or for all users) cannot be taken over by Scoop, and two copies",
+        "  # would fight over port 53317, the device identity and the autostart entry.",
+        "  $roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "  $other = $roots | ForEach-Object { Get-Item -LiteralPath \"$_\\{00809252-FEC6-448E-83B4-E7F55AE7E47D}_is1\" -ErrorAction SilentlyContinue } | Get-ItemProperty -ErrorAction SilentlyContinue | Select-Object -First 1",
+        "  if ($other) {",
+        "    $where = if ($other.InstallLocation) { \" in '$($other.InstallLocation.TrimEnd('\\') -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')'\" } else { '' }",
+        "    error \"$($other.DisplayName) is already installed with upstream's installer$where. Uninstall it first in Settings > Apps; its settings in %APPDATA%\\LocalSend stay and are copied into Scoop's persist folder on install. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "    break",
+        "  }",
+        "  # A fresh install stops if LocalSend runs from anywhere (scripts/common/Test-AppBusy.ps1): both would need",
+        "  # port 53317. Updates are checked in pre_uninstall, which Scoop runs before it removes the old version.",
+        "  $busyCheck = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Test-AppBusy.ps1'",
+        "  if (!(Test-Path -LiteralPath $busyCheck)) { error \"Cannot check whether LocalSend is running: '$($busyCheck -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing.\"; break }",
+        "  $busy = @(& $busyCheck -ProcessName 'localsend_app')",
+        "  if ($busy) { error \"LocalSend is running. Close it (tray icon > Quit) and try again:`n  $($busy -join \"`n  \")\"; break }",
+        "}",
+        "",
+        "# The zip ships an empty settings.json, which switches LocalSend to portable mode. On a fresh install with an",
+        "# empty persist folder, the settings of an installed copy take its place, so the device keeps its alias, key",
+        "# and favourites; the original stays. The legacy file of versions before 1.15 is left to LocalSend's own migration.",
+        "$source = \"$env:APPDATA\\LocalSend\\settings.json\"",
+        "if (!$global -and !(Test-Path -LiteralPath \"$persist_dir\\settings.json\") -and (Test-Path -LiteralPath $source -PathType Leaf)) {",
+        "  info \"Copying LocalSend's settings from '$($source -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' (the original stays in place).\"",
+        "  Copy-Item -LiteralPath $source -Destination \"$dir\\settings.json\" -Force",
+        "}"
+    ],
+    "post_install": [
+        "# 'Start on login' writes the exe's path to HKCU\\...\\Run\\LocalSend. If it points into a version folder of",
+        "# this package, point it at 'current', so autostart keeps working after updates.",
+        "$run = 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run'",
+        "$value = (Get-ItemProperty -LiteralPath $run -Name 'LocalSend' -ErrorAction SilentlyContinue).LocalSend",
+        "$appRoot = Split-Path $dir",
+        "if ($value -and $value.IndexOf($appRoot + '\\', [StringComparison]::OrdinalIgnoreCase) -ge 0) {",
+        "  $fixed = [regex]::Replace($value, [regex]::Escape($appRoot) + '\\\\[^\\\\\"]+\\\\', ($appRoot + '\\current\\').Replace('$', '$$'), 'IgnoreCase')",
+        "  if ($fixed -ne $value) { Set-ItemProperty -LiteralPath $run -Name 'LocalSend' -Value $fixed }",
+        "}"
+    ],
+    "pre_uninstall": [
+        "# 'scoop update' and 'scoop uninstall' stop here, before anything is removed, if LocalSend is running",
+        "# (scripts/common/Test-AppBusy.ps1).",
+        "$busyCheck = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Test-AppBusy.ps1'",
+        "# Without the helper (e.g. the bucket was removed) only warn: uninstalling must stay possible.",
+        "if (!(Test-Path -LiteralPath $busyCheck)) { warn \"Cannot check whether LocalSend is running: '$($busyCheck -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing.\"; return }",
+        "$busy = @(& $busyCheck -ProcessName 'localsend_app')",
+        "if ($busy) { error \"LocalSend is running. Close it (tray icon > Quit) and try again:`n  $($busy -join \"`n  \")\"; break }"
+    ],
+    "bin": [
+        [
+            "localsend_app.exe",
+            "localsend"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "localsend_app.exe",
+            "LocalSend"
+        ]
+    ],
+    "persist": "settings.json",
+    "uninstaller": {
+        "script": [
+            "if ($cmd -ne 'uninstall') { return }",
+            "# The autostart entry points into this app's folder; without the app it would only fail.",
+            "# An entry of another copy (pointing elsewhere) is left alone.",
+            "$run = 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run'",
+            "$value = (Get-ItemProperty -LiteralPath $run -Name 'LocalSend' -ErrorAction SilentlyContinue).LocalSend",
+            "if ($value -and $value.IndexOf((Split-Path $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) -ge 0) {",
+            "  Remove-ItemProperty -LiteralPath $run -Name 'LocalSend'",
+            "  info 'Removed the autostart entry of LocalSend.'",
+            "}"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/localsend/localsend"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/localsend/localsend/releases/download/v$version/LocalSend-$version-windows-x86-64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/localsend/localsend/releases/download/v$version/LocalSend-$version-windows-arm-64.zip"
+            }
+        }
+    }
+}
