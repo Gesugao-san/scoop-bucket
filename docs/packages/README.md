@@ -24,6 +24,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Cygwin-Runtime`](cygwin-runtime.md)
 - [`DarkMX`](darkmx.md)
 - [`Deno`](deno.md)
+- [`DesktopOK`](desktopok.md)
 - [`DirectX-June2010`](directx-june2010.md)
 - [`DismPP`](dismpp.md)
 - [`dnslookup`](dnslookup.md)
