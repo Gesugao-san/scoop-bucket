@@ -1,0 +1,20 @@
+Windows Registry Editor Version 5.00
+
+; Template from ScoopInstaller/Main (scripts/git, Unlicense); the gesu bucket fills in {{git_dir}} at install time.
+
+; Unregister context menu entry: 'Open Git GUI here'
+
+[-HKEY_CURRENT_USER\Software\Classes\Directory\background\shell\git_gui]
+
+[-HKEY_CURRENT_USER\Software\Classes\Directory\shell\git_gui]
+
+[-HKEY_CURRENT_USER\Software\Classes\LibraryFolder\background\shell\git_gui]
+
+
+; Unregister context menu entry: 'Open Git Bash here'
+
+[-HKEY_CURRENT_USER\Software\Classes\Directory\background\shell\git_shell]
+
+[-HKEY_CURRENT_USER\Software\Classes\Directory\shell\git_shell]
+
+[-HKEY_CURRENT_USER\Software\Classes\LibraryFolder\background\shell\git_shell]

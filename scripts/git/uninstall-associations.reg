@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Template from ScoopInstaller/Main (scripts/git, Unlicense); the gesu bucket fills in {{git_dir}} at install time.
+
+[HKEY_CURRENT_USER\Software\Classes\.sh\OpenWithProgIDs]
+"sh_auto_file"=-
+
+[-HKEY_CURRENT_USER\Software\Classes\sh_auto_file]

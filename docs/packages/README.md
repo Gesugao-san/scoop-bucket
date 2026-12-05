@@ -75,6 +75,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Freesm-Launcher`](freesm-launcher.md)
 - [`Gale`](gale.md)
 - [`Ghidra`](ghidra.md)
+- [`Git`](git.md)
 - [`Google-USB-Driver`](google-usb-driver.md)
 - [`Halloy`](halloy.md)
 - [`Horizon-Launcher`](horizon-launcher.md)
