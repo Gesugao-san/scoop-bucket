@@ -593,6 +593,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | Package | Upstream | About |
 |---|---|---|
 | [`STM32CubeIDE`](docs/packages/stm32cubeide.md) | [st.com](https://www.st.com/en/development-tools/stm32cubeide.html) (STMicroelectronics, free, myST login to download) | Eclipse-based IDE for STM32 microcontrollers; installs from the zip you download yourself |
+| [`Enjoy-Block`](docs/packages/enjoy-block.md) | [enjoy-robotics.ru](https://enjoy-robotics.ru/download) (Enjoy Robotics, a rebrand of [OttoDIY/blockly](https://github.com/OttoDIY/blockly), GPL-2.0) | Block-based Arduino and MicroPython IDE for Enjoy Robotics kits, with its own Arduino CLI; from Yandex Disk |
 | [`libusb`](docs/packages/libusb.md) | [libusb.info](https://libusb.info) ([libusb/libusb](https://github.com/libusb/libusb), LGPL-2.1-or-later) | USB access library (header, DLL, libraries for Visual Studio and MinGW) with its tools listdevs, testlibusb, xusb, hotplugtest and fxload |
 | [`Deno`](docs/packages/deno.md) | [denoland/deno](https://github.com/denoland/deno) ([deno.com](https://deno.com), MIT) | JavaScript and TypeScript runtime with built-in tools; yt-dlp's runtime for YouTube |
 | [`NodeJS`](docs/packages/nodejs.md) | [nodejs.org](https://nodejs.org) ([nodejs/node](https://github.com/nodejs/node), MIT) | Node.js, npm and npx, newest stable line; global npm packages in %APPDATA%\npm |
@@ -615,6 +616,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 
 ```powershell
 scoop install gesu/STM32CubeIDE   # download STM32CubeIDE-Win from st.com into Downloads first
+scoop install gesu/Enjoy-Block    # about 700 MB from Yandex Disk; not with -g
 scoop install gesu/libusb
 scoop install gesu/Deno           # conflicts with main/deno; used by yt-dlp
 scoop install gesu/NodeJS         # conflicts with main/nodejs; not with NodeJS-LTS installed
