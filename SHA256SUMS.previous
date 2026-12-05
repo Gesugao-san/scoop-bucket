@@ -1,5 +1,7 @@
 4b7d9dc15b3609ac7c952edff6b26fc131dff531a864692903676a886ea9b5b2  Android-CLI@1.1.16919734/64bit/android-cli.exe
 083cd07afe968dfa2d0e3cf3da780372ea3ca2ba639ed33b1b5a0f133688884a  Chocolate4U-Iran-v2ray-rules@202612030413/geoip.dat
+fc2c1742eaa4f5be4d7c5c6f6256a945a16950886f2ca5ebb842a9f20fc696fc  Chocolate4U-Iran-v2ray-rules@202612030413/geosite.dat
+54ba2b37ee28698775b258017fb4de18058ee1281b38029e38a6793e2f7851ae  Chocolate4U-Iran-v2ray-rules@202612030413/geoip-lite.dat
 1fe5958ff9779987ad37d64c87209fe7e95c570fa1cc16ea1e1ff5737958f5df  Chocolate4U-Iran-v2ray-rules@202612030413/geosite-lite.dat
 37c5767af9d7e40eab07c72ea9b917d38cf213954fd1ff84f7152ab83cbe6b2d  Chocolate4U-Iran-v2ray-rules@202612030413/geoip-services.dat
 cab7e0a58a43021c6b3e554e39fe5dbc7f152a643da049af4f6798b7b8673739  Chocolate4U-Iran-v2ray-rules@202612030413/security.dat
@@ -8,13 +10,11 @@ fc1982519c42119f8cce3c5c00a51fc21ad98962db8ef217e67a3e467fd66fdb  Chocolate4U-Ir
 8f7e15993c79bd095f11532226984c5470dee193d0bdd15a8bb70d7945bd9600  Chocolate4U-Iran-v2ray-rules@202612030413/Country-lite.mmdb
 adeea4aa9bc472d79313d1c6e1dc7832ccc53f131591c797b53e20278afa5bef  Chocolate4U-Iran-v2ray-rules@202612030413/Services.mmdb
 8e9791b9a2f8dd7147fff4d7e0699a8623059927c179bd1af9567d744ee195f7  Chocolate4U-Iran-v2ray-rules@202612030413/Security-ip.mmdb
-fc2c1742eaa4f5be4d7c5c6f6256a945a16950886f2ca5ebb842a9f20fc696fc  Chocolate4U-Iran-v2ray-rules@202612030413/geosite.dat
-54ba2b37ee28698775b258017fb4de18058ee1281b38029e38a6793e2f7851ae  Chocolate4U-Iran-v2ray-rules@202612030413/geoip-lite.dat
 f418c3f4b7b091048dedaf3ab63869cd65bfb17eba86f8464150d16af5afe0fd  FFmpeg-yt-dlp@20261203-129477-g0c92fd587b/32bit/ffmpeg-N-129477-g0c92fd587b-win32-gpl-shared.zip
 0e04f5584e12a24743f2011cf1ca5408cddb9dfc9668deee100c258364f6fba4  FFmpeg-yt-dlp@20261203-129477-g0c92fd587b/64bit/ffmpeg-N-129477-g0c92fd587b-win64-gpl-shared.zip
 19b17f413fd97a6d26303a41709515c89ca7b98f1233bf82aea78ad65b839b34  FFmpeg-yt-dlp@20261203-129477-g0c92fd587b/arm64/ffmpeg-N-129477-g0c92fd587b-winarm64-gpl-shared.zip
-60fc64f5c15c79374619140255b9d819e5614b3ba5080e39e0317f5c2d1874a0  Fort-Firewall@3.21.5/64bit/FortFirewall-3.21.5-windows10-x86_64.exe
-071722ab4e07a4d3aa459f70074365a7211bad40df647edb2cfef3071715c4d1  Fort-Firewall@3.21.5/arm64/FortFirewall-3.21.5-windows10-arm64.exe
+e70171ac17fb8ca8b5fcdd128fd52a31b79c41e5a553cc08a08178f12845a90b  Fort-Firewall@3.21.6/64bit/FortFirewall-3.21.6-windows10-x86_64.exe
+6cb6dd0af9d6623a2a8af1c12602a81c1f804bc1d743f3b7980f5c973672edb0  Fort-Firewall@3.21.6/arm64/FortFirewall-3.21.6-windows10-arm64.exe
 80f5cffa2b4094fa19698ce5e36dc04d573aea96e60b76c5558b001935b1847b  KSP-Retooled-Launcher@0.2.8/64bit/KSPRetooled.Launcher-windows-x64-Portable.zip
 b035e5d10beb6291fe7033e4479d8e6c79a8281c29c5904ec9fbe6fab3d83c0a  LibreWolf@161.0-1/64bit/librewolf-161.0-1-windows-x86_64-portable.zip
 ccd59cf41c80653471d84dd06d8f738ac62aaca542b55a9e18db6998a9e4bc16  LibreWolf@161.0-1/arm64/librewolf-161.0-1-windows-arm64-portable.zip
@@ -32,8 +32,8 @@ a78f6b4dd7336be31f25721565b286b8ee932b832054c38feda11e8151d1556a  OCCT@17.2.6/os
 c09a9f04955e1b711424ec5b0236b064ce53bd20cd8c9ca7de1c9687ec8bd850  OpenSSL-Light@4.1.0/32bit/Win32OpenSSL_Light-4_1_0.exe
 7d1d4022eea9b89c5c6b691b01145f2e0f69aeaf6668635c8010a5f3f1c8c25d  OpenSSL-Light@4.1.0/64bit/Win64OpenSSL_Light-4_1_0.exe
 c8c78294710f7dced49f125d5f2d9b9892789c8dbab44aa41b32de9c9793b968  OpenSSL-Light@4.1.0/arm64/Win64ARMOpenSSL_Light-4_1_0.exe
-3e4b608dc01706c46adfc601ab892ca25599329fa4ab6659ccb3b93b88776709  runetfreedom-russia-v2ray-rules-dat@202612031155/geoip.dat
-6f8263d1375eff2191b44d6f94e3a5adbe4c18700b6c47dfad7d8f9a4e0b169a  runetfreedom-russia-v2ray-rules-dat@202612041815/geosite.dat
+ae1be1a697f6a87dab6aeb6360e277778a1d58fb57575b6c9425ac0cc2c8dac0  runetfreedom-russia-v2ray-rules-dat@202612050259/geoip.dat
+05fa09b05aa50446091231bd5ad45af48c39de8adb2b479443b894c45adf5b9b  runetfreedom-russia-v2ray-rules-dat@202612050259/geosite.dat
 1591ad79dd0540be350d9a81385054616994f4dc0ed2a579ed6f1775203a9f8d  SteelMC@0.17.1/64bit/steel-windows.exe
 c3bd915305aef0cfaffb29981790623f97b8aa673fb5c790b1c64a3fd85c1e94  Wireshark@4.6.10/64bit/Wireshark-4.6.10-x64.exe
 4de19eef05ce5904cb0fe5d0bdd49490ea16d4f70435417d7bb106597e8bb138  Wireshark@4.6.10/arm64/Wireshark-4.6.10-arm64.exe
