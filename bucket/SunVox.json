@@ -1,0 +1,62 @@
+{
+    "version": "2.1.4d",
+    "description": "SunVox: modular synthesizer with a pattern-based sequencer (tracker), with synths, effects, instruments and example songs. Freeware. Portable.",
+    "homepage": "https://warmplace.ru/soft/sunvox/",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://warmplace.ru/soft/sunvox/"
+    },
+    "notes": [
+        "Settings (sunvox_config.ini) are persisted in %USERPROFILE%\\scoop\\persist\\SunVox.",
+        "Save your songs outside %USERPROFILE%\\scoop\\apps\\SunVox: that folder is replaced on every update."
+    ],
+    "url": "https://warmplace.ru/soft/sunvox/sunvox-2.1.4d.zip",
+    "hash": "acd94ae4acd6ab60bee1f5ba117082cd2ea51f7e87871f1776d11cfd24a59880",
+    "extract_dir": "sunvox",
+    "pre_install": [
+        "# The zip carries builds for every OS in sunvox\\<os>; keep the Windows build for this machine next to the shared",
+        "# folders (curves, effects, examples, instruments, docs), so the shortcuts and the settings file are the same everywhere.",
+        "$build = if ($architecture -eq '64bit') { 'windows_x86_64' } else { 'windows_x86' }",
+        "Get-ChildItem -LiteralPath \"$dir\\sunvox\\$build\" | Where-Object Name -ne 'readme.txt' | Move-Item -Destination $dir -Force",
+        "Remove-Item -LiteralPath \"$dir\\sunvox\" -Recurse -Force",
+        "# SunVox looks for sunvox_config.ini next to the exe first, then in %APPDATA%. Scoop would create a folder for a missing persisted file.",
+        "if (!(Test-Path -LiteralPath \"$persist_dir\\sunvox_config.ini\")) { New-Item -Path \"$dir\\sunvox_config.ini\" -ItemType File | Out-Null }",
+        "# A running copy from this package locks its files.",
+        "$running = Get-Process -Name 'sunvox*' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith((Split-Path -Parent $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running -and $cmd -eq 'update') { error \"Close SunVox first, then run 'scoop update $app' again.\"; break }"
+    ],
+    "architecture": {
+        "64bit": {
+            "shortcuts": [
+                [
+                    "sunvox.exe",
+                    "SunVox"
+                ],
+                [
+                    "sunvox_opengl.exe",
+                    "SunVox (OpenGL)"
+                ]
+            ]
+        },
+        "32bit": {
+            "shortcuts": [
+                [
+                    "sunvox.exe",
+                    "SunVox"
+                ],
+                [
+                    "sunvox_lofi_console.exe",
+                    "SunVox (lo-fi)"
+                ]
+            ]
+        }
+    },
+    "persist": "sunvox_config.ini",
+    "checkver": {
+        "url": "https://warmplace.ru/soft/sunvox/",
+        "regex": "sunvox-([\\d.]+[a-z]?)\\.zip"
+    },
+    "autoupdate": {
+        "url": "https://warmplace.ru/soft/sunvox/sunvox-$version.zip"
+    }
+}
