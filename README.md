@@ -545,6 +545,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`PowerShell`](docs/packages/powershell.md) | [PowerShell/PowerShell](https://github.com/PowerShell/PowerShell) (MIT) | PowerShell 7 (pwsh), beside Windows PowerShell 5.1 |
 | [`Rustup`](docs/packages/rustup.md) | [rustup.rs](https://rustup.rs) ([rust-lang/rustup](https://github.com/rust-lang/rustup), MIT or Apache-2.0) | Rust toolchain installer and manager: rustc and cargo in %USERPROFILE%\.cargo |
 | [`vcpkg`](docs/packages/vcpkg.md) | [microsoft/vcpkg](https://github.com/microsoft/vcpkg) ([vcpkg.io](https://vcpkg.io), MIT) | C and C++ library manager with Visual Studio and CMake integration |
+| [`DotNet-SDK`](docs/packages/dotnet-sdk.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download) ([dotnet/sdk](https://github.com/dotnet/sdk), MIT) | .NET SDK, newest line, with its runtimes; official installer, machine-wide |
 
 ```powershell
 scoop install gesu/STM32CubeIDE   # download STM32CubeIDE-Win from st.com into Downloads first
@@ -560,6 +561,7 @@ scoop install gesu/Python-2       # python2 and pip2; can sit beside Python
 scoop install gesu/PowerShell     # not with main/pwsh installed
 scoop install gesu/Rustup         # conflicts with main/rustup; needs VS Build Tools for the msvc toolchain
 scoop install gesu/vcpkg          # conflicts with main/vcpkg; Git recommended
+scoop install -g gesu/DotNet-SDK  # global, elevated; conflicts with main/dotnet-sdk
 ```
 
 ### Reverse engineering
