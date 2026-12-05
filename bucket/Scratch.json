@@ -1,0 +1,57 @@
+{
+    "version": "3.32.1",
+    "description": "Scratch 3, the Scratch Foundation's block-based programming editor for kids, as an offline desktop app. Portable.",
+    "homepage": "https://scratch.mit.edu/download",
+    "license": {
+        "identifier": "AGPL-3.0-only",
+        "url": "https://github.com/scratchfoundation/scratch-desktop/blob/develop/LICENSE"
+    },
+    "notes": [
+        "Settings and recovered projects live in %APPDATA%\\Scratch (kept across updates and 'scoop uninstall').",
+        ".sb3/.sb2 files are not associated with Scratch: open them from File > Load from your computer."
+    ],
+    "url": "https://downloads.scratch.mit.edu/desktop/Scratch%203.32.1%20Setup.exe#/dl.7z",
+    "hash": "7099efbcf059f880c4f48a5b2238f6f30482a8e75d0aa0c5424dda95f4a61924",
+    "pre_install": [
+        "# A copy from upstream's installer can stay: it has its own folder. Both share %APPDATA%\\Scratch.",
+        "$roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "$others = @(Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'Scratch*' })",
+        "foreach ($other in $others) {",
+        "    $where = if ($other.InstallLocation) { \" in '$($other.InstallLocation.TrimEnd('\\') -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')'\" } else { '' }",
+        "    warn \"$($other.DisplayName) is also installed with upstream's installer$where. Both copies work side by side and share %APPDATA%\\Scratch; 'scoop uninstall' leaves that copy alone.\"",
+        "}",
+        "# electron-builder's NSIS setup: Scoop unpacked the setup itself; the app is the 7z archive inside it",
+        "# (app-32.7z).",
+        "$payload = Get-ChildItem -LiteralPath \"$dir\\`$PLUGINSDIR\" -Filter 'app-*.7z' -File | Select-Object -First 1",
+        "if (!$payload) { error \"There is no app archive in the Scratch $version setup; upstream may have changed it.\"; break }",
+        "Expand-7zipArchive -Path $payload.FullName -DestinationPath $dir",
+        "Remove-Item -LiteralPath \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Recurse -Force -ErrorAction SilentlyContinue"
+    ],
+    "pre_uninstall": [
+        "# 'scoop update' and 'scoop uninstall' stop here, before anything is removed, if Scratch is running",
+        "# (scripts/common/Test-AppBusy.ps1).",
+        "$busyCheck = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Test-AppBusy.ps1'",
+        "# Without the helper (e.g. the bucket was removed) only warn: uninstalling must stay possible.",
+        "if (!(Test-Path -LiteralPath $busyCheck)) { warn \"Cannot check whether Scratch is running: '$($busyCheck -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing.\"; return }",
+        "$busy = @(& $busyCheck -ProcessName 'Scratch 3')",
+        "if ($busy) { error \"Scratch is running. Close it and try again:`n  $($busy -join \"`n  \")\"; break }"
+    ],
+    "shortcuts": [
+        [
+            "Scratch 3.exe",
+            "Scratch 3"
+        ]
+    ],
+    "checkver": {
+        "script": [
+            "# The unversioned link redirects to the current setup, e.g. 'Scratch%203.32.1%20Setup.exe'.",
+            "$request = [System.Net.HttpWebRequest]::Create('https://downloads.scratch.mit.edu/desktop/Scratch%20Setup.exe')",
+            "$request.Method = 'HEAD'",
+            "$request.GetResponse().ResponseUri.Segments[-1]"
+        ],
+        "regex": "\\AScratch%20([\\d.]+)%20Setup\\.exe\\Z"
+    },
+    "autoupdate": {
+        "url": "https://downloads.scratch.mit.edu/desktop/Scratch%20$version%20Setup.exe#/dl.7z"
+    }
+}
