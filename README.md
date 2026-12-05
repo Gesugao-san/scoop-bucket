@@ -665,6 +665,7 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 | [`DotNet-Runtime-2.2`](docs/packages/dotnet-runtime-2.2.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.2) (MIT) | .NET Core Runtime 2.2 (2.2.8, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.1`](docs/packages/dotnet-runtime-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | .NET Core Runtime 2.1 (2.1.30, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.0`](docs/packages/dotnet-runtime-2.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) (MIT) | .NET Core Runtime 2.0 (2.0.9, out of support), installed only where Windows lacks it |
+| [`DotNet-AspNetCore-10`](docs/packages/dotnet-aspnetcore-10.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) (MIT) | ASP.NET Core 10.0 Hosting Bundle (10.0.15, supported): runtimes and the IIS module, installed only where Windows lacks them |
 | [`DotNet-AspNetCore-9`](docs/packages/dotnet-aspnetcore-9.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/9.0) (MIT) | ASP.NET Core 9.0 Hosting Bundle (9.0.23, out of support): runtimes and the IIS module, installed only where Windows lacks them |
 | [`DotNet-AspNetCore-8`](docs/packages/dotnet-aspnetcore-8.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/8.0) (MIT) | ASP.NET Core 8.0 Hosting Bundle (8.0.34, out of support): runtimes and the IIS module, installed only where Windows lacks them |
 | [`DotNet-AspNetCore-7`](docs/packages/dotnet-aspnetcore-7.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/7.0) (MIT) | ASP.NET Core 7.0 Hosting Bundle (7.0.20, out of support): runtimes and the IIS module, installed only where Windows lacks them |
@@ -701,6 +702,7 @@ scoop install -g gesu/DotNet-Desktop-3.0
 scoop install -g gesu/DotNet-Runtime-2.2
 scoop install -g gesu/DotNet-Runtime-2.1
 scoop install -g gesu/DotNet-Runtime-2.0
+scoop install -g gesu/DotNet-AspNetCore-10
 scoop install -g gesu/DotNet-AspNetCore-9
 scoop install -g gesu/DotNet-AspNetCore-8
 scoop install -g gesu/DotNet-AspNetCore-7
