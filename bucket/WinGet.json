@@ -20,9 +20,7 @@
         "65dea9c01ce08ee7b763366b27c0e651f97db857c11ca9b9c301826c10092f2e",
         "ba875afe9d190f61218985ac0292a99d1db710bf93e13c68944ca9d89f0d82d1"
     ],
-    "pre_install": [
-        "if ($global) { error \"App Installer (winget) is installed for your account; install it without -g: scoop install $app\"; break }"
-    ],
+    "pre_install": "if ($global) { error \"App Installer (winget) is installed for your account; install it without -g: scoop install $app\"; break }",
     "installer": {
         "script": [
             "# App Installer is an MSIX package: install it with Add-AppxPackage, in Windows PowerShell (the Appx module",
