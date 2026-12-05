@@ -10,6 +10,7 @@ Maintainer scripts, run from the bucket root.
 | [`Test-NetMetadata.ps1`](Test-NetMetadata.ps1) | Compares .NET assemblies with a snapshot, see [Checking EVE-IPH builds](../docs/automation.md#checking-eve-iph-builds) |
 | [`Repair-BucketHistory.ps1`](Repair-BucketHistory.ps1) | Brings a user's copy of the bucket back in line with GitHub after a history rewrite (backup branch first; Scoop optional, git required), see the [CHANGELOG](../CHANGELOG.md#2026-11-28-history-of-main-rewritten) |
 | [`Watch-Tiers.ps1`](Watch-Tiers.ps1) | Sorts manifests into the 4-hour, daily and monthly (EOL) update schedules, see [Update tiers](../docs/automation.md#update-tiers) |
+| [`Export-InstalledApps.ps1`](Export-InstalledApps.ps1), [`Export-InstalledApps-Legacy.cmd`](Export-InstalledApps-Legacy.cmd) | List every installed program of a machine in a CSV file (the legacy one for Windows XP to 11), see [Listing installed programs](../docs/export-apps.md) |
 | [`check-adblock.py`](check-adblock.py) | Checks that ad blockers will not hide the images the bucket's Markdown shows |
 | [`add-unigetui-links.py`](add-unigetui-links.py) | Adds the `UniGetUI` row with the package's `unigetui://` link to every package page that lacks it; `--check` only reports them |
 | [`update-host-notes.py`](update-host-notes.py) | Refreshes the host survey in [`docs/research/`](../docs/research/README.md) |
