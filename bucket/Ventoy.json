@@ -1,0 +1,98 @@
+{
+    "version": "1.1.19",
+    "description": "Multiboot USB: install Ventoy on a stick once, then copy ISO, WIM, IMG, VHD(x) and EFI files onto it and pick one at boot. Ventoy2Disk, VentoyPlugson (plugin config) and VentoyVlnk.",
+    "homepage": "https://www.ventoy.net/en/index.html",
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/ventoy/Ventoy/blob/master/COPYING"
+    },
+    "notes": [
+        "Ventoy2Disk asks for administrator rights (UAC) at start: it writes to whole disks. Installing Ventoy on a stick erases it.",
+        "Its settings (language, partition style) are kept in %USERPROFILE%\\scoop\\persist\\Ventoy\\Ventoy2Disk.ini."
+    ],
+    "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip",
+    "hash": "08c5b2ffabcb81da89eb24fc3607842cb58ada3ee67579f16682208aef685b00",
+    "extract_dir": "ventoy-1.1.19",
+    "architecture": {
+        "64bit": {
+            "shortcuts": [
+                [
+                    "Ventoy2Disk_X64.exe",
+                    "Ventoy2Disk"
+                ],
+                [
+                    "VentoyPlugson_X64.exe",
+                    "VentoyPlugson"
+                ],
+                [
+                    "VentoyVlnk.exe",
+                    "VentoyVlnk"
+                ]
+            ]
+        },
+        "32bit": {
+            "shortcuts": [
+                [
+                    "Ventoy2Disk.exe",
+                    "Ventoy2Disk"
+                ],
+                [
+                    "VentoyPlugson.exe",
+                    "VentoyPlugson"
+                ],
+                [
+                    "VentoyVlnk.exe",
+                    "VentoyVlnk"
+                ]
+            ]
+        },
+        "arm64": {
+            "shortcuts": [
+                [
+                    "Ventoy2Disk_ARM64.exe",
+                    "Ventoy2Disk"
+                ],
+                [
+                    "VentoyPlugson_X64.exe",
+                    "VentoyPlugson"
+                ],
+                [
+                    "VentoyVlnk.exe",
+                    "VentoyVlnk"
+                ]
+            ]
+        }
+    },
+    "pre_install": [
+        "# Ventoy's x64, ARM and ARM64 builds are in 'altexe' and only work next to Ventoy2Disk.exe (upstream's FOR_X64_ARM.txt:",
+        "# they look for the 'boot' and 'ventoy' folders beside them), so the ones for this machine are copied up.",
+        "$alt = @{ '64bit' = 'Ventoy2Disk_X64.exe', 'VentoyPlugson_X64.exe'; 'arm64' = 'Ventoy2Disk_ARM64.exe', 'VentoyPlugson_X64.exe' }[$architecture]",
+        "foreach ($exe in @($alt)) {",
+        "  if (!$exe) { continue }",
+        "  if (!(Test-Path -LiteralPath \"$dir\\altexe\\$exe\")) { error \"$exe is missing from Ventoy $version; upstream may have changed the zip.\"; break }",
+        "  Copy-Item -LiteralPath \"$dir\\altexe\\$exe\" -Destination $dir -Force",
+        "}",
+        "# Ventoy2Disk.ini is not in the zip: an empty one, so that persist links a file rather than making a folder.",
+        "if (!(Test-Path -LiteralPath \"$persist_dir\\Ventoy2Disk.ini\")) { New-Item -ItemType File -Path \"$dir\\Ventoy2Disk.ini\" -Force | Out-Null }"
+    ],
+    "persist": "Ventoy2Disk.ini",
+    "pre_uninstall": [
+        "# 'scoop update' and 'scoop uninstall' stop here, before anything is removed, if a Ventoy tool is running",
+        "# (scripts/common/Test-AppBusy.ps1): Ventoy2Disk may be writing to a disk.",
+        "$busyCheck = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Test-AppBusy.ps1'",
+        "# Without the helper (e.g. the bucket was removed) only warn: uninstalling must stay possible.",
+        "if (!(Test-Path -LiteralPath $busyCheck)) { warn \"Cannot check whether Ventoy is running: '$($busyCheck -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing.\"; return }",
+        "$busy = @(& $busyCheck -ProcessName 'Ventoy2Disk', 'Ventoy2Disk_X64', 'Ventoy2Disk_ARM64', 'VentoyPlugson', 'VentoyPlugson_X64', 'VentoyVlnk')",
+        "if ($busy) { error \"A Ventoy tool is running. Close it and try again:`n  $($busy -join \"`n  \")\"; break }"
+    ],
+    "checkver": {
+        "github": "https://github.com/ventoy/Ventoy"
+    },
+    "autoupdate": {
+        "url": "https://github.com/ventoy/Ventoy/releases/download/v$version/ventoy-$version-windows.zip",
+        "extract_dir": "ventoy-$version",
+        "hash": {
+            "url": "https://github.com/ventoy/Ventoy/releases/download/v$version/sha256.txt"
+        }
+    }
+}

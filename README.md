@@ -569,11 +569,13 @@ scoop install gesu/gsudo                 # conflicts with main/gsudo; command gs
 | [`Victoria`](docs/packages/victoria.md) | [hdd.by](https://hdd.by/victoria/) (Sergei Kazanskij, freeware) | HDD and SSD diagnostics |
 | [`Samsung-Magician`](docs/packages/samsung-magician.md) | [Samsung Semiconductor](https://semiconductor.samsung.com/consumer-storage/magician/) (freeware) | Management tool for Samsung SSDs |
 | [`OCCT`](docs/packages/occt.md) | [ocbase.com](https://www.ocbase.com/occt-personal-use) (OCBASE, Personal edition) | Stability check and stress test tool |
+| [`Ventoy`](docs/packages/ventoy.md) | [ventoy/Ventoy](https://github.com/ventoy/Ventoy) (GPL-3.0-or-later) | Multiboot USB stick: copy ISO, WIM, IMG and VHD files, pick one at boot; native x64/ARM64 build |
 
 ```powershell
 scoop install gesu/Victoria   # runs elevated (UAC prompt)
 scoop install gesu/Samsung-Magician
 scoop install gesu/OCCT       # runs elevated (UAC prompt)
+scoop install gesu/Ventoy     # conflicts with extras/ventoy; Ventoy2Disk runs elevated (UAC prompt)
 ```
 
 ### 3D printing

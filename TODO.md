@@ -122,7 +122,6 @@ Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and
 - [ ] **Hard Disk Sentinel**: HDD/SSD health monitor ([hdsentinel.com](https://www.hdsentinel.com/), proprietary). All editions, one package each: Standard, Pro, Pro Portable and Trial. To decide: names (`Hard-Disk-Sentinel`, `-Pro`, `-Pro-Portable`, `-Trial`?), which editions are installers and which are archives, where the licence key and settings live (`persist`), whether they can be installed side by side.
 - [ ] **HD-Tune**: HD Tune 2.55 ([hdtune.com](https://www.hdtune.com/), EFD Software, freeware; Pro is paid). Inno Setup; *Hardware tools*.
 - [ ] **balenaEtcher**: writes images to USB sticks and SD cards ([balena-io/etcher](https://github.com/balena-io/etcher), Apache-2.0), 2.1.4. To check: the portable build in releases, admin rights for raw disk writes.
-- [ ] **Ventoy**: multiboot USB: copy ISO, WIM, IMG and VHD files onto the stick and pick one at boot ([ventoy/Ventoy](https://github.com/ventoy/Ventoy), GPL-3.0). Windows zip in releases (`Ventoy2Disk.exe`, also VentoyPlugson for the plugin config); Extras has `ventoy`. To check: x64/x86/arm64 exes in the zip, admin rights (it writes to disks), where it keeps its language and log files (next to the exe: `persist`?), and the shortcuts (Ventoy2Disk, VentoyPlugson, VentoyVlnk).
 - [ ] **Armoury Crate**: ASUS's hardware app (with services). Only on ASUS hardware, installs its own services and drivers. To check: ASUS's installer, uninstall tool, whether a package adds anything.
 
 ## Development

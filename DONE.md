@@ -4,6 +4,8 @@ Entries moved out of [`TODO.md`](TODO.md): packages that were added, and entries
 
 ## 6 Dec 2026
 
+- [x] **Ventoy**: multiboot USB: copy ISO, WIM, IMG and VHD files onto the stick and pick one at boot ([ventoy/Ventoy](https://github.com/ventoy/Ventoy), GPL-3.0). Windows zip in releases (`Ventoy2Disk.exe`, also VentoyPlugson for the plugin config); Extras has `ventoy`. To check: x64/x86/arm64 exes in the zip, admin rights (it writes to disks), where it keeps its language and log files (next to the exe: `persist`?), and the shortcuts (Ventoy2Disk, VentoyPlugson, VentoyVlnk).
+  Added as [`Ventoy`](docs/packages/ventoy.md) 1.1.19, with the native x64/ARM64 builds copied next to `Ventoy2Disk.exe`.
 - [x] **gsudo**: sudo for Windows ([gerardog/gsudo](https://github.com/gerardog/gsudo), MIT): elevates a command or the current shell in the same console, with an optional credentials cache. Portable zip in releases (x64, x86, arm64); Main has `gsudo`. To check: its `sudo` alias vs. Windows 11's own `sudo.exe` (shim only `gsudo`, or also `sudo`?), where `gsudo config` keeps its settings (registry?), and whether it replaces the `sudo` entry above.
   Added as [`gsudo`](docs/packages/gsudo.md) 2.6.1: the command is `gsudo` only, no `sudo` alias.
 - [x] **sudo**: (`main/sudo`, psutils, 2020). Windows 11 24H2+ has its own `sudo`; gsudo is the maintained alternative: decide which to package, conflict with Windows' own `sudo.exe`.
