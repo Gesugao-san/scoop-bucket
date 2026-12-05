@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Git.json`](../../bucket/Git.json) |
 | Upstream | [git-for-windows/git](https://github.com/git-for-windows/git) ([gitforwindows.org](https://gitforwindows.org), GPL-2.0-only) |
 | Install | `scoop install gesu/Git` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Git` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Git) (`unigetui://package?manager=scoop&source=gesu&id=Git`) |
 
 [Git for Windows](https://gitforwindows.org): Git with Git Bash (a MinGW/MSYS2 shell with the usual Unix tools), Git GUI, gitk, Scalar, Git Credential Manager and GnuPG. Scoop itself uses Git to update its buckets.
 

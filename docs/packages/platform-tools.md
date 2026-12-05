@@ -5,7 +5,7 @@
 | Manifest | [`bucket/platform-tools.json`](../../bucket/platform-tools.json) |
 | Upstream | [developer.android.com](https://developer.android.com/tools/releases/platform-tools) (Google, proprietary) |
 | Install | `scoop install gesu/platform-tools` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=platform-tools` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=platform-tools) (`unigetui://package?manager=scoop&source=gesu&id=platform-tools`) |
 
 Android SDK Platform-Tools, Google's official `adb` and `fastboot`: `adb` debugs a phone, installs and removes apps, opens a shell and copies files over USB or Wi-Fi; `fastboot` flashes it in bootloader mode. Commands: `adb`, `fastboot`, `etc1tool`, `hprof-conv`. The *Android SDK Platform-Tools* shortcut in Scoop Apps opens a micro-launcher, written at install time, that prints both versions and common commands and waits for a key: `adb` and `fastboot` themselves print help and exit at once. `sqlite3.exe`, `mke2fs.exe` and `make_f2fs*.exe` stay off the `PATH`: `fastboot` finds the formatting tools next to itself, and a `sqlite3` shim would collide with Main's `sqlite`. Needed by [`UAD-ng`](uad-ng.md), which calls `adb` from the `PATH`.
 

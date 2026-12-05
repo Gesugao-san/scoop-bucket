@@ -5,7 +5,7 @@
 | Manifest | [`bucket/mtg-multi.json`](../../bucket/mtg-multi.json) |
 | Upstream | [mhsanaei/mtg-multi](https://github.com/mhsanaei/mtg-multi) (MIT; fork of [9seconds/mtg](https://github.com/9seconds/mtg)) |
 | Install | `scoop install gesu/mtg-multi` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=mtg-multi` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=mtg-multi) (`unigetui://package?manager=scoop&source=gesu&id=mtg-multi`) |
 
 Telegram MTProto proxy with FakeTLS and domain fronting, by the author of [`3X-UI`](3x-ui.md), which runs it for its MTProto inbounds. Upstream mtg serves one secret; this fork serves many: a named secret per user (each with its own fronting host), live per-user traffic stats, per-user quotas, expiry and an on/off switch, a management API with token authentication, hot reload of the secrets, connection throttling, a public IP override and the sponsored-channel ad-tag that mtg 2 dropped.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/OpenSSL-Light.json`](../../bucket/OpenSSL-Light.json) |
 | Upstream | [Win32/Win64 OpenSSL](https://slproweb.com/products/Win32OpenSSL.html) by Shining Light Productions; [OpenSSL](https://www.openssl.org/) itself is Apache-2.0 |
 | Install | `scoop install gesu/OpenSSL-Light` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=OpenSSL-Light` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=OpenSSL-Light) (`unigetui://package?manager=scoop&source=gesu&id=OpenSSL-Light`) |
 
 The `openssl` command line tool and its DLLs for Windows, from the most widely used Windows build of OpenSSL. "Light" is the build without the headers and libraries for developers. Added as the tool [`3X-UI`](3x-ui.md) ships an installer of in its release archive, for making self-signed certificates.
 

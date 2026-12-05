@@ -5,7 +5,7 @@
 | Manifest | [`bucket/XNA-All.json`](../../bucket/XNA-All.json) |
 | Upstream | Microsoft (proprietary) |
 | Install | `scoop install -g gesu/XNA-All           # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=XNA-All` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=XNA-All) (`unigetui://package?manager=scoop&source=gesu&id=XNA-All`) |
 
 Every XNA Framework runtime Microsoft still offers, at once: a package that `depends` on [`XNA-3.0`](xna-3.0.md), [`XNA-3.1`](xna-3.1.md) and [`XNA-4`](xna-4.md) (4.0 Refresh). The versions install side by side, and a game needs the one it was built with. Each installs only what is missing. Part of [`Runtimes-All`](runtimes-all.md).
 

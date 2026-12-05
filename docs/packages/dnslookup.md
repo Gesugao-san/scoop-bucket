@@ -5,7 +5,7 @@
 | Manifest | [`bucket/dnslookup.json`](../../bucket/dnslookup.json) |
 | Upstream | [ameshkov/dnslookup](https://github.com/ameshkov/dnslookup) (Andrey Meshkov, MIT) |
 | Install | `scoop install gesu/dnslookup` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=dnslookup` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=dnslookup) (`unigetui://package?manager=scoop&source=gesu&id=dnslookup`) |
 
 Simple command-line tool that sends one DNS query and prints the answer, over any DNS protocol: plain DNS over UDP and TCP, DNS-over-TLS, DNS-over-HTTPS (HTTP/2 and HTTP/3), DNS-over-QUIC and DNSCrypt. Handy for checking whether an encrypted resolver is reachable and whether its answer differs from the one plain DNS gives.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/MTKClient-Git.json`](../../bucket/MTKClient-Git.json) |
 | Upstream | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) |
 | Install | `scoop install gesu/MTKClient-Git            # upstream main; builds with uv, needs internet` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=MTKClient-Git` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=MTKClient-Git) (`unigetui://package?manager=scoop&source=gesu&id=MTKClient-Git`) |
 
 [`MTKClient`](mtkclient.md) built from upstream's current `main` instead of the latest release. Same commands, build, USB drivers and logs as `MTKClient` (see its page); the shortcut is *MTKClient (Git)*.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Shawl.json`](../../bucket/Shawl.json) |
 | Upstream | [mtkennerly/shawl](https://github.com/mtkennerly/shawl) (MIT) |
 | Install | `scoop install -g gesu/Shawl                   # global for services; or without -g for the command alone` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Shawl` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Shawl) (`unigetui://package?manager=scoop&source=gesu&id=Shawl`) |
 
 Shawl wraps any command as a Windows service. Windows expects a service to talk to the Service Control Manager, which ordinary console programs (such as RustDesk's `hbbs` and `hbbr`) do not; Shawl does that for them: it starts the command in a chosen folder, restarts it when it exits with an error, writes logs, and on stop sends Ctrl-C first and kills it only after a timeout. Unlike WinSW and NSSM it needs no setup of its own: `shawl add` is a convenience around `sc create`, and the service's command line is the whole configuration.
 

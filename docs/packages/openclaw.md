@@ -5,7 +5,7 @@
 | Manifest | [`bucket/OpenClaw.json`](../../bucket/OpenClaw.json) |
 | Upstream | [openclaw/openclaw](https://github.com/openclaw/openclaw) ([openclaw.ai](https://openclaw.ai), OpenClaw Foundation, MIT) |
 | Install | `scoop install gesu/OpenClaw` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=OpenClaw` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=OpenClaw) (`unigetui://package?manager=scoop&source=gesu&id=OpenClaw`) |
 
 [OpenClaw](https://openclaw.ai), a self-hosted AI assistant: you talk to it through chat apps you already use (Telegram, Discord, Slack, WhatsApp, iMessage and others), and it runs on your own machine with the model provider you choose. This package is the command-line interface and the **Gateway**, the local service that holds sessions, tools and channel connections. The desktop tray app is the separate package [`OpenClaw-Hub`](openclaw-hub.md).
 

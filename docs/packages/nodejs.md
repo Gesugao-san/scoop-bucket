@@ -5,7 +5,7 @@
 | Manifest | [`bucket/NodeJS.json`](../../bucket/NodeJS.json) |
 | Upstream | [nodejs.org](https://nodejs.org) ([nodejs/node](https://github.com/nodejs/node), OpenJS Foundation, MIT) |
 | Install | `scoop install gesu/NodeJS` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=NodeJS` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=NodeJS) (`unigetui://package?manager=scoop&source=gesu&id=NodeJS`) |
 
 [Node.js](https://nodejs.org), the JavaScript runtime built on V8, with npm and npx: the newest stable release line: the Current line while one is out, otherwise the newest LTS line. [`NodeJS-LTS`](nodejs-lts.md) is the other line; only one of the two can be installed. On 4 December 2026 the newest stable line, 26 (*Lithium*), was also the LTS line, and the next one, 27, was out only as alphas (stable planned for 22 April 2027 in the [release schedule](https://github.com/nodejs/Release/blob/main/schedule.json)): so both packages had the same version, 26.14.0, until then.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Cygwin-Runtime.json`](../../bucket/Cygwin-Runtime.json) |
 | Upstream | [cygwin.com](https://cygwin.com) (Cygwin project, Red Hat; LGPL-3.0 or later) |
 | Install | `scoop install gesu/Cygwin-Runtime` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Cygwin-Runtime` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Cygwin-Runtime) (`unigetui://package?manager=scoop&source=gesu&id=Cygwin-Runtime`) |
 
 `cygwin1.dll`, the library that turns POSIX calls into Windows ones, so that programs written for Linux run as Windows programs. [`zapret`](zapret.md) and [`zapret2`](zapret2.md) build `winws.exe` and `winws2.exe` with Cygwin, so they need it next to them. This package is Cygwin's own `cygwin` package unpacked, not a Cygwin installation: no `setup-x86_64.exe`, no `C:\cygwin64`, no shell.
 

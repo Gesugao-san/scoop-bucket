@@ -5,7 +5,7 @@
 | Manifest | [`bucket/LocalSend.json`](../../bucket/LocalSend.json) |
 | Upstream | [localsend.org](https://localsend.org/) ([localsend/localsend](https://github.com/localsend/localsend), Apache-2.0) |
 | Install | `scoop install gesu/LocalSend` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=LocalSend` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=LocalSend) (`unigetui://package?manager=scoop&source=gesu&id=LocalSend`) |
 
 Sends files and text to nearby devices (Windows, macOS, Linux, Android, iOS) over the local network: devices find each other by multicast, transfers go directly over HTTPS, with no internet connection, account or server. The shortcut *LocalSend* is in *Scoop Apps*; `localsend` is on the `PATH` (`localsend --hidden` starts it in the tray only).
 

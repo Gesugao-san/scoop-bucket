@@ -5,7 +5,7 @@
 | Manifest | [`bucket/RustDesk-Server-Service.json`](../../bucket/RustDesk-Server-Service.json) |
 | Upstream | [rustdesk.com/docs/en/self-host](https://rustdesk.com/docs/en/self-host/) ([rustdesk/rustdesk-server](https://github.com/rustdesk/rustdesk-server), AGPL-3.0) |
 | Install | `scoop install -g gesu/RustDesk-Server-Service    # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=RustDesk-Server-Service` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=RustDesk-Server-Service) (`unigetui://package?manager=scoop&source=gesu&id=RustDesk-Server-Service`) |
 
 [RustDesk-Server](rustdesk-server.md) as Windows services: `hbbs` (ID server) and `hbbr` (relay) start with Windows and run without open windows or a signed-in user. Same files as `RustDesk-Server` (upstream's x64 zip, the GUI installer deleted); only one of the two can be installed. Ports, client settings and `rustdesk-utils` are as described there.
 

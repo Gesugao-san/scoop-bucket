@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Ollama.json`](../../bucket/Ollama.json) |
 | Upstream | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) |
 | Install | `scoop install gesu/Ollama` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Ollama` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Ollama) (`unigetui://package?manager=scoop&source=gesu&id=Ollama`) |
 
 [Ollama](https://ollama.com) runs large language models (Llama, Qwen, Gemma, DeepSeek, Mistral and many others from its library) on this computer, on the GPU where it can, and serves them through a local API that many programs use.
 

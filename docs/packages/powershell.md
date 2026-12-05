@@ -5,7 +5,7 @@
 | Manifest | [`bucket/PowerShell.json`](../../bucket/PowerShell.json) |
 | Upstream | [PowerShell/PowerShell](https://github.com/PowerShell/PowerShell) (Microsoft, MIT) |
 | Install | `scoop install gesu/PowerShell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=PowerShell` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=PowerShell) (`unigetui://package?manager=scoop&source=gesu&id=PowerShell`) |
 
 [PowerShell](https://learn.microsoft.com/powershell/) 7, the cross-platform shell and scripting language built on .NET (it carries its own .NET runtime). It installs side by side with Windows PowerShell 5.1 (`powershell.exe`), which is part of Windows and stays. UniGetUI's **PowerShell 7.x** source uses it for modules from the PowerShell Gallery.
 

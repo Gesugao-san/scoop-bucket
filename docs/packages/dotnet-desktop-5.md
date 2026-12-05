@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DotNet-Desktop-5.json`](../../bucket/DotNet-Desktop-5.json) |
 | Upstream | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/5.0) ([dotnet/runtime](https://github.com/dotnet/runtime), MIT) |
 | Install | `scoop install -g gesu/DotNet-Desktop-5           # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=DotNet-Desktop-5` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-Desktop-5) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-Desktop-5`) |
 
 .NET Desktop Runtime 5.0 at 5.0.17, the last release of the 5.0 line, from Microsoft's official installer. The Desktop Runtime carries the plain .NET runtime too, plus WPF and Windows Forms, so it serves desktop and console programs alike. .NET 5.0 is out of support since 2022-05-10: it gets no security fixes any more, so install it only for programs that need it. Every line installs side by side with the others; [`DotNet-All`](dotnet-all.md) installs them all.
 

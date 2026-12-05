@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DismPP.json`](../../bucket/DismPP.json) |
 | Upstream | [Chuyu-Team/Dism-Multi-language](https://github.com/Chuyu-Team/Dism-Multi-language) (MIT) |
 | Install | `scoop install gesu/DismPP` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=DismPP` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DismPP) (`unigetui://package?manager=scoop&source=gesu&id=DismPP`) |
 
 **Dism++**, a Windows maintenance tool that works on the component store (CBS) directly, like DISM but with a GUI: cleanup of the component store, update caches and temporary files, installed updates and drivers, built-in apps and optional features, startup items and services, and backup and restore of a Windows image (WIM/ESD). It also works on an offline Windows, mounted or on another drive.
 

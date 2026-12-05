@@ -5,7 +5,7 @@
 | Manifest | [`bucket/UAD-ng.json`](../../bucket/UAD-ng.json) |
 | Upstream | [Universal-Debloater-Alliance/universal-android-debloater-next-generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation) (GPL-3.0) |
 | Install | `scoop install gesu/UAD-ng` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=UAD-ng` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=UAD-ng) (`unigetui://package?manager=scoop&source=gesu&id=UAD-ng`) |
 
 Universal Android Debloater Next Generation (UAD-ng): removes or disables preinstalled apps on Android phones without root, over `adb` (`pm uninstall --user 0`, `pm disable-user`), and brings them back. Its community list rates each known package (*Recommended*, *Advanced*, *Expert*, *Unsafe*) and says what it does; the app downloads the newest list on every start, so list updates need no new release. It also backs up and restores the set of removed apps per phone. UAD-ng is the maintained fork of [0x192/universal-android-debloater](https://github.com/0x192/universal-android-debloater), whose last release is 0.5.1. Commands: `uad-ng` (GUI, written in Rust with iced) and `uad` (CLI, also with an interactive `uad repl`), both from the same release. Shortcuts in Scoop Apps: *Universal Android Debloater Next Generation* for the GUI, and *UAD-ng CLI*, a micro-launcher written at install time that prints `uad --help` with examples and waits for a key.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/simplewall.json`](../../bucket/simplewall.json) |
 | Upstream | [henrypp/simplewall](https://github.com/henrypp/simplewall) (Henry++, GPL-3.0) |
 | Install | `scoop install gesu/simplewall` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=simplewall` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=simplewall) (`unigetui://package?manager=scoop&source=gesu&id=simplewall`) |
 
 simplewall is a small firewall that writes its rules straight into the Windows Filtering Platform (WFP), the layer Windows Defender Firewall itself sits on, without a driver or service of its own. It blocks or allows programs, services and Store apps, asks about new programs, and has a blocklist for Windows telemetry. It is not a front end for Windows Defender Firewall and does not touch its rules. It runs elevated (UAC prompt).
 

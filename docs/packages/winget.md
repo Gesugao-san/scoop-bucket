@@ -5,7 +5,7 @@
 | Manifest | [`bucket/WinGet.json`](../../bucket/WinGet.json) |
 | Upstream | [microsoft/winget-cli](https://github.com/microsoft/winget-cli) ([learn.microsoft.com](https://learn.microsoft.com/windows/package-manager/), MIT) |
 | Install | `scoop install gesu/WinGet` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=WinGet` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=WinGet) (`unigetui://package?manager=scoop&source=gesu&id=WinGet`) |
 
 WinGet, the Windows Package Manager CLI (`winget`). It comes with **App Installer**, a Microsoft Store package that Windows 10 (1809 and later) and 11 normally already have and the Store keeps updated. This package is for Windows without it or with an old one (LTSC, Server, a fresh install offline), and to have it in Scoop's list. UniGetUI's **WinGet** source uses it.
 

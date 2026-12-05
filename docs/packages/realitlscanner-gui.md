@@ -5,7 +5,7 @@
 | Manifest | [`bucket/RealiTLScanner-GUI.json`](../../bucket/RealiTLScanner-GUI.json) |
 | Upstream | [EikeiDev/RealiTLScanner-GUI](https://github.com/EikeiDev/RealiTLScanner-GUI) (MPL-2.0 as stated in the README; no license file) |
 | Install | `scoop install gesu/RealiTLScanner-GUI` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=RealiTLScanner-GUI` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=RealiTLScanner-GUI) (`unigetui://package?manager=scoop&source=gesu&id=RealiTLScanner-GUI`) |
 
 A dark-themed Windows interface (WPF, .NET 9) for [`RealiTLScanner`](realitlscanner.md). It builds the scanner's command line from a form: the three modes (`-addr` for an IP, range or domain, `-in` for a file, `-url` for a web page), port, threads, timeout, output file, verbose and IPv6. While the scan runs it shows a colour-coded live log and an elapsed timer, and when the scanner exits it loads the results file into a sortable table (IP, origin, certificate domain and issuer, country) with copy on right-click and CSV export. It also keeps a GeoIP database next to the scanner and downloads a new one when it is older than 7 days. Upstream calls release 3.0 "Final".
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Qualcomm-QDLoader-Driver.json`](../../bucket/Qualcomm-QDLoader-Driver.json) |
 | Upstream | Qualcomm (proprietary), through the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=Qualcomm%20Incorporated%20Ports%202.1.2.2) |
 | Install | `scoop install -g gesu/Qualcomm-QDLoader-Driver   # driver, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Qualcomm-QDLoader-Driver` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Qualcomm-QDLoader-Driver) (`unigetui://package?manager=scoop&source=gesu&id=Qualcomm-QDLoader-Driver`) |
 
 Qualcomm's USB serial driver, `qcusbser.sys`. With it, a phone in EDL mode (Emergency Download, `USB\VID_05C6&PID_9008`) shows up under *Ports* as *Qualcomm HS-USB QDLoader 9008 (COMn)*, which is what QFIL, MiFlash's EDL flashing and [`QDL`](qdl.md)'s `qud` backend talk to. The same INF also covers the diagnostic, NMEA and modem-serial ports of Qualcomm devices (314 hardware IDs, all `VID_05C6`). Windows Update often installs this driver by itself when a device in EDL mode is plugged in; this package is for machines where it does not (offline, updates for drivers turned off) or to have it ready in advance.
 

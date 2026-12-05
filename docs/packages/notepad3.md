@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Notepad3.json`](../../bucket/Notepad3.json) |
 | Upstream | [rizonesoft.com](https://www.rizonesoft.com/downloads/notepad3/) ([rizonesoft/Notepad3](https://github.com/rizonesoft/Notepad3), BSD-3-Clause) |
 | Install | `scoop install gesu/Notepad3` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Notepad3` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Notepad3) (`unigetui://package?manager=scoop&source=gesu&id=Notepad3`) |
 
 Notepad-like text editor based on Scintilla, descended from Notepad2: syntax highlighting, regex find and replace (PCRE2), code folding, encoding detection, dark mode and themes. The zip also holds MiniPath, a small file browser, `np3encrypt`, a console tool for Notepad3's encrypted files, and a portable grepWin for *Find in Files*. Since 7.0, Notepad3 needs Windows 10 1809 or later.
 

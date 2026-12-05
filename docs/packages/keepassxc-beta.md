@@ -5,7 +5,7 @@
 | Manifest | [`bucket/KeePassXC-Beta.json`](../../bucket/KeePassXC-Beta.json) |
 | Upstream | [keepassxreboot/keepassxc](https://github.com/keepassxreboot/keepassxc) (GPL-2.0 or GPL-3.0) |
 | Install | `scoop install gesu/KeePassXC-Beta` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=KeePassXC-Beta` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=KeePassXC-Beta) (`unigetui://package?manager=scoop&source=gesu&id=KeePassXC-Beta`) |
 
 The beta builds of [KeePassXC](keepassxc.md): the newest release upstream publishes, beta or stable. Upstream ships betas before minor releases (`2.8.0-beta1` came before 2.8.0); between them there is nothing newer than the stable release, so today this package installs 2.8.0, the same as `KeePassXC`. Back up your databases before trying a beta: a beta may write a database format or settings the stable release does not read yet.
 

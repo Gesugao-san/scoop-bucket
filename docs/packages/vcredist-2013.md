@@ -5,7 +5,7 @@
 | Manifest | [`bucket/VCRedist-2013.json`](../../bucket/VCRedist-2013.json) |
 | Upstream | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) |
 | Install | `scoop install -g gesu/VCRedist-2013           # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=VCRedist-2013` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=VCRedist-2013) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-2013`) |
 
 The Microsoft Visual C++ 2013 Redistributable: the C and C++ runtime of Visual Studio 2013 (MSVC 12.0: `msvcr120.dll`, `msvcp120.dll`, MFC and ATL, in `System32` (and `SysWOW64` for x86)), for programs built with Visual Studio 2013 that do not carry it themselves. The version is 12.0.40664.0, the last update Microsoft published for the 2013 runtime and the last standalone installer Microsoft published for this runtime. Microsoft and Windows Update have shipped newer builds since, as security updates (for example 2005 8.0.50727.6229, 2008 9.0.30729.7523, 2010 10.0.40219.473 and 2012 11.0.61135.400, the versions in [abbodi1406/vcredist](https://github.com/abbodi1406/vcredist)): where Windows already has a newer build, this package leaves it alone. [`VCRedist-AIO`](vcredist-aio.md) installs those newer builds. Microsoft no longer supports it, so it gets no fixes any more: install it only for programs that need it, or with all the others through [`VCRedist-All`](vcredist-all.md). Each Visual C++ version up to 2013 is a separate product: the newer runtimes ([`VCRedist-14`](vcredist-14.md)) do not replace it.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/OpenClaw-Hub.json`](../../bucket/OpenClaw-Hub.json) |
 | Upstream | [openclaw/openclaw-windows-node](https://github.com/openclaw/openclaw-windows-node) (OpenClaw Foundation, MIT) |
 | Install | `scoop install gesu/OpenClaw-Hub` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=OpenClaw-Hub` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=OpenClaw-Hub) (`unigetui://package?manager=scoop&source=gesu&id=OpenClaw-Hub`) |
 
 **OpenClaw Windows Hub** (*OpenClaw Companion* in the Start menu), the native WinUI desktop app for [OpenClaw](openclaw.md) and upstream's recommended way to use it on Windows 10 20H2+ and 11: a tray icon with status, first-run setup of a Gateway, a chat window, *Command Center* diagnostics, Windows node mode (the agent can use the screen, camera, notifications and run commands, each only after approval) and a local MCP server mode for MCP clients.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Python-2.json`](../../bucket/Python-2.json) |
 | Upstream | [python.org](https://www.python.org/downloads/release/python-2718/) (Python Software Foundation, PSF-2.0) |
 | Install | `scoop install gesu/Python-2` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Python-2` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Python-2) (`unigetui://package?manager=scoop&source=gesu&id=Python-2`) |
 
 Python 2.7.18, the last release of Python 2 (April 2020). Python 2 reached its end of life on 1 January 2020 and gets no more fixes, security fixes included: install it only for code that still needs it (old build scripts, tools and games written for 2.7). For anything else use [`Python-3`](python-3.md).
 

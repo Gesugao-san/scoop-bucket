@@ -5,7 +5,7 @@
 | Manifest | [`bucket/EDLClient-Loaders.json`](../../bucket/EDLClient-Loaders.json) |
 | Upstream | [bkerler/Loaders](https://github.com/bkerler/Loaders) (no license) |
 | Install | `scoop install gesu/EDLClient-Loaders      # installed with gesu/EDLClient; ~230 MB` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=EDLClient-Loaders` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=EDLClient-Loaders) (`unigetui://package?manager=scoop&source=gesu&id=EDLClient-Loaders`) |
 
 Firehose programmers (loaders) for Qualcomm devices in EDL mode, one folder per vendor, collected by Bjoern Kerler for [`EDLClient`](edlclient.md), which links this package's `current` folder as its `Loaders` and picks a loader by the chip and the OEM key hash the device reports. The files are vendor binaries (Qualcomm's and the phone makers') gathered from firmware packages and the internet; the repository has no license. The archive is 162 MB, about 230 MB unpacked (884 files).
 

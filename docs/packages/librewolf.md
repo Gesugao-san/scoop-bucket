@@ -5,7 +5,7 @@
 | Manifest | [`bucket/LibreWolf.json`](../../bucket/LibreWolf.json) |
 | Upstream | [librewolf.net](https://librewolf.net/) ([librewolf/bsys6](https://librewolf.dev/librewolf/bsys6), MPL-2.0; [portable launcher](https://librewolf.dev/librewolf/portable), GPL-3.0) |
 | Install | `scoop install gesu/LibreWolf` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=LibreWolf` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=LibreWolf) (`unigetui://package?manager=scoop&source=gesu&id=LibreWolf`) |
 
 Firefox fork focused on privacy: no telemetry, uBlock Origin built in, hardened defaults (resist fingerprinting, strict tracking protection, no Pocket or sponsored content). The manifest installs upstream's official portable zip for x64 and ARM64 (there is no 32-bit build). It contains the browser itself in `LibreWolf\`, an empty `Profiles\Default` and the portable launcher `LibreWolf-Portable.exe` by ltGuillaume (an AutoHotkey script compiled to a 32-bit x86 exe, the same file in both zips; on ARM64 it runs under Windows' x86 emulation, while the browser itself is native). *LibreWolf* shortcut in Scoop Apps and the `librewolf` command, both starting the launcher.
 

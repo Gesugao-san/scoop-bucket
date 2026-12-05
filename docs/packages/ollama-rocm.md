@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Ollama-ROCm.json`](../../bucket/Ollama-ROCm.json) |
 | Upstream | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) |
 | Install | `scoop install gesu/Ollama-ROCm` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Ollama-ROCm` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Ollama-ROCm) (`unigetui://package?manager=scoop&source=gesu&id=Ollama-ROCm`) |
 
 [Ollama](https://ollama.com) as in [`Ollama`](ollama.md), plus upstream's ROCm libraries, so that AMD Radeon GPUs run models with ROCm instead of Vulkan. Which Radeon cards ROCm supports, and which need `HSA_OVERRIDE_GFX_VERSION`, is in Ollama's [GPU documentation](https://github.com/ollama/ollama/blob/HEAD/docs/gpu.md) and the `README_ROCm.txt` the package ships. NVIDIA and Vulkan support is the same as in `Ollama`.
 

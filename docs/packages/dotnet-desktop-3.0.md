@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DotNet-Desktop-3.0.json`](../../bucket/DotNet-Desktop-3.0.json) |
 | Upstream | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/3.0) ([dotnet/runtime](https://github.com/dotnet/runtime), MIT) |
 | Install | `scoop install -g gesu/DotNet-Desktop-3.0           # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=DotNet-Desktop-3.0` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-Desktop-3.0) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-Desktop-3.0`) |
 
 .NET Core Desktop Runtime 3.0 at 3.0.3, the last release of the 3.0 line, from Microsoft's official installer. The Desktop Runtime carries the plain .NET runtime too, plus WPF and Windows Forms, so it serves desktop and console programs alike. .NET 3.0 is out of support since 2020-03-03: it gets no security fixes any more, so install it only for programs that need it. Every line installs side by side with the others; [`DotNet-All`](dotnet-all.md) installs them all.
 

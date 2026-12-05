@@ -5,7 +5,7 @@
 | Manifest | [`bucket/MediaTek-VCOM-Driver.json`](../../bucket/MediaTek-VCOM-Driver.json) |
 | Upstream | MediaTek (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=MediaTek%20PreLoader%20USB%20VCOM) |
 | Install | `scoop install -g gesu/MediaTek-VCOM-Driver           # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=MediaTek-VCOM-Driver` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=MediaTek-VCOM-Driver) (`unigetui://package?manager=scoop&source=gesu&id=MediaTek-VCOM-Driver`) |
 
 MediaTek's **USB VCOM driver** (`cdc-acm.inf`, `usb2ser.sys`, 3.0.1504.0 of January 2015): it turns the USB serial interfaces of MediaTek phones into COM ports. Those are the ports of the **BootROM** (`VID_0E8D&PID_0003`), the **preloader** (`PID_2000`) and the download agent (`PID_2001`), which SP Flash Tool flashes through, and the AT, modem, ETS and ELT ports of a running phone. MediaTek publishes no download page of its own; vendors ship this driver in their tool bundles, and Windows Update has it.
 

@@ -91,7 +91,7 @@ scoop search halloy          # which buckets have it
 scoop install gesu/Halloy    # bucket/program: install from this bucket
 ```
 
-**Or from a link:** every [package page](packages/README.md) of this bucket has a *UniGetUI* line such as `unigetui://package?manager=scoop&source=gesu&id=Halloy`. Paste it into *Run* (`Win+R`) or the address bar of a browser: UniGetUI opens with that package's details, and you install it from there. The link only finds the package once this bucket is added (step 3), and needs a UniGetUI version that knows these links; an older one does nothing with it. GitHub does not make such links clickable, so they are shown as text to copy.
+**Or from a link:** every [package page](packages/README.md) of this bucket has a *UniGetUI* line with an **Open in UniGetUI** link. Click it: a small page on [gesugao-san.github.io/open](https://github.com/Gesugao-san/open) turns it into the app link `unigetui://package?manager=scoop&source=gesu&id=Halloy`, the browser asks whether to open UniGetUI, and UniGetUI opens with that package's details; you install it from there. The `unigetui://` link is shown next to it too: paste it into *Run* (`Win+R`) or the address bar if you prefer. The link only finds the package once this bucket is added (step 3), and needs a UniGetUI version that knows these links; an older one does nothing with it. GitHub does not make `unigetui://` links clickable, which is why the page in between exists.
 
 Without `bucket/`, Scoop takes the first bucket that has a program with that name. Read what Scoop prints at the end: the *Notes* tell you where settings are kept and what to do next.
 

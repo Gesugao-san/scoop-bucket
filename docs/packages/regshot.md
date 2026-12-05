@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Regshot.json`](../../bucket/Regshot.json) |
 | Upstream | [SourceForge: regshot](https://sourceforge.net/projects/regshot/) (The Regshot Team) |
 | Install | `scoop install gesu/Regshot` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Regshot` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Regshot) (`unigetui://package?manager=scoop&source=gesu&id=Regshot`) |
 
 Regshot takes a snapshot of the registry (and, optionally, of chosen folders), takes a second one after a change, and lists every key, value, file and folder that was added, removed or modified, as text or HTML. It fills the gap [`Total-Registry`](total-registry.md) leaves next to Registry Workshop: comparing the registry before and after an install. Run it elevated to see every change; without admin rights it misses what the current user cannot read.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Rustup.json`](../../bucket/Rustup.json) |
 | Upstream | [rustup.rs](https://rustup.rs) ([rust-lang/rustup](https://github.com/rust-lang/rustup), MIT or Apache-2.0) |
 | Install | `scoop install gesu/Rustup` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Rustup` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Rustup) (`unigetui://package?manager=scoop&source=gesu&id=Rustup`) |
 
 The official installer and toolchain manager for [Rust](https://www.rust-lang.org): it installs `rustc`, `cargo` and the rest of a toolchain, keeps them up to date and switches between stable, beta, nightly and other targets. UniGetUI's **Cargo** source needs it: Cargo installs programs with `cargo install`.
 

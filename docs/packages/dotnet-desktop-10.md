@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DotNet-Desktop-10.json`](../../bucket/DotNet-Desktop-10.json) |
 | Upstream | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) ([dotnet/runtime](https://github.com/dotnet/runtime), MIT) |
 | Install | `scoop install -g gesu/DotNet-Desktop-10           # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=DotNet-Desktop-10` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-Desktop-10) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-Desktop-10`) |
 
 .NET Desktop Runtime 10.0 at 10.0.15, the last release of the 10.0 line, from Microsoft's official installer. The Desktop Runtime carries the plain .NET runtime too, plus WPF and Windows Forms, so it serves desktop and console programs alike. .NET 10.0 is supported until 2028-11-14. Every line installs side by side with the others; [`DotNet-All`](dotnet-all.md) installs them all.
 

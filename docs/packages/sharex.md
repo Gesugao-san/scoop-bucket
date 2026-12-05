@@ -5,7 +5,7 @@
 | Manifest | [`bucket/ShareX.json`](../../bucket/ShareX.json) |
 | Upstream | [getsharex.com](https://getsharex.com/) ([ShareX/ShareX](https://github.com/ShareX/ShareX), GPL-3.0 or later) |
 | Install | `scoop install gesu/ShareX` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=ShareX` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=ShareX) (`unigetui://package?manager=scoop&source=gesu&id=ShareX`) |
 
 Screen capture and screen recording tool: regions, windows, scrolling capture, GIF and video recording (with the bundled `ffmpeg.exe`), OCR, a color picker and ruler, an image editor with annotations and effects, and uploads to dozens of image, file and URL-shortening services or to your own server, all tied to hotkeys and after-capture workflows. The shortcut *ShareX* is in *Scoop Apps*; `ShareX` is also on the `PATH` for its command line (`ShareX -RectangleRegion`, `ShareX -workflow "..."`).
 

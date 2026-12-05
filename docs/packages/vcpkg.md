@@ -5,7 +5,7 @@
 | Manifest | [`bucket/vcpkg.json`](../../bucket/vcpkg.json) |
 | Upstream | [microsoft/vcpkg](https://github.com/microsoft/vcpkg) ([vcpkg.io](https://vcpkg.io), MIT) |
 | Install | `scoop install gesu/vcpkg` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=vcpkg` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=vcpkg) (`unigetui://package?manager=scoop&source=gesu&id=vcpkg`) |
 
 Microsoft's C and C++ library manager: it builds libraries from source (ports) for a target triplet (`x64-windows`, `x64-windows-static`, `arm64-windows` and others) and makes them available to Visual Studio, MSBuild and CMake. UniGetUI's **vcpkg** source uses it.
 

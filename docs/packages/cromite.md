@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Cromite.json`](../../bucket/Cromite.json) |
 | Upstream | [cromite.org](https://www.cromite.org/) ([uazo/cromite](https://github.com/uazo/cromite), GPL-3.0) |
 | Install | `scoop install gesu/Cromite` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Cromite` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Cromite) (`unigetui://package?manager=scoop&source=gesu&id=Cromite`) |
 
 Chromium fork based on Bromite, focused on privacy: fingerprinting mitigations, a built-in ad blocker, an internal firewall that blocks unwanted connections, no Google services. Upstream builds Windows x64 only (`chrome-win.zip`, no ARM64 or 32-bit build); `chrome.exe` is not code-signed. *Cromite* shortcut in Scoop Apps and the `cromite` command, both starting Cromite with the profile in the persist folder. `checkver` follows GitHub releases; the release tag carries the commit hash (`v153.0.8010.37-11507ac...`), which autoupdate takes from the tag for the download URL. Upstream publishes no checksums, so autoupdate computes the hash from the download.
 

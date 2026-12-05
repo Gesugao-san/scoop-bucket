@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DotNet-AspNetCore-2.1.json`](../../bucket/DotNet-AspNetCore-2.1.json) |
 | Upstream | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) ([dotnet/aspnetcore](https://github.com/dotnet/aspnetcore), MIT) |
 | Install | `scoop install -g gesu/DotNet-AspNetCore-2.1           # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=DotNet-AspNetCore-2.1` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-AspNetCore-2.1) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-AspNetCore-2.1`) |
 
 The **ASP.NET Core 2.1 Hosting Bundle** at 2.1.30, the last release of the 2.1 line, from Microsoft's official installer: the .NET runtime and the ASP.NET Core runtime for x64 and x86, and the **ASP.NET Core Module** (ANCM V1, `aspnetcore.dll`), which lets IIS run ASP.NET Core sites. ASP.NET Core 2.1 is out of support since 2021-08-21. Programs that bring their own web server on ASP.NET Core (Kestrel) need the runtime too, IIS or not. Every line installs side by side with the others; [`DotNet-AspNetCore-All`](dotnet-aspnetcore-all.md) installs them all, and [`DotNet-AspNetCore`](dotnet-aspnetcore.md) the newest.
 

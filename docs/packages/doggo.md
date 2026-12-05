@@ -5,7 +5,7 @@
 | Manifest | [`bucket/doggo.json`](../../bucket/doggo.json) |
 | Upstream | [mr-karan/doggo](https://github.com/mr-karan/doggo) (Karan Sharma, GPL-3.0) |
 | Install | `scoop install gesu/doggo` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=doggo` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=doggo) (`unigetui://package?manager=scoop&source=gesu&id=doggo`) |
 
 Command-line DNS client in the spirit of `dig`, with readable, coloured output. It queries over plain UDP and TCP, DNS-over-TLS, DNS-over-HTTPS (HTTP/2 and HTTP/3), DNS-over-QUIC and DNSCrypt, prints JSON for scripts, does reverse lookups (`--reverse`) and follows the delegation from the root servers (`--trace`). Written in Go as a rewrite of [dog](https://github.com/ogham/dog), hence the name.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DotNet-SDK.json`](../../bucket/DotNet-SDK.json) |
 | Upstream | [dotnet.microsoft.com](https://dotnet.microsoft.com/download) ([dotnet/sdk](https://github.com/dotnet/sdk), MIT) |
 | Install | `scoop install -g gesu/DotNet-SDK` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=DotNet-SDK` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-SDK) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-SDK`) |
 
 The [.NET SDK](https://learn.microsoft.com/dotnet/core/sdk) of the newest supported line (11.0 since November 2026): `dotnet new`, `build`, `run`, `test`, `publish`, `dotnet tool` and the rest of the CLI, together with the matching .NET, ASP.NET Core and Windows Desktop runtimes, which the SDK installer brings along. UniGetUI's **.NET Tool** source needs it (`dotnet tool install -g`).
 

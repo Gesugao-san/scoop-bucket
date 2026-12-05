@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Portmaster.json`](../../bucket/Portmaster.json) |
 | Upstream | [safing.io](https://safing.io/) ([safing/portmaster](https://github.com/safing/portmaster), GPL-3.0) |
 | Install | `scoop install -g gesu/Portmaster` (elevated shell) |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Portmaster` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Portmaster) (`unigetui://package?manager=scoop&source=gesu&id=Portmaster`) |
 
 Portmaster is an application firewall with network monitoring: it shows every connection by program, allows or blocks them by rules per program or globally, blocks trackers and ads system-wide with filter lists, and sends every app's DNS through DNS-over-HTTPS or DNS-over-TLS. The firewall is free; Safing's SPN (its multi-hop network) and *Plus* features need a paid subscription.
 

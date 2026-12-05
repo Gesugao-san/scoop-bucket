@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Samsung-USB-Driver.json`](../../bucket/Samsung-USB-Driver.json) |
 | Upstream | Samsung (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=SAMSUNG%20Electronics%20Co.,%20Ltd.%20USB%20Driver%20Update%20(2.21.4.0)) |
 | Install | `scoop install -g gesu/Samsung-USB-Driver           # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Samsung-USB-Driver` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Samsung-USB-Driver) (`unigetui://package?manager=scoop&source=gesu&id=Samsung-USB-Driver`) |
 
 The **Samsung USB Driver for mobile phones**, 2.21.4.0 (April 2026): Samsung's own driver set for its phones and tablets, which Samsung's [download page](https://developer.samsung.com/android-usb-driver) and Smart Switch install too. It covers the composite device (`ssudbus`), ADB (`ssudadb`), the modem and serial ports, among them the one **Odin** uses in download mode, MTP, RNDIS and NCM networking, and the camera interfaces. Google's [`Google-USB-Driver`](google-usb-driver.md) does not cover Samsung devices.
 

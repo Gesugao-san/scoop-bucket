@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Python-3.json`](../../bucket/Python-3.json) |
 | Upstream | [python.org](https://www.python.org) (Python Software Foundation, PSF-2.0) |
 | Install | `scoop install gesu/Python-3` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Python-3` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Python-3) (`unigetui://package?manager=scoop&source=gesu&id=Python-3`) |
 
 [Python](https://www.python.org) 3, the newest release, with pip, IDLE, the `py` launcher, Tkinter and the documentation: the same files the official installer puts on disk. UniGetUI's **Pip** source uses it. [`Python`](python.md) is an alias of this package, for those who look for the plain name. Python 2.7 is the separate package [`Python-2`](python-2.md); the two can be installed side by side.
 

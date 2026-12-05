@@ -5,7 +5,7 @@
 | Manifest | [`bucket/zapret-discord-youtube.json`](../../bucket/zapret-discord-youtube.json) |
 | Upstream | [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) (MIT) |
 | Install | `scoop install -g gesu/zapret-discord-youtube   # global, from an elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=zapret-discord-youtube` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=zapret-discord-youtube) (`unigetui://package?manager=scoop&source=gesu&id=zapret-discord-youtube`) |
 
 Flowseal's ready-made setup of [zapret](zapret.md) for Windows: about twenty strategies (`general.bat`, `general (ALT).bat` ... `general (FAKE TLS AUTO).bat`) that start `winws.exe` with tuned options for Discord (including voice), YouTube, Google and the sites in its lists; domain and IP lists (`lists\`); fake packets (`bin\*.bin`); and `service.bat`, a menu that installs a strategy as the Windows service `zapret`, removes it, checks the status, switches the Game Filter and IPSet Filter, updates the IP list and the `hosts` entries for Telegram's web version, runs diagnostics (Adguard, Killer, Intel Connectivity, Check Point, SmartByte, VPNs, secure DNS, conflicting bypasses) and tests every strategy against a list of sites. Flowseal's README (Russian) explains each of them.
 

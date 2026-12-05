@@ -5,7 +5,7 @@
 | Manifest | [`bucket/VCRedist-2010.json`](../../bucket/VCRedist-2010.json) |
 | Upstream | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) |
 | Install | `scoop install -g gesu/VCRedist-2010           # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=VCRedist-2010` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=VCRedist-2010) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-2010`) |
 
 The Microsoft Visual C++ 2010 Redistributable: the C and C++ runtime of Visual Studio 2010 (MSVC 10.0: `msvcr100.dll`, `msvcp100.dll`, MFC and ATL, in `System32` (and `SysWOW64` for x86)), for programs built with Visual Studio 2010 that do not carry it themselves. The version is 10.0.40219.325, the *MFC Security Update* of Visual Studio 2010 SP1 and the last standalone installer Microsoft published for this runtime. Microsoft and Windows Update have shipped newer builds since, as security updates (for example 2005 8.0.50727.6229, 2008 9.0.30729.7523, 2010 10.0.40219.473 and 2012 11.0.61135.400, the versions in [abbodi1406/vcredist](https://github.com/abbodi1406/vcredist)): where Windows already has a newer build, this package leaves it alone. [`VCRedist-AIO`](vcredist-aio.md) installs those newer builds. Microsoft no longer supports it, so it gets no fixes any more: install it only for programs that need it, or with all the others through [`VCRedist-All`](vcredist-all.md). Each Visual C++ version up to 2013 is a separate product: the newer runtimes ([`VCRedist-14`](vcredist-14.md)) do not replace it.
 

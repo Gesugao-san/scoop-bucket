@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Runtimes-Current.json`](../../bucket/Runtimes-Current.json) |
 | Upstream | Microsoft (proprietary) |
 | Install | `scoop install -g gesu/Runtimes-Current           # global, elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Runtimes-Current` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Runtimes-Current) (`unigetui://package?manager=scoop&source=gesu&id=Runtimes-Current`) |
 
 The short list next to [`Runtimes-All`](runtimes-all.md): only the newest line of each runtime that is still supported, for a fresh Windows where nothing old needs to run. A package that `depends` on the bucket's aliases, so it follows new lines on its own:
 

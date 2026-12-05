@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Twine.json`](../../bucket/Twine.json) |
 | Upstream | [twinery.org](https://twinery.org) ([klembot/twinejs](https://github.com/klembot/twinejs), Chris Klimas, GPL-3.0) |
 | Install | `scoop install gesu/Twine` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Twine` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Twine) (`unigetui://package?manager=scoop&source=gesu&id=Twine`) |
 
 [Twine](https://en.wikipedia.org/wiki/Twine_(software)) 2, a tool for interactive, nonlinear stories: a story is a map of passages joined by links, written in a story format's markup (Harlowe by default, SugarCube, Snowman or Chapbook), and published as a single HTML file that plays in any browser. This is the desktop (Electron) edition of the app that also runs [in the browser](https://twinery.org/2). For the classic Twine 1, see [`Twine-1`](twine-1.md); for compiling stories written as text files, [`Tweego`](tweego.md).
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Claude-Desktop.json`](../../bucket/Claude-Desktop.json) |
 | Upstream | [claude.com/download](https://claude.com/download) (Anthropic, proprietary) |
 | Install | `scoop install -g gesu/Claude-Desktop` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Claude-Desktop` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Claude-Desktop) (`unigetui://package?manager=scoop&source=gesu&id=Claude-Desktop`) |
 
 The Claude desktop app for Windows: chats with Claude, Claude Code with a graphical interface, Cowork (Claude working on tasks in a virtual machine on this computer), MCP servers and desktop extensions.
 

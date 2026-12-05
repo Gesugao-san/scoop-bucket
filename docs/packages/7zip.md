@@ -5,7 +5,7 @@
 | Manifest | [`bucket/7zip.json`](../../bucket/7zip.json) |
 | Upstream | [ip7z/7zip](https://github.com/ip7z/7zip) ([7-zip.org](https://www.7-zip.org), Igor Pavlov; LGPL-2.1-or-later with BSD parts and the unRAR restriction) |
 | Install | `scoop install gesu/7zip` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=7zip` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=7zip) (`unigetui://package?manager=scoop&source=gesu&id=7zip`) |
 
 [7-Zip](https://www.7-zip.org): the file archiver with its own 7z format and high compression, which also packs zip, tar, gzip, bzip2, xz, zstd and wim and unpacks many more (rar, iso, cab, msi, vhd, dmg and others). Scoop itself uses 7-Zip to unpack most downloads, and installs it on its own when a package needs it.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Ollama-App.json`](../../bucket/Ollama-App.json) |
 | Upstream | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) |
 | Install | `scoop install gesu/Ollama-App` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Ollama-App` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Ollama-App) (`unigetui://package?manager=scoop&source=gesu&id=Ollama-App`) |
 
 [Ollama](https://ollama.com) with its official tray app: the icon starts and stops the server, and the app has a chat window, model downloads and settings (where models are kept, context length, exposing Ollama to the network). The `ollama` command is the same as in [`Ollama`](ollama.md).
 

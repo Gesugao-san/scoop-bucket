@@ -5,7 +5,7 @@
 | Manifest | [`bucket/opencode.json`](../../bucket/opencode.json) |
 | Upstream | [anomalyco/opencode](https://github.com/anomalyco/opencode) ([opencode.ai](https://opencode.ai), MIT) |
 | Install | `scoop install gesu/opencode` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=opencode` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=opencode) (`unigetui://package?manager=scoop&source=gesu&id=opencode`) |
 
 [opencode](https://opencode.ai), an open source AI coding agent with a full-screen terminal interface. It reads and edits the project in the current folder and runs commands there, with models from many providers (Anthropic, OpenAI, Google, local models and others), and also has a headless server mode and IDE integrations.
 

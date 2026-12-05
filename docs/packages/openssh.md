@@ -5,7 +5,7 @@
 | Manifest | [`bucket/OpenSSH.json`](../../bucket/OpenSSH.json) |
 | Upstream | [PowerShell/Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH) (Microsoft; [openssh.com](https://www.openssh.com), SSH-OpenSSH) |
 | Install | `scoop install gesu/OpenSSH` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=OpenSSH` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=OpenSSH) (`unigetui://package?manager=scoop&source=gesu&id=OpenSSH`) |
 
 Microsoft's port of [OpenSSH](https://www.openssh.com) to Windows: the client (`ssh`), file transfer (`scp`, `sftp`), key tools (`ssh-keygen`, `ssh-add`, `ssh-keyscan`), `ssh-agent` and the `sshd` server. Windows 10 and 11 include an older build of the same port as optional features (*OpenSSH Client*, on by default, and *OpenSSH Server*); this package gives you the newest release.
 

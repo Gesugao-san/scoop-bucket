@@ -5,7 +5,7 @@
 | Manifest | [`bucket/FastStone-Image-Viewer.json`](../../bucket/FastStone-Image-Viewer.json) |
 | Upstream | [faststone.org](https://www.faststone.org/FSViewerDetail.htm) (FastStone Soft, freeware for personal and educational use) |
 | Install | `scoop install gesu/FastStone-Image-Viewer` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=FastStone-Image-Viewer` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=FastStone-Image-Viewer) (`unigetui://package?manager=scoop&source=gesu&id=FastStone-Image-Viewer`) |
 
 FastStone Image Viewer: a fast image browser and viewer with a full-screen mode, EXIF and RAW support, basic editing (crop, resize, colours, red-eye, text), batch conversion and renaming, comparison of up to four images, slideshows and printing. Free for personal and educational use; commercial use needs a licence from FastStone.
 

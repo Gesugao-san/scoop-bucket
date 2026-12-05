@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Everything.json`](../../bucket/Everything.json) |
 | Upstream | [voidtools.com](https://www.voidtools.com) (proprietary freeware) |
 | Install | `scoop install gesu/Everything` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Everything` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Everything) (`unigetui://package?manager=scoop&source=gesu&id=Everything`) |
 
 [Everything](https://www.voidtools.com) by voidtools finds files and folders by name as you type, on every NTFS drive, from an index it keeps current through the NTFS change journal. It also has an HTTP/ETP server and a command-line client (`es.exe`, separate). This is the stable 1.4; [`Everything-beta`](everything-beta.md) is 1.5.
 

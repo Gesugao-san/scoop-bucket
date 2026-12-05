@@ -5,7 +5,7 @@
 | Manifest | [`bucket/libusb.json`](../../bucket/libusb.json) |
 | Upstream | [libusb.info](https://libusb.info) ([libusb/libusb](https://github.com/libusb/libusb), LGPL-2.1-or-later) |
 | Install | `scoop install gesu/libusb` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=libusb` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=libusb) (`unigetui://package?manager=scoop&source=gesu&id=libusb`) |
 
 libusb, the C library that lets programs talk to USB devices from user mode (MTKClient, OpenOCD, fastboot tools and SDR software are built on it), as upstream's Windows binaries: the `libusb-<version>.7z` from the GitHub release, unpacked as it is.
 

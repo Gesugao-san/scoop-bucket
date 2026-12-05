@@ -5,7 +5,7 @@
 | Manifest | [`bucket/WinDivert.json`](../../bucket/WinDivert.json) |
 | Upstream | [reqrypt.org/windivert](https://reqrypt.org/windivert.html) ([basil00/WinDivert](https://github.com/basil00/WinDivert), LGPL-3.0 or GPL-2.0) |
 | Install | `scoop install -g gesu/WinDivert   # driver, global, from an elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=WinDivert` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=WinDivert) (`unigetui://package?manager=scoop&source=gesu&id=WinDivert`) |
 
 Windows Packet Divert: a signed kernel driver (`WinDivert64.sys`) and a user-mode library (`WinDivert.dll`) that let a program capture network packets, filter them with a small expression language, change, drop or re-inject them. It is the Windows counterpart of Linux's NFQUEUE, and what [`zapret`](zapret.md), [`zapret2`](zapret2.md), [`zapret-discord-youtube`](zapret-discord-youtube.md) and GoodbyeDPI run on.
 

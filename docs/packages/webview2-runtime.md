@@ -5,7 +5,7 @@
 | Manifest | [`bucket/WebView2-Runtime.json`](../../bucket/WebView2-Runtime.json) |
 | Upstream | [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) (Microsoft, proprietary, [license](https://developer.microsoft.com/microsoft-edge/api/eula/webview2)) |
 | Install | `scoop install -g gesu/WebView2-Runtime   # global, from an elevated shell` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=WebView2-Runtime` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=WebView2-Runtime) (`unigetui://package?manager=scoop&source=gesu&id=WebView2-Runtime`) |
 
 Microsoft's WebView2 Runtime, the Edge engine that Teams, Office, Windows' widgets and many other apps draw their windows with, as the Fixed Version Microsoft publishes for developers, unchanged, kept current by Scoop instead of MicrosoftEdgeUpdate. **Global install only** (`scoop install -g`, elevated shell); updates and uninstall need admin too. [`WebView2-Runtime-Debloated`](webview2-runtime-debloated.md) is the same without Copilot, telemetry and unused parts; only one of the two can be installed.
 

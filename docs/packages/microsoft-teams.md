@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Microsoft-Teams.json`](../../bucket/Microsoft-Teams.json) |
 | Upstream | [microsoft.com/microsoft-teams](https://www.microsoft.com/microsoft-teams/download-app) (Microsoft, proprietary) |
 | Install | `scoop install gesu/Microsoft-Teams` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Microsoft-Teams` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Microsoft-Teams) (`unigetui://package?manager=scoop&source=gesu&id=Microsoft-Teams`) |
 
 New Microsoft Teams for the current user: chats, meetings and calls with work, school and personal Microsoft accounts. For every user of the machine at once, use [`Microsoft-Teams-Provisioned`](microsoft-teams-provisioned.md) instead; only one of the two can be installed.
 

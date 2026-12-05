@@ -5,7 +5,7 @@
 | Manifest | [`bucket/NetFx-4.json`](../../bucket/NetFx-4.json) |
 | Upstream | [Microsoft](https://dotnet.microsoft.com/download/dotnet-framework) (proprietary) |
 | Install | `scoop install -g gesu/NetFx-4               # global, elevated shell; for CKAN-NetFx on older Windows` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=NetFx-4` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=NetFx-4) (`unigetui://package?manager=scoop&source=gesu&id=NetFx-4`) |
 
 The Microsoft .NET Framework runtime at the newest 4.x, now 4.8.1: an in-place update of every 4.x, with native ARM64 support. It is here for programs built for it, such as [`CKAN-NetFx`](ckan-netfx.md), which suggests it. Unlike .NET 5 and later, it cannot be installed side by side or into a folder: it is a Windows component, so this package only makes sure Windows has it.
 

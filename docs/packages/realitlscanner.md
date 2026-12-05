@@ -5,7 +5,7 @@
 | Manifest | [`bucket/RealiTLScanner.json`](../../bucket/RealiTLScanner.json) |
 | Upstream | [XTLS/RealiTLScanner](https://github.com/XTLS/RealiTLScanner) (Project X / XTLS, MPL-2.0) |
 | Install | `scoop install gesu/RealiTLScanner` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=RealiTLScanner` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=RealiTLScanner) (`unigetui://package?manager=scoop&source=gesu&id=RealiTLScanner`) |
 
 Scanner from the authors of [Xray](https://github.com/XTLS/Xray-core) that looks for TLS servers suitable as the camouflage target of a REALITY inbound (its `dest` and `serverNames`). It connects to each target on port 443 (or `-port`), offers X25519 and X25519MLKEM768 key exchange, and counts a server as feasible when it answers with TLS 1.3, negotiates HTTP/2 (`h2`) and has a certificate with a common name and an issuer organisation ([`scanner.go`](https://github.com/XTLS/RealiTLScanner/blob/v0.2.3/scanner.go)). Feasible servers go to a CSV file with the IP, the name scanned, TLS version, ALPN, key exchange, certificate chain size, signature and key algorithms, certificate domain, issuer and, optionally, country code. Upstream recommends running it from home rather than from a VPS, as scanning from a server may get that server flagged.
 

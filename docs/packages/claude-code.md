@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Claude-Code.json`](../../bucket/Claude-Code.json) |
 | Upstream | [code.claude.com](https://code.claude.com) (Anthropic, proprietary) |
 | Install | `scoop install gesu/Claude-Code` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Claude-Code` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Claude-Code) (`unigetui://package?manager=scoop&source=gesu&id=Claude-Code`) |
 
 [Claude Code](https://code.claude.com), Anthropic's agentic coding tool: it reads and edits the project in the current folder, runs commands, works with Git and connects to MCP servers, from the terminal. It needs a Claude Pro, Max, Team or Enterprise subscription or an Anthropic Console account (the free plan does not include it), or a cloud provider such as Amazon Bedrock.
 

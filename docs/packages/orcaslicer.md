@@ -5,7 +5,7 @@
 | Manifest | [`bucket/OrcaSlicer.json`](../../bucket/OrcaSlicer.json) |
 | Upstream | [orcaslicer.com](https://www.orcaslicer.com) ([OrcaSlicer/OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer), AGPL-3.0) |
 | Install | `scoop install gesu/OrcaSlicer` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=OrcaSlicer` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=OrcaSlicer) (`unigetui://package?manager=scoop&source=gesu&id=OrcaSlicer`) |
 
 A community slicer for FDM 3D printers of many brands (Bambu Lab, Prusa, Voron, Creality, Qidi and more), with built-in calibration tests (flow rate, pressure advance, temperature, retraction). It started as a fork of [Bambu Studio](bambu-studio.md), which comes from [PrusaSlicer](prusaslicer.md); vendors such as Flashforge base their own slicers on it in turn. The repository moved from `SoftFever/OrcaSlicer` to the `OrcaSlicer` organisation; GitHub redirects the old address.
 

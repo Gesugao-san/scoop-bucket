@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Everything-beta.json`](../../bucket/Everything-beta.json) |
 | Upstream | [voidtools.com](https://www.voidtools.com/everything-1.5/) (proprietary freeware) |
 | Install | `scoop install gesu/Everything-beta` |
-| UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Everything-beta` |
+| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Everything-beta) (`unigetui://package?manager=scoop&source=gesu&id=Everything-beta`) |
 
 **Everything 1.5**, the next version of [`Everything`](everything.md): dark mode, a preview pane, a sidebar with filters, more columns and properties, folder sizes, content search, and much more. voidtools published it as an alpha for years; it is a beta since 2026 (`1.5.0.1424b` in December 2026), hence the `-beta` suffix. Settings of 1.5 are kept in files of their own (`Everything-1.5a.ini` and so on), so it does not overwrite those of 1.4.
 
