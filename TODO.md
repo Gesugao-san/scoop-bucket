@@ -46,6 +46,19 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
   - other: Tesseract (OCR), KataGo (Go engine), Apertium (machine translation; Windows builds?).
   To check for each: upstream, license, Windows builds (portable vs installer), self-updater, where settings and models live (`persist`; models can be large), GPU variants (CUDA/Vulkan/CPU as separate packages?), and which are already in Main/Extras. Settle with the user which ones to add and in what order.
 
+## Queue (5 Dec 2026)
+
+Asked for on 5 Dec 2026, in this order:
+
+- [ ] **Lua**: the newest Lua ([lua.org](https://www.lua.org/), MIT). To check: official Windows binaries (LuaBinaries on SourceForge?) or a build of our own; `lua`, `luac` commands; conflict with Lua for Windows (`%ProgramFiles(x86)%\Lua\5.1`) and `main/lua`.
+- [ ] **Rodina** demo: [raptormeat.itch.io/rodina](https://raptormeat.itch.io/rodina) (Brendan Anthony, proprietary). To check: whether itch.io's download links can be fetched without a sign-in (they are signed and expire), the build's files, saves location.
+- [ ] **SyncthingTray**: [Martchus/syncthingtray](https://github.com/Martchus/syncthingtray) (GPL-2.0). From the user's PC (Scoop, extras/syncthingtray 2.1.9).
+- [ ] **Steam-Link**: Valve's Steam Link for Windows (MSI, proprietary). To check: whether the MSI unpacks, its own updater.
+- [ ] **RimSort**: RimWorld mod manager ([RimSort/RimSort](https://github.com/RimSort/RimSort), GPL-3.0). From the user's PC (Scoop, 1.17.4); 1.1 GB there, so check what grows (mod caches) and what to persist.
+- [ ] **BusyBox**: [frippery.org/busybox](https://frippery.org/busybox/) (GPL-2.0). From the user's PC (main/busybox). Its `sh`, `bash` and other shims collide with `gesu/Git`: decide which applets get shims.
+- [ ] **HxD**: waiting for mh-nexus.de, which answered 502 on 5 Dec 2026.
+- Not packages: *Windows Package Manager Source (winget-font)* comes with [`WinGet`](docs/packages/winget.md) (App Installer); *Sysinternals Suite* is [`Sysinternals`](docs/packages/sysinternals.md); *App Installer* is [`WinGet`](docs/packages/winget.md).
+
 ## From Gena's PC
 
 Programs a friend uses, listed on 5 Dec 2026, to bring into the bucket. His OS is still unclear (Windows Vista SP2 or a Windows 10/Server): Scoop does not run on Vista, so settle that first. For each: upstream, license, portable vs installer, where settings live (`persist`), and which are already in Main/Extras.
