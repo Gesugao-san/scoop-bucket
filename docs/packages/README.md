@@ -140,6 +140,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`OpenSSH`](openssh.md)
 - [`OpenSSL-Light`](openssl-light.md)
 - [`OrcaSlicer`](orcaslicer.md)
+- [`Paint.NET`](paint.net.md)
 - [`PhysX`](physx.md)
 - [`PhysX-All`](physx-all.md)
 - [`PhysX-Legacy`](physx-legacy.md)
