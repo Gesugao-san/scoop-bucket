@@ -163,6 +163,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`RustDesk-Service`](rustdesk-service.md)
 - [`Rustup`](rustup.md)
 - [`Samsung-Magician`](samsung-magician.md)
+- [`Samsung-USB-Driver`](samsung-usb-driver.md)
 - [`ShareX`](sharex.md)
 - [`Shawl`](shawl.md)
 - [`simplewall`](simplewall.md)
