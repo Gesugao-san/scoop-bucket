@@ -7,13 +7,13 @@
 | Install | `scoop install gesu/Python-2` |
 | UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Python-2` |
 
-Python 2.7.18, the last release of Python 2 (April 2020). Python 2 reached its end of life on 1 January 2020 and gets no more fixes, security fixes included: install it only for code that still needs it (old build scripts, tools and games written for 2.7). For anything else use [`Python`](python.md).
+Python 2.7.18, the last release of Python 2 (April 2020). Python 2 reached its end of life on 1 January 2020 and gets no more fixes, security fixes included: install it only for code that still needs it (old build scripts, tools and games written for 2.7). For anything else use [`Python-3`](python-3.md).
 
 Downloads the official MSIs (`python-2.7.18.amd64.msi` and `python-2.7.18.msi`; there is no ARM64 build, and Scoop runs the x86 one there under emulation) and unpacks them with `lessmsi`. python.org publishes only MD5 sums for 2.7; they match, and the manifest has the SHA-256 of the same files. No `checkver`: there will be no newer version.
 
 ## Commands and shortcuts
 
-Only names with a 2 go on the `PATH`, so `python` and `pip` stay with [`Python`](python.md) and both can be installed:
+Only names with a 2 go on the `PATH`, so `python` and `pip` stay with [`Python-3`](python-3.md) and both can be installed:
 
 - `python2`: the interpreter.
 - `pip2`: `python2 -m pip` (pip 19.2.3, from `ensurepip`; `python2 -m pip install -U "pip<21"` gets the last pip for 2.7).

@@ -546,7 +546,8 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`Tweego`](docs/packages/tweego.md) | [motoslave.net/tweego](https://www.motoslave.net/tweego/) ([tmedwards/tweego](https://github.com/tmedwards/tweego), BSD-2-Clause) | Command-line compiler for Twine stories in Twee into playable HTML; your own story formats in persist |
 | [`Extwee`](docs/packages/extwee.md) | [videlais/extwee](https://github.com/videlais/extwee) (MIT) | Twee 3 compiler and decompiler for Twine 2 and Twine 1 HTML; needs Node.js |
 | [`Bun`](docs/packages/bun.md) | [oven-sh/bun](https://github.com/oven-sh/bun) ([bun.sh](https://bun.sh), MIT) | JavaScript runtime, package manager, bundler and test runner in one exe; global packages in %USERPROFILE%\.bun |
-| [`Python`](docs/packages/python.md) | [python.org](https://www.python.org) (PSF-2.0) | Python 3 with pip, IDLE and the py launcher, official installer unpacked |
+| [`Python-3`](docs/packages/python-3.md) | [python.org](https://www.python.org) (PSF-2.0) | Python 3 with pip, IDLE and the py launcher, official installer unpacked |
+| [`Python`](docs/packages/python.md) | [python.org](https://www.python.org) (PSF-2.0) | Alias of Python-3 |
 | [`Python-2`](docs/packages/python-2.md) | [python.org](https://www.python.org/downloads/release/python-2718/) (PSF-2.0) | Python 2.7.18 (end of life) for legacy code; python2 and pip2 only, beside Python 3 |
 | [`PowerShell`](docs/packages/powershell.md) | [PowerShell/PowerShell](https://github.com/PowerShell/PowerShell) (MIT) | PowerShell 7 (pwsh), beside Windows PowerShell 5.1 |
 | [`Rustup`](docs/packages/rustup.md) | [rustup.rs](https://rustup.rs) ([rust-lang/rustup](https://github.com/rust-lang/rustup), MIT or Apache-2.0) | Rust toolchain installer and manager: rustc and cargo in %USERPROFILE%\.cargo |
@@ -562,7 +563,8 @@ scoop install gesu/NodeJS-LTS     # conflicts with main/nodejs-lts; not with Nod
 scoop install gesu/Tweego
 scoop install gesu/Extwee         # needs Node.js: scoop install gesu/NodeJS-LTS
 scoop install gesu/Bun            # conflicts with main/bun
-scoop install gesu/Python         # conflicts with main/python
+scoop install gesu/Python-3       # not with main/python installed
+scoop install gesu/Python         # alias of Python-3; conflicts with main/python
 scoop install gesu/Python-2       # python2 and pip2; can sit beside Python
 scoop install gesu/PowerShell     # not with main/pwsh installed
 scoop install gesu/Rustup         # conflicts with main/rustup; needs VS Build Tools for the msvc toolchain

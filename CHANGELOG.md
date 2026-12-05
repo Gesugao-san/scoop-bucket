@@ -4,6 +4,26 @@ Breaking changes in this bucket: packages renamed, removed or split, settings th
 
 Newest first. Each entry says what changed, whom it affects and what to do.
 
+## 2026-12-05: Python is now Python-3
+
+`Python` (added the same day) was renamed `Python-3`, next to `Python-2`; `Python` is now an [alias](docs/packages/python.md) that installs `Python-3`.
+
+**If you installed `gesu/Python` before this change**: switch to `Python-3` and move the packages you installed with pip:
+
+```cmd
+scoop uninstall Python
+robocopy "%USERPROFILE%\scoop\persist\Python" "%USERPROFILE%\scoop\persist\Python-3" /E /MOVE
+scoop install gesu/Python-3
+```
+
+```powershell
+scoop uninstall Python
+robocopy "$env:USERPROFILE\scoop\persist\Python" "$env:USERPROFILE\scoop\persist\Python-3" /E /MOVE
+scoop install gesu/Python-3
+```
+
+If you imported `install-pep-514.reg`, import it again from `apps\Python-3\current`.
+
 ## 2026-12-01: MTKClient is now the latest release
 
 The two MTKClient packages swapped names, following the bucket's [release-channel rule](docs/conventions.md#release-channels): the name without a suffix is the stable releases, and a package built from the repository's current code takes `-Git`.
