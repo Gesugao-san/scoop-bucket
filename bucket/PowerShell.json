@@ -8,6 +8,7 @@
     },
     "notes": [
         "Command: pwsh. Scoop Apps: PowerShell 7.",
+        "Windows Terminal gets a 'PowerShell 7 (Scoop)' profile (a settings fragment; removed on uninstall).",
         "Scoop itself may run in pwsh: update this package from Windows PowerShell or cmd, with no pwsh window open:",
         "  powershell.exe -NoProfile -Command \"scoop update PowerShell\"",
         "",
@@ -56,8 +57,24 @@
         "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
         "    }",
         "  }",
-        "}"
+        "}",
+        "# Windows Terminal finds Scoop's pwsh only as %USERPROFILE%\\scoop\\shims\\pwsh.exe and often misses it (global installs,",
+        "# a custom SCOOP folder, an older profile for the same GUID). A fragment gives it a profile of its own, pointing at",
+        "# 'current' so it survives updates; uninstall removes it. Fragments are read by every Windows Terminal, portable ones too.",
+        "$fragmentRoot = if ($global) { $env:ProgramData } else { $env:LOCALAPPDATA }",
+        "$fragmentDir = Join-Path $fragmentRoot 'Microsoft\\Windows Terminal\\Fragments\\Scoop PowerShell'",
+        "$pwsh = (Split-Path -Parent $dir) + '\\current\\pwsh.exe'",
+        "$wtProfile = [ordered]@{ guid = '{3da70c61-f77f-5627-ace3-bdef50cbadd7}'; name = 'PowerShell 7 (Scoop)'; commandline = \"`\"$pwsh`\"\"; icon = 'ms-appx:///ProfileIcons/pwsh.png'; startingDirectory = '%USERPROFILE%' }",
+        "New-Item -Path $fragmentDir -ItemType Directory -Force | Out-Null",
+        "[IO.File]::WriteAllText((Join-Path $fragmentDir 'pwsh.json'), (@{ profiles = @($wtProfile) } | ConvertTo-Json -Depth 4), (New-Object Text.UTF8Encoding $false))"
     ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -ne 'uninstall') { return }",
+            "$fragmentRoot = if ($global) { $env:ProgramData } else { $env:LOCALAPPDATA }",
+            "Remove-Item -LiteralPath (Join-Path $fragmentRoot 'Microsoft\\Windows Terminal\\Fragments\\Scoop PowerShell') -Recurse -Force -ErrorAction SilentlyContinue"
+        ]
+    },
     "bin": "pwsh.exe",
     "shortcuts": [
         [

@@ -15,7 +15,7 @@ Downloads the official zips from the GitHub release (`PowerShell-<version>-win-x
 
 - `pwsh`: the shell.
 
-*Scoop Apps* gets **PowerShell 7**, which starts `pwsh` in your profile folder (`-WorkingDirectory ~`). Windows Terminal adds a profile for it on its own.
+*Scoop Apps* gets **PowerShell 7**, which starts `pwsh` in your profile folder (`-WorkingDirectory ~`). Windows Terminal gets a **PowerShell 7 (Scoop)** profile: `pre_install` writes a [settings fragment](https://learn.microsoft.com/windows/terminal/json-fragment-extensions) (`%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Scoop PowerShell\pwsh.json`, under `%ProgramData%` for a global install) that starts `current\pwsh.exe`, and `scoop uninstall` removes it. Terminal's own detection looks for Scoop's pwsh only as `%USERPROFILE%\scoop\shims\pwsh.exe` and in practice often shows no profile for it (or keeps an old *PowerShell 7* profile as *Profile no longer detected*, which can be deleted). Restart Windows Terminal after installing.
 
 ## Updates
 
