@@ -24,10 +24,13 @@
     ],
     "installer": {
         "script": [
-            "$feature = Get-WindowsOptionalFeature -Online -FeatureName 'NetFx3' -ErrorAction SilentlyContinue",
-            "if (!$feature) { error 'This Windows has no NetFx3 feature (.NET Framework 3.5).'; break }",
-            "if ($feature.State -eq 'Enabled') {",
-            "  info '.NET Framework 3.5 (NetFx3) is already turned on: nothing to do.'",
+            "# Get-WindowsOptionalFeature fails in PowerShell 7 on some systems ('Class not registered'), so read the state from the",
+            "# registry instead: the feature sets Install = 1 under NET Framework Setup\\NDP\\v3.5 when it is on.",
+            "$key = 'HKLM:\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v3.5'",
+            "$enabled = (Get-ItemProperty -LiteralPath $key -Name 'Install' -ErrorAction SilentlyContinue).Install -eq 1",
+            "if ($enabled) {",
+            "  $sp = (Get-ItemProperty -LiteralPath $key -Name 'SP' -ErrorAction SilentlyContinue).SP",
+            "  info \".NET Framework 3.5 (NetFx3) is already turned on (SP $sp): nothing to do.\"",
             "} else {",
             "  info 'Turning on .NET Framework 3.5 (NetFx3) with DISM; the files come from Windows Update, this takes a few minutes...'",
             "  $rc = (Start-Process -FilePath \"$env:SystemRoot\\System32\\dism.exe\" -ArgumentList '/Online', '/Enable-Feature', '/FeatureName:NetFx3', '/All', '/NoRestart', '/Quiet' -Wait -PassThru -WindowStyle Hidden).ExitCode",
