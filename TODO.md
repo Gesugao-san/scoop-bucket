@@ -54,7 +54,6 @@ From the laptop's BCU export of 5 Dec 2026: installed with Chocolatey there, not
 
 - [ ] **AnyDesk**: remote desktop (proprietary; Chocolatey had `anydesk.install` and `anydesk.portable`). To decide: portable only or also the service for unattended access, like `RustDesk` and `RustDesk-Service`.
 - [ ] **AutoHotkey**: scripting for hotkeys and automation (GPL-2.0; Chocolatey had the portable build). To check: v2 and v1 (legacy scripts) as two packages?
-- [ ] **Everything**: instant file search by voidtools (proprietary freeware). To check: portable mode (`Everything.ini` in persist), its service for NTFS indexing without admin rights, 1.4 vs 1.5 alpha.
 - [ ] **FastStone Image Viewer**: image viewer (proprietary, free for home use). To check: portable zip, settings next to the exe.
 - [ ] **FileZilla**: FTP/SFTP client (GPL-2.0). To check: the official download page bundles adware offers; take the plain zip from the official mirror only.
 - [ ] **Google Chrome**: browser (proprietary). To check: whether a Scoop package makes sense next to Google's own updater (like the Edge plan above); enterprise MSI vs the standalone installer.

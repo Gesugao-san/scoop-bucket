@@ -474,10 +474,12 @@ scoop install gesu/yt-dlp-nightly   # nightly; install one of the two; installs 
 | [`Ollama-ROCm`](docs/packages/ollama-rocm.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Ollama plus upstream's ROCm libraries for AMD Radeon GPUs |
 | [`Ollama-App`](docs/packages/ollama-app.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Ollama with its official tray app and chat window, unpacked from the setup |
 | [`CopyQ`](docs/packages/copyq.md) | [hluk.github.io/CopyQ](https://hluk.github.io/CopyQ/) ([hluk/CopyQ](https://github.com/hluk/CopyQ), GPL-3.0 or later) | Clipboard manager with tabs, editable and searchable history and scripting (`copyq`); portable, history in persist |
+| [`Everything`](docs/packages/everything.md) | [voidtools.com](https://www.voidtools.com) (freeware) | Instant file and folder name search; settings in %APPDATA%\Everything like the installer |
 
 ```powershell
 scoop install gesu/ShareX   # conflicts with extras/sharex; per user only
 scoop install gesu/CopyQ    # conflicts with extras/copyq
+scoop install gesu/Everything       # stable; install one of the two
 scoop install -g gesu/Claude-Desktop   # global, elevated
 scoop install gesu/OpenClaw       # needs Node.js 24.16+ or 26.1+: scoop install gesu/NodeJS-LTS
 scoop install gesu/OpenClaw-Hub   # per user; runs the official setup

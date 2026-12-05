@@ -1,0 +1,76 @@
+{
+    "version": "1.4.1.1032",
+    "description": "Everything: instant search of file and folder names on NTFS drives by voidtools. Stable 1.4.",
+    "homepage": "https://www.voidtools.com",
+    "license": {
+        "identifier": "LicenseRef-Everything",
+        "url": "https://www.voidtools.com/License.txt"
+    },
+    "notes": [
+        "Settings, the index and bookmarks are in %APPDATA%\\Everything, as with the installer: they survive updates and uninstall.",
+        "Everything needs administrator rights to read the NTFS index: it asks for them at start, unless its service is",
+        "installed (Tools > Options > General > Everything Service). The service names this version's folder: after",
+        "'scoop update', turn it off and on again there.",
+        "",
+        "Only one of gesu/Everything and gesu/Everything-beta can be installed."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://www.voidtools.com/Everything-1.4.1.1032.x64.zip",
+            "hash": "698df475ec44e638f66f1b6a32d28fea613cec78d3b6310e6abe53431eeb940c"
+        },
+        "32bit": {
+            "url": "https://www.voidtools.com/Everything-1.4.1.1032.x86.zip",
+            "hash": "156db5beb747d69470518a7b9b55af11efc4d3285ddb7cc013c0cc13ced5f237"
+        },
+        "arm64": {
+            "url": "https://www.voidtools.com/Everything-1.4.1.1032.ARM64.zip",
+            "hash": "23dca1a64574bf30c9988bbaf5f1d201a0ec7ee9a15e12270ae92a52183cccc8"
+        }
+    },
+    "pre_install": [
+        "# The ARM64 zip of 1.4 names its exe EverythingARM64.exe.",
+        "if (Test-Path -LiteralPath \"$dir\\EverythingARM64.exe\") { Rename-Item -LiteralPath \"$dir\\EverythingARM64.exe\" -NewName 'Everything.exe' }",
+        "# A running Everything from this package locks its files.",
+        "$running = Get-Process -Name 'Everything' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith((Split-Path -Parent $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running -and $cmd -eq 'update') { error \"Close Everything first (tray icon > Exit), then run 'scoop update $app' again.\"; break }",
+        "if ($cmd -eq 'install' -and ((installed 'everything-beta' $false) -or (installed 'everything-beta' $true))) { error \"$app conflicts with everything-beta, which is installed. Run 'scoop uninstall everything-beta' first; settings and the index in %APPDATA%\\Everything stay. Scoop has already downloaded ${app}: run 'scoop uninstall $app' or simply install again.\"; break }",
+        "# voidtools' installer goes to %ProgramFiles%\\Everything; both would index and answer Ctrl+Space-style hotkeys at once.",
+        "$setup = \"$env:ProgramFiles\\Everything\\Everything.exe\"",
+        "if ($cmd -eq 'install' -and (Test-Path -LiteralPath $setup) -and $env:GESU_ALLOW_EXISTING -ne '1') { error \"Everything is already installed with voidtools' installer (%ProgramFiles%). Uninstall it in Settings > Apps first (settings in %APPDATA%\\Everything stay and this package uses them), or run `$env:GESU_ALLOW_EXISTING = '1' to install anyway: both then exist side by side. Scoop has already downloaded ${app}: run 'scoop uninstall $app' or simply install again.\"; break }"
+    ],
+    "installer": {
+        "script": [
+            "# Store settings and data in %APPDATA%\\Everything, as the installer does: this switch is read from an ini next to",
+            "# the exe; everything else then goes to %APPDATA%\\Everything, outside Scoop, and survives updates.",
+            "foreach ($ini in 'Everything.ini') { [IO.File]::WriteAllText(\"$dir\\$ini\", \"[Everything]`r`napp_data=1`r`n\") }"
+        ]
+    },
+    "bin": "Everything.exe",
+    "shortcuts": [
+        [
+            "Everything.exe",
+            "Everything"
+        ]
+    ],
+    "checkver": {
+        "url": "https://www.voidtools.com/downloads/",
+        "regex": "Everything-(1\\.4\\.[\\d.]+)\\.x64\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://www.voidtools.com/Everything-$version.x64.zip"
+            },
+            "32bit": {
+                "url": "https://www.voidtools.com/Everything-$version.x86.zip"
+            },
+            "arm64": {
+                "url": "https://www.voidtools.com/Everything-$version.ARM64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://www.voidtools.com/Everything-$version.sha256"
+        }
+    }
+}
