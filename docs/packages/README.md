@@ -217,6 +217,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`WinMX`](winmx.md)
 - [`Wireshark`](wireshark.md)
 - [`x64dbg`](x64dbg.md)
+- [`x96dbg`](x96dbg.md)
 - [`XiaoMiTool-V2`](xiaomitool-v2.md)
 - [`XNA`](xna.md)
 - [`XNA-3.0`](xna-3.0.md)

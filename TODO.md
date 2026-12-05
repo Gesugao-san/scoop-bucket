@@ -57,7 +57,6 @@ Programs a friend uses, listed on 5 Dec 2026, to bring into the bucket. His OS i
 - [ ] **SunVox**: modular synth and tracker ([warmplace.ru/soft/sunvox](https://warmplace.ru/soft/sunvox/), freeware), portable zip with builds for several OSes inside.
 - [ ] **Mixcraft 9**: Acoustica's DAW (proprietary, paid; current is Mixcraft 10). To check: whether the trial installer unpacks, licence activation, whether a package makes sense at all.
 - Not packaged: **Macromedia Flash 8**. Adobe no longer offers it, so there is no official download; only an installer from the user's own copy would do.
-- Already in the bucket: **x96dbg** is the launcher of [`x64dbg`](docs/packages/x64dbg.md).
 
 ## From the laptop's Chocolatey
 
