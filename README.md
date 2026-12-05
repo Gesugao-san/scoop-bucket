@@ -469,6 +469,7 @@ scoop install gesu/yt-dlp-nightly   # nightly; install one of the two; installs 
 | [`ShareX`](docs/packages/sharex.md) | [getsharex.com](https://getsharex.com/) ([ShareX/ShareX](https://github.com/ShareX/ShareX), GPL-3.0 or later) | Screen capture, recording, OCR and uploads with hotkeys and workflows; portable, data in persist, imports a standalone copy's settings |
 | [`OpenClaw`](docs/packages/openclaw.md) | [openclaw/openclaw](https://github.com/openclaw/openclaw) ([openclaw.ai](https://openclaw.ai), MIT) | Self-hosted AI assistant in your chat apps: CLI and Gateway from npm; needs Node.js |
 | [`OpenClaw-Hub`](docs/packages/openclaw-hub.md) | [openclaw/openclaw-windows-node](https://github.com/openclaw/openclaw-windows-node) (MIT) | OpenClaw's Windows tray app (OpenClaw Companion); official per-user setup |
+| [`Ollama`](docs/packages/ollama.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Runs large language models locally with an API; CLI and server, NVIDIA CUDA, Vulkan, CPU |
 | [`CopyQ`](docs/packages/copyq.md) | [hluk.github.io/CopyQ](https://hluk.github.io/CopyQ/) ([hluk/CopyQ](https://github.com/hluk/CopyQ), GPL-3.0 or later) | Clipboard manager with tabs, editable and searchable history and scripting (`copyq`); portable, history in persist |
 
 ```powershell
@@ -476,6 +477,7 @@ scoop install gesu/ShareX   # conflicts with extras/sharex; per user only
 scoop install gesu/CopyQ    # conflicts with extras/copyq
 scoop install gesu/OpenClaw       # needs Node.js 24.16+ or 26.1+: scoop install gesu/NodeJS-LTS
 scoop install gesu/OpenClaw-Hub   # per user; runs the official setup
+scoop install gesu/Ollama         # install one of the three; conflicts with main/ollama
 ```
 
 ### OS maintenance
