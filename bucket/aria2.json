@@ -1,0 +1,91 @@
+{
+    "version": "1.37.0-1",
+    "description": "aria2: multi-protocol, multi-source command-line downloader (HTTP/HTTPS, FTP, SFTP, BitTorrent, Metalink). Scoop uses it for multi-connection downloads. Portable.",
+    "homepage": "https://aria2.github.io/",
+    "license": {
+        "identifier": "GPL-2.0-or-later",
+        "url": "https://github.com/aria2/aria2/blob/HEAD/COPYING"
+    },
+    "notes": [
+        "Named aria2 because Scoop looks for its download helper under that name: with it installed, Scoop downloads",
+        "with several connections (turn off with 'scoop config aria2-enabled false').",
+        "Command: aria2c. Its own settings, if you want any, go to %USERPROFILE%\\.aria2\\aria2.conf (Scoop ignores that file)."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0-win-64bit-build1.zip",
+            "extract_dir": "aria2-1.37.0-win-64bit-build1",
+            "hash": "67d015301eef0b612191212d564c5bb0a14b5b9c4796b76454276a4d28d9b288"
+        },
+        "32bit": {
+            "url": "https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0-win-32bit-build1.zip",
+            "extract_dir": "aria2-1.37.0-win-32bit-build1",
+            "hash": "35f6514cc5dd7e98a87b3c4c2d25a0754b9b063dbe59bc0f22d483464f61e5b6"
+        }
+    },
+    "pre_install": [
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'aria2c' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (aria2c). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "post_install": [
+        "# Console tools get a micro-launcher for the Scoop Apps shortcut: what aria2 is, how to use it, then its help.",
+        "$lines = @(",
+        "  '@ECHO OFF',",
+        "  ':: Scoop Apps shortcut for gesu/aria2: shows how to use aria2c and its option summary.',",
+        "  ('ECHO aria2 {0} - multi-connection downloader (https://aria2.github.io/)' -f $version),",
+        "  'ECHO.',",
+        "  'ECHO   aria2c URL                     download with one connection',",
+        "  'ECHO   aria2c -x 8 -s 8 URL           up to 8 connections to the server',",
+        "  'ECHO   aria2c URL1 URL2               one file from two mirrors',",
+        "  'ECHO   aria2c file.torrent            BitTorrent; also magnet: links',",
+        "  'ECHO   aria2c -i list.txt             every URL in a list',",
+        "  'ECHO.',",
+        "  '\"%~dp0aria2c.exe\" --help',",
+        "  'PAUSE'",
+        ")",
+        "Set-Content -LiteralPath \"$dir\\aria2-help.cmd\" -Value $lines -Encoding ASCII"
+    ],
+    "bin": "aria2c.exe",
+    "shortcuts": [
+        [
+            "aria2-help.cmd",
+            "aria2"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/aria2/aria2",
+        "jsonpath": "$..browser_download_url",
+        "regex": "/release-(?:[\\d.]+)/aria2-(?<version>[\\d.]+)-win-64bit-build(?<build>[\\d]+)\\.zip",
+        "replace": "${version}-${build}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/aria2/aria2/releases/download/release-$matchVersion/aria2-$matchVersion-win-64bit-build$matchBuild.zip",
+                "extract_dir": "aria2-$matchVersion-win-64bit-build$matchBuild"
+            },
+            "32bit": {
+                "url": "https://github.com/aria2/aria2/releases/download/release-$matchVersion/aria2-$matchVersion-win-32bit-build$matchBuild.zip",
+                "extract_dir": "aria2-$matchVersion-win-32bit-build$matchBuild"
+            }
+        }
+    }
+}

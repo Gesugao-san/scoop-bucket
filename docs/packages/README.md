@@ -8,6 +8,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Android-Drivers-All`](android-drivers-all.md)
 - [`Apple-Mobile-Device-Support`](apple-mobile-device-support.md)
 - [`Apple-Mobile-Drivers-Installer`](apple-mobile-drivers-installer.md)
+- [`aria2`](aria2.md)
 - [`AspNet-4.8`](aspnet-4.8.md)
 - [`Bambu-Studio`](bambu-studio.md)
 - [`Borderless-Gaming`](borderless-gaming.md)
