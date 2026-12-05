@@ -10,6 +10,7 @@ Checked on 2026-12-03 against Main `fb6015a`, Extras `0344177`, Games `60086b1`,
 
 | Package | Other bucket | What this package does differently | What the other one has |
 |---|---|---|---|
+| [`7zip`](packages/7zip.md) | `main/7zip` | Same files and hashes. ARM64: `7zr.exe` downloaded with the package and hash-checked, instead of fetched at install time; `.reg` templates in this bucket; checks for other `7z` | |
 | [`Android-CLI`](packages/android-cli.md) | `main/android-cli` | Same `android-cli.exe`. Changes no environment variable, so the CLI shares the SDK and `.android` folder with Android Studio and [`platform-tools`](packages/platform-tools.md); micro-launcher shortcut; stops while Google's own copy is installed | Sets `ANDROID_HOME` and `ANDROID_USER_HOME` into its persist folder for the whole account, so the SDK and user data stay inside Scoop |
 | [`Bambu-Studio`](packages/bambu-studio.md) | `extras/bambu-studio` | Same zip. Portable mode: settings persisted (`configuration`), so they survive updates | Settings in `%APPDATA%\BambuStudio`, shared with an installed copy |
 | [`Bulk-Crap-Uninstaller`](packages/bulk-crap-uninstaller.md) | `extras/bulk-crap-uninstaller` | Same file. Also keeps `CustomNotes.xml` and `Default.bcul`, not only `BCUninstaller.settings`; saves them in `pre_uninstall`, which also runs on update | Puts the helper programs (`SteamHelper`, `StoreAppHelper` and others) on the `PATH` |

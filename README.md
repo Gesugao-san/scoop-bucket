@@ -480,12 +480,14 @@ scoop install gesu/yt-dlp-nightly   # nightly; install one of the two; installs 
 | [`Ollama-ROCm`](docs/packages/ollama-rocm.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Ollama plus upstream's ROCm libraries for AMD Radeon GPUs |
 | [`Ollama-App`](docs/packages/ollama-app.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Ollama with its official tray app and chat window, unpacked from the setup |
 | 📌 [`CopyQ`](docs/packages/copyq.md) | [hluk.github.io/CopyQ](https://hluk.github.io/CopyQ/) ([hluk/CopyQ](https://github.com/hluk/CopyQ), GPL-3.0 or later) | Clipboard manager with tabs, editable and searchable history and scripting (`copyq`); portable, history in persist |
+| [`7zip`](docs/packages/7zip.md) | [ip7z/7zip](https://github.com/ip7z/7zip) (LGPL-2.1-or-later, BSD, unRAR) | 7-Zip archiver, File Manager and Explorer menu; the name Scoop uses for its helper |
 | [`Everything`](docs/packages/everything.md) | [voidtools.com](https://www.voidtools.com) (freeware) | Instant file and folder name search; settings in %APPDATA%\Everything like the installer |
 | 📌 [`Everything-beta`](docs/packages/everything-beta.md) | [voidtools.com](https://www.voidtools.com/everything-1.5/) (freeware) | Everything 1.5 beta: dark mode, preview, filters sidebar |
 
 ```powershell
 scoop install gesu/ShareX   # conflicts with extras/sharex; per user only
 scoop install gesu/CopyQ    # conflicts with extras/copyq
+scoop install gesu/7zip           # conflicts with main/7zip
 scoop install gesu/Everything       # stable; install one of the two
 scoop install gesu/Everything-beta  # 1.5 beta; install one of the two
 scoop install -g gesu/Claude-Desktop   # global, elevated

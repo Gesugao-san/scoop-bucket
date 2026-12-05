@@ -3,6 +3,7 @@
 One page per package. The [main README](../../README.md#packages) has the same list with a short description of each.
 
 - [`3X-UI`](3x-ui.md)
+- [`7zip`](7zip.md)
 - [`Android-CLI`](android-cli.md)
 - [`Android-Drivers-All`](android-drivers-all.md)
 - [`Apple-Mobile-Device-Support`](apple-mobile-device-support.md)

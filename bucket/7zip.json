@@ -1,0 +1,145 @@
+{
+    "version": "26.06",
+    "description": "7-Zip: file archiver with high compression (7z, zip, rar, tar, iso and more): 7z, 7-Zip File Manager and the Explorer menu. Scoop itself uses it to unpack downloads.",
+    "homepage": "https://www.7-zip.org",
+    "license": {
+        "identifier": "BSD-2-Clause, BSD-3-Clause, LGPL-2.1-or-later",
+        "url": "https://www.7-zip.org/license.txt"
+    },
+    "notes": [
+        "Commands: 7z, 7zG, 7zFM. Scoop Apps: 7-Zip\\7-Zip File Manager, 7-Zip Help.",
+        "Named 7zip because Scoop looks for its 7-Zip helper under that name.",
+        "",
+        "Explorer context menu, run once (user install; global: %ProgramData%\\scoop\\apps\\7zip\\current):",
+        "  reg import \"%USERPROFILE%\\scoop\\apps\\7zip\\current\\install-context.reg\"",
+        "uninstall-context.reg undoes it; 'scoop uninstall 7zip' runs it. If removing files fails then, restart Explorer:",
+        "  Stop-Process -Name explorer"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.msi",
+            "hash": "6dc822569e777d9a3ecd5ffcbc22b55600af87e6c5d9810a64e8566cf5a4af9f",
+            "extract_dir": "Files\\7-Zip"
+        },
+        "32bit": {
+            "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606.msi",
+            "hash": "1b3694f6f1449fb5ee98cbdae5b3dcce4a86e7f4929e8543dc28b89b55b89187",
+            "extract_dir": "Files\\7-Zip"
+        },
+        "arm64": {
+            "url": [
+                "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-arm64.exe",
+                "https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe"
+            ],
+            "hash": [
+                "036a00d478ef81f4b4b85fb37b0f934d558341f3f51aa7d36d2a26454740e625",
+                "e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc"
+            ],
+            "pre_install": [
+                "# The ARM64 build is only an installer exe (7-Zip archive): unpack it with 7zr.exe from the same release,",
+                "# downloaded and hash-checked with it (Main fetches 7zr.exe at install time without a hash).",
+                "$installer = Get-ChildItem -LiteralPath $dir -Filter '7z*-arm64.exe' | Select-Object -First 1",
+                "& \"$dir\\7zr.exe\" x $installer.FullName \"-o$dir\" -y | Out-Null",
+                "if ($LASTEXITCODE -ne 0) { error \"7zr.exe could not unpack $($installer.Name) (exit code $LASTEXITCODE).\"; break }",
+                "Remove-Item -LiteralPath \"$dir\\Uninstall.exe\", $installer.FullName, \"$dir\\7zr.exe\" -Force -ErrorAction SilentlyContinue",
+                "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+                "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+                "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+                "if ($cmd -eq 'install') {",
+                "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+                "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+                "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+                "    $found = @(& $finder -App $app -Command '7z' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+                "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+                "    if ($owners) {",
+                "      $list = $owners -join ', '",
+                "      error \"$app conflicts with $list, which is installed and owns the same commands (7z, 7zG, 7zFM). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+                "      break",
+                "    }",
+                "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+                "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+                "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+                "    }",
+                "  }",
+                "}"
+            ]
+        }
+    },
+    "post_install": [
+        "# Context-menu (and association) .reg files from the bucket's templates in scripts\\7zip, pointing at the",
+        "# 'current' folder; import them yourself (see notes). HKCU for a user install, HKLM for a global one.",
+        "$bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "$templates = if ($bucketDir) { Join-Path $bucketDir 'scripts\\7zip' } else { $null }",
+        "if ($templates -and (Test-Path -LiteralPath $templates)) {",
+        "  $appDir = $dir -replace '\\\\', '\\\\'",
+        "  Get-ChildItem -LiteralPath $templates -Filter '*.reg' -File | ForEach-Object {",
+        "    $content = Get-Content -LiteralPath $_.FullName -Encoding utf8",
+        "    if ($global) { $content = $content -replace 'HKEY_CURRENT_USER(?=.+Classes)', 'HKEY_LOCAL_MACHINE' }",
+        "    $content -replace '{{7zip_dir}}', $appDir | Set-Content -LiteralPath \"$dir\\$($_.Name)\" -Encoding unicode",
+        "  }",
+        "}"
+    ],
+    "bin": [
+        "7z.exe",
+        "7zG.exe",
+        "7zFM.exe"
+    ],
+    "shortcuts": [
+        [
+            "7zFM.exe",
+            "7-Zip\\7-Zip File Manager"
+        ],
+        [
+            "7-zip.chm",
+            "7-Zip\\7-Zip Help"
+        ]
+    ],
+    "persist": [
+        "Codecs",
+        "Formats"
+    ],
+    "uninstaller": {
+        "script": "if ($cmd -eq 'uninstall') { reg import \"$dir\\uninstall-context.reg\" *> $null }"
+    },
+    "checkver": {
+        "github": "https://github.com/ip7z/7zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ip7z/7zip/releases/download/$version/7z$cleanVersion-x64.msi"
+            },
+            "32bit": {
+                "url": "https://github.com/ip7z/7zip/releases/download/$version/7z$cleanVersion.msi"
+            },
+            "arm64": {
+                "url": [
+                    "https://github.com/ip7z/7zip/releases/download/$version/7z$cleanVersion-arm64.exe",
+                    "https://github.com/ip7z/7zip/releases/download/$version/7zr.exe"
+                ]
+            }
+        }
+    },
+    "pre_install": [
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command '7z' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (7z, 7zG, 7zFM). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ]
+}
