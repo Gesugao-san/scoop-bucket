@@ -11,8 +11,10 @@
         "%USERPROFILE%\\scoop\\persist\\Cromite\\User Data and survives updates.",
         "",
         "To open links from other programs in this profile, register Cromite as a browser:",
-        "reg import \"%USERPROFILE%\\scoop\\apps\\Cromite\\current\\install-default-browser.reg\"   (cmd)",
-        "reg import \"$env:USERPROFILE\\scoop\\apps\\Cromite\\current\\install-default-browser.reg\"   (PowerShell)",
+        "In cmd:",
+        "  reg import \"%USERPROFILE%\\scoop\\apps\\Cromite\\current\\install-default-browser.reg\"",
+        "In PowerShell:",
+        "  reg import \"$env:USERPROFILE\\scoop\\apps\\Cromite\\current\\install-default-browser.reg\"",
         "then pick 'Cromite (Scoop)' in Settings > Apps > Default apps.",
         "Do not use the 'Make default' button inside Cromite: it registers chrome.exe without the",
         "profile folder, so links would open in an empty profile in %LOCALAPPDATA%\\Cromite."

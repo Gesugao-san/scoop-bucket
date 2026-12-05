@@ -19,8 +19,10 @@
         "before 'scoop cleanup Gale', or the links break until its next start.",
         "",
         "To open .r2z profile files with Gale, execute:",
-        "reg import \"%USERPROFILE%\\scoop\\apps\\Gale\\current\\install-associations.reg\"   (cmd)",
-        "reg import \"$env:USERPROFILE\\scoop\\apps\\Gale\\current\\install-associations.reg\"   (PowerShell)"
+        "In cmd:",
+        "  reg import \"%USERPROFILE%\\scoop\\apps\\Gale\\current\\install-associations.reg\"",
+        "In PowerShell:",
+        "  reg import \"$env:USERPROFILE\\scoop\\apps\\Gale\\current\\install-associations.reg\""
     ],
     "architecture": {
         "64bit": {

@@ -13,8 +13,10 @@
         "",
         "To offer SumatraPDF in Settings > Apps > Default apps and in 'Open with' (PDF, ePub, comics, DjVu and the",
         "other types upstream's installer registers), run:",
-        "reg import \"%USERPROFILE%\\scoop\\apps\\SumatraPDF\\current\\install-associations.reg\"   (cmd)",
-        "reg import \"$env:USERPROFILE\\scoop\\apps\\SumatraPDF\\current\\install-associations.reg\"   (PowerShell)",
+        "In cmd:",
+        "  reg import \"%USERPROFILE%\\scoop\\apps\\SumatraPDF\\current\\install-associations.reg\"",
+        "In PowerShell:",
+        "  reg import \"$env:USERPROFILE\\scoop\\apps\\SumatraPDF\\current\\install-associations.reg\"",
         "then pick 'SumatraPDF (Scoop)' in Default apps. 'scoop uninstall' removes these entries.",
         "",
         "Explorer's PDF previews and thumbnails come only with upstream's installer, not with this portable build."

@@ -13,8 +13,10 @@
         "Wireshark's own update check is turned off in new profiles; update with 'scoop update Wireshark'.",
         "",
         "To bring over the settings of a copy installed without Scoop, close Wireshark and run:",
-        "robocopy \"%APPDATA%\\Wireshark\" \"%USERPROFILE%\\scoop\\persist\\Wireshark\\Data\" /E   (cmd)",
-        "robocopy \"$env:APPDATA\\Wireshark\" \"$env:USERPROFILE\\scoop\\persist\\Wireshark\\Data\" /E   (PowerShell)",
+        "In cmd:",
+        "  robocopy \"%APPDATA%\\Wireshark\" \"%USERPROFILE%\\scoop\\persist\\Wireshark\\Data\" /E",
+        "In PowerShell:",
+        "  robocopy \"$env:APPDATA\\Wireshark\" \"$env:USERPROFILE\\scoop\\persist\\Wireshark\\Data\" /E",
         "",
         "USB capture (USBPcap) is not included."
     ],

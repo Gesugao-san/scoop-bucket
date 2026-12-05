@@ -17,8 +17,10 @@
         "running window: that pins librewolf.exe, which opens an empty profile in %APPDATA%\\LibreWolf.",
         "",
         "To open links from other programs in this profile, register LibreWolf as a browser:",
-        "reg import \"%USERPROFILE%\\scoop\\apps\\LibreWolf\\current\\install-default-browser.reg\"   (cmd)",
-        "reg import \"$env:USERPROFILE\\scoop\\apps\\LibreWolf\\current\\install-default-browser.reg\"   (PowerShell)",
+        "In cmd:",
+        "  reg import \"%USERPROFILE%\\scoop\\apps\\LibreWolf\\current\\install-default-browser.reg\"",
+        "In PowerShell:",
+        "  reg import \"$env:USERPROFILE\\scoop\\apps\\LibreWolf\\current\\install-default-browser.reg\"",
         "then pick 'LibreWolf (Scoop)' in Settings > Apps > Default apps.",
         "Do not use 'Make default' inside LibreWolf: it registers librewolf.exe without the profile."
     ],
