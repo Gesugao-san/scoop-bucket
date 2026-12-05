@@ -123,6 +123,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`NetFx-3.5`](netfx-3.5.md)
 - [`NetFx-4`](netfx-4.md)
 - [`NetFx-All`](netfx-all.md)
+- [`Netinstall`](netinstall.md)
 - [`NetTime`](nettime.md)
 - [`Nmap`](nmap.md)
 - [`NodeJS`](nodejs.md)

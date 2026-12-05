@@ -358,12 +358,14 @@ scoop install gesu/TG-WS-Proxy
 |---|---|---|
 | [`NetTime`](docs/packages/nettime.md) | [timesynctool.com](https://www.timesynctool.com) ([SourceForge](https://sourceforge.net/projects/nettime/)) | SNTP time sync service |
 | [`Tftpd64`](docs/packages/tftpd64.md) | [pjo2.github.io/tftpd64](https://pjo2.github.io/tftpd64/) ([PJO2/tftpd64](https://github.com/PJO2/tftpd64), Philippe Jounin) | TFTP, DHCP, DNS, SNTP and Syslog servers |
+| [`Netinstall`](docs/packages/netinstall.md) | [mikrotik.com](https://mikrotik.com/download) (proprietary) | MikroTik's RouterOS reinstall tool over Ethernet (Etherboot) |
 | [`IIS`](docs/packages/iis.md) | [Microsoft](https://learn.microsoft.com/iis/) (part of Windows) | Internet Information Services 10: turns on the web server, IIS Manager and common extras |
 | [`Syncthing-Tray`](docs/packages/syncthing-tray.md) | [Martchus/syncthingtray](https://github.com/Martchus/syncthingtray) (GPL-2.0-or-later) | Tray icon, notifications and settings for Syncthing, with a built-in Syncthing; portable, settings kept across updates |
 
 ```powershell
 scoop install -g gesu/NetTime   # global, from an elevated shell
 scoop install gesu/Tftpd64
+scoop install gesu/Netinstall      # run as administrator; RouterOS .npk files separately
 scoop install -g gesu/IIS       # global, elevated shell; Windows feature
 scoop install gesu/Syncthing-Tray   # conflicts with extras/syncthingtray
 ```
