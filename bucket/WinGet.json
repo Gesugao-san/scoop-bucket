@@ -1,0 +1,105 @@
+{
+    "version": "1.29.380",
+    "description": "WinGet: Windows Package Manager CLI (winget). Installs or updates Microsoft's App Installer package, which provides winget, with its dependencies.",
+    "homepage": "https://learn.microsoft.com/windows/package-manager/",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/microsoft/winget-cli/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Command: winget (from App Installer, a Microsoft Store package; not a Scoop shim).",
+        "If App Installer of this version or newer is already installed, which is the usual case on Windows 10 and 11,",
+        "Scoop installs nothing and only records the package; the Microsoft Store keeps updating it too.",
+        "'scoop uninstall' leaves App Installer in place: Windows uses it. Needs Windows 10 1809 or later."
+    ],
+    "url": [
+        "https://github.com/microsoft/winget-cli/releases/download/v1.29.380/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle#/AppInstaller.msixbundle",
+        "https://github.com/microsoft/winget-cli/releases/download/v1.29.380/DesktopAppInstaller_Dependencies.zip"
+    ],
+    "hash": [
+        "65dea9c01ce08ee7b763366b27c0e651f97db857c11ca9b9c301826c10092f2e",
+        "ba875afe9d190f61218985ac0292a99d1db710bf93e13c68944ca9d89f0d82d1"
+    ],
+    "pre_install": [
+        "if ($global) { error \"App Installer (winget) is installed for your account; install it without -g: scoop install $app\"; break }"
+    ],
+    "installer": {
+        "script": [
+            "# App Installer is an MSIX package: install it with Add-AppxPackage, in Windows PowerShell (the Appx module",
+            "# fails in PowerShell 7 on some systems), with the dependencies for this CPU from DesktopAppInstaller_Dependencies.zip.",
+            "$depArch = @{ '64bit' = 'x64'; '32bit' = 'x86'; 'arm64' = 'arm64' }[$architecture]",
+            "$deps = @(Get-ChildItem -LiteralPath \"$dir\\$depArch\" -Filter '*.appx' -File | ForEach-Object FullName)",
+            "$want = \"$version.0\"",
+            "$ps = @(",
+            "  '$ErrorActionPreference = ''Stop''',",
+            "  '$have = (Get-AppxPackage -Name Microsoft.DesktopAppInstaller | Sort-Object { [version]$_.Version } -Descending | Select-Object -First 1).Version',",
+            "  \"if (`$have -and [version]`$have -ge [version]'$want') { Write-Output \"\"SKIP `$have\"\"; exit 0 }\",",
+            "  \"Add-AppxPackage -Path '$dir\\AppInstaller.msixbundle' -DependencyPath '$($deps -join \"','\")' -ForceApplicationShutdown\",",
+            "  'Write-Output ''DONE'''",
+            ") -join \"`n\"",
+            "# -EncodedCommand: the script survives the way Windows PowerShell 5.1 and PowerShell 7 quote native arguments.",
+            "info 'Checking App Installer (winget)...'",
+            "$out = & \"$env:SystemRoot\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -EncodedCommand ([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($ps))) 2>&1",
+            "if ($LASTEXITCODE -ne 0) { error \"Add-AppxPackage failed: $($out -join ' ')\"; break }",
+            "$last = \"$(@($out)[-1])\"",
+            "if ($last -like 'SKIP *') { info \"App Installer $($last.Substring(5)) is already installed: nothing to do.\" } else { info \"Installed App Installer $want (winget $version).\" }",
+            "# The packages are not needed any more; Scoop's cache keeps a copy.",
+            "Get-ChildItem -LiteralPath $dir | Remove-Item -Recurse -Force",
+            "# The shortcut opens this micro-launcher: WinGet is a console tool.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: WinGet: shows the version and common commands, then waits for a key.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'ECHO WinGet installs, updates and removes Windows programs from the winget and Microsoft Store sources.',",
+            "  'ECHO Run it from any console as winget.',",
+            "  'ECHO.',",
+            "  'CALL winget --version',",
+            "  'ECHO.',",
+            "  'ECHO Examples:',",
+            "  'ECHO   winget search 7zip',",
+            "  'ECHO       Finds a package',",
+            "  'ECHO   winget install --id 7zip.7zip -e',",
+            "  'ECHO       Installs it',",
+            "  'ECHO   winget upgrade',",
+            "  'ECHO       Lists programs with updates',",
+            "  'ECHO   winget upgrade --all',",
+            "  'ECHO       Updates them',",
+            "  'ECHO.',",
+            "  'ECHO Run winget --help for every command.',",
+            "  'ECHO.',",
+            "  'PAUSE',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\WinGet.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -ne 'uninstall') { return }",
+            "info 'App Installer (winget) stays installed: Windows uses it.'"
+        ]
+    },
+    "shortcuts": [
+        [
+            "WinGet.cmd",
+            "WinGet"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/microsoft/winget-cli"
+    },
+    "autoupdate": {
+        "url": [
+            "https://github.com/microsoft/winget-cli/releases/download/v$version/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle#/AppInstaller.msixbundle",
+            "https://github.com/microsoft/winget-cli/releases/download/v$version/DesktopAppInstaller_Dependencies.zip"
+        ],
+        "hash": [
+            {
+                "url": "https://github.com/microsoft/winget-cli/releases/download/v$version/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.txt"
+            },
+            {
+                "url": "https://github.com/microsoft/winget-cli/releases/download/v$version/DesktopAppInstaller_Dependencies.txt"
+            }
+        ]
+    }
+}
