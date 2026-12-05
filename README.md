@@ -541,6 +541,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`Extwee`](docs/packages/extwee.md) | [videlais/extwee](https://github.com/videlais/extwee) (MIT) | Twee 3 compiler and decompiler for Twine 2 and Twine 1 HTML; needs Node.js |
 | [`Bun`](docs/packages/bun.md) | [oven-sh/bun](https://github.com/oven-sh/bun) ([bun.sh](https://bun.sh), MIT) | JavaScript runtime, package manager, bundler and test runner in one exe; global packages in %USERPROFILE%\.bun |
 | [`Python`](docs/packages/python.md) | [python.org](https://www.python.org) (PSF-2.0) | Python 3 with pip, IDLE and the py launcher, official installer unpacked |
+| [`Python-2`](docs/packages/python-2.md) | [python.org](https://www.python.org/downloads/release/python-2718/) (PSF-2.0) | Python 2.7.18 (end of life) for legacy code; python2 and pip2 only, beside Python 3 |
 
 ```powershell
 scoop install gesu/STM32CubeIDE   # download STM32CubeIDE-Win from st.com into Downloads first
@@ -552,6 +553,7 @@ scoop install gesu/Tweego
 scoop install gesu/Extwee         # needs Node.js: scoop install gesu/NodeJS-LTS
 scoop install gesu/Bun            # conflicts with main/bun
 scoop install gesu/Python         # conflicts with main/python
+scoop install gesu/Python-2       # python2 and pip2; can sit beside Python
 ```
 
 ### Reverse engineering
