@@ -4,6 +4,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 
 - [`3X-UI`](3x-ui.md)
 - [`Android-CLI`](android-cli.md)
+- [`Android-Drivers-All`](android-drivers-all.md)
 - [`Apple-Mobile-Device-Support`](apple-mobile-device-support.md)
 - [`Apple-Mobile-Drivers-Installer`](apple-mobile-drivers-installer.md)
 - [`AspNet-4.8`](aspnet-4.8.md)

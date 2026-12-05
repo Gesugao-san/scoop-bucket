@@ -83,6 +83,15 @@ From the laptop's BCU export of 5 Dec 2026: installed with Chocolatey there, not
 - [ ] **Microsoft Web Services Enhancements (WSE) 3.0** (`MicrosoftWSE`): 2005 add-on for .NET 2.0 ASMX services (WS-Security, MTOM), replaced by WCF in .NET 3.0, unsupported. Only old programs that reference `Microsoft.Web.Services3.dll` need it. First check on the laptop whether anything uses it (`WHERE /R "%ProgramFiles%" Microsoft.Web.Services3.dll`, also `%ProgramFiles(x86)%`); a package only if something does, like the runtime packages (installs, does not uninstall).
 - [ ] **.NET Framework 4.5.1 and 4.5.2 Developer Packs** (`netfx-4.5.1-devpack`, `netfx-4.5.2-devpack`): reference assemblies for building projects that target 4.5.1/4.5.2 (out of support since April 2022); not needed to run programs. Only for building such projects with VS 2019 Build Tools; the NuGet packages `Microsoft.NETFramework.ReferenceAssemblies.net451`/`net452` do the same per project. Probably no package; decide with the user.
 
+## Android drivers
+
+More drivers for [`Android-Drivers-All`](docs/packages/android-drivers-all.md), asked for on 5 Dec 2026 and put off because no official, signed source was found yet:
+
+- [ ] **Unisoc (Spreadtrum) download driver** (SPRD/SCI USB, for ResearchDownload and Unisoc flashing): not in the Microsoft Update Catalog; only copies on firmware sites. To find: an official Unisoc or phone-vendor download.
+- [ ] **Sony Xperia ADB and fastboot drivers**: the catalog has them per model (`Sony sa0115 ADB Interface Driver` and others); Sony's developer site had a fastboot driver zip. To decide: which ones, or a merged list of catalog cabs.
+- [ ] **Huawei** (HiSuite's USB drivers) and **Oppo/Realme/OnePlus**: no catalog entries found; HiSuite bundles them. To check: standalone driver downloads from the vendors.
+- [ ] **Xiaomi `android_winusb.inf`**: installed by MiFlash and Mi Unlock; a standalone package only if a device needs it without those tools.
+
 ## Upstream fixes
 
 - [ ] **BCU icons for Scoop apps**: Bulk Crap Uninstaller takes a Scoop app's icon only from shortcut targets that are `.ico` or `.exe` (`source/UninstallTools/Factory/ScoopFactory.cs`), so the 66 packages here whose shortcut opens a `.cmd` micro-launcher get the console icon, and the fourth shortcut field (icon) is ignored. Suggest a small PR to [Klocman/Bulk-Crap-Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller): also try `x[3]` of each shortcut before its target. Show the diff and text before opening it. Put off on 4 Dec 2026.

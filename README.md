@@ -620,6 +620,7 @@ scoop install gesu/dnSpyEx
 |---|---|---|
 | [`Apple-Mobile-Drivers-Installer`](docs/packages/apple-mobile-drivers-installer.md) | [NelloKudo/Apple-Mobile-Drivers-Installer](https://github.com/NelloKudo/Apple-Mobile-Drivers-Installer) | Installs Apple USB and tethering drivers |
 | [`Apple-Mobile-Device-Support`](docs/packages/apple-mobile-device-support.md) | [Apple](https://support.apple.com/106372) (from the iTunes installer) | Apple Mobile Device Support without iTunes |
+| 📌 [`Android-Drivers-All`](docs/packages/android-drivers-all.md) | several vendors | Every Android USB driver below at once: Google, Samsung, Universal ADB, Qualcomm EDL, MediaTek VCOM |
 | [`Google-USB-Driver`](docs/packages/google-usb-driver.md) | [developer.android.com](https://developer.android.com/studio/run/win-usb) (Google, proprietary) | WinUSB driver for adb and fastboot |
 | [`Qualcomm-QDLoader-Driver`](docs/packages/qualcomm-qdloader-driver.md) | Qualcomm (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=Qualcomm%20Incorporated%20Ports%202.1.2.2) | Qualcomm USB serial driver: the QDLoader 9008 port for EDL flashing (QFIL, MiFlash, QDL) |
 | [`Samsung-USB-Driver`](docs/packages/samsung-usb-driver.md) | Samsung (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=SAMSUNG%20Electronics%20Co.,%20Ltd.%20USB%20Driver%20Update) | Samsung phones: ADB, Odin download mode, modem, MTP; WHQL |
@@ -635,6 +636,7 @@ scoop install gesu/dnSpyEx
 ```powershell
 scoop install gesu/Apple-Mobile-Drivers-Installer
 scoop install -g gesu/Apple-Mobile-Device-Support   # global, from an elevated shell
+scoop install -g gesu/Android-Drivers-All      # global, elevated shell; every Android driver below
 scoop install gesu/Google-USB-Driver                # driver, elevated shell
 scoop install -g gesu/Qualcomm-QDLoader-Driver      # driver, global, elevated shell
 scoop install -g gesu/Samsung-USB-Driver       # driver, global, elevated shell
