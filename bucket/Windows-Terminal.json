@@ -75,9 +75,7 @@
         "  }",
         "}"
     ],
-    "pre_uninstall": [
-        "if ($cmd -eq 'uninstall' -and (Test-Path -LiteralPath \"$dir\\uninstall-context.reg\")) { reg import \"$dir\\uninstall-context.reg\" *> $null }"
-    ],
+    "pre_uninstall": "if ($cmd -eq 'uninstall' -and (Test-Path -LiteralPath \"$dir\\uninstall-context.reg\")) { reg import \"$dir\\uninstall-context.reg\" *> $null }",
     "bin": [
         "WindowsTerminal.exe",
         "wt.exe"
