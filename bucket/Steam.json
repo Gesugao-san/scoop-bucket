@@ -1,0 +1,51 @@
+{
+    "version": "2.10.91.91",
+    "description": "Steam: Valve's game store, library, launcher and community client. Portable install that updates itself; games, accounts and settings in persist.",
+    "homepage": "https://store.steampowered.com/about/",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://store.steampowered.com/subscriber_agreement/"
+    },
+    "notes": [
+        "Steam updates itself; Scoop's version is only that of Valve's bootstrapper and rarely changes.",
+        "Games (steamapps), accounts (config) and per-user data (userdata) are persisted in %USERPROFILE%\\scoop\\persist\\Steam;",
+        "libraries on other drives stay where they are and are listed in Steam's settings.",
+        "Quit Steam (Steam > Exit) before 'scoop update' or 'scoop uninstall'. 'scoop uninstall Steam' keeps persist; games",
+        "in it are deleted only with 'scoop uninstall -p Steam'."
+    ],
+    "url": "https://cdn.akamai.steamstatic.com/client/installer/SteamSetup.exe#/dl.7z",
+    "hash": "7d3654531c32d941b8cae81c4137fc542172bfa9635f169cb392f245a0a12bcb",
+    "pre_install": [
+        "# SteamSetup is an NSIS installer around Steam's bootstrapper (Steam.exe), which downloads and updates the client",
+        "# in its own folder on first start. Its uninstaller is left out: it deletes the whole folder, persisted games included.",
+        "Remove-Item -LiteralPath \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "# A Steam installed with Valve's setup owns the same registry keys and steam:// links.",
+        "# Steam may register itself there too once it runs; an entry pointing into this package's own folder is not a conflict.",
+        "$setup = 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam', 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam' | ForEach-Object { Get-ItemProperty -LiteralPath $_ -ErrorAction SilentlyContinue } | Where-Object { $_.UninstallString -and $_.UninstallString -notlike \"*$(Split-Path -Parent $dir)*\" } | Select-Object -First 1",
+        "if ($cmd -eq 'install' -and $setup -and $env:GESU_ALLOW_EXISTING -ne '1') {",
+        "  $where = \"$(Split-Path -Parent $setup.UninstallString.Trim('\"'))\" -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "  error \"Steam is already installed with Valve's setup ($where). Both copies write the same registry keys and steam:// links, so keep one. To move: quit Steam, copy its steamapps, userdata and config folders into %USERPROFILE%\\scoop\\persist\\Steam, uninstall it in Settings > Apps, then install again. Or run `$env:GESU_ALLOW_EXISTING = '1' and install again to keep both copies (the one started last answers steam:// links). Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "  break",
+        "}",
+        "# A running copy from this package locks its files.",
+        "$running = Get-Process -Name 'steam' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith((Split-Path -Parent $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running -and $cmd -eq 'update') { error \"Close Steam first, then run 'scoop update $app' again.\"; break }"
+    ],
+    "pre_uninstall": [
+        "$running = Get-Process -Name 'steam', 'steamwebhelper' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith((Split-Path -Parent $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running) { error \"Quit Steam first (Steam > Exit), then run 'scoop $cmd $app' again.\"; break }"
+    ],
+    "bin": "Steam.exe",
+    "shortcuts": [
+        [
+            "Steam.exe",
+            "Steam"
+        ]
+    ],
+    "persist": [
+        "config",
+        "skins",
+        "steamapps",
+        "userdata"
+    ]
+}

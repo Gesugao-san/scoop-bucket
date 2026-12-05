@@ -177,6 +177,7 @@ scoop install gesu/King-Arthurs-Gold        # asks: Steam or standalone
 | [`KSP-Mod-Admin`](docs/packages/ksp-mod-admin.md) | [MacTee/KSP-Mod-Admin-aOS](https://github.com/MacTee/KSP-Mod-Admin-aOS) (CC BY-NC-SA 3.0 DE) | Mod manager for Kerbal Space Program from archives and URLs (abandoned since 2019) |
 | [`KSP-Retooled-Launcher`](docs/packages/ksp-retooled-launcher.md) | [KSP1Retooled/launcher](https://github.com/KSP1Retooled/launcher) | Installs KSP Retooled, the community continuation of Kerbal Space Program 1, by patching a stock KSP 1.12.5 |
 | [`Borderless-Gaming`](docs/packages/borderless-gaming.md) | [legacy.borderlessgam.ing](https://legacy.borderlessgam.ing) ([andrewmd5/Borderless-Gaming](https://github.com/andrewmd5/Borderless-Gaming), GPL-2.0) | Borderless fullscreen for windowed games (free legacy edition) |
+| [`Steam`](docs/packages/steam.md) | [store.steampowered.com](https://store.steampowered.com/about/) (freeware) | Steam client; updates itself, games, logins and user data in persist |
 | [`Steam-Link`](docs/packages/steam-link.md) | [store.steampowered.com/remoteplay](https://store.steampowered.com/remoteplay) (freeware) | Streams games from a PC running Steam over the local network; portable, from Valve's MSI |
 
 ```powershell
@@ -187,6 +188,7 @@ scoop install gesu/KML             # KSP save file editor
 scoop install gesu/KSP-Mod-Admin   # KSP mod manager, abandoned
 scoop install gesu/KSP-Retooled-Launcher   # KSP Retooled, needs a stock KSP 1.12.5
 scoop install gesu/Borderless-Gaming
+scoop install gesu/Steam           # conflicts with games/steam and Valve's installed Steam
 scoop install gesu/Steam-Link      # Windows 10+; Valve's installed copy can stay
 ```
 
