@@ -93,7 +93,8 @@
             "  'PAUSE',",
             "  ''",
             ")",
-            "[IO.File]::WriteAllText(\"$dir\\OpenClaw.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+            "[IO.File]::WriteAllText(\"$dir\\OpenClaw-help.cmd\", ($lines -join \"`r`n\") + \"`r`n\")",
+            "# Not OpenClaw.cmd: Windows ignores case, so that name would overwrite npm's openclaw.cmd and call itself forever."
         ]
     },
     "post_install": [
@@ -114,7 +115,7 @@
     "bin": "openclaw.cmd",
     "shortcuts": [
         [
-            "OpenClaw.cmd",
+            "OpenClaw-help.cmd",
             "OpenClaw"
         ]
     ],

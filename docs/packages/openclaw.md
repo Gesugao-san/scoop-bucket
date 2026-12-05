@@ -21,7 +21,7 @@ OpenClaw is published as the npm package [`openclaw`](https://www.npmjs.com/pack
 openclaw onboard --install-daemon
 ```
 
-Onboarding asks for a model provider and its key, the channels to connect, and sets up the Gateway to start on its own: a Scheduled Task named *OpenClaw Gateway* (from an elevated console it can start before you log on), or a login item in the Startup folder when the task cannot be created. Then `openclaw gateway status` and `openclaw dashboard` (the Control UI in the browser). *Scoop Apps* gets an **OpenClaw** shortcut to `OpenClaw.cmd`, a micro-launcher that shows the version and these first steps.
+Onboarding asks for a model provider and its key, the channels to connect, and sets up the Gateway to start on its own: a Scheduled Task named *OpenClaw Gateway* (from an elevated console it can start before you log on), or a login item in the Startup folder when the task cannot be created. Then `openclaw gateway status` and `openclaw dashboard` (the Control UI in the browser). *Scoop Apps* gets an **OpenClaw** shortcut to `OpenClaw-help.cmd`, a micro-launcher (not `OpenClaw.cmd`: Windows ignores case, and that name is npm's `openclaw.cmd`) that shows the version and these first steps.
 
 ## Updates
 
