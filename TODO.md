@@ -36,17 +36,12 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 - [ ] **Webex**: Cisco Webex App ([webex.com/downloads](https://www.webex.com/downloads.html), proprietary). To check: MSI only?, per-user vs per-machine, its own updater. Put off on 4 Dec 2026.
 - [ ] **Jitsi Meet**: Jitsi Meet Electron ([jitsi/jitsi-meet-electron](https://github.com/jitsi/jitsi-meet-electron), Apache-2.0), open-source video meetings. To check: portable build in releases, settings folder for `persist`, auto-updater. Put off on 4 Dec 2026.
 
-## Development
-
-- [ ] **opencode**: AI coding agent for the terminal ([sst/opencode](https://github.com/sst/opencode), MIT). Asked for on 5 Dec 2026, next after the package managers. To check: Windows builds in the releases, its self-updater, where config and sessions live.
-- [ ] **OpenClaw**: personal AI assistant ([openclaw/openclaw](https://github.com/openclaw/openclaw)). Asked for on 5 Dec 2026, next after opencode. To check: the upstream repository and license, whether there is a Windows build or only npm (then it depends on `gesu/NodeJS`), its gateway service and where its data lives.
-
 ## AI
 
 - [ ] **From [Lists of open-source artificial intelligence software](https://enwp.org/Lists_of_open-source_artificial_intelligence_software)**: asked for on 5 Dec 2026; go through the list and pick the programs that make sense as Windows packages. Libraries, frameworks (PyTorch, TensorFlow, scikit-learn, LangChain…), model weights and hosted services (Colab) are not packages here. Candidates seen on the page:
-  - coding agents: Codex CLI, Cline (CLI), goose (desktop and CLI), Kilo Code (CLI), Hermes Agent, Pi, Oh My Pi, OpenHands; OpenCode is already above under *Development*;
+  - coding agents: Codex CLI, Cline (CLI), goose (desktop and CLI), Kilo Code (CLI), Hermes Agent, Pi, Oh My Pi, OpenHands; OpenCode is in the bucket (`opencode`, 5 Dec 2026);
   - editor: Zed;
-  - local inference: llama.cpp, Ollama, OpenVINO (runtime/tools?);
+  - local inference: llama.cpp, OpenVINO (runtime/tools?); Ollama is in the bucket (`Ollama`, `Ollama-ROCm`, `Ollama-App`, 5 Dec 2026) (runtime/tools?);
   - data mining and ML workbenches: KNIME, Orange, Weka, ELKI;
   - other: Tesseract (OCR), KataGo (Go engine), Apertium (machine translation; Windows builds?).
   To check for each: upstream, license, Windows builds (portable vs installer), self-updater, where settings and models live (`persist`; models can be large), GPU variants (CUDA/Vulkan/CPU as separate packages?), and which are already in Main/Extras. Settle with the user which ones to add and in what order.
