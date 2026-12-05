@@ -46,6 +46,47 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
   - other: Tesseract (OCR), KataGo (Go engine), Apertium (machine translation; Windows builds?).
   To check for each: upstream, license, Windows builds (portable vs installer), self-updater, where settings and models live (`persist`; models can be large), GPU variants (CUDA/Vulkan/CPU as separate packages?), and which are already in Main/Extras. Settle with the user which ones to add and in what order.
 
+## From the laptop's Chocolatey
+
+From the laptop's BCU export of 5 Dec 2026: installed with Chocolatey there, not in the bucket yet. Asked for on 5 Dec 2026. For each: upstream, license, portable vs installer, self-updater, where settings live (`persist`), conflict with the Chocolatey copy (migrate with [`docs/migrating.md`](docs/migrating.md)), and which are already in Main/Extras.
+
+### Apps
+
+- [ ] **AnyDesk**: remote desktop (proprietary; Chocolatey had `anydesk.install` and `anydesk.portable`). To decide: portable only or also the service for unattended access, like `RustDesk` and `RustDesk-Service`.
+- [ ] **AutoHotkey**: scripting for hotkeys and automation (GPL-2.0; Chocolatey had the portable build). To check: v2 and v1 (legacy scripts) as two packages?
+- [ ] **Dism++**: Windows image and cleanup tool (Chuyu Team). To check: upstream still maintained, license, portable zip.
+- [ ] **Everything**: instant file search by voidtools (proprietary freeware). To check: portable mode (`Everything.ini` in persist), its service for NTFS indexing without admin rights, 1.4 vs 1.5 alpha.
+- [ ] **FastStone Image Viewer**: image viewer (proprietary, free for home use). To check: portable zip, settings next to the exe.
+- [ ] **FileZilla**: FTP/SFTP client (GPL-2.0). To check: the official download page bundles adware offers; take the plain zip from the official mirror only.
+- [ ] **Google Chrome**: browser (proprietary). To check: whether a Scoop package makes sense next to Google's own updater (like the Edge plan above); enterprise MSI vs the standalone installer.
+- [ ] **Java Decompiler GUI** (JD-GUI, GPL-3.0): needs a Java runtime (`temurin*-jre` are on the laptop). To check: upstream activity, jar vs exe wrapper.
+- [ ] **KDE Connect**: phone integration (GPL-2.0+, KDE). To check: Windows builds from KDE's binary factory or the Microsoft Store, installer vs portable.
+- [ ] **PSPad**: text editor (freeware). To check: portable zip, settings in `PSPad.ini`.
+- [ ] **Steam**: game client (proprietary). To check: whether it makes sense in Scoop at all (it updates and lives in its own folder; the bucket's games already detect Steam); Main/Extras have one?
+- [ ] **Telegram**: Telegram Desktop (GPL-3.0). To check: portable zip with `tdata` in persist, its own updater (turn off), conflicts with the installed copy.
+- [ ] **Thunderbird**: mail client (MPL-2.0). To check: portable profile (`-profile` into persist) vs the regular profile in %APPDATA%, its updater (policy `DisableAppUpdate`), language packs.
+- [ ] **VLC**: media player (GPL-2.0). To check: the 7z/zip build, `vlcrc` portable mode, 3.0 vs 4.0 nightly.
+- [ ] **Windows Terminal**: (MIT). To check: portable zip vs MSIX (Microsoft.UI.Xaml and VCLibs dependencies, see below); settings path in portable mode.
+
+### Development
+
+- [ ] **Visual Studio Code**: (proprietary build of MIT code). To check: portable mode (`data` folder in persist, extensions and settings move there), its updater; VSCodium as an alternative. VS Code extensions are installed from VS Code itself, not by Scoop.
+- [ ] **Visual Studio 2019 Build Tools** with the C++ workload (`visualstudio2019buildtools`, `visualstudio2019-workload-vctools`). To check: a bootstrapper package like the runtimes (installs, does not uninstall), 2019 vs 2022/2026 Build Tools, which workloads; Rustup and Python's C extensions need them.
+- [ ] **Mono**: (MIT). To check: still maintained (WineHQ took it over), MSI vs zip.
+- [ ] **Yarn** and **pnpm**: Node.js package managers. To check: Corepack (shipped with Node.js) vs own packages, standalone pnpm exe.
+- [ ] **jq**: JSON processor (MIT). Single exe; Main has it.
+- [ ] **GLFW 3**: library (zlib). To check: whether a library-only package makes sense (like `libusb`).
+- [ ] **Nerd Fonts CascadiaCode**: font (OFL-1.1). To check: how fonts are installed per user or machine-wide (Scoop's nerd-fonts bucket does it), and uninstall.
+
+### Dependencies
+
+- [ ] **Microsoft.UI.Xaml 2.7** and **Microsoft.VCLibs** (`microsoft-ui-xaml-2-7`, `microsoft-vclibs-140-00`): MSIX framework packages that Chocolatey's winget and Windows Terminal needed. To check: whether anything still needs them once those move to the bucket (WinGet brings its own dependencies); likely records only.
+
+### Outdated
+
+- [ ] **Microsoft Web Services Enhancements (WSE) 3.0** (`MicrosoftWSE`): 2005 add-on for .NET 2.0 ASMX services (WS-Security, MTOM), replaced by WCF in .NET 3.0, unsupported. Only old programs that reference `Microsoft.Web.Services3.dll` need it. First check on the laptop whether anything uses it (`WHERE /R "%ProgramFiles%" Microsoft.Web.Services3.dll`, also `%ProgramFiles(x86)%`); a package only if something does, like the runtime packages (installs, does not uninstall).
+- [ ] **.NET Framework 4.5.1 and 4.5.2 Developer Packs** (`netfx-4.5.1-devpack`, `netfx-4.5.2-devpack`): reference assemblies for building projects that target 4.5.1/4.5.2 (out of support since April 2022); not needed to run programs. Only for building such projects with VS 2019 Build Tools; the NuGet packages `Microsoft.NETFramework.ReferenceAssemblies.net451`/`net452` do the same per project. Probably no package; decide with the user.
+
 ## Upstream fixes
 
 - [ ] **BCU icons for Scoop apps**: Bulk Crap Uninstaller takes a Scoop app's icon only from shortcut targets that are `.ico` or `.exe` (`source/UninstallTools/Factory/ScoopFactory.cs`), so the 66 packages here whose shortcut opens a `.cmd` micro-launcher get the console icon, and the fourth shortcut field (icon) is ignored. Suggest a small PR to [Klocman/Bulk-Crap-Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller): also try `x[3]` of each shortcut before its target. Show the diff and text before opening it. Put off on 4 Dec 2026.
