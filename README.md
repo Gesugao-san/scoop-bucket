@@ -671,6 +671,7 @@ scoop install gesu/dnSpyEx
 | [`Qualcomm-QDLoader-Driver`](docs/packages/qualcomm-qdloader-driver.md) | Qualcomm (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=Qualcomm%20Incorporated%20Ports%202.1.2.2) | Qualcomm USB serial driver: the QDLoader 9008 port for EDL flashing (QFIL, MiFlash, QDL) |
 | [`Samsung-USB-Driver`](docs/packages/samsung-usb-driver.md) | Samsung (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=SAMSUNG%20Electronics%20Co.,%20Ltd.%20USB%20Driver%20Update) | Samsung phones: ADB, Odin download mode, modem, MTP; WHQL |
 | [`MediaTek-VCOM-Driver`](docs/packages/mediatek-vcom-driver.md) | MediaTek (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=MediaTek%20PreLoader%20USB%20VCOM) | MediaTek BootROM, preloader and DA COM ports for SP Flash Tool; WHQL |
+| [`WCH-CH341SER-Driver`](docs/packages/wch-ch341ser-driver.md) | WCH (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=wch.cn%20Ports%203.9.2024.9) | CH340/CH341 USB-serial driver: Arduino clones, ESP8266/ESP32 boards, USB-UART adapters; WHQL |
 | [`UsbDk`](docs/packages/usbdk.md) | [daynix/UsbDk](https://github.com/daynix/UsbDk) (Daynix / Red Hat, Apache-2.0) | USB filter driver, a libusb backend |
 | [`Zadig`](docs/packages/zadig.md) | [zadig.akeo.ie](https://zadig.akeo.ie) ([pbatard/libwdi](https://github.com/pbatard/libwdi), Pete Batard) | Installs generic USB drivers (WinUSB, libusb) |
 | [`DriverStore-Explorer`](docs/packages/driverstore-explorer.md) | [lostindark/DriverStoreExplorer](https://github.com/lostindark/DriverStoreExplorer) | Manages driver packages in the Windows driver store |
@@ -687,6 +688,7 @@ scoop install gesu/Google-USB-Driver                # driver, elevated shell
 scoop install -g gesu/Qualcomm-QDLoader-Driver      # driver, global, elevated shell
 scoop install -g gesu/Samsung-USB-Driver       # driver, global, elevated shell
 scoop install -g gesu/MediaTek-VCOM-Driver     # driver, global, elevated shell
+scoop install -g gesu/WCH-CH341SER-Driver      # driver, global, elevated shell
 scoop install gesu/UsbDk                            # driver, elevated shell
 scoop install gesu/Zadig                            # asks for admin rights (UAC) on start
 scoop install gesu/DriverStore-Explorer             # runs elevated (UAC prompt)

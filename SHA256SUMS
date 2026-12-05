@@ -27,6 +27,9 @@ b5115799f46d4b10864aaff7a8a1b5e3e7b1bce03727c774f94d678c8dd69275  Cygwin-Runtime
 cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf  Deno@2.9.8/64bit/deno-x86_64-pc-windows-msvc.zip
 b413b92b735b50c198e8fe3b85af1aa50e29d5f72e229aab701d132286e14cef  Deno@2.9.8/arm64/deno-aarch64-pc-windows-msvc.zip
 1adc65ef9a89f19bd4a674a49c5d50a8f0815dbf6b94451dc8640c4f5f566b4a  Enjoy-Block@2025.03.28/64bit/enjoy-block-source.json
+e0ad5d1fbca18e20b3a7a6befacabdc7238c95a6adbffa53e1b24614f2674929  WCH-CH341SER-Driver@3.9.2024.9/32bit/d148221c-a849-4521-adab-75fe4eeaae9f_a88ef9d328c06688d2addaac6e1a501465c88326.cab
+e0ad5d1fbca18e20b3a7a6befacabdc7238c95a6adbffa53e1b24614f2674929  WCH-CH341SER-Driver@3.9.2024.9/64bit/d148221c-a849-4521-adab-75fe4eeaae9f_a88ef9d328c06688d2addaac6e1a501465c88326.cab
+e0ad5d1fbca18e20b3a7a6befacabdc7238c95a6adbffa53e1b24614f2674929  WCH-CH341SER-Driver@3.9.2024.9/arm64/d148221c-a849-4521-adab-75fe4eeaae9f_a88ef9d328c06688d2addaac6e1a501465c88326.cab
 731bb87b1e97535565945821500e7e1b7e53765fe764f2557cdd745837e4951d  dnslookup@1.12.0/32bit/dnslookup-windows-386-v1.12.0.zip
 eed786e7dd4e7b9b89913ed1c4eb8b62304d895fe8e0ffa6b9eb5f7aa4972593  dnslookup@1.12.0/64bit/dnslookup-windows-amd64-v1.12.0.zip
 6ec1271aabb6503985e4d6299b0929aaa72f995a17a68d3233d5a3363092cdca  dnSpyEx@6.6.0/32bit/dnSpy-net-win32.zip
