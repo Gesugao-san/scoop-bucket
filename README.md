@@ -153,11 +153,13 @@ scoop install gesu/EVE-IPH
 | Package | Upstream | About |
 |---|---|---|
 | [`PlanetSide-2`](docs/packages/planetside-2.md) | [Steam app 218230](https://store.steampowered.com/app/218230/PlanetSide_2/) | PlanetSide 2 through Steam |
+| [`Spacewar`](docs/packages/spacewar.md) | [Steam app 480](https://steamdb.info/app/480/) | Spacewar, Valve's free Steamworks example game, through Steam |
 | [`PlanetSide-2-LaunchPad`](docs/packages/planetside-2-launchpad.md) | [planetside2.com](https://www.planetside2.com) (Daybreak Game Company) | PlanetSide 2 through Daybreak's own launcher |
 | [`King-Arthurs-Gold`](docs/packages/king-arthurs-gold.md) | [kag2d.com](https://kag2d.com) (Transhuman Design, free to play; [Steam app 219830](https://store.steampowered.com/app/219830/King_Arthurs_Gold/)) | King Arthur's Gold, through Steam or standalone |
 
 ```powershell
 scoop install gesu/PlanetSide-2             # through Steam
+scoop install gesu/Spacewar                 # through Steam (app 480)
 scoop install gesu/PlanetSide-2-LaunchPad   # standalone, elevated shell
 scoop install gesu/King-Arthurs-Gold        # asks: Steam or standalone
 ```

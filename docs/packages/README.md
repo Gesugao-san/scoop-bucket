@@ -182,6 +182,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Shawl`](shawl.md)
 - [`simplewall`](simplewall.md)
 - [`simplewall-beta`](simplewall-beta.md)
+- [`Spacewar`](spacewar.md)
 - [`Steamworks-Common-Redistributables`](steamworks-common-redistributables.md)
 - [`SteelMC`](steelmc.md)
 - [`STM32CubeIDE`](stm32cubeide.md)
