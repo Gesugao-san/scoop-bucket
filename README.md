@@ -665,6 +665,7 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 | [`DotNet-Runtime-2.2`](docs/packages/dotnet-runtime-2.2.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.2) (MIT) | .NET Core Runtime 2.2 (2.2.8, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.1`](docs/packages/dotnet-runtime-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | .NET Core Runtime 2.1 (2.1.30, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.0`](docs/packages/dotnet-runtime-2.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) (MIT) | .NET Core Runtime 2.0 (2.0.9, out of support), installed only where Windows lacks it |
+| [`DotNet-AspNetCore`](docs/packages/dotnet-aspnetcore.md) | see DotNet-AspNetCore-11 | Alias: the newest ASP.NET Core Hosting Bundle (now DotNet-AspNetCore-11) |
 | [`DotNet-AspNetCore-All`](docs/packages/dotnet-aspnetcore-all.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet) (MIT) | Every ASP.NET Core Hosting Bundle below at once (2.0 to 11) |
 | [`DotNet-AspNetCore-11`](docs/packages/dotnet-aspnetcore-11.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0) (MIT) | ASP.NET Core 11.0 Hosting Bundle (11.0.0, supported): runtimes and the IIS module, installed only where Windows lacks them |
 | [`DotNet-AspNetCore-10`](docs/packages/dotnet-aspnetcore-10.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) (MIT) | ASP.NET Core 10.0 Hosting Bundle (10.0.15, supported): runtimes and the IIS module, installed only where Windows lacks them |
@@ -704,6 +705,7 @@ scoop install -g gesu/DotNet-Desktop-3.0
 scoop install -g gesu/DotNet-Runtime-2.2
 scoop install -g gesu/DotNet-Runtime-2.1
 scoop install -g gesu/DotNet-Runtime-2.0
+scoop install -g gesu/DotNet-AspNetCore      # global, elevated shell; alias of the newest Hosting Bundle
 scoop install -g gesu/DotNet-AspNetCore-All  # global, elevated shell; every Hosting Bundle
 scoop install -g gesu/DotNet-AspNetCore-11
 scoop install -g gesu/DotNet-AspNetCore-10
