@@ -2,10 +2,12 @@
 
 | | |
 |---|---|
-| Manifest | [`bucket/Universal-ADB-Driver.json`](../../bucket/Universal-ADB-Driver.json) |
+| Manifest | [`deprecated/Universal-ADB-Driver.json`](../../deprecated/Universal-ADB-Driver.json) (retired) |
 | Upstream | [koush/UniversalAdbDriver](https://github.com/koush/UniversalAdbDriver) (Koushik Dutta / ClockworkMod, Apache-2.0) |
 | Install | `scoop install -g gesu/Universal-ADB-Driver           # global, elevated shell` |
 | UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Universal-ADB-Driver` |
+
+> **Retired on 5 December 2026.** On Windows 10 and 11, `pnputil` refuses the driver: *No signature was present in the subject* (`0x800B0100`); the SHA-1 catalog of 2012 is no longer accepted. Use [`Google-USB-Driver`](google-usb-driver.md) and the vendors' drivers in [`Android-Drivers-All`](android-drivers-all.md). The text below describes the package as it was.
 
 The **Universal ADB Driver** by Koushik Dutta (ClockworkMod, of ClockworkMod Recovery): Google's `android_winusb.inf` with more than 1,400 device IDs of many vendors added (Motorola, Sony, LG, HTC, Lenovo, ZTE, Huawei and others), signed by ClockworkMod, so that one driver serves the ADB and fastboot interfaces of most Android phones. It is the same WinUSB driver as [`Google-USB-Driver`](google-usb-driver.md), with a longer device list.
 

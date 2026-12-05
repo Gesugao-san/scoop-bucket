@@ -13,12 +13,12 @@ Every Android USB driver of this bucket at once: a package with nothing of its o
 |---|---|---|
 | [`Google-USB-Driver`](google-usb-driver.md) | Google's WinUSB `android_winusb.inf` | ADB and fastboot on Pixel and Nexus, and on many phones that use Google's IDs |
 | [`Samsung-USB-Driver`](samsung-usb-driver.md) | Samsung USB Driver 2.21.4.0, WHQL | Samsung phones: ADB, Odin download mode, modem, MTP |
-| [`Universal-ADB-Driver`](universal-adb-driver.md) | Koush's universal `android_winusb.inf` (2012) | ADB and fastboot on 1,400+ older devices of many vendors |
 | [`Qualcomm-QDLoader-Driver`](qualcomm-qdloader-driver.md) | Qualcomm `qcser.inf`, WHQL | EDL mode (QDLoader 9008), diagnostic and modem ports |
 | [`MediaTek-VCOM-Driver`](mediatek-vcom-driver.md) | MediaTek `cdc-acm.inf`, WHQL | BootROM, preloader and DA ports for SP Flash Tool |
 
 Not included, on purpose:
 
+- [`Universal-ADB-Driver`](universal-adb-driver.md): retired on 5 December 2026, because Windows 10 and 11 refuse its SHA-1 signature.
 - [`UsbDk`](usbdk.md): a USB filter driver that sits under every USB device; [`MTKClient`](mtkclient.md) needs it and installs it, nothing else does.
 - [`Zadig`](zadig.md): not a driver but a tool that replaces the driver of one device (with WinUSB or libusbK), for EDL and fastboot tools that need it.
 - Xiaomi's driver: MiFlash and Mi Unlock ([`MiFlash`](miflash.md), [`Mi-Unlock`](mi-unlock.md)) install their copy of `android_winusb.inf` themselves.

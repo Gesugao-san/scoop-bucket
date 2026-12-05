@@ -7,6 +7,8 @@
         "url": "https://github.com/koush/UniversalAdbDriver/blob/HEAD/LICENSE"
     },
     "notes": [
+        "Retired on 5 Dec 2026: Windows 10 and 11 refuse its SHA-1 catalog ('No signature was present in the subject'),",
+        "so the driver never installs. Use gesu/Google-USB-Driver and the vendors' drivers (gesu/Android-Drivers-All).",
         "Global install only, from an elevated shell: scoop install -g gesu/Universal-ADB-Driver",
         "",
         "Adds ClockworkMod's android_winusb.inf (7.0.0000.00004, August 2012, Authenticode-signed by ClockworkMod) to the",

@@ -620,12 +620,11 @@ scoop install gesu/dnSpyEx
 |---|---|---|
 | [`Apple-Mobile-Drivers-Installer`](docs/packages/apple-mobile-drivers-installer.md) | [NelloKudo/Apple-Mobile-Drivers-Installer](https://github.com/NelloKudo/Apple-Mobile-Drivers-Installer) | Installs Apple USB and tethering drivers |
 | [`Apple-Mobile-Device-Support`](docs/packages/apple-mobile-device-support.md) | [Apple](https://support.apple.com/106372) (from the iTunes installer) | Apple Mobile Device Support without iTunes |
-| 📌 [`Android-Drivers-All`](docs/packages/android-drivers-all.md) | several vendors | Every Android USB driver below at once: Google, Samsung, Universal ADB, Qualcomm EDL, MediaTek VCOM |
+| 📌 [`Android-Drivers-All`](docs/packages/android-drivers-all.md) | several vendors | Every Android USB driver below at once: Google, Samsung, Qualcomm EDL, MediaTek VCOM |
 | [`Google-USB-Driver`](docs/packages/google-usb-driver.md) | [developer.android.com](https://developer.android.com/studio/run/win-usb) (Google, proprietary) | WinUSB driver for adb and fastboot |
 | [`Qualcomm-QDLoader-Driver`](docs/packages/qualcomm-qdloader-driver.md) | Qualcomm (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=Qualcomm%20Incorporated%20Ports%202.1.2.2) | Qualcomm USB serial driver: the QDLoader 9008 port for EDL flashing (QFIL, MiFlash, QDL) |
 | [`Samsung-USB-Driver`](docs/packages/samsung-usb-driver.md) | Samsung (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=SAMSUNG%20Electronics%20Co.,%20Ltd.%20USB%20Driver%20Update) | Samsung phones: ADB, Odin download mode, modem, MTP; WHQL |
 | [`MediaTek-VCOM-Driver`](docs/packages/mediatek-vcom-driver.md) | MediaTek (proprietary), from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=MediaTek%20PreLoader%20USB%20VCOM) | MediaTek BootROM, preloader and DA COM ports for SP Flash Tool; WHQL |
-| [`Universal-ADB-Driver`](docs/packages/universal-adb-driver.md) | [koush/UniversalAdbDriver](https://github.com/koush/UniversalAdbDriver) (Apache-2.0) | ClockworkMod's universal ADB and fastboot driver, 1,400+ older devices (2012) |
 | [`UsbDk`](docs/packages/usbdk.md) | [daynix/UsbDk](https://github.com/daynix/UsbDk) (Daynix / Red Hat, Apache-2.0) | USB filter driver, a libusb backend |
 | [`Zadig`](docs/packages/zadig.md) | [zadig.akeo.ie](https://zadig.akeo.ie) ([pbatard/libwdi](https://github.com/pbatard/libwdi), Pete Batard) | Installs generic USB drivers (WinUSB, libusb) |
 | [`DriverStore-Explorer`](docs/packages/driverstore-explorer.md) | [lostindark/DriverStoreExplorer](https://github.com/lostindark/DriverStoreExplorer) | Manages driver packages in the Windows driver store |
@@ -641,7 +640,6 @@ scoop install gesu/Google-USB-Driver                # driver, elevated shell
 scoop install -g gesu/Qualcomm-QDLoader-Driver      # driver, global, elevated shell
 scoop install -g gesu/Samsung-USB-Driver       # driver, global, elevated shell
 scoop install -g gesu/MediaTek-VCOM-Driver     # driver, global, elevated shell
-scoop install -g gesu/Universal-ADB-Driver     # driver, global, elevated shell; SHA-1 signed (2012)
 scoop install gesu/UsbDk                            # driver, elevated shell
 scoop install gesu/Zadig                            # asks for admin rights (UAC) on start
 scoop install gesu/DriverStore-Explorer             # runs elevated (UAC prompt)

@@ -4,6 +4,10 @@ Breaking changes in this bucket: packages renamed, removed or split, settings th
 
 Newest first. Each entry says what changed, whom it affects and what to do.
 
+## 2026-12-05: Universal-ADB-Driver retired
+
+`Universal-ADB-Driver` (added the same day) never installs on Windows 10 and 11: `pnputil` refuses its SHA-1 catalog from 2012 (*No signature was present in the subject*). It is gone from `bucket/` and from [`Android-Drivers-All`](docs/packages/android-drivers-all.md); its manifest is in [`deprecated/`](deprecated/README.md). A failed install leaves only Scoop's record: `scoop uninstall -g Universal-ADB-Driver` removes it. Use [`Google-USB-Driver`](docs/packages/google-usb-driver.md) and the vendors' drivers.
+
 ## 2026-12-05: Python is now Python-3
 
 `Python` (added the same day) was renamed `Python-3`, next to `Python-2`; `Python` is now an [alias](docs/packages/python.md) that installs `Python-3`.

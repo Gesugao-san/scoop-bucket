@@ -4,6 +4,7 @@ Manifests of packages that were renamed or retired. Scoop looks for a manifest o
 
 | Manifest | Since | Instead |
 |---|---|---|
+| [`Universal-ADB-Driver.json`](Universal-ADB-Driver.json) | 2026-12-05 | [`Google-USB-Driver`](../docs/packages/google-usb-driver.md), [`Android-Drivers-All`](../docs/packages/android-drivers-all.md) |
 | [`MTKClient-Release.json`](MTKClient-Release.json) | 2026-12-01 | [`MTKClient`](../docs/packages/mtkclient.md) |
 
 [Back to the main README](../README.md)

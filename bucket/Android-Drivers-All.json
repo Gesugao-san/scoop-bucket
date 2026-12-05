@@ -1,6 +1,6 @@
 {
     "version": "1.0",
-    "description": "Every Android USB driver in this bucket at once: Google (ADB, fastboot), Samsung, Universal ADB (Koush), Qualcomm EDL 9008 and MediaTek VCOM (preloader, BootROM).",
+    "description": "Every Android USB driver in this bucket at once: Google (ADB, fastboot), Samsung, Qualcomm EDL 9008 and MediaTek VCOM (preloader, BootROM).",
     "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/android-drivers-all.md",
     "license": {
         "identifier": "Proprietary",
@@ -9,7 +9,7 @@
     "notes": [
         "Global install only, from an elevated shell: scoop install -g gesu/Android-Drivers-All",
         "",
-        "Installs gesu/Google-USB-Driver, gesu/Samsung-USB-Driver, gesu/Universal-ADB-Driver, gesu/Qualcomm-QDLoader-Driver, gesu/MediaTek-VCOM-Driver;",
+        "Installs gesu/Google-USB-Driver, gesu/Samsung-USB-Driver, gesu/Qualcomm-QDLoader-Driver, gesu/MediaTek-VCOM-Driver;",
         "each adds its own signed driver package. Its only file is the bucket's LICENSE.",
         "'scoop uninstall Android-Drivers-All' leaves them installed; uninstall each to remove its driver.",
         "Not included: gesu/UsbDk (a USB filter driver for mtkclient) and gesu/Zadig (replaces drivers per device)."
@@ -19,7 +19,6 @@
     "depends": [
         "gesu/Google-USB-Driver",
         "gesu/Samsung-USB-Driver",
-        "gesu/Universal-ADB-Driver",
         "gesu/Qualcomm-QDLoader-Driver",
         "gesu/MediaTek-VCOM-Driver"
     ],
