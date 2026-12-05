@@ -10,10 +10,8 @@ Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and
 
 - [ ] **Alien Swarm**: [Steam app 630](https://steamdb.info/app/630/).
 - [ ] **Alien Swarm: Reactive Drop**: [Steam app 563560](https://steamdb.info/app/563560/).
-- [ ] **BABBDI**: [Steam app 2240530](https://steamdb.info/app/2240530/); also free on itch.io (lemaitre-bros).
 - [ ] **Braid, Anniversary Edition**: [Steam app 499180](https://steamdb.info/app/499180/).
 - [ ] **Counter-Strike: Source**: [Steam app 240](https://steamdb.info/app/240/).
-- [ ] **Creepy Support**: [Steam app 3685900](https://steamdb.info/app/3685900/).
 - [ ] **DARK SOULS: REMASTERED**: [Steam app 570940](https://steamdb.info/app/570940/).
 - [ ] **Darwinia**: [Steam app 1500](https://steamdb.info/app/1500/); also GOG: *Darwinia - 10000th Anniversary Edition*.
 - [ ] **Deep Rock Galactic**: [Steam app 548430](https://steamdb.info/app/548430/).
@@ -21,36 +19,19 @@ Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and
 - [ ] **F.E.A.R.**: [Steam app 21090](https://steamdb.info/app/21090/).
 - [ ] **F.E.A.R. 2: Project Origin**: [Steam app 16450](https://steamdb.info/app/16450/).
 - [ ] **Grand Theft Auto: Vice City**: [Steam app 12110](https://steamdb.info/app/12110/).
-- [ ] **Gretel & Hansel Demo**: [Steam app 4111940](https://steamdb.info/app/4111940/).
-- [ ] **GTFO**: [Steam app 493520](https://steamdb.info/app/493520/).
 - [ ] **Hidden & Dangerous 2: Courage Under Fire**: [Steam app 703320](https://steamdb.info/app/703320/); also GOG.
 - [ ] **Higurashi When They Cry Hou - Ch.1 Onikakushi**: [Steam app 310360](https://steamdb.info/app/310360/); also GOG; DRM-free from the publisher MangaGamer (not checked).
 - [ ] **INFRA**: [Steam app 251110](https://steamdb.info/app/251110/).
-- [ ] **Military Conflict: Vietnam**: [Steam app 1012110](https://steamdb.info/app/1012110/).
-- [ ] **Mosa Lina**: [Steam app 2477090](https://steamdb.info/app/2477090/); also itch.io (stuffedwombat).
-- [ ] **NecroVisioN: Lost Company**: [Steam app 46250](https://steamdb.info/app/46250/); also GOG.
-- [ ] **Neuro Hunter**: [Steam app 4899790](https://steamdb.info/app/4899790/).
 - [ ] **Painkiller: Black Edition**: [Steam app 39530](https://steamdb.info/app/39530/); also GOG: *Painkiller Black Edition*.
 - [ ] **Penumbra: Overture**: [Steam app 22180](https://steamdb.info/app/22180/); also GOG: *The Penumbra Collection*; Frictional published the HPL1 engine's source (needs the game's data).
-- [ ] **RetroSpace Demo**: [Steam app 2783450](https://steamdb.info/app/2783450/).
-- [ ] **Selaco**: [Steam app 1592280](https://steamdb.info/app/1592280/).
 - [ ] **Super Meat Boy**: [Steam app 40800](https://steamdb.info/app/40800/).
 - [ ] **Team Fortress 2**: [Steam app 440](https://steamdb.info/app/440/).
 - [ ] **Terraria**: [Steam app 105600](https://steamdb.info/app/105600/); also GOG.
-- [ ] **THE DEEPEST CASTLE**: [Steam app 4702000](https://steamdb.info/app/4702000/).
-- [ ] **The New Flesh**: [Steam app 3692660](https://steamdb.info/app/3692660/).
 - [ ] **Thief: The Dark Project Remastered**: [Steam app 4200960](https://steamdb.info/app/4200960/); also GOG.
 - [ ] **tModLoader**: [Steam app 1281930](https://steamdb.info/app/1281930/); also standalone builds on GitHub ([tModLoader/tModLoader](https://github.com/tModLoader/tModLoader)); needs Terraria.
 - [ ] **Touhou Koumakyou: New Classic - The Embodiment of Scarlet Devil**: [Steam app 4659620](https://steamdb.info/app/4659620/).
 - [ ] **ULTRAKILL**: [Steam app 1229490](https://steamdb.info/app/1229490/); also GOG; the free *ULTRAKILL Prelude* on itch.io (hakita).
-- [ ] **Umamusume: Pretty Derby**: [Steam app 3224770](https://steamdb.info/app/3224770/); also the Japanese version on DMM Games (not checked).
-- [ ] **Warhammer: End Times - Vermintide**: [Steam app 235540](https://steamdb.info/app/235540/).
-- [ ] **White Knuckle**: [Steam app 3195790](https://steamdb.info/app/3195790/).
 - [ ] **World of Goo**: [Steam app 22000](https://steamdb.info/app/22000/).
-- [ ] **You Are Empty: Absolute Edition**: [Steam app 4760480](https://steamdb.info/app/4760480/).
-- [ ] **Zortch**: [Steam app 2443360](https://steamdb.info/app/2443360/).
-- [ ] **Eastern Front: The Unknown War (Ubersoldier)**: [Steam app 2905090](https://steamdb.info/app/2905090/).
-- [ ] **Patriot: DemocratiZation**: [Steam app 275270](https://steamdb.info/app/275270/).
 - [ ] **Touhou Kanjuden ~ Legacy of Lunatic Kingdom**: [Steam app 937580](https://steamdb.info/app/937580/).
 
 ### Other games
@@ -262,4 +243,4 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 - Game copies without an official source: Half-Life 2 2002 Edition (a fan rebuild of the 2003 leak), Pariah, The Operative: No One Lives Forever (GOTY, Russian), Tony Hawk's Underground 2 (retail discs or repacks; none is sold any more).
 - Installed by other programs: Epic Online Services (by Epic Games Launcher and games), Ubisoft Anti-Cheat (by Ubisoft games), Rockstar Games SDK (Social Club, by the launcher and games), Mozilla Maintenance Service (by Firefox), NVIDIA FrameView SDK and the NVIDIA HD audio driver (by the NVIDIA driver), Python Launcher (with Python), Windows SDK AddOn (with the Windows SDK), Microsoft Teams Meeting Add-in (by Teams), OneDrive Photos and OneDrive Sync (by OneDrive), the *Photos* OneDrive entry, Zenless Zone Zero (by HoYoPlay).
 - Part of Windows, or Microsoft Store only: the OS entry, Microsoft Update Health Tools, update KB5001716, the local Application Compatibility Fix Database, Copilot, Clipchamp, Skype (discontinued), Mail and Calendar (discontinued), Paint 3D (discontinued), 3D Viewer, Mixed Reality Portal, Microsoft Family, Quick Assist, Widgets (WebExperience, WidgetsPlatformRuntime), Phone Link and Cross Device, Office Hub, Outlook (new), Solitaire, Sticky Notes, People, To Do, Maps, Alarms, Calculator, Camera, Feedback Hub, Notepad, Sound Recorder, Microsoft Store and Store Purchase App, Start Experiences, Photos, Paint, Snipping Tool, Windows Security UI, Get Help, Bing News, Search and Weather, Xbox apps and overlays, Gaming App and Edge Game Assist, Media Player and Movies & TV, handwriting and the Russian language pack, Application Compatibility Enhancements, the AV1, AVC encoder, HEIF, MPEG-2, Raw, VP9, Web Media and WebP extensions, the NVIDIA Control Panel (Store-only with DCH drivers) and LG Monitor App.
-- Not a program: the *You Are Empty* soundtrack (Steam app 5080090).
+- Not a program: a game soundtrack.
