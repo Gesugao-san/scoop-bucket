@@ -539,6 +539,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`NodeJS-LTS`](docs/packages/nodejs-lts.md) | [nodejs.org](https://nodejs.org) ([nodejs/node](https://github.com/nodejs/node), MIT) | Node.js, npm and npx, newest LTS line; global npm packages in %APPDATA%\npm |
 | [`Tweego`](docs/packages/tweego.md) | [motoslave.net/tweego](https://www.motoslave.net/tweego/) ([tmedwards/tweego](https://github.com/tmedwards/tweego), BSD-2-Clause) | Command-line compiler for Twine stories in Twee into playable HTML; your own story formats in persist |
 | [`Extwee`](docs/packages/extwee.md) | [videlais/extwee](https://github.com/videlais/extwee) (MIT) | Twee 3 compiler and decompiler for Twine 2 and Twine 1 HTML; needs Node.js |
+| [`Bun`](docs/packages/bun.md) | [oven-sh/bun](https://github.com/oven-sh/bun) ([bun.sh](https://bun.sh), MIT) | JavaScript runtime, package manager, bundler and test runner in one exe; global packages in %USERPROFILE%\.bun |
 
 ```powershell
 scoop install gesu/STM32CubeIDE   # download STM32CubeIDE-Win from st.com into Downloads first
@@ -548,6 +549,7 @@ scoop install gesu/NodeJS         # conflicts with main/nodejs; not with NodeJS-
 scoop install gesu/NodeJS-LTS     # conflicts with main/nodejs-lts; not with NodeJS installed
 scoop install gesu/Tweego
 scoop install gesu/Extwee         # needs Node.js: scoop install gesu/NodeJS-LTS
+scoop install gesu/Bun            # conflicts with main/bun
 ```
 
 ### Reverse engineering

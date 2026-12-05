@@ -1,0 +1,142 @@
+{
+    "version": "1.4.5",
+    "description": "Bun: fast JavaScript and TypeScript runtime, package manager (bun install), bundler and test runner in one exe.",
+    "homepage": "https://bun.sh",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/oven-sh/bun/blob/HEAD/LICENSE.md"
+    },
+    "notes": [
+        "Commands: bun, bunx. The 'Bun' shortcut in Scoop Apps shows the version and common commands and waits for a key.",
+        "Update with 'scoop update Bun', not 'bun upgrade': that replaces bun.exe inside the Scoop folder behind Scoop's back.",
+        "",
+        "Global packages (bun add -g) and their commands go to %USERPROFILE%\\.bun, as with Bun's own install script:",
+        "they survive updates, and 'scoop uninstall' leaves them. %USERPROFILE%\\.bun\\bin is added to your user PATH so",
+        "their commands work; it stays there after uninstalling."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64.zip",
+                "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
+            ],
+            "hash": [
+                "815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30",
+                "3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1d4b"
+            ]
+        },
+        "arm64": {
+            "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-aarch64.zip",
+            "hash": "41f57d49c3c6811888d9633c569e40b4eb1f7e92b5e5336e3abd3af03187d77a"
+        }
+    },
+    "pre_install": [
+        "# Two x64 builds: the regular one needs AVX2, the baseline one runs on any x64 CPU. Keep the one this CPU can run.",
+        "if ($architecture -eq 'arm64') {",
+        "  $target = 'bun-windows-aarch64'",
+        "} else {",
+        "  Add-Type -Namespace GesuBun -Name Cpu -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern bool IsProcessorFeaturePresent(int feature);' -ErrorAction SilentlyContinue",
+        "  # 40: PF_AVX2_INSTRUCTIONS_AVAILABLE",
+        "  $target = if ([GesuBun.Cpu]::IsProcessorFeaturePresent(40)) { 'bun-windows-x64' } else { 'bun-windows-x64-baseline' }",
+        "}",
+        "Move-Item -LiteralPath \"$dir\\$target\\bun.exe\" -Destination \"$dir\\bun.exe\" -Force",
+        "Get-ChildItem -LiteralPath $dir -Directory -Filter 'bun-windows-*' | Remove-Item -Recurse -Force",
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'bun', 'bunx' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (bun, bunx). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "# The shortcut opens this micro-launcher: Bun is a console tool.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: Bun: shows the version and common commands, then waits for a key.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'ECHO Bun is a JavaScript and TypeScript runtime, package manager, bundler and test runner.',",
+            "  'ECHO Run it from any console as bun or bunx.',",
+            "  'ECHO.',",
+            "  'CALL \"%~dp0bun.exe\" --version',",
+            "  'ECHO.',",
+            "  'ECHO Examples:',",
+            "  'ECHO   bun init',",
+            "  'ECHO       Starts a new project in the current folder',",
+            "  'ECHO   bun install',",
+            "  'ECHO       Installs the dependencies of package.json',",
+            "  'ECHO   bun run index.ts',",
+            "  'ECHO       Runs a script or a package.json script',",
+            "  'ECHO   bunx cowsay hi',",
+            "  'ECHO       Runs a package without installing it',",
+            "  'ECHO   bun test',",
+            "  'ECHO       Runs the tests',",
+            "  'ECHO.',",
+            "  'ECHO Update with scoop update Bun, not bun upgrade.',",
+            "  'ECHO Run bun --help for every command.',",
+            "  'ECHO.',",
+            "  'PAUSE',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\Bun.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+        ]
+    },
+    "post_install": [
+        "# Put %USERPROFILE%\\.bun\\bin on the user PATH, as Bun's install script does, so commands of global packages work.",
+        "$extra = \"$env:USERPROFILE\\.bun\\bin\"",
+        "New-Item -ItemType Directory -Path $extra -Force | Out-Null",
+        "$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')",
+        "if (($userPath -split ';') -notcontains $extra) {",
+        "  [Environment]::SetEnvironmentVariable('Path', (@($userPath.TrimEnd(';'), $extra) -join ';').TrimStart(';'), 'User')",
+        "  info 'Added %USERPROFILE%\\.bun\\bin to your user PATH; it takes effect in new consoles.'",
+        "}"
+    ],
+    "bin": [
+        "bun.exe",
+        [
+            "bun.exe",
+            "bunx",
+            "x"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Bun.cmd",
+            "Bun"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/oven-sh/bun",
+        "regex": "bun-v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://github.com/oven-sh/bun/releases/download/bun-v$version/bun-windows-x64.zip",
+                    "https://github.com/oven-sh/bun/releases/download/bun-v$version/bun-windows-x64-baseline.zip"
+                ]
+            },
+            "arm64": {
+                "url": "https://github.com/oven-sh/bun/releases/download/bun-v$version/bun-windows-aarch64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHASUMS256.txt"
+        }
+    }
+}
