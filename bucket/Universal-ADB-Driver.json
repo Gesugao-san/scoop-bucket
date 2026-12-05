@@ -1,0 +1,78 @@
+{
+    "version": "1.0.4",
+    "description": "Universal ADB Driver by Koushik Dutta (ClockworkMod): one WinUSB driver for the ADB and fastboot interfaces of most Android phones (1,400+ device IDs, 2012). From Chocolatey's package.",
+    "homepage": "https://github.com/koush/UniversalAdbDriver",
+    "license": {
+        "identifier": "Apache-2.0",
+        "url": "https://github.com/koush/UniversalAdbDriver/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Global install only, from an elevated shell: scoop install -g gesu/Universal-ADB-Driver",
+        "",
+        "Adds ClockworkMod's android_winusb.inf (7.0.0000.00004, August 2012, Authenticode-signed by ClockworkMod) to the",
+        "Windows driver store with pnputil. Its catalog is signed with SHA-1, which Windows may refuse on some systems",
+        "(Secure Boot, newer Windows 11 builds); gesu/Google-USB-Driver and the vendors' drivers are then the way.",
+        "x86 and x64 only. Koush's site (adb.clockworkmod.com) serves no HTTPS download any more, so the MSI comes from",
+        "Chocolatey's universal-adb-drivers package; its hash is the one Koush's download had.",
+        "'scoop uninstall -g' removes only the driver packages this install added, also from the devices that use them."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://packages.chocolatey.org/universal-adb-drivers.1.0.4.nupkg#/dl.zip",
+            "hash": "f4872de9ba12ff7e2ace1cc386cb6093619256426c02b0141eb23d81af8959e3"
+        },
+        "32bit": {
+            "url": "https://packages.chocolatey.org/universal-adb-drivers.1.0.4.nupkg#/dl.zip",
+            "hash": "f4872de9ba12ff7e2ace1cc386cb6093619256426c02b0141eb23d81af8959e3"
+        }
+    },
+    "pre_install": [
+        "if (!(is_admin)) { error \"$app installs a driver: run this from an elevated shell.\"; break }",
+        "if (!$global) { error \"$app installs a driver for every user: install it globally, 'scoop install -g gesu/$app'.\"; break }",
+        "# The package holds Koush's MSI; the driver is the usb_driver folder inside it.",
+        "$msi = \"$dir\\tools\\UniversalAdbDriverSetup.msi\"",
+        "if (!(Test-Path -LiteralPath $msi)) { error \"UniversalAdbDriverSetup.msi is missing from the download of $app $version.\"; break }",
+        "Expand-MsiArchive $msi \"$dir\\msi\"",
+        "$inf = Get-ChildItem -LiteralPath \"$dir\\msi\" -Recurse -Filter 'android_winusb.inf' | Select-Object -First 1",
+        "if (!$inf) { error \"android_winusb.inf is missing from UniversalAdbDriverSetup.msi.\"; break }",
+        "Move-Item -LiteralPath $inf.DirectoryName -Destination \"$dir\\usb_driver\"",
+        "Get-ChildItem -LiteralPath $dir | Where-Object Name -ne 'usb_driver' | Remove-Item -Recurse -Force"
+    ],
+    "installer": {
+        "script": [
+            "# Windows keeps a published copy of each third-party INF as %windir%\\INF\\oem<N>.inf. The packages this install adds",
+            "# are the oem<N>.inf names that appear; each is remembered with its catalog, so uninstall removes only those.",
+            "$before = @(Get-ChildItem \"$env:windir\\INF\\oem*.inf\" -ErrorAction SilentlyContinue | ForEach-Object Name)",
+            "& pnputil.exe /add-driver \"$dir\\usb_driver\\android_winusb.inf\" /install | Out-Host",
+            "$rc = $LASTEXITCODE",
+            "# 3010: a reboot is needed; 259: added, but no connected device matched it.",
+            "if ($rc -notin 0, 259, 3010) { error \"pnputil failed with exit code $rc, the Universal ADB driver was not added.\"; break }",
+            "if ($rc -eq 3010) { warn 'Reboot to finish installing the driver.' }",
+            "$added = @(Get-ChildItem \"$env:windir\\INF\\oem*.inf\" -ErrorAction SilentlyContinue | Where-Object { $_.Name -notin $before } | ForEach-Object {",
+            "  $cat = (Select-String -LiteralPath $_.FullName -Pattern '^\\s*CatalogFile[^=]*=\\s*(\\S+)' | Select-Object -First 1).Matches.Groups[1].Value",
+            "  \"$($_.Name)|$cat\"",
+            "})",
+            "if (!(Test-Path $persist_dir)) { New-Item $persist_dir -ItemType Directory | Out-Null }",
+            "if ($added) { Add-Content \"$persist_dir\\published-inf.txt\" -Value $added }",
+            "else { info 'The Universal ADB driver was already in the driver store; scoop uninstall will not remove that copy.' }"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if (!(is_admin)) { error \"$app removes a driver: run this from an elevated shell.\"; break }",
+            "# On update the new version adds its own package; only a real uninstall removes drivers.",
+            "if ($cmd -ne 'uninstall') { return }",
+            "$list = \"$persist_dir\\published-inf.txt\"",
+            "if (!(Test-Path $list)) { info 'Scoop added no driver package, so there is nothing to remove.'; return }",
+            "foreach ($line in Get-Content $list) {",
+            "  $inf, $cat = $line -split '\\|', 2",
+            "  $path = \"$env:windir\\INF\\$inf\"",
+            "  # oem<N>.inf names are reused after a delete: remove the file only if it still names the same catalog.",
+            "  if (!(Test-Path $path) -or !(Select-String -LiteralPath $path -Pattern ('^\\s*CatalogFile[^=]*=\\s*' + [regex]::Escape($cat)) -Quiet)) { continue }",
+            "  & pnputil.exe /delete-driver $inf /uninstall | Out-Host",
+            "  if ($LASTEXITCODE -notin 0, 3010) { warn \"pnputil could not remove $inf (exit code $LASTEXITCODE); remove it with DriverStore-Explorer.\" }",
+            "}",
+            "Remove-Item $list -Force"
+        ]
+    }
+}
