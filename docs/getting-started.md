@@ -57,10 +57,10 @@ The first one allows PowerShell to run scripts for your user (Windows blocks the
 scoop --version
 ```
 
-Adding buckets needs Git, and Scoop's Git comes as a 7-Zip archive, so install both now:
+Adding buckets needs Git, and Scoop's Git comes as a 7-Zip archive, so install both now, with aria2, which lets Scoop download over several connections:
 
 ```powershell
-scoop install 7zip git
+scoop install 7zip git aria2
 ```
 
 If UniGetUI was open, restart it so it finds Scoop.

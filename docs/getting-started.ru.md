@@ -59,10 +59,10 @@ Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 scoop --version
 ```
 
-Для добавления бакетов нужен Git, а Git из Scoop поставляется архивом 7-Zip, так что поставьте оба сразу:
+Для добавления бакетов нужен Git, а Git из Scoop поставляется архивом 7-Zip, так что поставьте оба сразу, а заодно aria2: с ним Scoop качает в несколько потоков:
 
 ```powershell
-scoop install 7zip git
+scoop install 7zip git aria2
 ```
 
 Если UniGetUI был открыт, перезапустите его, чтобы он нашёл Scoop.

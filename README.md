@@ -67,10 +67,10 @@ Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 
 The first command lets PowerShell run Scoop's scripts; it is needed once per user. Scoop refuses to install from an elevated shell by default; see [ScoopInstaller/Install](https://github.com/ScoopInstaller/Install) for other options, such as a custom install folder.
 
-Adding a bucket needs Git; install it through Scoop if it is missing. Scoop's Git package comes as a 7-Zip archive, so it needs 7-Zip too: Scoop would pull it in by itself, the command just names it:
+Adding a bucket needs Git; install it through Scoop if it is missing. Scoop's Git package comes as a 7-Zip archive, so it needs 7-Zip too: Scoop would pull it in by itself, the command just names it. aria2 is optional: with it, Scoop downloads over several connections:
 
 ```powershell
-scoop install 7zip git
+scoop install 7zip git aria2
 ```
 
 Add the bucket once:
