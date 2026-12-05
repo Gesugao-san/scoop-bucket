@@ -65,6 +65,30 @@ Asked for on 5 Dec 2026, in this order:
 - [ ] **HxD**: waiting for mh-nexus.de, which answered 502 on 5 Dec 2026.
 - Not packages: *Windows Package Manager Source (winget-font)* comes with [`WinGet`](docs/packages/winget.md) (App Installer); *Sysinternals Suite* is [`Sysinternals`](docs/packages/sysinternals.md); *App Installer* is [`WinGet`](docs/packages/winget.md).
 
+## From the user's PC (5 Dec 2026, second list)
+
+From the user's BCU export of 5 Dec 2026, asked for on 5 Dec 2026. For each: upstream, license, portable vs installer, self-updater, where settings live (`persist`), the copy installed now (Chocolatey, WinGet, Scoop's Main/Extras or a setup: migrate with [`docs/migrating.md`](docs/migrating.md)), and which are already in Main/Extras.
+
+- [ ] **qBittorrent**: [qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent) (GPL-2.0-or-later), 5.3.1 installed with its NSIS setup. Portable mode with a `profile` folder next to the exe; the user's [rulesets](https://github.com/Gesugao-san/rulesets) have lists for qBittorrent (Enhanced): also an Enhanced Edition package?
+- [ ] **DB-Browser-for-SQLite**: [sqlitebrowser/sqlitebrowser](https://github.com/sqlitebrowser/sqlitebrowser) (MPL-2.0 / GPL-3.0), 3.13.1 from WinGet; official portable zip. Category *Databases*.
+- [ ] **OONI-Probe**: OONI Probe Desktop ([ooni/probe-desktop](https://github.com/ooni/probe-desktop), BSD-3-Clause), 3.10.0; Electron with its own updater. Also the CLI (`ooniprobe`)?
+- [ ] **OOSU10**: O&O ShutUp10++ ([oo-software.com](https://www.oo-software.com/en/shutup10), freeware), single portable exe; settings exported as `.cfg`.
+- [ ] **Reset-Windows-Update-Tool**: [wureset.com](https://wureset.com/) (Manuel Gil), 11.1.0 from Chocolatey. To check: the official download, needs administrator rights.
+- [ ] **HD-Tune**: HD Tune 2.55 ([hdtune.com](https://www.hdtune.com/), EFD Software, freeware; Pro is paid). Inno Setup; *Hardware tools*.
+- [ ] **NET-Version-Detector**: ASoft .NET Version Detector ([asoft.be](https://www.asoft.be/prod_netver.html), freeware), from Chocolatey.
+- [ ] **dotNetInstaller**: [dblock/dotnetinstaller](https://github.com/dblock/dotnetinstaller) (MIT), 3.2.115, bootstrapper builder; abandoned? check the last release.
+- [ ] **Steam-ROM-Manager**: [SteamGridDB/steam-rom-manager](https://github.com/SteamGridDB/steam-rom-manager) (GPL-3.0), 2.6.3; portable build in releases.
+- [ ] **Yarn**: Yarn 1 classic ([yarnpkg/yarn](https://github.com/yarnpkg/yarn), BSD-2-Clause), 1.22.22, installed twice (Scoop's Main and Chocolatey's MSI): the package should say to remove one. Yarn 2+ comes through Corepack in [`NodeJS`](docs/packages/nodejs.md).
+- [ ] **sudo**: from the user's PC (`main/sudo`, psutils, 2020). Windows 11 24H2+ has its own `sudo`; gsudo is the maintained alternative: decide which to package, conflict with Windows' own `sudo.exe`.
+- [ ] **Mono**: [mono-project.com](https://www.mono-project.com/) (MIT), 6.12.0.206 MSI, installed twice (an MSI and a leftover folder); WineHQ took over Mono in 2024: check where current Windows builds come from.
+- [ ] **DNS-Jumper**: [sordum.org/dns-jumper](https://www.sordum.org/dns-jumper/) (freeware), 2.3 from Scoop's Extras; portable, settings in its ini.
+- [ ] **UCRT**: Universal CRT redistributable (10.0.26624 on the user's PC, from the Windows SDK), as a redistributable for Windows 7/8.1 (KB2999226); on Windows 10+ it is part of the system.
+- [ ] **VB6-Runtime**: *Microsoft Visual Basic/C++ Runtime (x86)* 1.1.0 (VB6 runtime with common controls), as a redistributable.
+- [ ] **Visual-Studio-Build-Tools** / Visual Studio Installer: research only; Microsoft's bootstrapper, cannot be portable.
+- [ ] **The-Powder-Toy** and **OpenTTD**: installed through Steam on the user's PC, but both are open source with standalone builds ([powdertoy.co.uk](https://powdertoy.co.uk/), GPL-3.0; [openttd.org](https://www.openttd.org/), GPL-2.0): standalone packages, or Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md)? *Prosperous Universe* is a Steam game.
+- [ ] **RPG Maker**: asked for "if possible". Proprietary and paid (Gotcha Gotcha Games / Kadokawa). To check: whether the official free trial of RPG Maker MZ (rpgmakerweb.com) can be packaged, the old free RTP packages (RPG Maker 2000/2003/XP/VX/VX Ace RTP, needed to play games made with them: likely the best fit), and the Steam versions as launcher packages.
+- Not packages: ASUS ROG Live Service, ROGLSLoader, AsusROGLSLService, ASUS Update Helper, ASUS Framework Service, AsIO3 Driver, Armoury Crate Service and `{6EE02C78-…}` are parts of Armoury Crate, which installs and updates them itself; *Easy eSports client* comes with Steam games; EasyAntiCheat_EOS is under *Games*; VSTOR 2010 is [`VSTOR-2010`](docs/packages/vstor-2010.md).
+
 ## From Gena's PC
 
 Programs a friend uses, listed on 5 Dec 2026, to bring into the bucket. His OS is still unclear (Windows Vista SP2 or a Windows 10/Server): Scoop does not run on Vista, so settle that first. For each: upstream, license, portable vs installer, where settings live (`persist`), and which are already in Main/Extras.
