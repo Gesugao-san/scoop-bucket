@@ -1,5 +1,5 @@
 {
-    "version": "2026.12.03.232933",
+    "version": "2026.12.04.232701",
     "description": "yt-dlp nightly: upstream's daily builds of yt-dlp (yt-dlp/yt-dlp-nightly-builds), with fixes for YouTube and other sites days or weeks before a stable release. Unpacked Windows build that does not update itself behind Scoop.",
     "homepage": "https://github.com/yt-dlp/yt-dlp-nightly-builds",
     "license": {
@@ -23,12 +23,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.12.03.232933/yt-dlp_win.zip",
-            "hash": "8a4cee9bdb519e8ee0b4cdaab804d7c87a8210688e96b568956211d80ec5d7da"
+            "url": "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.12.04.232701/yt-dlp_win.zip",
+            "hash": "87ec6e9af3a3f5b1ced214df05787bb904db7d3a8faa3a0f69540ce7c3035af5"
         },
         "arm64": {
-            "url": "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.12.03.232933/yt-dlp_win_arm64.zip",
-            "hash": "5e0db8f172b45d7d2fcda1227beb43ff0226eb3eb59531c0e496a62a012ad974"
+            "url": "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.12.04.232701/yt-dlp_win_arm64.zip",
+            "hash": "03924513cfd64202bb1c0d0fe1be0f15daeb2b587cce0baf771a56c2fcbb4a06"
         }
     },
     "pre_install": [
