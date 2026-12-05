@@ -116,7 +116,7 @@ function Invoke-FileDownload([string] $Uri, [string] $OutFile) {
     # One link, so several connections to it; --continue resumes a .part left by an earlier attempt.
     & $aria2.Source --continue=true --max-connection-per-server=8 --split=8 --min-split-size=5M `
       --file-allocation=none --console-log-level=warn --summary-interval=0 `
-      --dir=(Split-Path -Parent $OutFile) --out=(Split-Path -Leaf $OutFile) $Uri
+      "--dir=$(Split-Path -Parent $OutFile)" "--out=$(Split-Path -Leaf $OutFile)" $Uri
     if ($LASTEXITCODE -eq 0) { return }
     Write-Warning "aria2c failed (exit code $LASTEXITCODE); trying again with another downloader."
   }
