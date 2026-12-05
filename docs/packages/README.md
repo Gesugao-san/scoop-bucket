@@ -123,6 +123,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`NodeJS`](nodejs.md)
 - [`NodeJS-LTS`](nodejs-lts.md)
 - [`Notepad3`](notepad3.md)
+- [`NotepadPP`](notepadpp.md)
 - [`Npcap`](npcap.md)
 - [`OCCT`](occt.md)
 - [`Ollama`](ollama.md)

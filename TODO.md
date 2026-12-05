@@ -51,7 +51,6 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 Programs a friend uses, listed on 5 Dec 2026, to bring into the bucket. His OS is still unclear (Windows Vista SP2 or a Windows 10/Server): Scoop does not run on Vista, so settle that first. For each: upstream, license, portable vs installer, where settings live (`persist`), and which are already in Main/Extras.
 
 - [ ] **Paint.NET**: he has 3.5.11, the last release for XP/Vista; current is 5.x (Windows 10+). To decide: current only, or also a legacy `Paint.NET-3` package, and whether 3.5.11 still has an official download.
-- [ ] **Notepad++**: [notepad-plus-plus/notepad-plus-plus](https://github.com/notepad-plus-plus/notepad-plus-plus), GPL-3.0, portable zip; `doLocalConf.xml` for settings next to the exe.
 - [ ] **HxD**: hex editor ([mh-nexus.de](https://mh-nexus.de/en/hxd/), freeware), portable zip.
 - [ ] **Dependency Walker**: [dependencywalker.com](https://www.dependencywalker.com/), freeware, abandoned (2.2, 2006). Also suggest [lucasg/Dependencies](https://github.com/lucasg/Dependencies), its modern open-source rewrite.
 - [ ] **CFF Explorer**: part of NTCore's Explorer Suite ([ntcore.com](https://ntcore.com/explorer-suite/), freeware). To check: whether the suite installer unpacks, and whether a portable download exists.
