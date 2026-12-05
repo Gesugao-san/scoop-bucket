@@ -2,7 +2,7 @@
 '
 ' For Windows XP to 11, without PowerShell: reads the Uninstall keys of the registry through WMI (StdRegProv),
 ' machine-wide in the 64-bit and 32-bit views and for the current user, the same list as Add or Remove
-' Programs. System components and updates that the list hides are left out; pass /all to include them.
+' Programs, plus a first row with Windows' edition, version, service pack and architecture. System components and updates that the list hides are left out; pass /all to include them.
 ' Output: Installed-Apps-<computer>-<yyyy-mm-dd>.csv on the desktop, separator ';', UTF-8 with BOM (Excel
 ' reads it as Unicode, Cyrillic included). It only reads; nothing is changed.
 '
@@ -34,6 +34,10 @@ If shell.ExpandEnvironmentStrings("%PROCESSOR_ARCHITEW6432%") <> "%PROCESSOR_ARC
 rows = "Source;Name;Version;Publisher;InstallDate;Scope;Arch;InstallLocation;UninstallString;Id;Hidden" & vbCrLf
 count = 0
 
+' The first row describes Windows itself, so a list can be matched with its machine later.
+Dim osLine
+rows = rows & ReadOs() & vbCrLf
+
 If osArch = "64-bit" Then
   ReadUninstall HKEY_LOCAL_MACHINE, 64, "Machine", "64-bit"
   ReadUninstall HKEY_LOCAL_MACHINE, 32, "Machine", "32-bit"
@@ -53,6 +57,7 @@ stream.WriteText rows
 stream.SaveToFile outPath, 2
 stream.Close
 
+WScript.Echo osLine
 WScript.Echo count & " programs (" & osArch & " Windows, " & network.ComputerName & ")."
 WScript.Echo "Saved to " & outPath
 
@@ -135,6 +140,33 @@ Function ReadDword(registry, context, hive, key, value)
   If CallMethod(registry, "GetDWORDValue", Array(hive, key, value), context, "uValue", result) = 0 Then
     If Not IsNull(result) Then ReadDword = CLng(result)
   End If
+End Function
+
+''
+' Reads Windows' edition, version, service pack, architecture and install date through WMI (Win32_OperatingSystem,
+' there since Windows 2000; OSArchitecture only since Vista) and returns them as a CSV row; osLine gets a summary.
+Function ReadOs()
+  Dim wmi, os, caption, version, sp, arch, installed, lang
+  arch = osArch
+  On Error Resume Next
+  Set wmi = GetObject("winmgmts:{impersonationLevel=impersonate}!\\.\root\cimv2")
+  For Each os In wmi.ExecQuery("SELECT * FROM Win32_OperatingSystem")
+    caption = Trim(os.Caption)
+    version = os.Version
+    sp = os.CSDVersion
+    lang = os.OSLanguage
+    installed = Left(os.InstallDate, 8)
+    ' XP and Server 2003 have no OSArchitecture: the error leaves arch as found from the environment.
+    If os.OSArchitecture <> "" Then arch = os.OSArchitecture
+  Next
+  Err.Clear
+  On Error GoTo 0
+  If IsNull(sp) Then sp = ""
+  ReadOs = Join(Array("OS", Csv(caption), Csv(version), "Microsoft Corporation", installed, "Machine", Csv(arch), _
+    Csv(shell.ExpandEnvironmentStrings("%SystemRoot%")), "", Csv(Trim(sp & " language " & lang)), "False"), ";")
+  osLine = caption & " " & version
+  If sp <> "" Then osLine = osLine & " " & sp
+  osLine = osLine & ", " & arch
 End Function
 
 ' Quotes a CSV field when it holds the separator, a quote or a line break.

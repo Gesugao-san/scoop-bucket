@@ -29,13 +29,15 @@ Run them as the user whose programs you want: per-user programs and Store apps a
 
 | Column | Holds |
 |---|---|
-| `Source` | `Registry`, `Store`, `Scoop`, `Chocolatey` or `winget` |
+| `Source` | `OS` for the first row, which describes Windows itself; then `Registry`, `Store`, `Scoop`, `Chocolatey` or `winget` |
 | `Name`, `Version`, `Publisher`, `InstallDate` | As the uninstall entry or the package manager gives them (`InstallDate` as `yyyymmdd` where the installer wrote one) |
 | `Scope` | `Machine` (all users) or `User` |
 | `Arch` | `64-bit` or `32-bit` for desktop programs (the registry view they were found in), the package's architecture for Store apps and Scoop |
 | `InstallLocation`, `UninstallString` | Where the program says it lives, and how it is removed |
 | `Id` | The uninstall key name (a product code for MSI), the package family name, or the package ID |
 | `Hidden` | `True` for hidden entries listed with `-IncludeHidden` or `/all` |
+
+The `OS` row holds the edition (`Name`, such as *Microsoft Windows 11 Pro* or *Microsoft® Windows Vista™ Home Premium*), the version with build (`Version`; the PowerShell script adds the update revision, as in `10.0.26100.4652`), the architecture, the install date, the Windows folder, and in `Id` the edition ID, the release (`24H2`) or service pack (`Service Pack 2`) and the language code. Both scripts also print it.
 
 A program installed by Chocolatey or winget shows up twice: as its package and as the uninstall entry its installer wrote. Scoop packages have no uninstall entry.
 

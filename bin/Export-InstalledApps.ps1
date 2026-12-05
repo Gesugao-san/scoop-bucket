@@ -11,7 +11,8 @@
     the current user, the same list as Settings > Apps and Bulk Crap Uninstaller show; Windows updates and
     components that hide themselves (SystemComponent, a parent key) are left out unless -IncludeHidden;
   - Microsoft Store and other MSIX apps of the current user (Get-AppxPackage), without framework packages;
-  - Scoop, Chocolatey and winget packages, when those are installed.
+  - Scoop, Chocolatey and winget packages, when those are installed;
+  - and, as the first row, Windows itself: edition, version with build, release, architecture, install date.
 
   The result goes to Installed-Apps-<computer>-<date>.csv on the desktop (separator ';', UTF-8 with BOM, so
   Excel opens it in Cyrillic too), and a short summary is printed. It only reads; nothing is changed.
@@ -150,6 +151,20 @@ $views = if ($is64) { @(@{ View = 'Registry64'; Arch = '64-bit' }, @{ View = 'Re
 
 Write-Host 'Reading installed programs...'
 $apps = New-Object System.Collections.Generic.List[object]
+
+# The first row describes Windows itself: edition, version with build and update revision, release or service
+# pack, architecture, install date and edition ID, so a list can be matched with its machine later.
+$os = Get-CimInstance -ClassName Win32_OperatingSystem
+$cv = Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction SilentlyContinue
+$build = if ($cv.UBR) { "$($os.Version).$($cv.UBR)" } else { $os.Version }
+$release = @($cv.DisplayVersion, $cv.ReleaseId, $os.CSDVersion) | Where-Object { $_ } | Select-Object -First 1
+$apps.Add([PSCustomObject]@{
+  Source = 'OS'; Name = $os.Caption; Version = $build; Publisher = $os.Manufacturer
+  InstallDate = $os.InstallDate.ToString('yyyyMMdd'); Scope = 'Machine'; Arch = $os.OSArchitecture
+  InstallLocation = $os.WindowsDirectory; UninstallString = ''
+  Id = (@($cv.EditionID, $release, "language $($os.OSLanguage)") | Where-Object { $_ }) -join ', '; Hidden = $false
+})
+
 foreach ($v in $views) {
   Get-UninstallEntry -Hive LocalMachine -View $v.View -Scope 'Machine' -Arch $v.Arch | ForEach-Object { $apps.Add($_) }
 }
@@ -174,12 +189,12 @@ foreach ($manager in 'Scoop', 'Chocolatey', 'winget') {
   try { Get-ManagerPackage -Manager $manager | ForEach-Object { $apps.Add($_) } } catch { Write-Warning "$manager packages could not be read: $($_.Exception.Message)" }
 }
 
-$sorted = $apps | Sort-Object -Property Source, Name, Arch -Unique
+# Windows first, then the rest by source and name.
+$sorted = @($apps | Where-Object Source -eq 'OS') + @($apps | Where-Object Source -ne 'OS' | Sort-Object -Property Source, Name, Arch -Unique)
 $sorted | Select-Object Source, Name, Version, Publisher, InstallDate, Scope, Arch, InstallLocation, UninstallString, Id, Hidden |
   Export-Csv -LiteralPath $Path -Delimiter ';' -NoTypeInformation -Encoding UTF8
 
-$os = Get-CimInstance -ClassName Win32_OperatingSystem
 Write-Host ''
-Write-Host "$($os.Caption) $($os.Version) ($($os.OSArchitecture)), $env:COMPUTERNAME"
+Write-Host "$($os.Caption) $build$(if ($release) { " ($release)" }), $($os.OSArchitecture), $env:COMPUTERNAME"
 $sorted | Group-Object -Property Source | ForEach-Object { Write-Host ("  {0,-10} {1}" -f $_.Name, $_.Count) }
 Write-Host "Saved to $($Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')"
