@@ -25,7 +25,7 @@ No command. *Scoop Apps* gets an **mpv chapterskip** shortcut to `mpv-chapterski
 
 ## Settings and data
 
-- `post_install` copies `chapterskip.lua` into mpv's `portable_config\scripts` (`%USERPROFILE%\scoop\persist\mpv\portable_config\scripts`), where mpv loads it on the next start. The uninstaller removes it again; `scoop update` does both, so the copy always matches the package.
+- `pre_install` copies `chapterskip.lua` into mpv's `portable_config\scripts` (`%USERPROFILE%\scoop\persist\mpv\portable_config\scripts`), where mpv loads it on the next start. The uninstaller removes it again; `scoop update` does both, so the copy always matches the package.
 - On the first install it also writes `portable_config\script-opts\chapterskip.conf`:
 
   ```ini

@@ -17,7 +17,7 @@ Every tool is on the `PATH` under its plain name (`procexp`, `psexec`, `handle`)
 
 GUI tools have shortcuts in *Scoop Apps > Sysinternals*. The shortcuts pass `/accepteula`, so the license prompt does not appear, except for Autoruns (which does not take it, as in Scoop's Extras), RDCMan (no Sysinternals license prompt) and CPU Stress (not known to take it). ShellRunas has no shortcut, since it does nothing without arguments. *Sysinternals console tools* opens a micro-launcher that lists the console tools on the `PATH` with a line on each, then waits for a key. Console tools ask to accept the license on their first run; add `-accepteula` to accept it up front.
 
-The launcher is `Sysinternals-x64.cmd` or `Sysinternals-arm64.cmd` from [`scripts/sysinternals/`](../../scripts/sysinternals), copied into the app folder as `Sysinternals.cmd` by `post_install`. The bucket has to be installed as `gesu` for that (`scoop install gesu/Sysinternals`); installed from a file or URL, the package warns and the launcher shortcut does not open.
+The launcher is `Sysinternals-x64.cmd` or `Sysinternals-arm64.cmd` from [`scripts/sysinternals/`](../../scripts/sysinternals), copied into the app folder as `Sysinternals.cmd` by `pre_install`. The bucket has to be installed as `gesu` for that (`scoop install gesu/Sysinternals`); installed from a file or URL, the package warns and the launcher shortcut does not open.
 
 ARM64 has no build of AccessEnum, BGInfo, CacheSet, CPU Stress, Desktops, DiskMon, Portmon, RDCMan, ShareEnum, ShellRunas, ctrl2cap, efsdump, ldmdump, livekd, ListDLLs, ntfsinfo, PsLoggedon, PsShutdown, RegJump, Testlimit and VolumeID, so those are missing there.
 

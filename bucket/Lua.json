@@ -53,9 +53,8 @@
         "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
         "    }",
         "  }",
-        "}"
-    ],
-    "post_install": [
+        "}",
+        "# Written here, not in post_install: Scoop creates the Scoop Apps shortcuts before post_install runs.",
         "# Console tools get a micro-launcher for the Scoop Apps shortcut: what Lua is, how to use it, then an interactive Lua.",
         "$suffix = $version -replace '^(\\d+)\\.(\\d+).*$', '$1$2'",
         "$lines = @(",

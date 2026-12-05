@@ -875,7 +875,8 @@
             ]
         }
     },
-    "post_install": [
+    "pre_install": [
+        "# Written here, not in post_install: Scoop creates the Scoop Apps shortcuts before post_install runs.",
         "# The micro-launcher that lists the console tools comes from the bucket, one per architecture",
         "# (written by scripts/sysinternals/make_lists.py).",
         "$launcher = if ($architecture -eq 'arm64') { 'Sysinternals-arm64.cmd' } else { 'Sysinternals-x64.cmd' }",

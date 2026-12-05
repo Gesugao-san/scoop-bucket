@@ -56,6 +56,7 @@ Every package gets a [shortcut](https://github.com/ScoopInstaller/Scoop/wiki/App
 
 - **GUI program:** a shortcut to its exe.
 - **Console tool:** put it in `bin`, and also write a micro-launcher `<Product-Name>.cmd` into the app folder at install time (as `King-Arthurs-Gold` does) and point the shortcut at it. The micro-launcher says what the tool is, shows how to use it (its `--help` output or a short summary) and always ends with `PAUSE`, so the window stays open.
+- **Write it in `pre_install`:** Scoop creates the *Scoop Apps* shortcuts before `post_install` runs, so a micro-launcher written in `post_install` is missing when Scoop makes its shortcut (*Creating shortcut … failed: Couldn't find …*).
 - **Micro-launcher style:** `@ECHO OFF`, commands in upper case, `::` comments, CRLF. Batch files have no shebang. Logic that does not fit in a `.cmd` goes into a `.ps1` that the `.cmd` micro-launcher calls: Scoop points the shortcut at the file itself, and opening a `.ps1` starts Notepad by default.
 
 ### User data (persist)

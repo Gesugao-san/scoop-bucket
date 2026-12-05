@@ -7,7 +7,7 @@
 | Install | `scoop install gesu/QDL` |
 | UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=QDL) (`unigetui://package?manager=scoop&source=gesu&id=QDL`) |
 
-QDL (Qualcomm Download) is Qualcomm's own open-source flasher for devices in EDL mode (Emergency Download, USB `05c6:9008`): it speaks Sahara to upload a Firehose programmer, then flashes the images listed in `rawprogram*.xml` and `patch*.xml`, or a whole installer package (`qdl flash`). It is a FLOSS alternative to QFIL for flat builds. `qdl list`, `qdl chipinfo` and `qdl reset` work without a programmer. The command is `qdl`; the *QDL* shortcut in Scoop Apps opens a micro-launcher (`QDL.cmd`, written by `post_install`) that explains it with examples and waits for a key.
+QDL (Qualcomm Download) is Qualcomm's own open-source flasher for devices in EDL mode (Emergency Download, USB `05c6:9008`): it speaks Sahara to upload a Firehose programmer, then flashes the images listed in `rawprogram*.xml` and `patch*.xml`, or a whole installer package (`qdl flash`). It is a FLOSS alternative to QFIL for flat builds. `qdl list`, `qdl chipinfo` and `qdl reset` work without a programmer. The command is `qdl`; the *QDL* shortcut in Scoop Apps opens a micro-launcher (`QDL.cmd`, written by `pre_install`) that explains it with examples and waits for a key.
 
 ## USB access
 
