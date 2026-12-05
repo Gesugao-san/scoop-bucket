@@ -650,9 +650,8 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 
 | Package | Upstream | About |
 |---|---|---|
-| [`DotNet`](docs/packages/dotnet.md) | see DotNet-Desktop-11 | Alias: the newest .NET line (now DotNet-Desktop-11) |
-| [`NetFx`](docs/packages/netfx.md) | see NetFx-4 | Alias: the newest .NET Framework (NetFx-4) |
-| [`DotNet-All`](docs/packages/dotnet-all.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet) (MIT) | Every .NET runtime line below at once (2.0 to 11), through their packages |
+| 📌 [`DotNet-All`](docs/packages/dotnet-all.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet) (MIT) | Every .NET runtime line below at once (2.0 to 11), through their packages |
+| 📌 [`DotNet`](docs/packages/dotnet.md) | see DotNet-Desktop-11 | Alias: the newest .NET line (now DotNet-Desktop-11) |
 | [`DotNet-Desktop-11`](docs/packages/dotnet-desktop-11.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0) (MIT) | .NET Desktop Runtime 11.0 (11.0.0, supported), installed only where Windows lacks it |
 | [`DotNet-Desktop-10`](docs/packages/dotnet-desktop-10.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) (MIT) | .NET Desktop Runtime 10.0 (10.0.15, supported), installed only where Windows lacks it |
 | [`DotNet-Desktop-9`](docs/packages/dotnet-desktop-9.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/9.0) (MIT) | .NET Desktop Runtime 9.0 (9.0.23, out of support), installed only where Windows lacks it |
@@ -665,8 +664,8 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 | [`DotNet-Runtime-2.2`](docs/packages/dotnet-runtime-2.2.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.2) (MIT) | .NET Core Runtime 2.2 (2.2.8, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.1`](docs/packages/dotnet-runtime-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | .NET Core Runtime 2.1 (2.1.30, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.0`](docs/packages/dotnet-runtime-2.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) (MIT) | .NET Core Runtime 2.0 (2.0.9, out of support), installed only where Windows lacks it |
-| [`DotNet-AspNetCore`](docs/packages/dotnet-aspnetcore.md) | see DotNet-AspNetCore-11 | Alias: the newest ASP.NET Core Hosting Bundle (now DotNet-AspNetCore-11) |
-| [`DotNet-AspNetCore-All`](docs/packages/dotnet-aspnetcore-all.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet) (MIT) | Every ASP.NET Core Hosting Bundle below at once (2.0 to 11) |
+| 📌 [`DotNet-AspNetCore-All`](docs/packages/dotnet-aspnetcore-all.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet) (MIT) | Every ASP.NET Core Hosting Bundle below at once (2.0 to 11) |
+| 📌 [`DotNet-AspNetCore`](docs/packages/dotnet-aspnetcore.md) | see DotNet-AspNetCore-11 | Alias: the newest ASP.NET Core Hosting Bundle (now DotNet-AspNetCore-11) |
 | [`DotNet-AspNetCore-11`](docs/packages/dotnet-aspnetcore-11.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0) (MIT) | ASP.NET Core 11.0 Hosting Bundle (11.0.0, supported): runtimes and the IIS module, installed only where Windows lacks them |
 | [`DotNet-AspNetCore-10`](docs/packages/dotnet-aspnetcore-10.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) (MIT) | ASP.NET Core 10.0 Hosting Bundle (10.0.15, supported): runtimes and the IIS module, installed only where Windows lacks them |
 | [`DotNet-AspNetCore-9`](docs/packages/dotnet-aspnetcore-9.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/9.0) (MIT) | ASP.NET Core 9.0 Hosting Bundle (9.0.23, out of support): runtimes and the IIS module, installed only where Windows lacks them |
@@ -679,20 +678,16 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 | [`DotNet-AspNetCore-2.2`](docs/packages/dotnet-aspnetcore-2.2.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.2) (MIT) | ASP.NET Core 2.2 Hosting Bundle (2.2.8, out of support): runtimes and the IIS module, installed only where Windows lacks them |
 | [`DotNet-AspNetCore-2.1`](docs/packages/dotnet-aspnetcore-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | ASP.NET Core 2.1 Hosting Bundle (2.1.30, out of support): runtimes and the IIS module, installed only where Windows lacks them |
 | [`DotNet-AspNetCore-2.0`](docs/packages/dotnet-aspnetcore-2.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) (MIT) | ASP.NET Core 2.0 Hosting Bundle (2.0.9, out of support): runtimes and the IIS module, installed only where Windows lacks them |
-| [`AspNet-4.8`](docs/packages/aspnet-4.8.md) | [Microsoft](https://learn.microsoft.com/aspnet/overview) (part of Windows) | ASP.NET 4.8 for IIS: turns on the Windows features; installs IIS |
-| [`NetFx-All`](docs/packages/netfx-all.md) | [Microsoft](https://learn.microsoft.com/dotnet/framework/install/) (proprietary) | Every .NET Framework current Windows runs: 3.5 SP1 and the newest 4.x |
+| 📌 [`NetFx-All`](docs/packages/netfx-all.md) | [Microsoft](https://learn.microsoft.com/dotnet/framework/install/) (proprietary) | Every .NET Framework current Windows runs: 3.5 SP1 and the newest 4.x |
+| 📌 [`NetFx`](docs/packages/netfx.md) | see NetFx-4 | Alias: the newest .NET Framework (NetFx-4) |
+| [`NetFx-4`](docs/packages/netfx-4.md) | [Microsoft](https://dotnet.microsoft.com/download/dotnet-framework) (proprietary) | Newest .NET Framework 4.x runtime (4.8.1), installed only where Windows lacks it |
 | [`NetFx-3`](docs/packages/netfx-3.md) | [Microsoft](https://learn.microsoft.com/dotnet/framework/install/dotnet-35-windows) (proprietary) | Alias of NetFx-3.5, named like NetFx-4: installs only NetFx-3.5 |
 | [`NetFx-3.5`](docs/packages/netfx-3.5.md) | [Microsoft](https://learn.microsoft.com/dotnet/framework/install/dotnet-35-windows) (proprietary) | .NET Framework 3.5 SP1 (with 2.0 and 3.0): turns on the Windows feature |
-| [`NetFx-4`](docs/packages/netfx-4.md) | [Microsoft](https://dotnet.microsoft.com/download/dotnet-framework) (proprietary) | Newest .NET Framework 4.x runtime (4.8.1), installed only where Windows lacks it |
+| [`AspNet-4.8`](docs/packages/aspnet-4.8.md) | [Microsoft](https://learn.microsoft.com/aspnet/overview) (part of Windows) | ASP.NET 4.8 for IIS: turns on the Windows features; installs IIS |
 
 ```powershell
-scoop install -g gesu/NetFx-All    # global, elevated shell; 3.5 and 4.x
-scoop install -g gesu/NetFx-3      # global, elevated shell; alias of NetFx-3.5
-scoop install -g gesu/NetFx-3.5    # global, elevated shell; Windows feature, from Windows Update
-scoop install -g gesu/NetFx-4   # global, elevated shell; for CKAN-NetFx on older Windows
-scoop install -g gesu/DotNet      # global, elevated shell; alias of the newest line
-scoop install -g gesu/NetFx       # global, elevated shell; alias of NetFx-4
-scoop install -g gesu/DotNet-All    # global, elevated shell; every .NET line below
+scoop install -g gesu/DotNet-All             # global, elevated shell; every .NET line below
+scoop install -g gesu/DotNet                 # global, elevated shell; alias of the newest line
 scoop install -g gesu/DotNet-Desktop-11
 scoop install -g gesu/DotNet-Desktop-10
 scoop install -g gesu/DotNet-Desktop-9
@@ -705,8 +700,8 @@ scoop install -g gesu/DotNet-Desktop-3.0
 scoop install -g gesu/DotNet-Runtime-2.2
 scoop install -g gesu/DotNet-Runtime-2.1
 scoop install -g gesu/DotNet-Runtime-2.0
-scoop install -g gesu/DotNet-AspNetCore      # global, elevated shell; alias of the newest Hosting Bundle
 scoop install -g gesu/DotNet-AspNetCore-All  # global, elevated shell; every Hosting Bundle
+scoop install -g gesu/DotNet-AspNetCore      # global, elevated shell; alias of the newest Hosting Bundle
 scoop install -g gesu/DotNet-AspNetCore-11
 scoop install -g gesu/DotNet-AspNetCore-10
 scoop install -g gesu/DotNet-AspNetCore-9
@@ -719,7 +714,12 @@ scoop install -g gesu/DotNet-AspNetCore-3.0
 scoop install -g gesu/DotNet-AspNetCore-2.2
 scoop install -g gesu/DotNet-AspNetCore-2.1
 scoop install -g gesu/DotNet-AspNetCore-2.0
-scoop install -g gesu/AspNet-4.8           # global, elevated shell; Windows feature, installs IIS
+scoop install -g gesu/NetFx-All              # global, elevated shell; 3.5 and 4.x
+scoop install -g gesu/NetFx                  # global, elevated shell; alias of NetFx-4
+scoop install -g gesu/NetFx-4                # global, elevated shell; for CKAN-NetFx on older Windows
+scoop install -g gesu/NetFx-3                # global, elevated shell; alias of NetFx-3.5
+scoop install -g gesu/NetFx-3.5              # global, elevated shell; Windows feature, from Windows Update
+scoop install -g gesu/AspNet-4.8             # global, elevated shell; Windows feature, installs IIS
 ```
 
 #### Visual C++
@@ -728,26 +728,26 @@ Visual C++ Redistributables, one package per version, and abbodi1406's unofficia
 
 | Package | Upstream | About |
 |---|---|---|
-| [`VCRedist`](docs/packages/vcredist.md) | see VCRedist-14 | Alias: the newest Visual C++ runtime (VCRedist-14); not with extras/vcredist |
-| [`VCRedist-AIO`](docs/packages/vcredist-aio.md) | [abbodi1406/vcredist](https://github.com/abbodi1406/vcredist) (Unlicense) | Unofficial all-in-one repack: every Visual C++ runtime in its newest build, VSTOR and VB runtimes; not with VCRedist-* |
-| [`VCRedist-All`](docs/packages/vcredist-all.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Every Visual C++ runtime below at once (2005 to v14), through their packages |
+| 📌 [`VCRedist-All`](docs/packages/vcredist-all.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Every Visual C++ runtime below at once (2005 to v14), through their packages |
+| 📌 [`VCRedist`](docs/packages/vcredist.md) | see VCRedist-14 | Alias: the newest Visual C++ runtime (VCRedist-14); not with extras/vcredist |
 | [`VCRedist-14`](docs/packages/vcredist-14.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ v14 runtime (2015 to 2026), installed only where Windows lacks this version; for KeePassXC |
-| [`VCRedist-2005`](docs/packages/vcredist-2005.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2005 SP1 runtime (8.0, last standalone installer), installed only where Windows lacks it |
-| [`VCRedist-2008`](docs/packages/vcredist-2008.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist#visual-studio-2008-vc-90-sp1-no-longer-supported) (proprietary) | Visual C++ 2008 SP1 runtime (9.0, last standalone installer), installed only where Windows lacks it; for Twine-1 |
-| [`VCRedist-2010`](docs/packages/vcredist-2010.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2010 SP1 runtime (10.0, last standalone installer), installed only where Windows lacks it |
-| [`VCRedist-2012`](docs/packages/vcredist-2012.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2012 Update 4 runtime (11.0, last standalone installer), installed only where Windows lacks it |
 | [`VCRedist-2013`](docs/packages/vcredist-2013.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2013 runtime (12.0, last standalone installer), installed only where Windows lacks it |
+| [`VCRedist-2012`](docs/packages/vcredist-2012.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2012 Update 4 runtime (11.0, last standalone installer), installed only where Windows lacks it |
+| [`VCRedist-2010`](docs/packages/vcredist-2010.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2010 SP1 runtime (10.0, last standalone installer), installed only where Windows lacks it |
+| [`VCRedist-2008`](docs/packages/vcredist-2008.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist#visual-studio-2008-vc-90-sp1-no-longer-supported) (proprietary) | Visual C++ 2008 SP1 runtime (9.0, last standalone installer), installed only where Windows lacks it; for Twine-1 |
+| [`VCRedist-2005`](docs/packages/vcredist-2005.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2005 SP1 runtime (8.0, last standalone installer), installed only where Windows lacks it |
+| [`VCRedist-AIO`](docs/packages/vcredist-aio.md) | [abbodi1406/vcredist](https://github.com/abbodi1406/vcredist) (Unlicense) | Unofficial all-in-one repack: every Visual C++ runtime in its newest build, VSTOR and VB runtimes; not with VCRedist-* |
 
 ```powershell
-scoop install -g gesu/VCRedist    # global, elevated shell; alias of VCRedist-14
-scoop install -g gesu/VCRedist-AIO  # global, elevated shell; unofficial, newest builds; not with VCRedist-*
-scoop install -g gesu/VCRedist-All  # global, elevated shell; every runtime below
-scoop install -g gesu/VCRedist-14   # global, elevated shell; for KeePassXC
-scoop install -g gesu/VCRedist-2005 # global, elevated shell
-scoop install -g gesu/VCRedist-2008 # global, elevated shell; for Twine-1
-scoop install -g gesu/VCRedist-2010 # global, elevated shell
-scoop install -g gesu/VCRedist-2012 # global, elevated shell
-scoop install -g gesu/VCRedist-2013 # global, elevated shell
+scoop install -g gesu/VCRedist-All   # global, elevated shell; every runtime below
+scoop install -g gesu/VCRedist       # global, elevated shell; alias of VCRedist-14
+scoop install -g gesu/VCRedist-14    # global, elevated shell; for KeePassXC
+scoop install -g gesu/VCRedist-2013  # global, elevated shell
+scoop install -g gesu/VCRedist-2012  # global, elevated shell
+scoop install -g gesu/VCRedist-2010  # global, elevated shell
+scoop install -g gesu/VCRedist-2008  # global, elevated shell; for Twine-1
+scoop install -g gesu/VCRedist-2005  # global, elevated shell
+scoop install -g gesu/VCRedist-AIO   # global, elevated shell; unofficial, newest builds; not with VCRedist-*
 ```
 
 #### Other
@@ -756,44 +756,44 @@ Every other runtime; [`Runtimes-All`](docs/packages/runtimes-all.md) installs al
 
 | Package | Upstream | About |
 |---|---|---|
-| [`Steamworks-Common-Redistributables`](docs/packages/steamworks-common-redistributables.md) | Microsoft, NVIDIA, OpenAL | Alias of Steam's App 228980: every runtime Steam installs for games, from official sources |
-| [`PhysX-All`](docs/packages/physx-all.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx-system-software/) (proprietary) | PhysX and PhysX-Legacy at once |
-| [`PhysX`](docs/packages/physx.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx-system-software/) (proprietary) | NVIDIA PhysX System Software, for PhysX games (SDK 2.7.1 and later) |
-| [`PhysX-Legacy`](docs/packages/physx-legacy.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx/9_13_0604/physx-9-13-0604-legacy-driver/) (proprietary) | PhysX runtimes for games from 2007 and earlier |
-| [`Runtimes-All`](docs/packages/runtimes-all.md) | Microsoft (proprietary) | Every runtime below at once: VCRedist-All, DotNet-All, NetFx-All, XNA-All, DirectX-June2010, VSTOR-2010 |
+| 📌 [`Runtimes-All`](docs/packages/runtimes-all.md) | Microsoft (proprietary) | Every runtime below at once: VCRedist-All, DotNet-All, NetFx-All, XNA-All, DirectX-June2010, VSTOR-2010 |
 | [`Runtimes-Current`](docs/packages/runtimes-current.md) | Microsoft (proprietary) | Only the newest supported runtimes: VCRedist, DotNet and NetFx (aliases) |
+| 📌 [`XNA-All`](docs/packages/xna-all.md) | Microsoft (proprietary) | Every XNA Framework runtime below at once (3.0, 3.1, 4.0 Refresh) |
+| 📌 [`XNA`](docs/packages/xna.md) | see XNA-4 | Alias: the newest XNA Framework (XNA-4) |
+| [`XNA-4`](docs/packages/xna-4.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=27598) (proprietary) | XNA Framework 4.0 Refresh, for XNA games |
+| [`XNA-3.1`](docs/packages/xna-3.1.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=15163) (proprietary) | XNA Framework 3.1, for XNA 3.1 games |
+| [`XNA-3.0`](docs/packages/xna-3.0.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=22588) (proprietary) | XNA Framework 3.0, for XNA 3.0 games |
+| 📌 [`PhysX-All`](docs/packages/physx-all.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx-system-software/) (proprietary) | PhysX and PhysX-Legacy at once |
+| 📌 [`PhysX`](docs/packages/physx.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx-system-software/) (proprietary) | NVIDIA PhysX System Software, for PhysX games (SDK 2.7.1 and later) |
+| [`PhysX-Legacy`](docs/packages/physx-legacy.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx/9_13_0604/physx-9-13-0604-legacy-driver/) (proprietary) | PhysX runtimes for games from 2007 and earlier |
 | [`DirectX-June2010`](docs/packages/directx-june2010.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=8109) (proprietary) | Legacy DirectX extras for older games (D3DX, XInput 1.3, XAudio 2.7) |
 | [`VSTOR-2010`](docs/packages/vstor-2010.md) | [Microsoft](https://learn.microsoft.com/visualstudio/vsto/visual-studio-tools-for-office-runtime) (proprietary) | Visual Studio Tools for Office runtime, for Office add-ins |
-| [`XNA`](docs/packages/xna.md) | see XNA-4 | Alias: the newest XNA Framework (XNA-4) |
-| [`XNA-All`](docs/packages/xna-all.md) | Microsoft (proprietary) | Every XNA Framework runtime below at once (3.0, 3.1, 4.0 Refresh) |
-| [`XNA-3.0`](docs/packages/xna-3.0.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=22588) (proprietary) | XNA Framework 3.0, for XNA 3.0 games |
-| [`XNA-3.1`](docs/packages/xna-3.1.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=15163) (proprietary) | XNA Framework 3.1, for XNA 3.1 games |
-| [`XNA-4`](docs/packages/xna-4.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=27598) (proprietary) | XNA Framework 4.0 Refresh, for XNA games |
-| [`Cygwin-Runtime`](docs/packages/cygwin-runtime.md) | [cygwin.com](https://cygwin.com) (LGPL-3.0 or later) | `cygwin1.dll` without installing Cygwin; for zapret's `winws` |
 | [`OpenAL`](docs/packages/openal.md) | [openal.org](https://www.openal.org/downloads/) (Creative Labs, freeware) | OpenAL 1.1 runtime (router `OpenAL32.dll`, last release), installed only where Windows lacks it; for games
 | [`OpenAL-Soft`](docs/packages/openal-soft.md) | [kcat/openal-soft](https://github.com/kcat/openal-soft) (LGPL-2.0 or later) | Software OpenAL with HRTF and surround, added to the system router; `openal-info`, `alsoft-config`
+| [`Cygwin-Runtime`](docs/packages/cygwin-runtime.md) | [cygwin.com](https://cygwin.com) (LGPL-3.0 or later) | `cygwin1.dll` without installing Cygwin; for zapret's `winws` |
 | [`WebView2-Runtime`](docs/packages/webview2-runtime.md) | [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) (proprietary) | Edge WebView2 Runtime (Fixed Version, unchanged) updated by Scoop instead of MicrosoftEdgeUpdate; every WebView2 app on the machine gets it through Microsoft's policy, sandboxed apps such as Teams included; Evergreen stays, overridden |
 | [`WebView2-Runtime-Debloated`](docs/packages/webview2-runtime-debloated.md) | [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) (proprietary) | The same without Copilot, telemetry clients, crash reports, unused Edge parts and other languages (en-US plus the machine's and user's), and with Microsoft's experimentation service off; only one of the two |
+| [`Steamworks-Common-Redistributables`](docs/packages/steamworks-common-redistributables.md) | Microsoft, NVIDIA, OpenAL | Alias of Steam's App 228980: every runtime Steam installs for games, from official sources |
 
 ```powershell
-scoop install gesu/Cygwin-Runtime
-scoop install -g gesu/OpenAL      # global, elevated shell
-scoop install -g gesu/OpenAL-Soft # global, elevated shell; installs OpenAL
-scoop install -g gesu/Steamworks-Common-Redistributables  # global, elevated shell; everything Steam installs
+scoop install -g gesu/Runtimes-All                        # global, elevated shell; every runtime below
+scoop install -g gesu/Runtimes-Current                    # global, elevated shell; only the newest supported ones
+scoop install -g gesu/XNA-All                             # global, elevated shell; 3.0, 3.1 and 4.0
+scoop install -g gesu/XNA                                 # global, elevated shell; alias of XNA-4
+scoop install -g gesu/XNA-4
+scoop install -g gesu/XNA-3.1
+scoop install -g gesu/XNA-3.0
 scoop install -g gesu/PhysX-All
 scoop install -g gesu/PhysX
 scoop install -g gesu/PhysX-Legacy
-scoop install -g gesu/Runtimes-All  # global, elevated shell; every runtime below
-scoop install -g gesu/Runtimes-Current  # global, elevated shell; only the newest supported ones
 scoop install -g gesu/DirectX-June2010
 scoop install -g gesu/VSTOR-2010
-scoop install -g gesu/XNA         # global, elevated shell; alias of XNA-4
-scoop install -g gesu/XNA-All      # global, elevated shell; 3.0, 3.1 and 4.0
-scoop install -g gesu/XNA-3.0
-scoop install -g gesu/XNA-3.1
-scoop install -g gesu/XNA-4
-scoop install -g gesu/WebView2-Runtime            # global, elevated shell; replaces Evergreen for apps
-scoop install -g gesu/WebView2-Runtime-Debloated  # global, elevated shell; or this one
+scoop install -g gesu/OpenAL                              # global, elevated shell
+scoop install -g gesu/OpenAL-Soft                         # global, elevated shell; installs OpenAL
+scoop install gesu/Cygwin-Runtime
+scoop install -g gesu/WebView2-Runtime                    # global, elevated shell; replaces Evergreen for apps
+scoop install -g gesu/WebView2-Runtime-Debloated          # global, elevated shell; or this one
+scoop install -g gesu/Steamworks-Common-Redistributables  # global, elevated shell; everything Steam installs
 ```
 
 ### Databases
