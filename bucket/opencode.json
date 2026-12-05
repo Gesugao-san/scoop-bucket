@@ -1,0 +1,111 @@
+{
+    "version": "2.4.5",
+    "description": "opencode: open source AI coding agent for the terminal (TUI), with any model provider. Native build from the official npm packages.",
+    "homepage": "https://opencode.ai",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/anomalyco/opencode/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Command: opencode. The 'opencode' shortcut in Scoop Apps opens it in your profile folder.",
+        "Update with 'scoop update opencode'. To stop opencode from checking for and installing updates itself, put",
+        "\"update\": \"disable\" into its global config, %USERPROFILE%\\.config\\opencode\\opencode.json.",
+        "Config, sessions and provider keys live in your profile, outside Scoop: they survive updates and uninstall."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.4.5.tgz#/cli-windows-x64.tgz.dl",
+                "https://registry.npmjs.org/@opencode/cli-windows-x64-baseline/-/cli-windows-x64-baseline-2.4.5.tgz#/cli-windows-x64-baseline.tgz.dl"
+            ],
+            "hash": [
+                "sha512:d957b1818a51a73882993215f7ce0297b8b9a105b076d9d19cbccfd45c246d4711f708861c69a00a86b92804e0cf1087947640e599c8765a2ec8d5be8356b986",
+                "sha512:ac6a5a46140f76932562ac41365b44cb5ff81f04c63b96c3f017f07b2859741555da979a089691f51e7f772b5c4a3a0ac58214102a4301bf5d3619989d816686"
+            ]
+        },
+        "arm64": {
+            "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/-/cli-windows-arm64-2.4.5.tgz#/cli-windows-arm64.tgz.dl",
+            "hash": "sha512:bc5c711ee750304f1821589ddc8e629efa370fcf226a9177603beb37a20733f30898ee5b10b3f712771a9a797028ffe4a2c99b5b4fe4a05f212719cfa6b68d4f"
+        }
+    },
+    "pre_install": [
+        "# Each npm tarball unpacks to package\\bin\\opencode.exe. x64 has two builds: the regular one needs AVX2, the baseline",
+        "# one runs on any x64 CPU. Unpack the one this CPU can run.",
+        "$pick = 'cli-windows-arm64'",
+        "if ($architecture -ne 'arm64') {",
+        "  Add-Type -Namespace GesuOpencode -Name Cpu -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern bool IsProcessorFeaturePresent(int feature);' -ErrorAction SilentlyContinue",
+        "  # 40: PF_AVX2_INSTRUCTIONS_AVAILABLE",
+        "  $pick = if ([GesuOpencode.Cpu]::IsProcessorFeaturePresent(40)) { 'cli-windows-x64' } else { 'cli-windows-x64-baseline' }",
+        "}",
+        "# The downloads end in .dl so that Scoop does not unpack both into the same folder; tar.exe ships with Windows 10 1803+.",
+        "tar.exe -xzf \"$dir\\$pick.tgz.dl\" -C $dir --strip-components=2 package/bin/opencode.exe",
+        "if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath \"$dir\\opencode.exe\")) { error \"Could not unpack $pick.tgz.dl (tar exit code $LASTEXITCODE).\"; break }",
+        "Get-ChildItem -LiteralPath $dir -Filter '*.tgz.dl' -File | Remove-Item -Force",
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'opencode' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (opencode). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "# opencode is a full-screen terminal app working on the current folder. The shortcut opens this micro-launcher,",
+            "# which starts it in your profile folder instead of the app folder.",
+            "$lines = @('@ECHO OFF', ':: opencode: starts the AI coding agent in your profile folder.', ':: Written by the gesu Scoop bucket at install time.', 'CD /D \"%USERPROFILE%\"', 'CALL \"%~dp0opencode.exe\" %*', 'IF ERRORLEVEL 1 PAUSE', '')",
+            "[IO.File]::WriteAllText(\"$dir\\opencode-start.cmd\", ($lines -join \"`r`n\"))"
+        ]
+    },
+    "bin": "opencode.exe",
+    "shortcuts": [
+        [
+            "opencode-start.cmd",
+            "opencode"
+        ]
+    ],
+    "checkver": {
+        "url": "https://registry.npmjs.org/@opencode/cli/latest",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-$version.tgz#/cli-windows-x64.tgz.dl",
+                    "https://registry.npmjs.org/@opencode/cli-windows-x64-baseline/-/cli-windows-x64-baseline-$version.tgz#/cli-windows-x64-baseline.tgz.dl"
+                ],
+                "hash": [
+                    {
+                        "url": "https://registry.npmjs.org/@opencode/cli-windows-x64/$version",
+                        "regex": "sha512-$base64"
+                    },
+                    {
+                        "url": "https://registry.npmjs.org/@opencode/cli-windows-x64-baseline/$version",
+                        "regex": "sha512-$base64"
+                    }
+                ]
+            },
+            "arm64": {
+                "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/-/cli-windows-arm64-$version.tgz#/cli-windows-arm64.tgz.dl",
+                "hash": {
+                    "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/$version",
+                    "regex": "sha512-$base64"
+                }
+            }
+        }
+    }
+}
