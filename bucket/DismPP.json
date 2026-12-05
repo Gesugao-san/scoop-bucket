@@ -1,0 +1,44 @@
+{
+    "version": "10.1.1002.1B",
+    "description": "Dism++: Windows maintenance tool with a GUI over the component store (CBS) and DISM: cleanup, updates, drivers, apps, startup items, image backup and restore. Portable.",
+    "homepage": "https://github.com/Chuyu-Team/Dism-Multi-language",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/Chuyu-Team/Dism-Multi-language/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Dism++ asks for administrator rights at start (UAC). Its settings (Config\\Config.ini) and the backups it makes",
+        "of removed items (ActiveBackup) are persisted in %USERPROFILE%\\scoop\\persist\\DismPP.",
+        "Upstream's last release is from 2022; it still works on Windows 10 and 11, but check what a cleanup removes before running it."
+    ],
+    "url": "https://github.com/Chuyu-Team/Dism-Multi-language/releases/download/v10.1.1002.2/Dism++10.1.1002.1B.zip",
+    "hash": "5bbab96d60704854efd8246a7d9371688b9102261544827fc8884126d70bcb3b",
+    "pre_install": [
+        "# Keep only the exe for this machine, under one name, so the shortcut and the persisted settings are the same everywhere.",
+        "$exe = @{ '64bit' = 'Dism++x64.exe'; '32bit' = 'Dism++x86.exe'; 'arm64' = 'Dism++ARM64.exe' }[$architecture]",
+        "Get-ChildItem -LiteralPath $dir -Filter 'Dism++*.exe' -File | Where-Object Name -ne $exe | Remove-Item -Force",
+        "Rename-Item -LiteralPath \"$dir\\$exe\" -NewName 'Dism++.exe'",
+        "# Scoop would create a folder for a missing persisted file.",
+        "if (!(Test-Path -LiteralPath \"$persist_dir\\Config\\Config.ini\")) { New-Item -Path \"$dir\\Config\\Config.ini\" -ItemType File -Force | Out-Null }",
+        "# A running Dism++ from this package locks its files.",
+        "$running = Get-Process -Name 'Dism++' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith((Split-Path -Parent $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running -and $cmd -eq 'update') { error \"Close Dism++ first, then run 'scoop update $app' again.\"; break }"
+    ],
+    "shortcuts": [
+        [
+            "Dism++.exe",
+            "Dism++"
+        ]
+    ],
+    "persist": [
+        "ActiveBackup",
+        "Config\\Config.ini"
+    ],
+    "checkver": {
+        "url": "https://github.com/Chuyu-Team/Dism-Multi-language/releases/latest",
+        "regex": "releases/download/v(?<tag>[\\d.]+)/Dism%2B%2B(?<version>[\\d.]+\\w?)\\.zip"
+    },
+    "autoupdate": {
+        "url": "https://github.com/Chuyu-Team/Dism-Multi-language/releases/download/v$matchTag/Dism++$version.zip"
+    }
+}
