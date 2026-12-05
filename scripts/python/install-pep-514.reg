@@ -1,0 +1,19 @@
+Windows Registry Editor Version 5.00
+
+; PEP 514 registration of a Python installed by the gesu Scoop bucket, so that the py launcher, IDEs and installers
+; find it. The package fills in the placeholders at install time; see docs/packages/python.md.
+
+[HKEY_CURRENT_USER\Software\Python\PythonCore\$py_version]
+"DisplayName"="Python $py_version ($py_archLabel, Scoop)"
+"SupportUrl"="https://www.python.org/"
+"Version"="$py_fullversion"
+"SysVersion"="$py_version"
+"SysArchitecture"="$py_bits"
+
+[HKEY_CURRENT_USER\Software\Python\PythonCore\$py_version\InstallPath]
+@="$py_root\\"
+"ExecutablePath"="$py_root\\python.exe"
+"WindowedExecutablePath"="$py_root\\pythonw.exe"
+
+[HKEY_CURRENT_USER\Software\Python\PythonCore\$py_version\PythonPath]
+@="$py_root\\Lib\;$py_root\\DLLs\\"

@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; Removes the PEP 514 registration written by install-pep-514.reg.
+
+[-HKEY_CURRENT_USER\Software\Python\PythonCore\$py_version]
