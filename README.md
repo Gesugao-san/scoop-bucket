@@ -674,7 +674,7 @@ Every other runtime; [`Runtimes-All`](docs/packages/runtimes-all.md) installs al
 
 | Package | Upstream | About |
 |---|---|---|
-| [`Steamworks-Common-Redistributables`](docs/packages/steamworks-common-redistributables.md) | Microsoft, NVIDIA, OpenAL | Phantom of Steam's App 228980: every runtime Steam installs for games, from official sources |
+| [`Steamworks-Common-Redistributables`](docs/packages/steamworks-common-redistributables.md) | Microsoft, NVIDIA, OpenAL | Alias of Steam's App 228980: every runtime Steam installs for games, from official sources |
 | [`PhysX-All`](docs/packages/physx-all.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx-system-software/) (proprietary) | PhysX and PhysX-Legacy at once |
 | [`PhysX`](docs/packages/physx.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx-system-software/) (proprietary) | NVIDIA PhysX System Software, for PhysX games (SDK 2.7.1 and later) |
 | [`PhysX-Legacy`](docs/packages/physx-legacy.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx/9_13_0604/physx-9-13-0604-legacy-driver/) (proprietary) | PhysX runtimes for games from 2007 and earlier |

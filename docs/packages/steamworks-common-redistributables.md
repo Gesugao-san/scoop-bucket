@@ -7,13 +7,13 @@
 | Install | `scoop install -g gesu/Steamworks-Common-Redistributables           # global, elevated shell` |
 | UniGetUI | `unigetui://package?manager=scoop&source=gesu&id=Steamworks-Common-Redistributables` |
 
-A **phantom** of Steam's *Steamworks Common Redistributables*: a package with nothing of its own that installs, from official sources, every runtime that Steam can install for games, through this bucket's packages. It `depends` on [`Runtimes-All`](runtimes-all.md), [`OpenAL`](openal.md) and [`PhysX-All`](physx-all.md).
+An **alias** of Steam's *Steamworks Common Redistributables*: a package with nothing of its own that installs, from official sources, every runtime that Steam can install for games, through this bucket's packages. It `depends` on [`Runtimes-All`](runtimes-all.md), [`OpenAL`](openal.md) and [`PhysX-All`](physx-all.md).
 
 ## What Steam's original is
 
 *Steamworks Common Redistributables* ([App 228980](https://steamdb.info/app/228980/), type *Tool*) is not a program: it is a cache of runtime installers in `<library>\steamapps\common\Steamworks Shared\_CommonRedist`, one copy per Steam library, with an install script (`installscript.vdf`) for each runtime that Valve writes and keeps up to date. A game only ticks the runtimes it needs in the Steamworks admin panel; on the game's first start (*Running install script*) Steam runs those installers silently and records each success under `HKLM\SOFTWARE\Wow6432Node\Valve\Steam\Apps\CommonRedist\<runtime>\<version>`, so it does not run them again ([Steamworks docs](https://partner.steamgames.com/doc/features/common_redist)). Details in the [research note](../research/steamworks-common-redist.md).
 
-Why a phantom: the cache is installers only, several hundred MB per library, and Steam installs a runtime only when a game asks for it, on that game's first start, with Valve's choice of versions. This package installs them all at once, before any game, in their newest official builds, and keeps them updated with Scoop; it is also handy without Steam (GOG, other stores, old discs).
+Why an alias: the cache is installers only, several hundred MB per library, and Steam installs a runtime only when a game asks for it, on that game's first start, with Valve's choice of versions. This package installs them all at once, before any game, in their newest official builds, and keeps them updated with Scoop; it is also handy without Steam (GOG, other stores, old discs).
 
 ## Depot by depot
 
