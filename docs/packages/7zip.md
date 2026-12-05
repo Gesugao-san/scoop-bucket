@@ -27,6 +27,12 @@ The 7-Zip entries in Explorer's context menu (*7-Zip > Extract here*, *Add to ar
 reg import "%USERPROFILE%\scoop\apps\7zip\current\install-context.reg"
 ```
 
+In PowerShell, `%USERPROFILE%` is not expanded (`reg` then fails with *Error opening the file*); use:
+
+```powershell
+reg import "$env:USERPROFILE\scoop\apps\7zip\current\install-context.reg"
+```
+
 (global install: `%ProgramData%\scoop\apps\7zip\current`, and the entries go to `HKLM`). `scoop uninstall 7zip` imports `uninstall-context.reg`. Explorer keeps `7-zip.dll` loaded while it runs: if Scoop cannot delete it on update or uninstall, restart Explorer (`Stop-Process -Name explorer`) and try again.
 
 ## Settings and data

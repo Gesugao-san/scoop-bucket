@@ -11,7 +11,8 @@
         "Named 7zip because Scoop looks for its 7-Zip helper under that name.",
         "",
         "Explorer context menu, run once (user install; global: %ProgramData%\\scoop\\apps\\7zip\\current):",
-        "  reg import \"%USERPROFILE%\\scoop\\apps\\7zip\\current\\install-context.reg\"",
+        "  reg import \"%USERPROFILE%\\scoop\\apps\\7zip\\current\\install-context.reg\"   (cmd)",
+        "  reg import \"$env:USERPROFILE\\scoop\\apps\\7zip\\current\\install-context.reg\"   (PowerShell)",
         "uninstall-context.reg undoes it; 'scoop uninstall 7zip' runs it. If removing files fails then, restart Explorer:",
         "  Stop-Process -Name explorer"
     ],
