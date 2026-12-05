@@ -54,7 +54,6 @@ From the laptop's BCU export of 5 Dec 2026: installed with Chocolatey there, not
 
 - [ ] **AnyDesk**: remote desktop (proprietary; Chocolatey had `anydesk.install` and `anydesk.portable`). To decide: portable only or also the service for unattended access, like `RustDesk` and `RustDesk-Service`.
 - [ ] **AutoHotkey**: scripting for hotkeys and automation (GPL-2.0; Chocolatey had the portable build). To check: v2 and v1 (legacy scripts) as two packages?
-- [ ] **FileZilla**: FTP/SFTP client (GPL-2.0). To check: the official download page bundles adware offers; take the plain zip from the official mirror only.
 - [ ] **Google Chrome**: browser (proprietary). To check: whether a Scoop package makes sense next to Google's own updater (like the Edge plan above); enterprise MSI vs the standalone installer.
 - [ ] **Java Decompiler GUI** (JD-GUI, GPL-3.0): needs a Java runtime (`temurin*-jre` are on the laptop). To check: upstream activity, jar vs exe wrapper.
 - [ ] **KDE Connect**: phone integration (GPL-2.0+, KDE). To check: Windows builds from KDE's binary factory or the Microsoft Store, installer vs portable.

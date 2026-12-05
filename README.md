@@ -360,11 +360,13 @@ scoop install gesu/Tftpd64
 |---|---|---|
 | [`PuTTY`](docs/packages/putty.md) | [chiark.greenend.org.uk/~sgtatham/putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/) (Simon Tatham) | SSH, Telnet and serial client |
 | [`Tabby`](docs/packages/tabby.md) | [tabby.sh](https://tabby.sh) ([Eugeny/tabby](https://github.com/Eugeny/tabby), MIT) | Terminal with SSH, SFTP and serial |
+| [`FileZilla`](docs/packages/filezilla.md) | [filezilla-project.org](https://filezilla-project.org) (GPL-2.0-or-later) | FTP, FTPS and SFTP client; official installer from Chocolatey's package, portable settings |
 | [`OpenSSH`](docs/packages/openssh.md) | [PowerShell/Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH) (Microsoft, SSH-OpenSSH) | OpenSSH client and key tools, newer than the one built into Windows; sshd on request |
 
 ```powershell
 scoop install gesu/PuTTY
 scoop install gesu/Tabby
+scoop install gesu/FileZilla  # conflicts with extras/filezilla
 scoop install gesu/OpenSSH   # Windows' own OpenSSH Client comes first on the PATH while it is on
 ```
 

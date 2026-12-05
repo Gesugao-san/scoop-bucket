@@ -1,0 +1,72 @@
+{
+    "version": "3.72.1",
+    "description": "FileZilla Client: FTP, FTPS and SFTP client with a two-pane GUI, site manager and transfer queue. The official installer, taken from Chocolatey's package and unpacked; portable settings.",
+    "homepage": "https://filezilla-project.org",
+    "license": {
+        "identifier": "GPL-2.0-or-later",
+        "url": "https://filezilla-project.org/license.php"
+    },
+    "notes": [
+        "FileZilla's author asks package managers not to download from filezilla-project.org: this package takes the",
+        "official installer from Chocolatey's FileZilla package (packages.chocolatey.org) and unpacks it.",
+        "Sites, settings and the queue are kept in %USERPROFILE%\\scoop\\persist\\FileZilla\\data (fzdefaults.xml);",
+        "a FileZilla installed before keeps its own in %APPDATA%\\FileZilla: copy them over to keep your sites (see the package page).",
+        "Its update check is off: update with 'scoop update FileZilla'."
+    ],
+    "url": "https://packages.chocolatey.org/filezilla.3.72.1.nupkg",
+    "hash": "b2f058831a72a522b1230c5e2230ff4dc5cc107bd1d00bf89babf55e00a840e5",
+    "extract_dir": "tools",
+    "architecture": {
+        "64bit": {
+            "pre_install": [
+                "# Keep the installer for this machine; its SHA-512 is in the package's legal\\VERIFICATION.txt, from filezilla-project.org.",
+                "Get-ChildItem -LiteralPath $dir -Exclude '*win64*' | Remove-Item -Recurse -Force",
+                "Get-ChildItem -LiteralPath $dir -Filter '*.exe' | Rename-Item -NewName 'setup.exe'"
+            ]
+        },
+        "32bit": {
+            "pre_install": [
+                "# Keep the installer for this machine; its SHA-512 is in the package's legal\\VERIFICATION.txt, from filezilla-project.org.",
+                "Get-ChildItem -LiteralPath $dir -Exclude '*win32*' | Remove-Item -Recurse -Force",
+                "Get-ChildItem -LiteralPath $dir -Filter '*.exe' | Rename-Item -NewName 'setup.exe'"
+            ]
+        }
+    },
+    "installer": {
+        "script": [
+            "# The NSIS installer unpacks with 7-Zip (its own uninstaller and plugin files left out). fzdefaults.xml next to",
+            "# filezilla.exe makes it portable: config and cache in the persisted data folder, no update check.",
+            "Expand-7zipArchive -Path \"$dir\\setup.exe\" -DestinationPath $dir -Switches '-xr!$* -xr!unins*' -Removal",
+            "$xml = @(",
+            "  '<FileZilla3>',",
+            "  '  <Settings>',",
+            "  '    <Setting name=\"Config Location\">data\\config</Setting>',",
+            "  '    <Setting name=\"Cache directory\">data\\cache</Setting>',",
+            "  '    <Setting name=\"Disable update check\">1</Setting>',",
+            "  '  </Settings>',",
+            "  '</FileZilla3>',",
+            "  ''",
+            ") -join \"`r`n\"",
+            "[IO.File]::WriteAllText(\"$dir\\fzdefaults.xml\", $xml)"
+        ]
+    },
+    "pre_uninstall": [
+        "$running = Get-Process -Name 'filezilla' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith((Split-Path -Parent $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running) { error \"Close FileZilla first, then run 'scoop $cmd $app' again.\"; break }"
+    ],
+    "bin": "filezilla.exe",
+    "shortcuts": [
+        [
+            "filezilla.exe",
+            "FileZilla"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "url": "https://community.chocolatey.org/api/v2/FindPackagesById()?id='filezilla'&$filter=IsLatestVersion",
+        "regex": "<d:Version>([\\d.]+)</d:Version>"
+    },
+    "autoupdate": {
+        "url": "https://packages.chocolatey.org/filezilla.$version.nupkg"
+    }
+}
