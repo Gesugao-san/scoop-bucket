@@ -138,6 +138,13 @@ More drivers for [`Android-Drivers-All`](docs/packages/android-drivers-all.md), 
 - [ ] **Huawei** (HiSuite's USB drivers) and **Oppo/Realme/OnePlus**: no catalog entries found; HiSuite bundles them. To check: standalone driver downloads from the vendors.
 - [ ] **Xiaomi `android_winusb.inf`**: installed by MiFlash and Mi Unlock; a standalone package only if a device needs it without those tools.
 
+## USB-serial drivers
+
+Found while adding [`Enjoy-Block`](docs/packages/enjoy-block.md), whose archive carries old copies of both; put off on 5 Dec 2026. Official sources only, not the copies from that archive:
+
+- [ ] **CH340/CH341** (WCH `CH341SER`, USB-serial chip of most cheap Arduino clones, Otto and ESP boards): [wch-ic.com](https://www.wch-ic.com/downloads/CH341SER_EXE.html). To check: the stable download link and a version to read for `checkver`, whether the `.inf` from the setup can be installed with `pnputil` (global, `-g`) instead of running `SETUP.EXE`, the signature, uninstall (`pnputil /delete-driver`), whether Windows Update installs it anyway.
+- [ ] **CP210x** (Silicon Labs VCP driver, ESP32 DevKits and NodeMCU): [silabs.com](https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers). To check: the same, for the *Universal Windows Driver* zip (x64, x86, ARM64; `pnputil` or `CP210xVCPInstaller_x64.exe`), its license (`SLAB_License_Agreement_VCP_Windows.txt`), and a name for both (`CH341SER`, `CP210x-VCP`?).
+
 ## Upstream fixes
 
 - [ ] **BCU icons for Scoop apps**: Bulk Crap Uninstaller takes a Scoop app's icon only from shortcut targets that are `.ico` or `.exe` (`source/UninstallTools/Factory/ScoopFactory.cs`), so the 66 packages here whose shortcut opens a `.cmd` micro-launcher get the console icon, and the fourth shortcut field (icon) is ignored. Suggest a small PR to [Klocman/Bulk-Crap-Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller): also try `x[3]` of each shortcut before its target. Show the diff and text before opening it. Put off on 4 Dec 2026.
