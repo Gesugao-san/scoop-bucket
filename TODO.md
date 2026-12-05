@@ -84,7 +84,7 @@ From the user's BCU export of 5 Dec 2026, asked for on 5 Dec 2026. For each: ups
 - [ ] **RPG Maker**: asked for "if possible". Proprietary and paid (Gotcha Gotcha Games / Kadokawa). To check: whether the official free trial of RPG Maker MZ (rpgmakerweb.com) can be packaged, the old free RTP packages (RPG Maker 2000/2003/XP/VX/VX Ace RTP, needed to play games made with them: likely the best fit), and the Steam versions as launcher packages.
 - Not packages: ASUS ROG Live Service, ROGLSLoader, AsusROGLSLService, ASUS Update Helper, ASUS Framework Service, AsIO3 Driver, Armoury Crate Service and `{6EE02C78-…}` are parts of Armoury Crate, which installs and updates them itself; *Easy eSports client* comes with Steam games; EasyAntiCheat_EOS is under *Games*; VSTOR 2010 is [`VSTOR-2010`](docs/packages/vstor-2010.md).
 
-## From Gena's PC
+## From friend 1's PC (5 Dec 2026)
 
 Programs a friend uses, listed on 5 Dec 2026, to bring into the bucket. His OS is still unclear (Windows Vista SP2 or a Windows 10/Server): Scoop does not run on Vista, so settle that first. For each: upstream, license, portable vs installer, where settings live (`persist`), and which are already in Main/Extras.
 
@@ -129,9 +129,9 @@ From the laptop's BCU export of 5 Dec 2026: installed with Chocolatey there, not
 - [ ] **Microsoft Web Services Enhancements (WSE) 3.0** (`MicrosoftWSE`): 2005 add-on for .NET 2.0 ASMX services (WS-Security, MTOM), replaced by WCF in .NET 3.0, unsupported. Only old programs that reference `Microsoft.Web.Services3.dll` need it. First check on the laptop whether anything uses it (`WHERE /R "%ProgramFiles%" Microsoft.Web.Services3.dll`, also `%ProgramFiles(x86)%`); a package only if something does, like the runtime packages (installs, does not uninstall).
 - [ ] **.NET Framework 4.5.1 and 4.5.2 Developer Packs** (`netfx-4.5.1-devpack`, `netfx-4.5.2-devpack`): reference assemblies for building projects that target 4.5.1/4.5.2 (out of support since April 2022); not needed to run programs. Only for building such projects with VS 2019 Build Tools; the NuGet packages `Microsoft.NETFramework.ReferenceAssemblies.net451`/`net452` do the same per project. Probably no package; decide with the user.
 
-## From a friend's PC (6 Dec 2026)
+## From friend 2's PC (6 Dec 2026)
 
-Programs on a friend's PC, from an installed-apps list of 6 Dec 2026, gone through line by line. Already in the bucket: 7-Zip, Apple Mobile Device Support, Git, Node.js, Notepad++, OpenAL, Paint.NET, PhysX (legacy and system software), Python 3 and its launcher, Radmin VPN, Steam, Windows Terminal, opencode, Visual C++ 2005 to v14, .NET Desktop Runtime 6 and 10, XNA 4.0 Refresh, VSTO 2010 runtime, Microsoft Teams, WinGet (App Installer), Claude Desktop. Already listed above: .NET Framework 1.1 (`NetFx-1.1`), HxD, qBittorrent, Telegram, Microsoft Edge, Windows App Runtime.
+Programs on friend 2's PC, from an installed-apps list of 6 Dec 2026, gone through line by line. Already in the bucket: 7-Zip, Apple Mobile Device Support, Git, Node.js, Notepad++, OpenAL, Paint.NET, PhysX (legacy and system software), Python 3 and its launcher, Radmin VPN, Steam, Windows Terminal, opencode, Visual C++ 2005 to v14, .NET Desktop Runtime 6 and 10, XNA 4.0 Refresh, VSTO 2010 runtime, Microsoft Teams, WinGet (App Installer), Claude Desktop. Already listed above: .NET Framework 1.1 (`NetFx-1.1`), HxD, qBittorrent, Telegram, Microsoft Edge, Windows App Runtime.
 
 ### Apps
 
