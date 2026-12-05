@@ -129,6 +129,126 @@ From the laptop's BCU export of 5 Dec 2026: installed with Chocolatey there, not
 - [ ] **Microsoft Web Services Enhancements (WSE) 3.0** (`MicrosoftWSE`): 2005 add-on for .NET 2.0 ASMX services (WS-Security, MTOM), replaced by WCF in .NET 3.0, unsupported. Only old programs that reference `Microsoft.Web.Services3.dll` need it. First check on the laptop whether anything uses it (`WHERE /R "%ProgramFiles%" Microsoft.Web.Services3.dll`, also `%ProgramFiles(x86)%`); a package only if something does, like the runtime packages (installs, does not uninstall).
 - [ ] **.NET Framework 4.5.1 and 4.5.2 Developer Packs** (`netfx-4.5.1-devpack`, `netfx-4.5.2-devpack`): reference assemblies for building projects that target 4.5.1/4.5.2 (out of support since April 2022); not needed to run programs. Only for building such projects with VS 2019 Build Tools; the NuGet packages `Microsoft.NETFramework.ReferenceAssemblies.net451`/`net452` do the same per project. Probably no package; decide with the user.
 
+## From Kirill's PC (6 Dec 2026)
+
+Programs on Kirill's (the user's friend's) PC, from his installed-apps list of 6 Dec 2026, gone through line by line. Already in the bucket: 7-Zip, Apple Mobile Device Support, Git, Node.js, Notepad++, OpenAL, Paint.NET, PhysX (legacy and system software), Python 3 and its launcher, Radmin VPN, Steam, Windows Terminal, opencode, Visual C++ 2005 to v14, .NET Desktop Runtime 6 and 10, XNA 4.0 Refresh, VSTO 2010 runtime, Microsoft Teams, WinGet (App Installer), Claude Desktop. Already listed above: .NET Framework 1.1 (`NetFx-1.1`), HxD, qBittorrent, Telegram, Microsoft Edge, Windows App Runtime.
+
+### Apps
+
+- [ ] **AmneziaVPN**: VPN client for AmneziaWG and XRay ([amnezia-vpn/amnezia-client](https://github.com/amnezia-vpn/amnezia-client), GPL-3.0), 5.0.3.0 on his PC. To check: Qt installer framework (`maintenancetool.exe`), its service and TAP/Wintun driver (global only), whether a portable layout works.
+- [ ] **Audacity**: audio editor ([audacity/audacity](https://github.com/audacity/audacity), GPL-3.0), 3.6.1 on his PC. To check: the portable zip in releases, settings in a `Portable Settings` folder for `persist`.
+- [ ] **balenaEtcher**: writes images to USB sticks and SD cards ([balena-io/etcher](https://github.com/balena-io/etcher), Apache-2.0), 2.1.4. To check: the portable build in releases (Squirrel installer on his PC), admin rights for raw disk writes.
+- [ ] **Blender**: 3D suite ([blender.org](https://www.blender.org/download/), GPL-2.0-or-later); his copy is the Steam one (app 365670). To check: the official portable zip, `portable` config folder for `persist`, LTS vs. latest as two packages.
+- [ ] **Chatbox**: desktop client for LLM APIs and local models ([chatboxai/chatbox](https://github.com/chatboxai/chatbox), GPL-3.0 for the community edition), 1.21.1. To check: which builds are open source vs. the closed Pro app, electron-builder NSIS setup to unpack, data folder; fits next to `Ollama`.
+- [ ] **CMake**: build system ([Kitware/CMake](https://github.com/Kitware/CMake), BSD-3-Clause), 4.3.1. Official zip in releases; Main has `cmake` (compare in `docs/compared.md`).
+- [ ] **CrazyBump**: normal/displacement map generator (proprietary freeware, old free version). To check: an official download of the last free version, license.
+- [ ] **Creepify Launcher**: launcher by CREEPIFY, 0.96.12. To check: what it is (game launcher?), official site and download, license; VirusTotal first.
+- [ ] **Discord**: chat client (proprietary). Squirrel per-user installer that updates itself. To check: whether a Scoop package can work at all (Update.exe, the `app-<version>` folders), or a portable layout; Extras has `discord`?
+- [ ] **Epic Games Launcher**: (proprietary) MSI, machine-wide, updates itself. To check: package that runs the MSI with `uninstaller`, or only a detection/shortcut package.
+- [ ] **Firefox**: browser ([mozilla.org](https://www.mozilla.org/firefox/), MPL-2.0), 161.0 ru on his PC. To check: the official setup unpacked with 7-Zip into a portable layout with the profile in `persist` (as `LibreWolf`), language packs, the Maintenance Service left out; Extras has `firefox`.
+- [ ] **GitHub Desktop**: ([desktop/desktop](https://github.com/desktop/desktop), MIT), 3.7.1. Squirrel per-user installer. To check: unpacking the Squirrel `.nupkg` into a portable layout, its self-updater, data in `%APPDATA%\GitHub Desktop`.
+- [ ] **Happ**: proxy client ("Happ - Proxy Utility", FlyFrogLLC), 4.8.3. To check: official site and source, license, what core it uses (Xray?), Inno Setup to unpack, service/TUN driver; VirusTotal.
+- [ ] **HoYoPlay**: HoYoverse's game launcher (proprietary), 1.18.0. To check: the official installer, whether it can live in Scoop (it installs games into its own folder and updates itself).
+- [ ] **IDA Free**: instead of IDA Professional (paid, see below): Hex-Rays' free edition ([hex-rays.com/ida-free](https://hex-rays.com/ida-free)). To check: download without sign-in, license terms for repackaging, installer type.
+- [ ] **iTunes**: (Apple, proprietary) 12.13.12.3. The bucket already unpacks `iTunes64Setup.exe` for `Apple-Mobile-Device-Support`; a full iTunes package from the same file: MSIs inside, global install.
+- [ ] **J.A.C.K.**: level editor for GoldSrc and Source ([jack.hlfx.ru](https://jack.hlfx.ru/), freeware), 1.1. To check: the official download, Inno Setup to unpack, config and game profiles for `persist`.
+- [ ] **LLVM**: compilers and tools ([llvm/llvm-project](https://github.com/llvm/llvm-project), Apache-2.0 with LLVM exception), 23.1.0. To check: the Windows tarball in releases (or the NSIS setup unpacked), size; Main has `llvm`.
+- [ ] **MicroSIP**: SIP softphone ([microsip.org](https://www.microsip.org/), GPL-2.0), 3.22.12. Official portable zip; `microsip.ini` for `persist`; Extras has `microsip`.
+- [ ] **MPC-HC**: video player ([clsid2/mpc-hc](https://github.com/clsid2/mpc-hc), GPL-3.0), 2.8.5. Portable zip in releases (`mpc-hc64.ini` for `persist`); Extras has `mpc-hc-fork`.
+- [ ] **Mumble**: voice chat ([mumble-voip/mumble](https://github.com/mumble-voip/mumble), BSD-3-Clause), 1.5.857. To check: MSI/Burn installer, a portable layout, settings in `%APPDATA%\Mumble`; Extras has `mumble`.
+- [ ] **OBS Studio**: recording and streaming ([obsproject/obs-studio](https://github.com/obsproject/obs-studio), GPL-2.0), 32.0.4. Portable zip in releases, portable mode by a `portable_mode` file with settings in `config` for `persist`; virtual camera needs a global registration; Extras has `obs-studio`.
+- [ ] **Open-Shell**: classic Start menu ([Open-Shell/Open-Shell-Menu](https://github.com/Open-Shell/Open-Shell-Menu), MIT), 4.4.198. To check: the setup's MSIs, Explorer shell extension registration (global, restart Explorer), uninstall cleanly; Nonportable has one?
+- [ ] **OneDrive**: (Microsoft, proprietary) per-user `OneDriveSetup.exe`. To check: whether a package that runs Microsoft's installer makes sense (it is preinstalled on Windows 11 and updates itself), or only a removal/restore helper.
+- [ ] **Power Automate Desktop**: (Microsoft, proprietary) Store app on his PC; Microsoft also ships an MSI installer. To check: that MSI, machine-wide.
+- [ ] **Rockstar Games Launcher**: (proprietary) installer from rockstargames.com, updates itself. To check: as Epic Games Launcher.
+- [ ] **Slik Subversion**: command-line SVN client ([sliksvn.com](https://sliksvn.com/download/), Apache-2.0), 1.14.5. MSI: unpack with lessmsi into a portable layout.
+- [ ] **Ubisoft Connect**: (proprietary) launcher, updates itself. To check: as Epic Games Launcher.
+- [ ] **Unity Hub** and **Unity Editor**: (Unity, proprietary, free Personal licence), Hub 3.18.3, Editor 6000.3.11f1. To check: Hub's electron-builder setup unpacked; editors are better installed by the Hub (one package per editor version is impractical).
+- [ ] **Vulkan SDK**: (LunarG, mixed open-source licences), 1.4.350.0. To check: the Qt installer framework installer, `VULKAN_SDK` and PATH variables, size; global.
+- [ ] **WinMerge**: diff and merge ([WinMerge/winmerge](https://github.com/WinMerge/winmerge), GPL-2.0), 2.16.56.2. Portable zip in releases; Extras has `winmerge`.
+- [ ] **Armoury Crate**: ASUS's hardware app (Store app plus services on his PC). Only on ASUS hardware, installs its own services and drivers. To check: ASUS's installer, uninstall tool, whether a package adds anything (see the Armoury Crate note under *From the user's PC*).
+
+### Development and redistributables
+
+- [ ] **DotNet-SDK-9**: .NET SDK 9 (his comes with Visual Studio). The bucket has `DotNet-SDK` (newest line); versioned SDK packages, like `DotNet-Desktop-<n>`?
+- [ ] **Python-3.9**: Python 3.9.13 (end of life since Oct 2025), next to `Python-3`, for old projects. Like `Python-2`: official installer unpacked, `python3.9` only.
+- [ ] **Windows SDK**: 10.0.19041 and 10.0.26100 on his PC (`winsdksetup.exe`). To check: machine-wide only, features to pick (`/features`), size; versioned packages.
+- [ ] **Microsoft GameInput**: redistributable MSI (10.1.26100). To check: official download (NuGet package `Microsoft.GameInput` or the redist MSI), global.
+- [ ] **Visual J# 1.1 redistributable**: next to `NetFx-1.1`, for old .NET 1.1 apps. To check: Microsoft download, works on Windows 11?
+- [ ] **SQL Server 2008 R2 Feature Pack components**: Shared Management Objects (x86, x64), System CLR Types (x86, x64), Data-Tier Application Framework, Transact-SQL Language Service. To check: the Feature Pack MSIs still on Microsoft's download center, one package or one per MSI.
+- [ ] **SQL Server System CLR Types 2019**: redistributable MSI (15.0.2000.5) from the SQL Server 2019 Feature Pack.
+- [ ] **SQL Server Compact 3.5 SP2**: redistributable (x86 and x64 MSIs). Microsoft download center.
+- [ ] **Microsoft Sync Framework 1.0 SP1**: runtime, services, SDK and Sync Services for ADO.NET 2.0 (x86/x64 MSIs). To check: still on Microsoft's download center.
+- [ ] **TFS 2010 Object Model**: standalone redistributable MSI (10.0.30319). To check: download availability.
+- [ ] **Windows Media Video 9 VCM**: Microsoft's WMV9 codec for Video for Windows (`wmv9vcm.inf`). To check: Microsoft download (`WMV9VCMsetup.exe`), 64-bit?
+- [ ] **NVIDIA Cg Toolkit**: Cg compiler (1.4 on his PC; last is 3.1, 2012), needed by old games and tools. To check: NVIDIA's download page, licence.
+- [ ] **Autodesk FBX SDK**: 2020.3.7 on his PC. Free download from Autodesk (licence accepted on the site). To check: a direct link, whether the licence allows unattended install by a package manager, versioned packages.
+- [ ] **X-Ray CoP SDK 0.7**: S.T.A.L.K.E.R.: Call of Pripyat SDK, released free by GSC Game World. To check: an official or authoritative download (GSC's site is gone), licence.
+- [ ] **NVIDIA App** and the **NVIDIA graphics driver**: (proprietary) NVIDIA App 11.0.5 and driver 581.80 on his PC. To check: driver from NVIDIA's servers unpacked and installed with `pnputil` (like the catalog drivers), or NVIDIA's installer with `-s`; NVIDIA App's installer.
+
+### Games outside Steam
+
+- [ ] **INCorporated TechDemo (2005-10-04)**: Galahan Games' free tech demo. To check: an official or archived download, licence, whether it still runs.
+- [ ] **Chaser**: *Chaser World Studio 2000* is the level editor that comes with Chaser on Steam (in its `steamapps\common\Chaser` folder). To check: Chaser's Steam app id; then a Steam-launcher package for the game, with the editor's shortcut.
+
+### Steam games
+
+Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and [`Spacewar`](docs/packages/spacewar.md) (the game is installed and updated by Steam; the package gives a Scoop Apps shortcut). For each: check SteamDB and PCGamingWiki (launch options, where settings and saves live), whether it is free, and whether it is worth a package. Blender is above, as a standalone package.
+
+- [ ] **Alien Swarm**: [Steam app 630](https://steamdb.info/app/630/).
+- [ ] **Alien Swarm: Reactive Drop**: [Steam app 563560](https://steamdb.info/app/563560/).
+- [ ] **BABBDI**: [Steam app 2240530](https://steamdb.info/app/2240530/).
+- [ ] **Braid, Anniversary Edition**: [Steam app 499180](https://steamdb.info/app/499180/).
+- [ ] **Counter-Strike: Source**: [Steam app 240](https://steamdb.info/app/240/).
+- [ ] **Creepy Support**: [Steam app 3685900](https://steamdb.info/app/3685900/).
+- [ ] **DARK SOULS: REMASTERED**: [Steam app 570940](https://steamdb.info/app/570940/).
+- [ ] **Darwinia**: [Steam app 1500](https://steamdb.info/app/1500/).
+- [ ] **Deep Rock Galactic**: [Steam app 548430](https://steamdb.info/app/548430/).
+- [ ] **DOOM 3**: [Steam app 9050](https://steamdb.info/app/9050/).
+- [ ] **F.E.A.R.**: [Steam app 21090](https://steamdb.info/app/21090/).
+- [ ] **F.E.A.R. 2: Project Origin**: [Steam app 16450](https://steamdb.info/app/16450/).
+- [ ] **Grand Theft Auto: Vice City**: [Steam app 12110](https://steamdb.info/app/12110/).
+- [ ] **Gretel & Hansel Demo**: [Steam app 4111940](https://steamdb.info/app/4111940/).
+- [ ] **GTFO**: [Steam app 493520](https://steamdb.info/app/493520/).
+- [ ] **Hidden & Dangerous 2: Courage Under Fire**: [Steam app 703320](https://steamdb.info/app/703320/).
+- [ ] **Higurashi When They Cry Hou - Ch.1 Onikakushi**: [Steam app 310360](https://steamdb.info/app/310360/).
+- [ ] **INFRA**: [Steam app 251110](https://steamdb.info/app/251110/).
+- [ ] **Military Conflict: Vietnam**: [Steam app 1012110](https://steamdb.info/app/1012110/).
+- [ ] **Mosa Lina**: [Steam app 2477090](https://steamdb.info/app/2477090/).
+- [ ] **NecroVisioN: Lost Company**: [Steam app 46250](https://steamdb.info/app/46250/).
+- [ ] **Neuro Hunter**: [Steam app 4899790](https://steamdb.info/app/4899790/).
+- [ ] **Painkiller: Black Edition**: [Steam app 39530](https://steamdb.info/app/39530/).
+- [ ] **Penumbra: Overture**: [Steam app 22180](https://steamdb.info/app/22180/).
+- [ ] **RetroSpace Demo**: [Steam app 2783450](https://steamdb.info/app/2783450/).
+- [ ] **Selaco**: [Steam app 1592280](https://steamdb.info/app/1592280/).
+- [ ] **Super Meat Boy**: [Steam app 40800](https://steamdb.info/app/40800/).
+- [ ] **Team Fortress 2**: [Steam app 440](https://steamdb.info/app/440/).
+- [ ] **Terraria**: [Steam app 105600](https://steamdb.info/app/105600/).
+- [ ] **THE DEEPEST CASTLE**: [Steam app 4702000](https://steamdb.info/app/4702000/).
+- [ ] **The New Flesh**: [Steam app 3692660](https://steamdb.info/app/3692660/).
+- [ ] **Thief: The Dark Project Remastered**: [Steam app 4200960](https://steamdb.info/app/4200960/).
+- [ ] **tModLoader**: [Steam app 1281930](https://steamdb.info/app/1281930/).
+- [ ] **Touhou Koumakyou: New Classic - The Embodiment of Scarlet Devil**: [Steam app 4659620](https://steamdb.info/app/4659620/).
+- [ ] **ULTRAKILL**: [Steam app 1229490](https://steamdb.info/app/1229490/).
+- [ ] **Umamusume: Pretty Derby**: [Steam app 3224770](https://steamdb.info/app/3224770/).
+- [ ] **Warhammer: End Times - Vermintide**: [Steam app 235540](https://steamdb.info/app/235540/).
+- [ ] **White Knuckle**: [Steam app 3195790](https://steamdb.info/app/3195790/).
+- [ ] **World of Goo**: [Steam app 22000](https://steamdb.info/app/22000/).
+- [ ] **You Are Empty: Absolute Edition**: [Steam app 4760480](https://steamdb.info/app/4760480/).
+- [ ] **Zortch**: [Steam app 2443360](https://steamdb.info/app/2443360/).
+- [ ] **Eastern Front: The Unknown War (Ubersoldier)**: [Steam app 2905090](https://steamdb.info/app/2905090/).
+- [ ] **Patriot: DemocratiZation**: [Steam app 275270](https://steamdb.info/app/275270/).
+- [ ] **Touhou Kanjuden ~ Legacy of Lunatic Kingdom**: [Steam app 937580](https://steamdb.info/app/937580/).
+
+### Not packages
+
+- Paid or licensed, cannot be redistributed or downloaded without a licence: IDA Professional 9.3 (see IDA Free above), IncrediBuild and Incredibuild Manager, Visual Studio .NET 2003, Visual Studio 2010 Ultimate and its parts (ADO.NET Entity Framework Tools, IntelliTrace Collection, Visual C++ 2010 Designtime, Macro Tools, Help Viewer 1.0, Prerequisites, Tools for SQL Server Compact, Database Publishing Wizard 1.4), Microsoft System CLR Types for SQL Server vNext CTP1.6 (an old preview).
+- Visual Studio Community 2017 and 2022, the Visual Studio Installer and `vs_CoreEditorFonts`: free, but the installer manages itself and its workloads; `VS-Build-Tools-CPP` above covers the build tools.
+- Game copies without an official source: Half-Life 2 2002 Edition (a fan rebuild of the 2003 leak), Pariah, The Operative: No One Lives Forever (GOTY, Russian), Tony Hawk's Underground 2 (retail discs or repacks; none is sold any more).
+- Installed by other programs: Epic Online Services (by Epic Games Launcher and games), Ubisoft Anti-Cheat (by Ubisoft games), Rockstar Games SDK (Social Club, by the launcher and games), Mozilla Maintenance Service (by Firefox), NVIDIA FrameView SDK and the NVIDIA HD audio driver (by the NVIDIA driver), Python Launcher (with Python), Windows SDK AddOn (with the Windows SDK), Microsoft Teams Meeting Add-in (by Teams), OneDrive Photos and OneDrive Sync (by OneDrive), the *Photos* OneDrive entry, Zenless Zone Zero (by HoYoPlay).
+- Part of Windows, or Microsoft Store only: the OS entry, Microsoft Update Health Tools, update KB5001716, the local Application Compatibility Fix Database, Copilot, Clipchamp, Skype (discontinued), Mail and Calendar (discontinued), Paint 3D (discontinued), 3D Viewer, Mixed Reality Portal, Microsoft Family, Quick Assist, Widgets (WebExperience, WidgetsPlatformRuntime), Phone Link and Cross Device, Office Hub, Outlook (new), Solitaire, Sticky Notes, People, To Do, Maps, Alarms, Calculator, Camera, Feedback Hub, Notepad, Sound Recorder, Microsoft Store and Store Purchase App, Start Experiences, Photos, Paint, Snipping Tool, Windows Security UI, Get Help, Bing News, Search and Weather, Xbox apps and overlays, Gaming App and Edge Game Assist, Media Player and Movies & TV, handwriting and the Russian language pack, Application Compatibility Enhancements, the AV1, AVC encoder, HEIF, MPEG-2, Raw, VP9, Web Media and WebP extensions, the NVIDIA Control Panel (Store-only with DCH drivers) and LG Monitor App.
+- Not a program: the *You Are Empty* soundtrack (Steam app 5080090).
+
 ## Android drivers
 
 More drivers for [`Android-Drivers-All`](docs/packages/android-drivers-all.md), asked for on 5 Dec 2026 and put off because no official, signed source was found yet:
