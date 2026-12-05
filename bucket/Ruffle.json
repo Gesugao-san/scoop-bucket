@@ -1,0 +1,70 @@
+{
+    "version": "0.8.0",
+    "description": "Ruffle: Flash Player emulator written in Rust; plays SWF files and Flash games (ActionScript 1/2 and much of 3) safely. Portable.",
+    "homepage": "https://ruffle.rs/",
+    "license": {
+        "identifier": "MIT OR Apache-2.0",
+        "url": "https://github.com/ruffle-rs/ruffle/blob/HEAD/LICENSE.md"
+    },
+    "notes": [
+        "Ruffle keeps its preferences and the games' saves (SharedObjects) in your user profile (AppData), outside",
+        "Scoop's persist folder, so they survive updates. Open a .swf with 'ruffle <file or URL>' or from the Ruffle window."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ruffle-rs/ruffle/releases/download/v0.8.0/ruffle-0.8.0-windows-x86_64.zip",
+            "hash": "7833834077b76700dd69e01c0dbd8e7fce735235da555a59f9e83f27793bcf82"
+        },
+        "32bit": {
+            "url": "https://github.com/ruffle-rs/ruffle/releases/download/v0.8.0/ruffle-0.8.0-windows-x86_32.zip",
+            "hash": "efa494d6aa671b15ffb73644894b80fa20cf5daee8f6e677ba00ccc920ea05ed"
+        }
+    },
+    "pre_install": [
+        "# The zip also carries upstream's MSI installer; the package uses the portable exe only.",
+        "Remove-Item -LiteralPath \"$dir\\setup.msi\" -Force -ErrorAction SilentlyContinue",
+        "# A running copy from this package locks its files.",
+        "$running = Get-Process -Name 'ruffle' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith((Split-Path -Parent $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running -and $cmd -eq 'update') { error \"Close Ruffle first, then run 'scoop update $app' again.\"; break }",
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'ruffle' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (ruffle). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "bin": "ruffle.exe",
+    "shortcuts": [
+        [
+            "ruffle.exe",
+            "Ruffle"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/ruffle-rs/ruffle"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ruffle-rs/ruffle/releases/download/v$version/ruffle-$version-windows-x86_64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/ruffle-rs/ruffle/releases/download/v$version/ruffle-$version-windows-x86_32.zip"
+            }
+        }
+    }
+}
