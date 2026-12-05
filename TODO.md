@@ -53,7 +53,6 @@ Asked for on 5 Dec 2026, in this order:
 
 - [ ] **Lua-Source** (name to decide): Lua 5.5.1 built from lua.org's sources, since LuaBinaries has no Windows build of it yet; [`Lua`](docs/packages/lua.md) (LuaBinaries 5.5.0) is in the bucket. Asked for on 5 Dec 2026. Plan: a workflow in this bucket builds the tarball (SHA-256 from lua.org) with MinGW-w64 for x64/x86/ARM64 and publishes the zip in the bucket's GitHub Releases; the manifest downloads it from there. Same mechanism as the planned Git and 7zip mirror copies.
 - [ ] **Rodina** demo: [raptormeat.itch.io/rodina](https://raptormeat.itch.io/rodina) (Brendan Anthony, proprietary). To check: whether itch.io's download links can be fetched without a sign-in (they are signed and expire), the build's files, saves location.
-- [ ] **SyncthingTray**: [Martchus/syncthingtray](https://github.com/Martchus/syncthingtray) (GPL-2.0). From the user's PC (Scoop, extras/syncthingtray 2.1.9).
 - [ ] **Steam-Link**: Valve's Steam Link for Windows (MSI, proprietary). To check: whether the MSI unpacks, its own updater.
 - [ ] **RimSort**: RimWorld mod manager ([RimSort/RimSort](https://github.com/RimSort/RimSort), GPL-3.0). From the user's PC (Scoop, 1.17.4); 1.1 GB there, so check what grows (mod caches) and what to persist.
 - [ ] **BusyBox**: [frippery.org/busybox](https://frippery.org/busybox/) (GPL-2.0). From the user's PC (main/busybox). Its `sh`, `bash` and other shims collide with `gesu/Git`: decide which applets get shims.

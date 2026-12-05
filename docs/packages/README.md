@@ -187,6 +187,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`STM32CubeIDE`](stm32cubeide.md)
 - [`SumatraPDF`](sumatrapdf.md)
 - [`SunVox`](sunvox.md)
+- [`Syncthing-Tray`](syncthing-tray.md)
 - [`Sysinternals`](sysinternals.md)
 - [`System-Informer`](system-informer.md)
 - [`System-Informer-Canary`](system-informer-canary.md)
