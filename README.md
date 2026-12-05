@@ -665,6 +665,7 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 | [`DotNet-Runtime-2.2`](docs/packages/dotnet-runtime-2.2.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.2) (MIT) | .NET Core Runtime 2.2 (2.2.8, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.1`](docs/packages/dotnet-runtime-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | .NET Core Runtime 2.1 (2.1.30, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.0`](docs/packages/dotnet-runtime-2.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) (MIT) | .NET Core Runtime 2.0 (2.0.9, out of support), installed only where Windows lacks it |
+| [`AspNet-4.8`](docs/packages/aspnet-4.8.md) | [Microsoft](https://learn.microsoft.com/aspnet/overview) (part of Windows) | ASP.NET 4.8 for IIS: turns on the Windows features; installs IIS |
 | [`NetFx-All`](docs/packages/netfx-all.md) | [Microsoft](https://learn.microsoft.com/dotnet/framework/install/) (proprietary) | Every .NET Framework current Windows runs: 3.5 SP1 and the newest 4.x |
 | [`NetFx-3`](docs/packages/netfx-3.md) | [Microsoft](https://learn.microsoft.com/dotnet/framework/install/dotnet-35-windows) (proprietary) | Alias of NetFx-3.5, named like NetFx-4: installs only NetFx-3.5 |
 | [`NetFx-3.5`](docs/packages/netfx-3.5.md) | [Microsoft](https://learn.microsoft.com/dotnet/framework/install/dotnet-35-windows) (proprietary) | .NET Framework 3.5 SP1 (with 2.0 and 3.0): turns on the Windows feature |
@@ -690,6 +691,7 @@ scoop install -g gesu/DotNet-Desktop-3.0
 scoop install -g gesu/DotNet-Runtime-2.2
 scoop install -g gesu/DotNet-Runtime-2.1
 scoop install -g gesu/DotNet-Runtime-2.0
+scoop install -g gesu/AspNet-4.8           # global, elevated shell; Windows feature, installs IIS
 ```
 
 #### Visual C++
