@@ -1,0 +1,71 @@
+{
+    "version": "1.11.1",
+    "description": "Dependencies: modern rewrite of Dependency Walker for finding DLL load problems, with a GUI and a command-line tool; understands API sets, side-by-side manifests and .NET assemblies. Portable.",
+    "homepage": "https://github.com/lucasg/Dependencies",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/lucasg/Dependencies/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Needs .NET Framework 4.6.2 or later (part of Windows 10 and 11). Upstream's last release is from 2021.",
+        "The GUI keeps its settings with .NET under %LOCALAPPDATA%\\Dependencies, outside Scoop's persist folder."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/lucasg/Dependencies/releases/download/v1.11.1/Dependencies_x64_Release.zip",
+            "hash": "7d22dc00f1c09fd4415d48ad74d1cf801893e83b9a39944b0fce6dea7ceaea99"
+        },
+        "32bit": {
+            "url": "https://github.com/lucasg/Dependencies/releases/download/v1.11.1/Dependencies_x86_Release.zip",
+            "hash": "3e6bc62b4163c4e8035e8a597515c116343fcb76fa4315317c3cafe0bdc9e257"
+        }
+    },
+    "pre_install": [
+        "# A running copy from this package locks its files.",
+        "$running = Get-Process -Name 'DependenciesGui' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith((Split-Path -Parent $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running -and $cmd -eq 'update') { error \"Close Dependencies first, then run 'scoop update $app' again.\"; break }",
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'Dependencies', 'DependenciesGui' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (Dependencies, DependenciesGui). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "bin": [
+        "Dependencies.exe",
+        "DependenciesGui.exe"
+    ],
+    "shortcuts": [
+        [
+            "DependenciesGui.exe",
+            "Dependencies"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/lucasg/Dependencies"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/lucasg/Dependencies/releases/download/v$version/Dependencies_x64_Release.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/lucasg/Dependencies/releases/download/v$version/Dependencies_x86_Release.zip"
+            }
+        }
+    }
+}

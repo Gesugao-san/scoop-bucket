@@ -614,11 +614,13 @@ scoop install gesu/opencode        # conflicts with main/opencode
 |---|---|---|
 | [`Ghidra`](docs/packages/ghidra.md) | [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) | Reverse engineering framework |
 | [`x64dbg`](docs/packages/x64dbg.md) | [x64dbg/x64dbg](https://github.com/x64dbg/x64dbg) | x64 and x32 debugger |
+| [`Dependencies`](docs/packages/dependencies.md) | [lucasg/Dependencies](https://github.com/lucasg/Dependencies) (MIT) | Modern Dependency Walker: DLL load problems, API sets, WinSxS, .NET; GUI and CLI |
 | [`dnSpyEx`](docs/packages/dnspyex.md) | [dnSpyEx/dnSpy](https://github.com/dnSpyEx/dnSpy) | .NET and Unity debugger, decompiler and assembly editor |
 
 ```powershell
 scoop install gesu/Ghidra   # needs JDK 25
 scoop install gesu/x64dbg
+scoop install gesu/Dependencies   # conflicts with extras/dependencies; needs .NET Framework 4.6.2
 scoop install gesu/dnSpyEx
 ```
 

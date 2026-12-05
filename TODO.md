@@ -52,7 +52,7 @@ Programs a friend uses, listed on 5 Dec 2026, to bring into the bucket. His OS i
 
 - [ ] **Paint.NET**: he has 3.5.11, the last release for XP/Vista; current is 5.x (Windows 10+). To decide: current only, or also a legacy `Paint.NET-3` package, and whether 3.5.11 still has an official download.
 - [ ] **HxD**: hex editor ([mh-nexus.de](https://mh-nexus.de/en/hxd/), freeware), portable zip.
-- [ ] **Dependency Walker**: [dependencywalker.com](https://www.dependencywalker.com/), freeware, abandoned (2.2, 2006). Also suggest [lucasg/Dependencies](https://github.com/lucasg/Dependencies), its modern open-source rewrite.
+- [ ] **Dependency Walker**: [dependencywalker.com](https://www.dependencywalker.com/), freeware, abandoned (2.2, 2006).
 - [ ] **CFF Explorer**: part of NTCore's Explorer Suite ([ntcore.com](https://ntcore.com/explorer-suite/), freeware). To check: whether the suite installer unpacks, and whether a portable download exists.
 - [ ] **SunVox**: modular synth and tracker ([warmplace.ru/soft/sunvox](https://warmplace.ru/soft/sunvox/), freeware), portable zip with builds for several OSes inside.
 - [ ] **Mixcraft 9**: Acoustica's DAW (proprietary, paid; current is Mixcraft 10). To check: whether the trial installer unpacks, licence activation, whether a package makes sense at all.
