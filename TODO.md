@@ -6,44 +6,44 @@ Packages planned for the bucket, not added yet, by category as in the [README](R
 
 ### Steam games
 
-Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and [`Spacewar`](docs/packages/spacewar.md): Steam installs and updates the game, the package gives a Scoop Apps shortcut. For each: SteamDB and PCGamingWiki (launch options, where settings and saves live), whether it is free, and whether a package is worth it.
+Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and [`Spacewar`](docs/packages/spacewar.md): Steam installs and updates the game, the package gives a Scoop Apps shortcut. For each: SteamDB and PCGamingWiki (launch options, where settings and saves live), whether it is free, and whether a package is worth it. Where a game is also sold elsewhere, the entry says so (checked on 6 Dec 2026 in GOG's catalog and on itch.io): a GOG copy could become a package built from the installer the user downloads from their GOG account (GOG offline installers need a sign-in), like `STM32CubeIDE`; a free itch.io build could be downloaded directly.
 
 - [ ] **Alien Swarm**: [Steam app 630](https://steamdb.info/app/630/).
 - [ ] **Alien Swarm: Reactive Drop**: [Steam app 563560](https://steamdb.info/app/563560/).
-- [ ] **BABBDI**: [Steam app 2240530](https://steamdb.info/app/2240530/).
+- [ ] **BABBDI**: [Steam app 2240530](https://steamdb.info/app/2240530/); also free on itch.io (lemaitre-bros).
 - [ ] **Braid, Anniversary Edition**: [Steam app 499180](https://steamdb.info/app/499180/).
 - [ ] **Counter-Strike: Source**: [Steam app 240](https://steamdb.info/app/240/).
 - [ ] **Creepy Support**: [Steam app 3685900](https://steamdb.info/app/3685900/).
 - [ ] **DARK SOULS: REMASTERED**: [Steam app 570940](https://steamdb.info/app/570940/).
-- [ ] **Darwinia**: [Steam app 1500](https://steamdb.info/app/1500/).
+- [ ] **Darwinia**: [Steam app 1500](https://steamdb.info/app/1500/); also GOG: *Darwinia - 10000th Anniversary Edition*.
 - [ ] **Deep Rock Galactic**: [Steam app 548430](https://steamdb.info/app/548430/).
-- [ ] **DOOM 3**: [Steam app 9050](https://steamdb.info/app/9050/).
+- [ ] **DOOM 3**: [Steam app 9050](https://steamdb.info/app/9050/); also GOG: *DOOM 3*; open-source engine [dhewm3](https://github.com/dhewm/dhewm3) (needs the game's data).
 - [ ] **F.E.A.R.**: [Steam app 21090](https://steamdb.info/app/21090/).
 - [ ] **F.E.A.R. 2: Project Origin**: [Steam app 16450](https://steamdb.info/app/16450/).
 - [ ] **Grand Theft Auto: Vice City**: [Steam app 12110](https://steamdb.info/app/12110/).
 - [ ] **Gretel & Hansel Demo**: [Steam app 4111940](https://steamdb.info/app/4111940/).
 - [ ] **GTFO**: [Steam app 493520](https://steamdb.info/app/493520/).
-- [ ] **Hidden & Dangerous 2: Courage Under Fire**: [Steam app 703320](https://steamdb.info/app/703320/).
-- [ ] **Higurashi When They Cry Hou - Ch.1 Onikakushi**: [Steam app 310360](https://steamdb.info/app/310360/).
+- [ ] **Hidden & Dangerous 2: Courage Under Fire**: [Steam app 703320](https://steamdb.info/app/703320/); also GOG.
+- [ ] **Higurashi When They Cry Hou - Ch.1 Onikakushi**: [Steam app 310360](https://steamdb.info/app/310360/); also GOG; DRM-free from the publisher MangaGamer (not checked).
 - [ ] **INFRA**: [Steam app 251110](https://steamdb.info/app/251110/).
 - [ ] **Military Conflict: Vietnam**: [Steam app 1012110](https://steamdb.info/app/1012110/).
-- [ ] **Mosa Lina**: [Steam app 2477090](https://steamdb.info/app/2477090/).
-- [ ] **NecroVisioN: Lost Company**: [Steam app 46250](https://steamdb.info/app/46250/).
+- [ ] **Mosa Lina**: [Steam app 2477090](https://steamdb.info/app/2477090/); also itch.io (stuffedwombat).
+- [ ] **NecroVisioN: Lost Company**: [Steam app 46250](https://steamdb.info/app/46250/); also GOG.
 - [ ] **Neuro Hunter**: [Steam app 4899790](https://steamdb.info/app/4899790/).
-- [ ] **Painkiller: Black Edition**: [Steam app 39530](https://steamdb.info/app/39530/).
-- [ ] **Penumbra: Overture**: [Steam app 22180](https://steamdb.info/app/22180/).
+- [ ] **Painkiller: Black Edition**: [Steam app 39530](https://steamdb.info/app/39530/); also GOG: *Painkiller Black Edition*.
+- [ ] **Penumbra: Overture**: [Steam app 22180](https://steamdb.info/app/22180/); also GOG: *The Penumbra Collection*; Frictional published the HPL1 engine's source (needs the game's data).
 - [ ] **RetroSpace Demo**: [Steam app 2783450](https://steamdb.info/app/2783450/).
 - [ ] **Selaco**: [Steam app 1592280](https://steamdb.info/app/1592280/).
 - [ ] **Super Meat Boy**: [Steam app 40800](https://steamdb.info/app/40800/).
 - [ ] **Team Fortress 2**: [Steam app 440](https://steamdb.info/app/440/).
-- [ ] **Terraria**: [Steam app 105600](https://steamdb.info/app/105600/).
+- [ ] **Terraria**: [Steam app 105600](https://steamdb.info/app/105600/); also GOG.
 - [ ] **THE DEEPEST CASTLE**: [Steam app 4702000](https://steamdb.info/app/4702000/).
 - [ ] **The New Flesh**: [Steam app 3692660](https://steamdb.info/app/3692660/).
-- [ ] **Thief: The Dark Project Remastered**: [Steam app 4200960](https://steamdb.info/app/4200960/).
-- [ ] **tModLoader**: [Steam app 1281930](https://steamdb.info/app/1281930/).
+- [ ] **Thief: The Dark Project Remastered**: [Steam app 4200960](https://steamdb.info/app/4200960/); also GOG.
+- [ ] **tModLoader**: [Steam app 1281930](https://steamdb.info/app/1281930/); also standalone builds on GitHub ([tModLoader/tModLoader](https://github.com/tModLoader/tModLoader)); needs Terraria.
 - [ ] **Touhou Koumakyou: New Classic - The Embodiment of Scarlet Devil**: [Steam app 4659620](https://steamdb.info/app/4659620/).
-- [ ] **ULTRAKILL**: [Steam app 1229490](https://steamdb.info/app/1229490/).
-- [ ] **Umamusume: Pretty Derby**: [Steam app 3224770](https://steamdb.info/app/3224770/).
+- [ ] **ULTRAKILL**: [Steam app 1229490](https://steamdb.info/app/1229490/); also GOG; the free *ULTRAKILL Prelude* on itch.io (hakita).
+- [ ] **Umamusume: Pretty Derby**: [Steam app 3224770](https://steamdb.info/app/3224770/); also the Japanese version on DMM Games (not checked).
 - [ ] **Warhammer: End Times - Vermintide**: [Steam app 235540](https://steamdb.info/app/235540/).
 - [ ] **White Knuckle**: [Steam app 3195790](https://steamdb.info/app/3195790/).
 - [ ] **World of Goo**: [Steam app 22000](https://steamdb.info/app/22000/).
