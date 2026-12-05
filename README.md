@@ -628,6 +628,7 @@ scoop install gesu/dnSpyEx
 | [`UsbDk`](docs/packages/usbdk.md) | [daynix/UsbDk](https://github.com/daynix/UsbDk) (Daynix / Red Hat, Apache-2.0) | USB filter driver, a libusb backend |
 | [`Zadig`](docs/packages/zadig.md) | [zadig.akeo.ie](https://zadig.akeo.ie) ([pbatard/libwdi](https://github.com/pbatard/libwdi), Pete Batard) | Installs generic USB drivers (WinUSB, libusb) |
 | [`DriverStore-Explorer`](docs/packages/driverstore-explorer.md) | [lostindark/DriverStoreExplorer](https://github.com/lostindark/DriverStoreExplorer) | Manages driver packages in the Windows driver store |
+| [`Rapr`](docs/packages/rapr.md) | see DriverStore-Explorer | Alias of DriverStore-Explorer under its exe's name |
 | [`WinDivert`](docs/packages/windivert.md) | [reqrypt.org/windivert](https://reqrypt.org/windivert.html) ([basil00/WinDivert](https://github.com/basil00/WinDivert), LGPL-3.0 or GPL-2.0) | Packet capture and diversion driver under zapret |
 | [`WinDivert-hide`](docs/packages/windivert-hide.md) | [bol-van/zapret-win-bundle](https://github.com/bol-van/zapret-win-bundle/tree/master/windivert-hide) | WinDivert renamed to Monkey, hidden from name checks of anti-cheats |
 | [`Npcap`](docs/packages/npcap.md) | [npcap.com](https://npcap.com) ([nmap/npcap](https://github.com/nmap/npcap), free edition) | Packet capture driver for Nmap and Wireshark; installer runs interactively |
@@ -643,6 +644,7 @@ scoop install -g gesu/MediaTek-VCOM-Driver     # driver, global, elevated shell
 scoop install gesu/UsbDk                            # driver, elevated shell
 scoop install gesu/Zadig                            # asks for admin rights (UAC) on start
 scoop install gesu/DriverStore-Explorer             # runs elevated (UAC prompt)
+scoop install gesu/Rapr                             # alias of DriverStore-Explorer
 scoop install -g gesu/WinDivert                      # global, elevated shell
 scoop install -g gesu/WinDivert-hide                 # global; the zapret packages then use it
 scoop install -g gesu/Npcap                          # global, elevated shell; its installer window opens

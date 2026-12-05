@@ -153,6 +153,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`QDL`](qdl.md)
 - [`Qualcomm-QDLoader-Driver`](qualcomm-qdloader-driver.md)
 - [`Radmin-VPN`](radmin-vpn.md)
+- [`Rapr`](rapr.md)
 - [`RealiTLScanner`](realitlscanner.md)
 - [`RealiTLScanner-GUI`](realitlscanner-gui.md)
 - [`Regshot`](regshot.md)
