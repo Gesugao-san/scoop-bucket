@@ -587,6 +587,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`Python-3`](docs/packages/python-3.md) | [python.org](https://www.python.org) (PSF-2.0) | Python 3 with pip, IDLE and the py launcher, official installer unpacked |
 | [`Python`](docs/packages/python.md) | [python.org](https://www.python.org) (PSF-2.0) | Alias of Python-3 |
 | [`Python-2`](docs/packages/python-2.md) | [python.org](https://www.python.org/downloads/release/python-2718/) (PSF-2.0) | Python 2.7.18 (end of life) for legacy code; python2 and pip2 only, beside Python 3 |
+| [`Lua`](docs/packages/lua.md) | [lua.org](https://www.lua.org) (MIT), build from LuaBinaries | Lua 5.5: lua, luac, wlua, DLL and headers for C modules |
 | [`PowerShell`](docs/packages/powershell.md) | [PowerShell/PowerShell](https://github.com/PowerShell/PowerShell) (MIT) | PowerShell 7 (pwsh), beside Windows PowerShell 5.1 |
 | [`Rustup`](docs/packages/rustup.md) | [rustup.rs](https://rustup.rs) ([rust-lang/rustup](https://github.com/rust-lang/rustup), MIT or Apache-2.0) | Rust toolchain installer and manager: rustc and cargo in %USERPROFILE%\.cargo |
 | [`vcpkg`](docs/packages/vcpkg.md) | [microsoft/vcpkg](https://github.com/microsoft/vcpkg) ([vcpkg.io](https://vcpkg.io), MIT) | C and C++ library manager with Visual Studio and CMake integration |
@@ -607,6 +608,7 @@ scoop install gesu/Bun            # conflicts with main/bun
 scoop install gesu/Python-3       # not with main/python installed
 scoop install gesu/Python         # alias of Python-3; conflicts with main/python
 scoop install gesu/Python-2       # python2 and pip2; can sit beside Python
+scoop install gesu/Lua          # conflicts with main/lua; Lua for Windows' lua.exe may come first on the PATH
 scoop install gesu/PowerShell     # not with main/pwsh installed
 scoop install gesu/Rustup         # conflicts with main/rustup; needs VS Build Tools for the msvc toolchain
 scoop install gesu/vcpkg          # conflicts with main/vcpkg; Git recommended

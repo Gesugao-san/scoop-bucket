@@ -1,0 +1,138 @@
+{
+    "version": "5.5.0",
+    "description": "Lua: powerful, efficient, lightweight, embeddable scripting language. LuaBinaries build (MinGW): lua, luac, wlua, the DLL, import library and headers. Portable.",
+    "homepage": "https://www.lua.org",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://www.lua.org/license.html"
+    },
+    "notes": [
+        "Commands: lua, luac, wlua (no console window), also as lua55, luac55, wlua55. Headers and the import library for C",
+        "modules are in %USERPROFILE%\\scoop\\apps\\Lua\\current\\include and liblua55.a.",
+        "Lua 5.5.1 (July 2026) has no Windows build in LuaBinaries yet; this package moves to it when LuaBinaries publishes one."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://downloads.sourceforge.net/project/luabinaries/5.5.0/Tools%20Executables/lua-5.5.0_Win64_bin.zip",
+                "https://downloads.sourceforge.net/project/luabinaries/5.5.0/Windows%20Libraries/Dynamic/lua-5.5.0_Win64_dllw6_lib.zip"
+            ],
+            "hash": [
+                "7825cb261d0dc61cb0e1511d451ceaf10bf72d2bba1855bfd3350add190e0024",
+                "b294a30a2f540363d6b81705de5c9b4f6bcfd0babbe2686ebd0175650b37dbac"
+            ]
+        },
+        "32bit": {
+            "url": [
+                "https://downloads.sourceforge.net/project/luabinaries/5.5.0/Tools%20Executables/lua-5.5.0_Win32_bin.zip",
+                "https://downloads.sourceforge.net/project/luabinaries/5.5.0/Windows%20Libraries/Dynamic/lua-5.5.0_Win32_dllw6_lib.zip"
+            ],
+            "hash": [
+                "45b5ed1e91912477a2a63d8da32a2ddecf79639aa9265c91a7bfe5c17b662ea8",
+                "08ecda9d283e395a06b6862f136bcf360a4522d74c6dfb27193d9e79cd6faa3c"
+            ]
+        }
+    },
+    "pre_install": [
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'lua', 'luac', 'wlua', 'lua55', 'luac55', 'wlua55' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (lua, luac, wlua, lua55, luac55, wlua55). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "post_install": [
+        "# Console tools get a micro-launcher for the Scoop Apps shortcut: what Lua is, how to use it, then an interactive Lua.",
+        "$suffix = $version -replace '^(\\d+)\\.(\\d+).*$', '$1$2'",
+        "$lines = @(",
+        "  '@ECHO OFF',",
+        "  ':: Scoop Apps shortcut for gesu/Lua: shows how to use Lua, then starts the interactive interpreter.',",
+        "  ('ECHO Lua {0} - scripting language (https://www.lua.org)' -f $version),",
+        "  'ECHO.',",
+        "  'ECHO   lua script.lua [args]    run a script',",
+        "  'ECHO   lua -e \"print(1+1)\"      run a chunk',",
+        "  'ECHO   luac -o out.luac in.lua  compile to bytecode',",
+        "  'ECHO   wlua script.lua          run without a console window',",
+        "  'ECHO.',",
+        "  'ECHO Interactive Lua follows; leave it with os.exit^(^) or Ctrl+Z, Enter.',",
+        "  'ECHO.',",
+        "  ('\"%~dp0lua{0}.exe\" -i' -f $suffix),",
+        "  'PAUSE'",
+        ")",
+        "Set-Content -LiteralPath \"$dir\\Lua-help.cmd\" -Value $lines -Encoding ASCII"
+    ],
+    "bin": [
+        "lua55.exe",
+        [
+            "lua55.exe",
+            "lua"
+        ],
+        "luac55.exe",
+        [
+            "luac55.exe",
+            "luac"
+        ],
+        "wlua55.exe",
+        [
+            "wlua55.exe",
+            "wlua"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Lua-help.cmd",
+            "Lua"
+        ]
+    ],
+    "checkver": {
+        "url": "https://luabinaries.sourceforge.net/download.html",
+        "regex": "LuaBinaries ([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://downloads.sourceforge.net/project/luabinaries/$version/Tools%20Executables/lua-$version_Win64_bin.zip",
+                    "https://downloads.sourceforge.net/project/luabinaries/$version/Windows%20Libraries/Dynamic/lua-$version_Win64_dllw6_lib.zip"
+                ]
+            },
+            "32bit": {
+                "url": [
+                    "https://downloads.sourceforge.net/project/luabinaries/$version/Tools%20Executables/lua-$version_Win32_bin.zip",
+                    "https://downloads.sourceforge.net/project/luabinaries/$version/Windows%20Libraries/Dynamic/lua-$version_Win32_dllw6_lib.zip"
+                ]
+            }
+        },
+        "bin": [
+            "lua$majorVersion$minorVersion.exe",
+            [
+                "lua$majorVersion$minorVersion.exe",
+                "lua"
+            ],
+            "luac$majorVersion$minorVersion.exe",
+            [
+                "luac$majorVersion$minorVersion.exe",
+                "luac"
+            ],
+            "wlua$majorVersion$minorVersion.exe",
+            [
+                "wlua$majorVersion$minorVersion.exe",
+                "wlua"
+            ]
+        ]
+    }
+}
