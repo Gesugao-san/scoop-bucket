@@ -1,0 +1,70 @@
+{
+    "version": "2.2.6000",
+    "description": "Dependency Walker (depends.exe): classic tool that shows the tree of DLLs a program or DLL loads, with imports, exports and load-time problems. Freeware. Portable.",
+    "homepage": "https://www.dependencywalker.com/",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://www.dependencywalker.com/"
+    },
+    "notes": [
+        "Dependency Walker dates from 2006 and does not know API sets (api-ms-win-*) or side-by-side assemblies, so on",
+        "Windows 7 and later it flags many DLLs as missing that load fine. For those systems gesu/Dependencies is the modern rewrite.",
+        "Its settings live in the registry (HKCU), outside Scoop's persist folder."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://www.dependencywalker.com/depends22_x64.zip",
+            "hash": "35db68a613874a2e8c1422eb0ea7861f825fc71717d46dabf1f249ce9634b4f1"
+        },
+        "32bit": {
+            "url": "https://www.dependencywalker.com/depends22_x86.zip",
+            "hash": "03d73abba0e856c81ba994505373fdb94a13b84eb29e6c268be1bf21b7417ca3"
+        }
+    },
+    "pre_install": [
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'depends' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (depends). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "bin": "depends.exe",
+    "shortcuts": [
+        [
+            "depends.exe",
+            "Dependency Walker"
+        ]
+    ],
+    "suggest": {
+        "Dependencies": "gesu/Dependencies"
+    },
+    "checkver": {
+        "url": "https://www.dependencywalker.com/",
+        "regex": "Version ([\\d.]+) for x86"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://www.dependencywalker.com/depends$majorVersion$minorVersion_x64.zip"
+            },
+            "32bit": {
+                "url": "https://www.dependencywalker.com/depends$majorVersion$minorVersion_x86.zip"
+            }
+        }
+    }
+}
