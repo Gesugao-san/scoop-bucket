@@ -665,6 +665,7 @@ scoop install -g gesu/Npcap                          # global, elevated shell; i
 | [`DotNet-Runtime-2.2`](docs/packages/dotnet-runtime-2.2.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.2) (MIT) | .NET Core Runtime 2.2 (2.2.8, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.1`](docs/packages/dotnet-runtime-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | .NET Core Runtime 2.1 (2.1.30, out of support), installed only where Windows lacks it |
 | [`DotNet-Runtime-2.0`](docs/packages/dotnet-runtime-2.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) (MIT) | .NET Core Runtime 2.0 (2.0.9, out of support), installed only where Windows lacks it |
+| [`DotNet-AspNetCore-2.2`](docs/packages/dotnet-aspnetcore-2.2.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.2) (MIT) | ASP.NET Core 2.2 Hosting Bundle (2.2.8, out of support): runtimes and the IIS module, installed only where Windows lacks them |
 | [`DotNet-AspNetCore-2.1`](docs/packages/dotnet-aspnetcore-2.1.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.1) (MIT) | ASP.NET Core 2.1 Hosting Bundle (2.1.30, out of support): runtimes and the IIS module, installed only where Windows lacks them |
 | [`DotNet-AspNetCore-2.0`](docs/packages/dotnet-aspnetcore-2.0.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) (MIT) | ASP.NET Core 2.0 Hosting Bundle (2.0.9, out of support): runtimes and the IIS module, installed only where Windows lacks them |
 | [`AspNet-4.8`](docs/packages/aspnet-4.8.md) | [Microsoft](https://learn.microsoft.com/aspnet/overview) (part of Windows) | ASP.NET 4.8 for IIS: turns on the Windows features; installs IIS |
@@ -693,6 +694,7 @@ scoop install -g gesu/DotNet-Desktop-3.0
 scoop install -g gesu/DotNet-Runtime-2.2
 scoop install -g gesu/DotNet-Runtime-2.1
 scoop install -g gesu/DotNet-Runtime-2.0
+scoop install -g gesu/DotNet-AspNetCore-2.2
 scoop install -g gesu/DotNet-AspNetCore-2.1
 scoop install -g gesu/DotNet-AspNetCore-2.0
 scoop install -g gesu/AspNet-4.8           # global, elevated shell; Windows feature, installs IIS
