@@ -112,9 +112,9 @@ Each package has a page with its notes: requirements, what the manifest does dif
 
 | Package | Upstream | About |
 |---|---|---|
-| [`NBT-Studio`](docs/packages/nbt-studio.md) | [tryashtar/nbt-studio](https://github.com/tryashtar/nbt-studio) | NBT editor for Minecraft |
+| 📌 [`NBT-Studio`](docs/packages/nbt-studio.md) | [tryashtar/nbt-studio](https://github.com/tryashtar/nbt-studio) | NBT editor for Minecraft |
 | [`NBT-Explorer`](docs/packages/nbt-explorer.md) | [jaquadro/NBTExplorer](https://github.com/jaquadro/NBTExplorer) | NBT editor for Minecraft (the classic NBTExplorer) |
-| [`Freesm-Launcher`](docs/packages/freesm-launcher.md) | [FreesmTeam/FreesmLauncher](https://github.com/FreesmTeam/FreesmLauncher) | Minecraft launcher, a Prism Launcher fork |
+| 📌 [`Freesm-Launcher`](docs/packages/freesm-launcher.md) | [FreesmTeam/FreesmLauncher](https://github.com/FreesmTeam/FreesmLauncher) | Minecraft launcher, a Prism Launcher fork |
 | [`Pomme`](docs/packages/pomme.md) | [PommeMC/Client](https://github.com/PommeMC/Client) | Minecraft: Java Edition client in Rust and Vulkan; vanilla servers 1.20 to 26.3 |
 | [`Horizon-Launcher`](docs/packages/horizon-launcher.md) | [horizon-rust/horizon](https://github.com/horizon-rust/horizon) | Launcher for Horizon, Minecraft 26.3 rewritten in Rust; telemetry off |
 | [`Pumpkin`](docs/packages/pumpkin.md) | [pumpkinmc.org](https://pumpkinmc.org/) ([Pumpkin-MC/Pumpkin](https://github.com/Pumpkin-MC/Pumpkin)) | Multithreaded Minecraft server in Rust, Java and Bedrock clients |
@@ -208,7 +208,7 @@ scoop install gesu/Impactor
 | [`MTKClient`](docs/packages/mtkclient.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, latest release (was `MTKClient-Release` until 2026-12-01, see [CHANGELOG](CHANGELOG.md)) |
 | [`MTKClient-Git`](docs/packages/mtkclient-git.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, tracks upstream main (was `MTKClient` until 2026-12-01, see [CHANGELOG](CHANGELOG.md)) |
 | [`mtk_uartboot`](docs/packages/mtk-uartboot.md) | [981213/mtk_uartboot](https://github.com/981213/mtk_uartboot) (Chuanhong Guo) | Boots MediaTek router SoCs over UART |
-| [`platform-tools`](docs/packages/platform-tools.md) | [developer.android.com](https://developer.android.com/tools/releases/platform-tools) (Google, proprietary) | Android SDK Platform-Tools: adb and fastboot |
+| 📌 [`platform-tools`](docs/packages/platform-tools.md) | [developer.android.com](https://developer.android.com/tools/releases/platform-tools) (Google, proprietary) | Android SDK Platform-Tools: adb and fastboot |
 | [`QDL`](docs/packages/qdl.md) | [qualcomm/qdl](https://github.com/qualcomm/qdl) (Qualcomm, BSD-3-Clause) | Qualcomm EDL flasher (Sahara/Firehose), FLOSS alternative to QFIL |
 | [`UAD-ng`](docs/packages/uad-ng.md) | [Universal-Debloater-Alliance/universal-android-debloater-next-generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation) | Removes preinstalled apps without root over adb, GUI and CLI |
 | [`XiaoMiTool-V2`](docs/packages/xiaomitool-v2.md) | [francescotescari/XiaoMiToolV2](https://github.com/francescotescari/XiaoMiToolV2) (Francesco Tescari) | Xiaomi modding tool: unlock, ROMs, TWRP, root; abandoned upstream |
@@ -273,7 +273,7 @@ scoop install gesu/LocalSend   # conflicts with extras/localsend
 | Package | Upstream | About |
 |---|---|---|
 | [`Cromite`](docs/packages/cromite.md) | [cromite.org](https://www.cromite.org/) ([uazo/cromite](https://github.com/uazo/cromite), GPL-3.0) | Privacy-focused Chromium fork with ad blocking; profile kept across updates, links open in it |
-| [`LibreWolf`](docs/packages/librewolf.md) | [librewolf.net](https://librewolf.net/) ([librewolf/bsys6](https://librewolf.dev/librewolf/bsys6), MPL-2.0) | Privacy-focused Firefox fork with uBlock Origin; x64 and ARM64, profile kept across updates, links open in it |
+| 📌 [`LibreWolf`](docs/packages/librewolf.md) | [librewolf.net](https://librewolf.net/) ([librewolf/bsys6](https://librewolf.dev/librewolf/bsys6), MPL-2.0) | Privacy-focused Firefox fork with uBlock Origin; x64 and ARM64, profile kept across updates, links open in it |
 
 ```powershell
 scoop install gesu/Cromite   # privacy-focused Chromium fork
@@ -472,16 +472,16 @@ scoop install gesu/yt-dlp-nightly   # nightly; install one of the two; installs 
 
 | Package | Upstream | About |
 |---|---|---|
-| [`ShareX`](docs/packages/sharex.md) | [getsharex.com](https://getsharex.com/) ([ShareX/ShareX](https://github.com/ShareX/ShareX), GPL-3.0 or later) | Screen capture, recording, OCR and uploads with hotkeys and workflows; portable, data in persist, imports a standalone copy's settings |
+| 📌 [`ShareX`](docs/packages/sharex.md) | [getsharex.com](https://getsharex.com/) ([ShareX/ShareX](https://github.com/ShareX/ShareX), GPL-3.0 or later) | Screen capture, recording, OCR and uploads with hotkeys and workflows; portable, data in persist, imports a standalone copy's settings |
 | [`Claude-Desktop`](docs/packages/claude-desktop.md) | [claude.com/download](https://claude.com/download) (Anthropic, proprietary) | Claude app for Windows, official MSIX for all users (Cowork included) |
 | [`OpenClaw`](docs/packages/openclaw.md) | [openclaw/openclaw](https://github.com/openclaw/openclaw) ([openclaw.ai](https://openclaw.ai), MIT) | Self-hosted AI assistant in your chat apps: CLI and Gateway from npm; needs Node.js |
 | [`OpenClaw-Hub`](docs/packages/openclaw-hub.md) | [openclaw/openclaw-windows-node](https://github.com/openclaw/openclaw-windows-node) (MIT) | OpenClaw's Windows tray app (OpenClaw Companion); official per-user setup |
 | [`Ollama`](docs/packages/ollama.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Runs large language models locally with an API; CLI and server, NVIDIA CUDA, Vulkan, CPU |
 | [`Ollama-ROCm`](docs/packages/ollama-rocm.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Ollama plus upstream's ROCm libraries for AMD Radeon GPUs |
 | [`Ollama-App`](docs/packages/ollama-app.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Ollama with its official tray app and chat window, unpacked from the setup |
-| [`CopyQ`](docs/packages/copyq.md) | [hluk.github.io/CopyQ](https://hluk.github.io/CopyQ/) ([hluk/CopyQ](https://github.com/hluk/CopyQ), GPL-3.0 or later) | Clipboard manager with tabs, editable and searchable history and scripting (`copyq`); portable, history in persist |
+| 📌 [`CopyQ`](docs/packages/copyq.md) | [hluk.github.io/CopyQ](https://hluk.github.io/CopyQ/) ([hluk/CopyQ](https://github.com/hluk/CopyQ), GPL-3.0 or later) | Clipboard manager with tabs, editable and searchable history and scripting (`copyq`); portable, history in persist |
 | [`Everything`](docs/packages/everything.md) | [voidtools.com](https://www.voidtools.com) (freeware) | Instant file and folder name search; settings in %APPDATA%\Everything like the installer |
-| [`Everything-beta`](docs/packages/everything-beta.md) | [voidtools.com](https://www.voidtools.com/everything-1.5/) (freeware) | Everything 1.5 beta: dark mode, preview, filters sidebar |
+| 📌 [`Everything-beta`](docs/packages/everything-beta.md) | [voidtools.com](https://www.voidtools.com/everything-1.5/) (freeware) | Everything 1.5 beta: dark mode, preview, filters sidebar |
 
 ```powershell
 scoop install gesu/ShareX   # conflicts with extras/sharex; per user only
@@ -500,7 +500,7 @@ scoop install gesu/Ollama-App     # install one of the three; tray app
 
 | Package | Upstream | About |
 |---|---|---|
-| [`Bulk-Crap-Uninstaller`](docs/packages/bulk-crap-uninstaller.md) | [BCUninstaller/Bulk-Crap-Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) | Bulk program uninstaller with leftover cleanup |
+| 📌 [`Bulk-Crap-Uninstaller`](docs/packages/bulk-crap-uninstaller.md) | [BCUninstaller/Bulk-Crap-Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) | Bulk program uninstaller with leftover cleanup |
 | [`UltraDefrag`](docs/packages/ultradefrag.md) | [SourceForge](https://sourceforge.net/projects/ultradefrag/) (GPL, last open source release) | Disk defragmenter, last open source release |
 | [`JkDefrag`](docs/packages/jkdefrag.md) | [JkDefrag Portable](https://portableapps.com/apps/utilities/jkdefrag_portable) (PortableApps.com; JkDefrag by Jeroen Kessels) | Disk defragmenter and optimizer |
 | [`Total-Registry`](docs/packages/total-registry.md) | [zodiacon/TotalRegistry](https://github.com/zodiacon/TotalRegistry) | Registry editor to replace Regedit: real registry, Find All, undo |
