@@ -41,6 +41,16 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 - [ ] **opencode**: AI coding agent for the terminal ([sst/opencode](https://github.com/sst/opencode), MIT). Asked for on 5 Dec 2026, next after the package managers. To check: Windows builds in the releases, its self-updater, where config and sessions live.
 - [ ] **OpenClaw**: personal AI assistant ([openclaw/openclaw](https://github.com/openclaw/openclaw)). Asked for on 5 Dec 2026, next after opencode. To check: the upstream repository and license, whether there is a Windows build or only npm (then it depends on `gesu/NodeJS`), its gateway service and where its data lives.
 
+## AI
+
+- [ ] **From [Lists of open-source artificial intelligence software](https://enwp.org/Lists_of_open-source_artificial_intelligence_software)**: asked for on 5 Dec 2026; go through the list and pick the programs that make sense as Windows packages. Libraries, frameworks (PyTorch, TensorFlow, scikit-learn, LangChain…), model weights and hosted services (Colab) are not packages here. Candidates seen on the page:
+  - coding agents: Codex CLI, Cline (CLI), goose (desktop and CLI), Kilo Code (CLI), Hermes Agent, Pi, Oh My Pi, OpenHands; OpenCode is already above under *Development*;
+  - editor: Zed;
+  - local inference: llama.cpp, Ollama, OpenVINO (runtime/tools?);
+  - data mining and ML workbenches: KNIME, Orange, Weka, ELKI;
+  - other: Tesseract (OCR), KataGo (Go engine), Apertium (machine translation; Windows builds?).
+  To check for each: upstream, license, Windows builds (portable vs installer), self-updater, where settings and models live (`persist`; models can be large), GPU variants (CUDA/Vulkan/CPU as separate packages?), and which are already in Main/Extras. Settle with the user which ones to add and in what order.
+
 ## Upstream fixes
 
 - [ ] **BCU icons for Scoop apps**: Bulk Crap Uninstaller takes a Scoop app's icon only from shortcut targets that are `.ico` or `.exe` (`source/UninstallTools/Factory/ScoopFactory.cs`), so the 66 packages here whose shortcut opens a `.cmd` micro-launcher get the console icon, and the fourth shortcut field (icon) is ignored. Suggest a small PR to [Klocman/Bulk-Crap-Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller): also try `x[3]` of each shortcut before its target. Show the diff and text before opening it. Put off on 4 Dec 2026.
