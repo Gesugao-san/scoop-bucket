@@ -1,0 +1,119 @@
+{
+    "version": "1.29.3",
+    "description": "Rustup: the official installer and toolchain manager for Rust (rustc, cargo, rustup). Runs rustup-init into the usual %USERPROFILE%\\.cargo and .rustup folders.",
+    "homepage": "https://rustup.rs",
+    "license": {
+        "identifier": "MIT|Apache-2.0",
+        "url": "https://github.com/rust-lang/rustup/blob/HEAD/LICENSE-MIT"
+    },
+    "notes": [
+        "Rustup lives where its own installer puts it: %USERPROFILE%\\.cargo (rustup, cargo, rustc and 'cargo install' programs)",
+        "and %USERPROFILE%\\.rustup (toolchains); %USERPROFILE%\\.cargo\\bin is on your user PATH. Scoop only runs rustup-init.",
+        "Update Rust with 'rustup update'; 'scoop update Rustup' updates rustup itself when Scoop has a newer one.",
+        "'scoop uninstall Rustup' leaves Rust installed; 'rustup self uninstall' removes all of it.",
+        "",
+        "The default toolchain (x86_64-pc-windows-msvc) links with Microsoft's linker: install Visual Studio Build Tools",
+        "with 'Desktop development with C++' (MSVC and the Windows SDK), or switch to the GNU toolchain:",
+        "rustup set default-host x86_64-pc-windows-gnu; rustup default stable"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-pc-windows-msvc/rustup-init.exe",
+            "hash": "38027d51d69a5d05493627a0634dbea52d6cd793c8f072d2373d3f4163eec7db"
+        },
+        "32bit": {
+            "url": "https://static.rust-lang.org/rustup/archive/1.29.3/i686-pc-windows-msvc/rustup-init.exe",
+            "hash": "fa448cc3839d6fbacb5ed1954c16f60c4d16e7e6476677a66fffb34dc91bd201"
+        },
+        "arm64": {
+            "url": "https://static.rust-lang.org/rustup/archive/1.29.3/aarch64-pc-windows-msvc/rustup-init.exe",
+            "hash": "407e0d72f81d26a01f9d032b8317908cbb2917ba22765474b682b41390792ad9"
+        }
+    },
+    "pre_install": [
+        "if ($global) { error \"Rustup installs Rust for your account (%USERPROFILE%\\.cargo and .rustup); install it without -g: scoop install $app\"; break }"
+    ],
+    "installer": {
+        "script": [
+            "# rustup-init installs into CARGO_HOME and RUSTUP_HOME (default %USERPROFILE%\\.cargo and .rustup) and adds",
+            "# CARGO_HOME\\bin to the user PATH. Over an existing install, update rustup itself only when it is older.",
+            "$cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { \"$env:USERPROFILE\\.cargo\" }",
+            "$rustup = \"$cargoHome\\bin\\rustup.exe\"",
+            "if (Test-Path -LiteralPath $rustup) {",
+            "  $have = if ((& $rustup --version 2>$null) -match 'rustup ([\\d.]+)') { [version]$Matches[1] } else { $null }",
+            "  if ($have -and $have -ge [version]$version) {",
+            "    info \"rustup $have is already installed: nothing to do. Update Rust with 'rustup update'.\"",
+            "  } else {",
+            "    info \"Updating rustup $have to the newest version...\"",
+            "    & $rustup self update",
+            "    if ($LASTEXITCODE -ne 0) { error \"'rustup self update' failed with exit code $LASTEXITCODE.\"; break }",
+            "  }",
+            "} else {",
+            "  info 'Running rustup-init: it downloads the stable toolchain (a few hundred MB)...'",
+            "  & \"$dir\\rustup-init.exe\" -y",
+            "  if ($LASTEXITCODE -ne 0) { error \"rustup-init failed with exit code $LASTEXITCODE.\"; break }",
+            "}",
+            "# The shortcut opens this micro-launcher: Rustup is a console tool.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: Rustup: shows the version and common commands, then waits for a key.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'ECHO Rustup installs and updates Rust toolchains: rustc, cargo and their tools.',",
+            "  'ECHO It lives in %USERPROFILE%\\.cargo and %USERPROFILE%\\.rustup.',",
+            "  'ECHO.',",
+            "  'SET \"RUSTUP=%USERPROFILE%\\.cargo\\bin\\rustup.exe\"',",
+            "  'IF DEFINED CARGO_HOME SET \"RUSTUP=%CARGO_HOME%\\bin\\rustup.exe\"',",
+            "  'CALL \"%RUSTUP%\" --version',",
+            "  'CALL \"%RUSTUP%\" show active-toolchain',",
+            "  'ECHO.',",
+            "  'ECHO Examples:',",
+            "  'ECHO   rustup update',",
+            "  'ECHO       Updates the installed toolchains and rustup',",
+            "  'ECHO   rustup toolchain install nightly',",
+            "  'ECHO       Installs another toolchain',",
+            "  'ECHO   rustup target add wasm32-unknown-unknown',",
+            "  'ECHO       Adds a compilation target',",
+            "  'ECHO   cargo new hello ^&^& cd hello ^&^& cargo run',",
+            "  'ECHO       Creates and runs a new project',",
+            "  'ECHO.',",
+            "  'ECHO Run rustup --help or cargo --help for every command.',",
+            "  'ECHO.',",
+            "  'PAUSE',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\Rustup.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -ne 'uninstall') { return }",
+            "info \"Rust stays installed in %USERPROFILE%\\.cargo and .rustup; run 'rustup self uninstall' to remove it.\""
+        ]
+    },
+    "shortcuts": [
+        [
+            "Rustup.cmd",
+            "Rustup"
+        ]
+    ],
+    "checkver": {
+        "url": "https://static.rust-lang.org/rustup/release-stable.toml",
+        "regex": "version = '([\\d.]+)'"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://static.rust-lang.org/rustup/archive/$version/x86_64-pc-windows-msvc/rustup-init.exe"
+            },
+            "32bit": {
+                "url": "https://static.rust-lang.org/rustup/archive/$version/i686-pc-windows-msvc/rustup-init.exe"
+            },
+            "arm64": {
+                "url": "https://static.rust-lang.org/rustup/archive/$version/aarch64-pc-windows-msvc/rustup-init.exe"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
