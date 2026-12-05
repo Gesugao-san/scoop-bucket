@@ -67,6 +67,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`EVEMon`](evemon.md)
 - [`Everything`](everything.md)
 - [`Everything-beta`](everything-beta.md)
+- [`Explorer-Suite`](explorer-suite.md)
 - [`Extwee`](extwee.md)
 - [`FastStone-Image-Viewer`](faststone-image-viewer.md)
 - [`FerrumC`](ferrumc.md)
