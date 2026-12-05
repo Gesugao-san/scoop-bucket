@@ -457,6 +457,7 @@ scoop install gesu/Twine-1      # needs the Visual C++ 2008 runtime: scoop insta
 | [`FFmpeg-yt-dlp`](docs/packages/ffmpeg-yt-dlp.md) | [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds) (GPL) | FFmpeg (ffmpeg, ffprobe, ffplay) built by the yt-dlp team, daily builds of master, shared libraries |
 | [`FastStone-Image-Viewer`](docs/packages/faststone-image-viewer.md) | [faststone.org](https://www.faststone.org/FSViewerDetail.htm) (freeware for personal and educational use) | Fast image browser, viewer and batch converter; portable, settings in persist |
 | [`Paint.NET`](docs/packages/paint.net.md) | [getpaint.net](https://www.getpaint.net) (freeware) | Image and photo editor with layers, effects and plugins; portable, settings and plugins in persist; Windows 10+ |
+| [`Paint.NET-3`](docs/packages/paint.net-3.md) | [getpaint.net](https://www.getpaint.net) (freeware) | Paint.NET 3.5.11, the last version for Windows XP and Vista; needs .NET 3.5 SP1 and VC++ 2008 |
 | [`mpv`](docs/packages/mpv.md) | [mpv-player/mpv](https://github.com/mpv-player/mpv) ([mpv.io](https://mpv.io), GPL-2.0-or-later) | Media player for the command line with a minimal on-screen controller; official Windows builds, plays URLs through yt-dlp |
 | [`mpv-chapterskip`](docs/packages/mpv-chapterskip.md) | [po5/chapterskip](https://github.com/po5/chapterskip) (no license) | mpv script that skips chapters by title; set up to skip the SponsorBlock chapters yt-dlp marks |
 | [`Ruffle`](docs/packages/ruffle.md) | [ruffle.rs](https://ruffle.rs/) ([ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle), MIT or Apache-2.0) | Flash Player emulator: plays SWF files and Flash games |
@@ -468,6 +469,7 @@ scoop install gesu/Twine-1      # needs the Visual C++ 2008 runtime: scoop insta
 scoop install gesu/FFmpeg-yt-dlp    # conflicts with other ffmpeg packages
 scoop install gesu/FastStone-Image-Viewer
 scoop install gesu/Paint.NET   # conflicts with extras/paint.net; Windows 10 or later
+scoop install gesu/Paint.NET-3 # legacy, for XP and Vista; needs .NET 3.5 SP1 and VC++ 2008
 scoop install gesu/mpv              # conflicts with extras/mpv; settings in portable_config
 scoop install gesu/mpv-chapterskip  # installs gesu/mpv; skips SponsorBlock chapters
 scoop install gesu/Ruffle   # conflicts with versions/ruffle-nightly
