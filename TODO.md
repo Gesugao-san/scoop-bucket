@@ -36,6 +36,11 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 - [ ] **Webex**: Cisco Webex App ([webex.com/downloads](https://www.webex.com/downloads.html), proprietary). To check: MSI only?, per-user vs per-machine, its own updater. Put off on 4 Dec 2026.
 - [ ] **Jitsi Meet**: Jitsi Meet Electron ([jitsi/jitsi-meet-electron](https://github.com/jitsi/jitsi-meet-electron), Apache-2.0), open-source video meetings. To check: portable build in releases, settings folder for `persist`, auto-updater. Put off on 4 Dec 2026.
 
+## Development
+
+- [ ] **opencode**: AI coding agent for the terminal ([sst/opencode](https://github.com/sst/opencode), MIT). Asked for on 5 Dec 2026, next after the package managers. To check: Windows builds in the releases, its self-updater, where config and sessions live.
+- [ ] **OpenClaw**: personal AI assistant ([openclaw/openclaw](https://github.com/openclaw/openclaw)). Asked for on 5 Dec 2026, next after opencode. To check: the upstream repository and license, whether there is a Windows build or only npm (then it depends on `gesu/NodeJS`), its gateway service and where its data lives.
+
 ## Upstream fixes
 
 - [ ] **BCU icons for Scoop apps**: Bulk Crap Uninstaller takes a Scoop app's icon only from shortcut targets that are `.ico` or `.exe` (`source/UninstallTools/Factory/ScoopFactory.cs`), so the 66 packages here whose shortcut opens a `.cmd` micro-launcher get the console icon, and the fourth shortcut field (icon) is ignored. Suggest a small PR to [Klocman/Bulk-Crap-Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller): also try `x[3]` of each shortcut before its target. Show the diff and text before opening it. Put off on 4 Dec 2026.
