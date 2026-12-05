@@ -31,6 +31,13 @@ reg import "%USERPROFILE%\scoop\apps\Git\current\install-associations.reg"
 git config --system credential.helper manager
 ```
 
+In PowerShell, `%USERPROFILE%` is not expanded (`reg` then fails with *Error opening the file*); use:
+
+```powershell
+reg import "$env:USERPROFILE\scoop\apps\Git\current\install-context.reg"
+reg import "$env:USERPROFILE\scoop\apps\Git\current\install-associations.reg"
+```
+
 The first adds *Open Git Bash here* and *Open Git GUI here* to Explorer's menu, the second opens `.sh` files in Git Bash and associates `.gitconfig`, the third makes Git Credential Manager store your GitHub and other logins in Windows' Credential Manager. `scoop uninstall Git` imports the matching `uninstall-*.reg` files.
 
 ## Switching from Main's package
