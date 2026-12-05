@@ -1,0 +1,119 @@
+{
+    "version": "1.25.3131.0",
+    "description": "Windows Terminal: Microsoft's tabbed terminal for PowerShell, cmd, WSL and SSH, with panes, profiles, themes and GPU text rendering. Portable mode, settings in persist.",
+    "homepage": "https://github.com/microsoft/terminal",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/microsoft/terminal/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Needs Windows 10 version 2004 (build 19041) or later and the Visual C++ 2015-2026 runtime (gesu/VCRedist-14).",
+        "Portable mode: settings (settings.json and state) are persisted in %USERPROFILE%\\scoop\\persist\\Windows-Terminal\\settings;",
+        "the Windows Terminal that comes with Windows or the Store keeps its own settings.",
+        "",
+        "\"Open in Windows Terminal\" in Explorer's context menu, optional, run once:",
+        "  In cmd:",
+        "    reg import \"%USERPROFILE%\\scoop\\apps\\Windows-Terminal\\current\\install-context.reg\"",
+        "  In PowerShell:",
+        "    reg import \"$env:USERPROFILE\\scoop\\apps\\Windows-Terminal\\current\\install-context.reg\"",
+        "uninstall-context.reg undoes it; 'scoop uninstall Windows-Terminal' runs it."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3131.0/Microsoft.WindowsTerminal_1.25.3131.0_x64.zip",
+            "hash": "273d6f1502eca1b5bd95c43f5d4d7ec72cc503df340102f8659717e5bead3437"
+        },
+        "32bit": {
+            "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3131.0/Microsoft.WindowsTerminal_1.25.3131.0_x86.zip",
+            "hash": "61c103a995ad4140dd3fcff6d637b770f709f4ea0eff0431cc02f90a37ef3518"
+        },
+        "arm64": {
+            "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3131.0/Microsoft.WindowsTerminal_1.25.3131.0_arm64.zip",
+            "hash": "b7e1d2a414e6368affd098d91a4cba441dcacd3ab634a6f39c8e6f5490deef89"
+        }
+    },
+    "extract_dir": "terminal-1.25.3131.0",
+    "pre_install": [
+        "$build = [Environment]::OSVersion.Version.Build",
+        "if ($build -lt 19041) { warn \"Windows Terminal needs Windows 10 version 2004 (build 19041) or later; this is build $build.\" }",
+        "# An empty .portable next to the exe turns on portable mode: settings go into the 'settings' folder, which is persisted.",
+        "if (!(Test-Path -LiteralPath \"$persist_dir\\.portable\")) { New-Item -Path \"$dir\\.portable\" -ItemType File | Out-Null }",
+        "# Optional Explorer menu entry, pointing at the 'current' folder so it survives updates. HKCU for a user install, HKLM for -g.",
+        "$root = if ($global) { 'HKEY_LOCAL_MACHINE' } else { 'HKEY_CURRENT_USER' }",
+        "$wt = ((Split-Path -Parent $dir) + '\\current\\wt.exe').Replace('\\', '\\\\')",
+        "$keys = 'Directory\\shell\\WindowsTerminalScoop', 'Directory\\Background\\shell\\WindowsTerminalScoop'",
+        "$install = @('Windows Registry Editor Version 5.00', '')",
+        "$uninstall = @('Windows Registry Editor Version 5.00', '')",
+        "foreach ($key in $keys) {",
+        "  $install += \"[$root\\Software\\Classes\\$key]\", '@=\"Open in Windows Terminal\"', \"`\"Icon`\"=`\"$wt`\"\", ''",
+        "  $install += \"[$root\\Software\\Classes\\$key\\command]\", \"@=`\"\\`\"$wt\\`\" -d \\`\"%V\\`\"`\"\", ''",
+        "  $uninstall += \"[-$root\\Software\\Classes\\$key]\", ''",
+        "}",
+        "Set-Content -LiteralPath \"$dir\\install-context.reg\" -Value $install -Encoding Unicode",
+        "Set-Content -LiteralPath \"$dir\\uninstall-context.reg\" -Value $uninstall -Encoding Unicode",
+        "# A running copy from this package locks its files.",
+        "$running = Get-Process -Name 'WindowsTerminal' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith((Split-Path -Parent $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running -and $cmd -eq 'update') { error \"Close Windows Terminal first, then run 'scoop update $app' again.\"; break }",
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'wt', 'WindowsTerminal' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (wt, WindowsTerminal). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall' -and (Test-Path -LiteralPath \"$dir\\uninstall-context.reg\")) { reg import \"$dir\\uninstall-context.reg\" *> $null }"
+    ],
+    "bin": [
+        "WindowsTerminal.exe",
+        "wt.exe"
+    ],
+    "shortcuts": [
+        [
+            "WindowsTerminal.exe",
+            "Windows Terminal"
+        ]
+    ],
+    "persist": [
+        ".portable",
+        "settings"
+    ],
+    "suggest": {
+        "Visual C++ 2015-2026": "gesu/VCRedist-14"
+    },
+    "checkver": {
+        "github": "https://github.com/microsoft/terminal"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/microsoft/terminal/releases/download/v$version/Microsoft.WindowsTerminal_$version_x64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/microsoft/terminal/releases/download/v$version/Microsoft.WindowsTerminal_$version_x86.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/microsoft/terminal/releases/download/v$version/Microsoft.WindowsTerminal_$version_arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/microsoft/terminal/releases/tag/v$version",
+            "regex": "(?s)$basename.*?$sha256"
+        },
+        "extract_dir": "terminal-$version"
+    }
+}
