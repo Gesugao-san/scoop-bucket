@@ -15,8 +15,8 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.4.5.tgz#/cli-windows-x64.tgz.dl",
-                "https://registry.npmjs.org/@opencode/cli-windows-x64-baseline/-/cli-windows-x64-baseline-2.4.5.tgz#/cli-windows-x64-baseline.tgz.dl"
+                "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.4.5.tgz#/cli-windows-x64.bin",
+                "https://registry.npmjs.org/@opencode/cli-windows-x64-baseline/-/cli-windows-x64-baseline-2.4.5.tgz#/cli-windows-x64-baseline.bin"
             ],
             "hash": [
                 "sha512:d957b1818a51a73882993215f7ce0297b8b9a105b076d9d19cbccfd45c246d4711f708861c69a00a86b92804e0cf1087947640e599c8765a2ec8d5be8356b986",
@@ -24,7 +24,7 @@
             ]
         },
         "arm64": {
-            "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/-/cli-windows-arm64-2.4.5.tgz#/cli-windows-arm64.tgz.dl",
+            "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/-/cli-windows-arm64-2.4.5.tgz#/cli-windows-arm64.bin",
             "hash": "sha512:bc5c711ee750304f1821589ddc8e629efa370fcf226a9177603beb37a20733f30898ee5b10b3f712771a9a797028ffe4a2c99b5b4fe4a05f212719cfa6b68d4f"
         }
     },
@@ -37,10 +37,10 @@
         "  # 40: PF_AVX2_INSTRUCTIONS_AVAILABLE",
         "  $pick = if ([GesuOpencode.Cpu]::IsProcessorFeaturePresent(40)) { 'cli-windows-x64' } else { 'cli-windows-x64-baseline' }",
         "}",
-        "# The downloads end in .dl so that Scoop does not unpack both into the same folder; tar.exe ships with Windows 10 1803+.",
-        "tar.exe -xzf \"$dir\\$pick.tgz.dl\" -C $dir --strip-components=2 package/bin/opencode.exe",
-        "if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath \"$dir\\opencode.exe\")) { error \"Could not unpack $pick.tgz.dl (tar exit code $LASTEXITCODE).\"; break }",
-        "Get-ChildItem -LiteralPath $dir -Filter '*.tgz.dl' -File | Remove-Item -Force",
+        "# The downloads end in .bin: Scoop unpacks any name ending in .tgz (even .tgz.dl) and both would land in one folder; tar.exe ships with Windows 10 1803+.",
+        "tar.exe -xzf \"$dir\\$pick.bin\" -C $dir --strip-components=2 package/bin/opencode.exe",
+        "if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath \"$dir\\opencode.exe\")) { error \"Could not unpack $pick.bin (tar exit code $LASTEXITCODE).\"; break }",
+        "Get-ChildItem -LiteralPath $dir -Filter '*.bin' -File | Remove-Item -Force",
         "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
         "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
         "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
@@ -85,8 +85,8 @@
         "architecture": {
             "64bit": {
                 "url": [
-                    "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-$version.tgz#/cli-windows-x64.tgz.dl",
-                    "https://registry.npmjs.org/@opencode/cli-windows-x64-baseline/-/cli-windows-x64-baseline-$version.tgz#/cli-windows-x64-baseline.tgz.dl"
+                    "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-$version.tgz#/cli-windows-x64.bin",
+                    "https://registry.npmjs.org/@opencode/cli-windows-x64-baseline/-/cli-windows-x64-baseline-$version.tgz#/cli-windows-x64-baseline.bin"
                 ],
                 "hash": [
                     {
@@ -100,7 +100,7 @@
                 ]
             },
             "arm64": {
-                "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/-/cli-windows-arm64-$version.tgz#/cli-windows-arm64.tgz.dl",
+                "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/-/cli-windows-arm64-$version.tgz#/cli-windows-arm64.bin",
                 "hash": {
                     "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/$version",
                     "regex": "sha512-$base64"

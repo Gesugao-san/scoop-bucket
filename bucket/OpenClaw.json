@@ -24,7 +24,7 @@
         ],
         "Desktop app": "gesu/OpenClaw-Hub"
     },
-    "url": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.2.tgz#/openclaw.tgz.dl",
+    "url": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.2.tgz#/openclaw.bin",
     "hash": "sha512:f979b23f103c1a3219bd2c24918a53761980b548d8d07a3579335c8f96803bd645dfb1d398b506c1acf7866598e298dac55c0dc248ed754307abfced6e3b9a8f",
     "pre_install": [
         "# OpenClaw runs on Node.js but does not depend on one package: gesu/NodeJS and gesu/NodeJS-LTS cannot be installed",
@@ -60,7 +60,9 @@
             "# What 'npm install -g openclaw' does, from the downloaded (hash-checked) tarball and with this folder as npm's",
             "# global prefix: the package goes to node_modules\\openclaw, its dependencies come from the npm registry, and npm",
             "# writes openclaw.cmd here. --allow-scripts lets npm 11.16+ run OpenClaw's own install script (bundled plugins).",
-            "Move-Item -LiteralPath \"$dir\\openclaw.tgz.dl\" -Destination \"$dir\\openclaw.tgz\" -Force",
+            "# Saved as .bin: Scoop unpacks every name ending in .tgz, and npm needs the packed file.",
+            "if (!(Test-Path -LiteralPath \"$dir\\openclaw.bin\")) { error 'The downloaded OpenClaw package is missing from the app folder.'; break }",
+            "Move-Item -LiteralPath \"$dir\\openclaw.bin\" -Destination \"$dir\\openclaw.tgz\" -Force",
             "info 'Installing OpenClaw and its dependencies with npm (needs internet access, a few minutes)...'",
             "& npm install --global --prefix \"$dir\" --omit=dev --no-audit --no-fund --loglevel=error --allow-scripts=openclaw \"$dir\\openclaw.tgz\"",
             "if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath \"$dir\\openclaw.cmd\")) { error \"npm failed with exit code $LASTEXITCODE.\"; break }",
@@ -121,7 +123,7 @@
         "jsonpath": "$.version"
     },
     "autoupdate": {
-        "url": "https://registry.npmjs.org/openclaw/-/openclaw-$version.tgz#/openclaw.tgz.dl",
+        "url": "https://registry.npmjs.org/openclaw/-/openclaw-$version.tgz#/openclaw.bin",
         "hash": {
             "url": "https://registry.npmjs.org/openclaw/$version",
             "regex": "sha512-$base64"
