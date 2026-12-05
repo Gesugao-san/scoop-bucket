@@ -562,6 +562,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`PowerShell`](docs/packages/powershell.md) | [PowerShell/PowerShell](https://github.com/PowerShell/PowerShell) (MIT) | PowerShell 7 (pwsh), beside Windows PowerShell 5.1 |
 | [`Rustup`](docs/packages/rustup.md) | [rustup.rs](https://rustup.rs) ([rust-lang/rustup](https://github.com/rust-lang/rustup), MIT or Apache-2.0) | Rust toolchain installer and manager: rustc and cargo in %USERPROFILE%\.cargo |
 | [`vcpkg`](docs/packages/vcpkg.md) | [microsoft/vcpkg](https://github.com/microsoft/vcpkg) ([vcpkg.io](https://vcpkg.io), MIT) | C and C++ library manager with Visual Studio and CMake integration |
+| [`Claude-Code`](docs/packages/claude-code.md) | [code.claude.com](https://code.claude.com) (Anthropic, proprietary) | Anthropic's agentic coding tool for the terminal; updated by Scoop |
 | [`opencode`](docs/packages/opencode.md) | [anomalyco/opencode](https://github.com/anomalyco/opencode) ([opencode.ai](https://opencode.ai), MIT) | Open source AI coding agent for the terminal; AVX2 or baseline build picked for the CPU |
 | [`DotNet-SDK`](docs/packages/dotnet-sdk.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download) ([dotnet/sdk](https://github.com/dotnet/sdk), MIT) | .NET SDK, newest line, with its runtimes; official installer, machine-wide |
 
@@ -581,6 +582,7 @@ scoop install gesu/PowerShell     # not with main/pwsh installed
 scoop install gesu/Rustup         # conflicts with main/rustup; needs VS Build Tools for the msvc toolchain
 scoop install gesu/vcpkg          # conflicts with main/vcpkg; Git recommended
 scoop install -g gesu/DotNet-SDK  # global, elevated; conflicts with main/dotnet-sdk
+scoop install gesu/Claude-Code     # conflicts with main/claude-code
 scoop install gesu/opencode        # conflicts with main/opencode
 ```
 
