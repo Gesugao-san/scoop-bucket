@@ -1,6 +1,6 @@
 # TODO
 
-Packages planned for the bucket, not added yet, by category as in the [README](README.md#packages). When one is added, remove it from here (its page in [`docs/packages/`](docs/packages/README.md) and the README take over). For each: upstream, licence, portable vs installer, self-updater, where settings live (`persist`), and which are already in Main/Extras.
+Packages planned for the bucket, not added yet, by category as in the [README](README.md#packages). When one is added, or dropped or replaced, move it to [`DONE.md`](DONE.md) (an added package's page in [`docs/packages/`](docs/packages/README.md) and the README take over). For each: upstream, licence, portable vs installer, self-updater, where settings live (`persist`), and which are already in Main/Extras.
 
 ## Games
 
@@ -115,8 +115,6 @@ Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and
 - [ ] **OOSU10**: O&O ShutUp10++ ([oo-software.com](https://www.oo-software.com/en/shutup10), freeware), single portable exe; settings exported as `.cfg`.
 - [ ] **Reset-Windows-Update-Tool**: [wureset.com](https://wureset.com/) (Manuel Gil). To check: the official download, needs administrator rights.
 - [ ] **NET-Version-Detector**: ASoft .NET Version Detector ([asoft.be](https://www.asoft.be/prod_netver.html), freeware).
-- [ ] **sudo**: (`main/sudo`, psutils, 2020). Windows 11 24H2+ has its own `sudo`; gsudo is the maintained alternative: decide which to package, conflict with Windows' own `sudo.exe`.
-- [ ] **gsudo**: sudo for Windows ([gerardog/gsudo](https://github.com/gerardog/gsudo), MIT): elevates a command or the current shell in the same console, with an optional credentials cache. Portable zip in releases (x64, x86, arm64); Main has `gsudo`. To check: its `sudo` alias vs. Windows 11's own `sudo.exe` (shim only `gsudo`, or also `sudo`?), where `gsudo config` keeps its settings (registry?), and whether it replaces the `sudo` entry above.
 
 ## Hardware tools
 

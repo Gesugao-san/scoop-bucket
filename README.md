@@ -533,6 +533,7 @@ scoop install gesu/Ollama-App     # install one of the three; tray app
 | 📌 [`Bulk-Crap-Uninstaller`](docs/packages/bulk-crap-uninstaller.md) | [BCUninstaller/Bulk-Crap-Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) | Bulk program uninstaller with leftover cleanup |
 | [`UltraDefrag`](docs/packages/ultradefrag.md) | [SourceForge](https://sourceforge.net/projects/ultradefrag/) (GPL, last open source release) | Disk defragmenter, last open source release |
 | [`JkDefrag`](docs/packages/jkdefrag.md) | [JkDefrag Portable](https://portableapps.com/apps/utilities/jkdefrag_portable) (PortableApps.com; JkDefrag by Jeroen Kessels) | Disk defragmenter and optimizer |
+| [`gsudo`](docs/packages/gsudo.md) | [gerardog/gsudo](https://github.com/gerardog/gsudo) (MIT) | sudo for Windows: elevated commands and shells in the same console, credentials cache; `gsudo` only, no `sudo` alias |
 | [`Total-Registry`](docs/packages/total-registry.md) | [zodiacon/TotalRegistry](https://github.com/zodiacon/TotalRegistry) | Registry editor to replace Regedit: real registry, Find All, undo |
 | [`Sysinternals`](docs/packages/sysinternals.md) | [Microsoft](https://learn.microsoft.com/sysinternals/) | Process Explorer, Process Monitor, Autoruns, PsTools and the rest of the suite |
 | [`WinDirStat`](docs/packages/windirstat.md) | [windirstat/windirstat](https://github.com/windirstat/windirstat) | Disk usage viewer with a treemap, portable settings |
@@ -558,6 +559,7 @@ scoop install -g gesu/Shawl              # global for services
 scoop install gesu/DismPP             # runs elevated (UAC prompt)
 scoop install -g gesu/Chocolatey         # global, elevated; leaves Chocolatey on uninstall
 scoop install gesu/WinGet                # for your account; leaves App Installer on uninstall
+scoop install gesu/gsudo                 # conflicts with main/gsudo; command gsudo, not sudo
 ```
 
 ### Hardware tools

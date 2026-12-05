@@ -1,0 +1,118 @@
+{
+    "version": "2.6.1",
+    "description": "sudo for Windows: runs a command, or elevates the current shell, as administrator in the same console window, with an optional credentials cache so UAC asks once.",
+    "homepage": "https://gerardog.github.io/gsudo/",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/gerardog/gsudo/blob/master/LICENSE.txt"
+    },
+    "notes": [
+        "The command is 'gsudo' only. 'sudo' stays Windows' own sudo.exe (Windows 11 24H2+, Settings > System > For developers)",
+        "or whatever else provides it; Windows' sudo comes first on the PATH anyway.",
+        "PowerShell: 'Import-Module gsudoModule' (add it to $PROFILE) gives 'gsudo !!' to elevate the last command.",
+        "Settings ('gsudo config') live in the registry under HKCU\\Software\\gsudo (HKLM with --global) and stay after uninstall."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.portable.zip",
+            "hash": "21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44",
+            "extract_dir": "x64"
+        },
+        "32bit": {
+            "url": "https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.portable.zip",
+            "hash": "21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44",
+            "extract_dir": "x86"
+        },
+        "arm64": {
+            "url": "https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.portable.zip",
+            "hash": "21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44",
+            "extract_dir": "arm64"
+        }
+    },
+    "pre_install": [
+        "# A gsudo from its MSI (winget's gerardog.gsudo installs that MSI too) or Chocolatey would also answer 'gsudo'.",
+        "# main/gsudo needs no check: it has the same app name, so Scoop itself refuses a second copy.",
+        "if ($cmd -eq 'install' -and $env:GESU_ALLOW_EXISTING -ne '1') {",
+        "  $roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "  $found = @(Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'gsudo*' } | ForEach-Object { \"$($_.DisplayName) (Settings > Apps)\" })",
+        "  if ($env:ChocolateyInstall -and (Test-Path \"$env:ChocolateyInstall\\lib\\gsudo\")) { $found += 'Chocolatey (choco uninstall gsudo)' }",
+        "  if ($found) {",
+        "    error \"gsudo is already installed without Scoop: $($found -join ', '). Both copies would answer 'gsudo'. Uninstall that copy first, or run `$env:GESU_ALLOW_EXISTING = '1' and install again to keep both copies (whichever comes first on the PATH answers 'gsudo'). Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "    break",
+        "  }",
+        "}",
+        "# Written here, not in post_install: Scoop creates the Scoop Apps shortcuts before post_install runs.",
+        "# gsudo.exe without arguments elevates the console it runs in, so the 'gsudo' shortcut opens this micro-launcher instead.",
+        "$lines = @(",
+        "  '@ECHO OFF',",
+        "  ':: gsudo: shows what gsudo does and how to run it, then waits for a key.',",
+        "  ':: Written by the gesu Scoop bucket at install time.',",
+        "  'ECHO gsudo runs commands as administrator in the same console window (sudo for Windows).',",
+        "  'ECHO Run it from any console as gsudo.',",
+        "  'ECHO.',",
+        "  'ECHO Examples:',",
+        "  'ECHO   gsudo',",
+        "  'ECHO       Elevates the current shell (cmd, PowerShell, bash); exit returns to the normal one',",
+        "  'ECHO   gsudo notepad %%windir%%\\System32\\drivers\\etc\\hosts',",
+        "  'ECHO       Runs one command as administrator',",
+        "  'ECHO   gsudo --new cmd',",
+        "  'ECHO       Opens the command in a new elevated window',",
+        "  'ECHO   gsudo --system cmd',",
+        "  'ECHO       Runs as SYSTEM (--ti: as TrustedInstaller)',",
+        "  'ECHO   gsudo cache on   /   gsudo -k',",
+        "  'ECHO       Starts the credentials cache (UAC asks once)  /  ends it',",
+        "  'ECHO   gsudo config',",
+        "  'ECHO       Shows the settings (CacheMode, CacheDuration, Prompt and others)',",
+        "  'ECHO.',",
+        "  'ECHO PowerShell: Import-Module gsudoModule, then gsudo !! elevates the last command.',",
+        "  'ECHO.',",
+        "  'ECHO Run gsudo --help for every option.',",
+        "  'ECHO.',",
+        "  'PAUSE',",
+        "  ''",
+        ")",
+        "[IO.File]::WriteAllText(\"$dir\\gsudo.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+    ],
+    "pre_uninstall": [
+        "# 'scoop update' and 'scoop uninstall' first end gsudo's credentials cache, whose elevated service process",
+        "# runs from the app folder; then they stop if gsudo is still running (scripts/common/Test-AppBusy.ps1).",
+        "try { & \"$dir\\gsudo.exe\" -k 2>&1 | Out-Null } catch { }",
+        "$busyCheck = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Test-AppBusy.ps1'",
+        "# Without the helper (e.g. the bucket was removed) only warn: uninstalling must stay possible.",
+        "if (!(Test-Path -LiteralPath $busyCheck)) { warn \"Cannot check whether gsudo is running: '$($busyCheck -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')' is missing.\"; return }",
+        "$busy = @(& $busyCheck -ProcessName 'gsudo')",
+        "if ($busy) { error \"gsudo is still running (an elevated shell or command). Close it and try again:`n  $($busy -join \"`n  \")\"; break }"
+    ],
+    "bin": "gsudo.exe",
+    "psmodule": {
+        "name": "gsudoModule"
+    },
+    "shortcuts": [
+        [
+            "gsudo.cmd",
+            "gsudo"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/gerardog/gsudo"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/gerardog/gsudo/releases/download/v$version/gsudo.portable.zip",
+                "extract_dir": "x64"
+            },
+            "32bit": {
+                "url": "https://github.com/gerardog/gsudo/releases/download/v$version/gsudo.portable.zip",
+                "extract_dir": "x86"
+            },
+            "arm64": {
+                "url": "https://github.com/gerardog/gsudo/releases/download/v$version/gsudo.portable.zip",
+                "extract_dir": "arm64"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}

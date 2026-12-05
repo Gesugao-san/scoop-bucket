@@ -68,6 +68,9 @@ e068fc349abf4d32de8dc9a215b72f58df793ad736c6aaa7aaf0d4b12b218129  Freesm-Launche
 c79b4c13ac21dbcb35d75619daec1ce5c1147eef5c79224d437623900ea35549  Halloy@2026.10/64bit/halloy-installer.exe
 945118c82e025526c62a82b10933dd85795e497e61c32eef53cabc87b66f4a16  Horizon-Launcher@0.2.108/64bit/horizon-launcher-windows-x64.zip
 38280faefc4ea6ba9ff0ca79b1ca79c2eb10a1b7163ac0b8d7e16e93b3ebe4f1  Horizon-Launcher@0.2.108/arm64/horizon-launcher-windows-arm64.zip
+21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44  gsudo@2.6.1/32bit/gsudo.portable.zip
+21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44  gsudo@2.6.1/64bit/gsudo.portable.zip
+21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44  gsudo@2.6.1/arm64/gsudo.portable.zip
 e43e3eb688df47307f3b769cac460cb743d8709368f4f8bb27d93afe7dc731aa  iloader@2.4.3/64bit/iloader-windows-x64.exe
 185d8461ce1f8c61952eef4799d83b6edf3f6606ddbc77a5f834dd9ab5b88d1e  Impactor@2.7.3/32bit/Impactor-windows-x86-portable.exe
 e0ed0fd796650d824d3fe21924982a2ba79c0307922f07b71d75cb8abfec70a4  Impactor@2.7.3/32bit/plumesign-windows-x86.exe
