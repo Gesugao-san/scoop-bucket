@@ -1,0 +1,125 @@
+{
+    "version": "10.4.0.0p1",
+    "description": "OpenSSH for Windows (Microsoft's Win32-OpenSSH, newer than the one built into Windows): ssh, scp, sftp, ssh-keygen, ssh-agent and the sshd server.",
+    "homepage": "https://github.com/PowerShell/Win32-OpenSSH",
+    "license": {
+        "identifier": "SSH-OpenSSH",
+        "url": "https://github.com/PowerShell/openssh-portable/blob/HEAD/LICENCE"
+    },
+    "notes": [
+        "Commands: ssh, scp, sftp, ssh-add, ssh-agent, ssh-keygen, ssh-keyscan. Keys and config stay in %USERPROFILE%\\.ssh.",
+        "",
+        "Windows' own OpenSSH Client (an optional feature, %SystemRoot%\\System32\\OpenSSH) is on the system PATH, which comes",
+        "before Scoop's shims: while it is on, 'ssh' runs that one. Turn it off in Settings > System > Optional features",
+        "(OpenSSH Client) to use this build everywhere, or call it as %USERPROFILE%\\scoop\\shims\\ssh.exe.",
+        "",
+        "The sshd server and the ssh-agent service are not set up. For a server, install globally (scoop install -g",
+        "gesu/OpenSSH) and run, elevated: & \"$env:ProgramData\\scoop\\apps\\OpenSSH\\current\\install-sshd.ps1\""
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/PowerShell/Win32-OpenSSH/releases/download/10.4.0.0p1-Preview/OpenSSH-Win64.zip",
+            "hash": "b67ff8becd203502190ec42ac7787c24c2cd3325ed7700485fe7a1c83d2a7957",
+            "extract_dir": "OpenSSH-Win64"
+        },
+        "32bit": {
+            "url": "https://github.com/PowerShell/Win32-OpenSSH/releases/download/10.4.0.0p1-Preview/OpenSSH-Win32.zip",
+            "hash": "4f7218ec8f1df9217ed17fbfaf16057d7d40559a04eeae710ce234feabbd618b",
+            "extract_dir": "OpenSSH-Win32"
+        },
+        "arm64": {
+            "url": "https://github.com/PowerShell/Win32-OpenSSH/releases/download/10.4.0.0p1-Preview/OpenSSH-ARM64.zip",
+            "hash": "d2b1928225479fec9e0c938f527fdb5ed676446cca1bbcc5af84aca1f272842e",
+            "extract_dir": "OpenSSH-ARM64"
+        }
+    },
+    "pre_install": [
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'ssh', 'scp', 'sftp', 'ssh-add', 'ssh-agent', 'ssh-keygen', 'ssh-keyscan' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (ssh, scp, sftp, ssh-add, ssh-agent, ssh-keygen, ssh-keyscan). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "# The shortcut opens this micro-launcher: OpenSSH is a console tool.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: OpenSSH: shows the version and common commands, then waits for a key.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'ECHO OpenSSH: secure shell client, file copy and key tools (Microsoft Win32-OpenSSH).',",
+            "  'ECHO Run them from any console: ssh, scp, sftp, ssh-keygen, ssh-add.',",
+            "  'ECHO.',",
+            "  'CALL \"%~dp0ssh.exe\" -V',",
+            "  'ECHO Answers ssh in a new console:',",
+            "  'WHERE ssh',",
+            "  'ECHO.',",
+            "  'ECHO Examples:',",
+            "  'ECHO   ssh user@host',",
+            "  'ECHO       Logs in to a server',",
+            "  'ECHO   ssh-keygen -t ed25519',",
+            "  'ECHO       Makes a key pair in %USERPROFILE%\\.ssh',",
+            "  'ECHO   scp file.txt user@host:/tmp/',",
+            "  'ECHO       Copies a file to a server',",
+            "  'ECHO   sftp user@host',",
+            "  'ECHO       Interactive file transfer',",
+            "  'ECHO.',",
+            "  'ECHO If WHERE lists System32\\OpenSSH first, the Windows copy answers: see the package notes.',",
+            "  'ECHO.',",
+            "  'PAUSE',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\OpenSSH.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+        ]
+    },
+    "bin": [
+        "ssh.exe",
+        "scp.exe",
+        "sftp.exe",
+        "ssh-add.exe",
+        "ssh-agent.exe",
+        "ssh-keygen.exe",
+        "ssh-keyscan.exe"
+    ],
+    "shortcuts": [
+        [
+            "OpenSSH.cmd",
+            "OpenSSH"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/PowerShell/Win32-OpenSSH",
+        "regex": "/releases/tag/v?([\\d.]+p\\d+)-Preview"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/PowerShell/Win32-OpenSSH/releases/download/$version-Preview/OpenSSH-Win64.zip",
+                "extract_dir": "OpenSSH-Win64"
+            },
+            "32bit": {
+                "url": "https://github.com/PowerShell/Win32-OpenSSH/releases/download/$version-Preview/OpenSSH-Win32.zip",
+                "extract_dir": "OpenSSH-Win32"
+            },
+            "arm64": {
+                "url": "https://github.com/PowerShell/Win32-OpenSSH/releases/download/$version-Preview/OpenSSH-ARM64.zip",
+                "extract_dir": "OpenSSH-ARM64"
+            }
+        }
+    }
+}

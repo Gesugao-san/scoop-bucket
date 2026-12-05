@@ -360,10 +360,12 @@ scoop install gesu/Tftpd64
 |---|---|---|
 | [`PuTTY`](docs/packages/putty.md) | [chiark.greenend.org.uk/~sgtatham/putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/) (Simon Tatham) | SSH, Telnet and serial client |
 | [`Tabby`](docs/packages/tabby.md) | [tabby.sh](https://tabby.sh) ([Eugeny/tabby](https://github.com/Eugeny/tabby), MIT) | Terminal with SSH, SFTP and serial |
+| [`OpenSSH`](docs/packages/openssh.md) | [PowerShell/Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH) (Microsoft, SSH-OpenSSH) | OpenSSH client and key tools, newer than the one built into Windows; sshd on request |
 
 ```powershell
 scoop install gesu/PuTTY
 scoop install gesu/Tabby
+scoop install gesu/OpenSSH   # Windows' own OpenSSH Client comes first on the PATH while it is on
 ```
 
 #### Remote desktop
