@@ -488,6 +488,7 @@ scoop install gesu/CopyQ    # conflicts with extras/copyq
 | [`System-Informer`](docs/packages/system-informer.md) | [winsiderss/systeminformer](https://github.com/winsiderss/systeminformer) | Process Explorer alternative (formerly Process Hacker), stable releases |
 | [`System-Informer-Canary`](docs/packages/system-informer-canary.md) | [winsiderss/si-builds](https://github.com/winsiderss/si-builds) | System Informer canary (pre-release) builds |
 | [`Shawl`](docs/packages/shawl.md) | [mtkennerly/shawl](https://github.com/mtkennerly/shawl) (MIT) | Runs any command as a Windows service; used by RustDesk-Server-Service |
+| [`Chocolatey`](docs/packages/chocolatey.md) | [chocolatey.org](https://chocolatey.org) ([chocolatey/choco](https://github.com/chocolatey/choco), Apache-2.0) | Chocolatey package manager, installed or updated in %ProgramData%\chocolatey |
 
 ```powershell
 scoop install gesu/Bulk-Crap-Uninstaller   # runs elevated (UAC prompt)
@@ -500,6 +501,7 @@ scoop install gesu/Regshot                # run elevated to see every change
 scoop install gesu/System-Informer        # stable; install one of the two
 scoop install gesu/System-Informer-Canary # canary; install one of the two
 scoop install -g gesu/Shawl              # global for services
+scoop install -g gesu/Chocolatey         # global, elevated; leaves Chocolatey on uninstall
 ```
 
 ### Hardware tools
