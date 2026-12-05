@@ -171,6 +171,7 @@ scoop install gesu/King-Arthurs-Gold        # asks: Steam or standalone
 | Package | Upstream | About |
 |---|---|---|
 | [`Gale`](docs/packages/gale.md) | [Kesomannen/gale](https://github.com/Kesomannen/gale) | Mod manager for Thunderstore games |
+| [`RimSort`](docs/packages/rimsort.md) | [RimSort/RimSort](https://github.com/RimSort/RimSort) (GPL-3.0-or-later) | Mod manager for RimWorld: load order, Workshop mods through SteamCMD |
 | [`CKAN`](docs/packages/ckan.md) | [KSP-CKAN/CKAN](https://github.com/KSP-CKAN/CKAN) | Mod manager for Kerbal Space Program, self-contained .NET 10 build |
 | [`CKAN-NetFx`](docs/packages/ckan-netfx.md) | [KSP-CKAN/CKAN](https://github.com/KSP-CKAN/CKAN) | Mod manager for Kerbal Space Program, small .NET Framework 4.8.1 build |
 | [`KML`](docs/packages/kml.md) | [my-th-os/KML](https://github.com/my-th-os/KML) | Save file editor for Kerbal Space Program (Kerbal Markup Lister) |
@@ -182,6 +183,7 @@ scoop install gesu/King-Arthurs-Gold        # asks: Steam or standalone
 
 ```powershell
 scoop install gesu/Gale            # Thunderstore mod manager
+scoop install gesu/RimSort         # RimWorld mod manager; conflicts with games/rimsort
 scoop install gesu/CKAN            # KSP mod manager, .NET 10 build
 scoop install gesu/CKAN-NetFx      # KSP mod manager, .NET Framework build; one of the two
 scoop install gesu/KML             # KSP save file editor

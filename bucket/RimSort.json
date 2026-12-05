@@ -1,0 +1,43 @@
+{
+    "version": "1.17.4",
+    "description": "RimSort: mod manager for RimWorld: sorts the load order by dependencies and rules, downloads Workshop mods with SteamCMD, optimizes textures with todds. Portable.",
+    "homepage": "https://github.com/RimSort/RimSort",
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/RimSort/RimSort/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "RimSort keeps settings, mod lists, databases and its SteamCMD (with downloaded Workshop mods) in",
+        "%LOCALAPPDATA%\\RimSort, outside Scoop, so they survive updates. Update with 'scoop update RimSort' rather than",
+        "RimSort's own updater, which would write into Scoop's app folder."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/RimSort/RimSort/releases/download/v1.17.4/RimSort-v1.17.4-Windows_x86_64.zip",
+            "hash": "2eb3584c26779e882a0143af0549f0b480bdedb687f7faf5e1d56cc79f97631c",
+            "extract_dir": "RimSort"
+        }
+    },
+    "pre_install": [
+        "# A running copy from this package locks its files.",
+        "$running = Get-Process -Name 'RimSort' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith((Split-Path -Parent $dir) + '\\', [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running -and $cmd -eq 'update') { error \"Close RimSort first, then run 'scoop update $app' again.\"; break }"
+    ],
+    "shortcuts": [
+        [
+            "RimSort.exe",
+            "RimSort"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/RimSort/RimSort"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/RimSort/RimSort/releases/download/v$version/RimSort-v$version-Windows_x86_64.zip",
+                "extract_dir": "RimSort"
+            }
+        }
+    }
+}
