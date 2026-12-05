@@ -116,7 +116,7 @@ Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and
 - [ ] **Reset-Windows-Update-Tool**: [wureset.com](https://wureset.com/) (Manuel Gil). To check: the official download, needs administrator rights.
 - [ ] **NET-Version-Detector**: ASoft .NET Version Detector ([asoft.be](https://www.asoft.be/prod_netver.html), freeware).
 - [ ] **sudo**: (`main/sudo`, psutils, 2020). Windows 11 24H2+ has its own `sudo`; gsudo is the maintained alternative: decide which to package, conflict with Windows' own `sudo.exe`.
-- [ ] **gsudo**: sudo for Windows ([gerardog/gsudo](https://github.com/gerardog/gsudo), MIT): elevates a command or the current shell in the same console, with an optional credentials cache. Portable zip in releases (x64, x86, arm64); Main has `gsudo`. To check: its `sudo` alias vs. Windows 11's own `sudo.exe` (shim only `gsudo`, or also `sudo`?), the cache settings in `%LOCALAPPDATA%\gsudo`, and whether it replaces the `sudo` entry above.
+- [ ] **gsudo**: sudo for Windows ([gerardog/gsudo](https://github.com/gerardog/gsudo), MIT): elevates a command or the current shell in the same console, with an optional credentials cache. Portable zip in releases (x64, x86, arm64); Main has `gsudo`. To check: its `sudo` alias vs. Windows 11's own `sudo.exe` (shim only `gsudo`, or also `sudo`?), where `gsudo config` keeps its settings (registry?), and whether it replaces the `sudo` entry above.
 
 ## Hardware tools
 
