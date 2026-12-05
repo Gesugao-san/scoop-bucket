@@ -832,6 +832,8 @@ scoop install gesu/EDLClient-Loaders                    # Qualcomm Firehose load
 - [Automation](docs/automation.md): workflows, update tiers, TLS check, EVE-IPH build check
 - [Icons and screenshots](docs/icons.md) for UniGetUI
 - [Research](docs/research/README.md) behind some manifests
+- [Development](docs/development.md): using the bucket from a local clone, testing manifests before pushing, traps met so far
+- [Listing installed programs](docs/export-apps.md): scripts that write every installed program to a CSV file, also for Windows XP
 - [Skill for adding a package](skills/scoop-bucket-add/SKILL.md), for Claude and other AI assistants
 - [Misc](misc/README.md): the title banner and the scripts that render it
 
