@@ -1,0 +1,128 @@
+{
+    "version": "2026.10.16",
+    "description": "vcpkg: Microsoft's C and C++ library manager for Windows, Linux and macOS, with Visual Studio and CMake integration. Tracks the registry's monthly tags.",
+    "homepage": "https://vcpkg.io",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/microsoft/vcpkg/blob/HEAD/LICENSE.txt"
+    },
+    "notes": [
+        "Command: vcpkg. The 'vcpkg' shortcut in Scoop Apps shows the version and common commands and waits for a key.",
+        "VCPKG_ROOT points to %USERPROFILE%\\scoop\\apps\\vcpkg\\current. Installed libraries, downloads and build trees",
+        "(installed, downloads, buildtrees, packages) are persisted; binary caches are in %LOCALAPPDATA%\\vcpkg.",
+        "",
+        "With Git on the PATH the folder is also a Git checkout of the registry (its history kept in persist\\.git),",
+        "which manifest mode needs for 'builtin-baseline' and versions. Without Git only classic mode works.",
+        "",
+        "'vcpkg integrate install' (run at install) makes Visual Studio's MSBuild find vcpkg for your account;",
+        "'scoop uninstall vcpkg' runs 'vcpkg integrate remove'."
+    ],
+    "suggest": {
+        "Git": "main/git"
+    },
+    "url": "https://github.com/microsoft/vcpkg/archive/refs/tags/2026.10.16.zip",
+    "hash": "bed0a592eb3a63e0454e66e8f0ae81a568cca800a893f61cc8161c26dd9e6219",
+    "extract_dir": "vcpkg-2026.10.16",
+    "pre_install": [
+        "# Manifest mode needs the registry's Git history: make this folder a checkout of the tag, with .git in persist.",
+        "if (Get-Command git.exe -ErrorAction SilentlyContinue) {",
+        "  New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "  if (!(Test-Path -LiteralPath \"$persist_dir\\.git\")) {",
+        "    git -C \"$dir\" init --quiet --separate-git-dir \"$persist_dir\\.git\"",
+        "    git -C \"$dir\" remote add -t master origin https://github.com/microsoft/vcpkg",
+        "  } else {",
+        "    Set-Content -LiteralPath \"$dir\\.git\" -Value \"gitdir: $persist_dir\\.git\" -Encoding Ascii",
+        "  }",
+        "  info 'Fetching the vcpkg registry history (the first time takes a while)...'",
+        "  git -C \"$dir\" fetch --quiet --tags origin",
+        "  git -C \"$dir\" reset --quiet --hard $version",
+        "  if ($LASTEXITCODE -ne 0) { warn \"git could not check out $version; vcpkg works in classic mode only. Run 'scoop install $app' again later.\" }",
+        "} else {",
+        "  warn 'Git is not on the PATH: vcpkg works in classic mode only. Install Git (scoop install git) and reinstall for manifest mode.'",
+        "}",
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install, since installing or removing either one breaks the other; a copy installed without",
+        "# Scoop only gets a warning: both work, and whichever comes first on the PATH answers.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'vcpkg' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (vcpkg). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "# bootstrap-vcpkg downloads the matching vcpkg.exe from microsoft/vcpkg-tool's release.",
+            "$p = Start-Process -FilePath \"$env:ComSpec\" -ArgumentList '/c', \"`\"$dir\\bootstrap-vcpkg.bat`\" -disableMetrics\" -WorkingDirectory $dir -Wait -PassThru -NoNewWindow",
+            "if ($p.ExitCode -ne 0 -or !(Test-Path -LiteralPath \"$dir\\vcpkg.exe\")) { error \"bootstrap-vcpkg failed with exit code $($p.ExitCode).\"; break }",
+            "# The shortcut opens this micro-launcher: vcpkg is a console tool.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: vcpkg: shows the version and common commands, then waits for a key.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'ECHO vcpkg is a C and C++ library manager.',",
+            "  'ECHO Run it from any console as vcpkg.',",
+            "  'ECHO.',",
+            "  'CALL \"%~dp0vcpkg.exe\" version',",
+            "  'ECHO.',",
+            "  'ECHO Examples:',",
+            "  'ECHO   vcpkg search zlib',",
+            "  'ECHO       Finds a library',",
+            "  'ECHO   vcpkg install zlib:x64-windows',",
+            "  'ECHO       Builds and installs it (classic mode)',",
+            "  'ECHO   vcpkg new --application',",
+            "  'ECHO       Starts a vcpkg.json in the current folder (manifest mode, needs Git)',",
+            "  'ECHO   vcpkg add port fmt',",
+            "  'ECHO       Adds a dependency to vcpkg.json',",
+            "  'ECHO.',",
+            "  'ECHO Run vcpkg help for every command.',",
+            "  'ECHO.',",
+            "  'PAUSE',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\vcpkg.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+        ]
+    },
+    "post_install": [
+        "& \"$dir\\vcpkg.exe\" integrate install | Out-Null"
+    ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall' -and (Test-Path -LiteralPath \"$dir\\vcpkg.exe\")) { & \"$dir\\vcpkg.exe\" integrate remove | Out-Null }"
+        ]
+    },
+    "bin": "vcpkg.exe",
+    "shortcuts": [
+        [
+            "vcpkg.cmd",
+            "vcpkg"
+        ]
+    ],
+    "env_set": {
+        "VCPKG_ROOT": "$dir"
+    },
+    "persist": [
+        "buildtrees",
+        "downloads",
+        "installed",
+        "packages"
+    ],
+    "checkver": {
+        "github": "https://github.com/microsoft/vcpkg"
+    },
+    "autoupdate": {
+        "url": "https://github.com/microsoft/vcpkg/archive/refs/tags/$version.zip",
+        "extract_dir": "vcpkg-$version"
+    }
+}

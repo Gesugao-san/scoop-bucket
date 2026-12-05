@@ -544,6 +544,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`Python-2`](docs/packages/python-2.md) | [python.org](https://www.python.org/downloads/release/python-2718/) (PSF-2.0) | Python 2.7.18 (end of life) for legacy code; python2 and pip2 only, beside Python 3 |
 | [`PowerShell`](docs/packages/powershell.md) | [PowerShell/PowerShell](https://github.com/PowerShell/PowerShell) (MIT) | PowerShell 7 (pwsh), beside Windows PowerShell 5.1 |
 | [`Rustup`](docs/packages/rustup.md) | [rustup.rs](https://rustup.rs) ([rust-lang/rustup](https://github.com/rust-lang/rustup), MIT or Apache-2.0) | Rust toolchain installer and manager: rustc and cargo in %USERPROFILE%\.cargo |
+| [`vcpkg`](docs/packages/vcpkg.md) | [microsoft/vcpkg](https://github.com/microsoft/vcpkg) ([vcpkg.io](https://vcpkg.io), MIT) | C and C++ library manager with Visual Studio and CMake integration |
 
 ```powershell
 scoop install gesu/STM32CubeIDE   # download STM32CubeIDE-Win from st.com into Downloads first
@@ -558,6 +559,7 @@ scoop install gesu/Python         # conflicts with main/python
 scoop install gesu/Python-2       # python2 and pip2; can sit beside Python
 scoop install gesu/PowerShell     # not with main/pwsh installed
 scoop install gesu/Rustup         # conflicts with main/rustup; needs VS Build Tools for the msvc toolchain
+scoop install gesu/vcpkg          # conflicts with main/vcpkg; Git recommended
 ```
 
 ### Reverse engineering
