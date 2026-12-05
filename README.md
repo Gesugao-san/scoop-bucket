@@ -752,7 +752,7 @@ scoop install -g gesu/VCRedist-2013 # global, elevated shell
 
 #### Other
 
-Every other runtime; [`Runtimes-All`](docs/packages/runtimes-all.md) installs all the official Microsoft ones of this section at once.
+Every other runtime; [`Runtimes-All`](docs/packages/runtimes-all.md) installs all the official Microsoft ones of this section at once, [`Runtimes-Current`](docs/packages/runtimes-current.md) only the newest supported ones.
 
 | Package | Upstream | About |
 |---|---|---|
@@ -761,6 +761,7 @@ Every other runtime; [`Runtimes-All`](docs/packages/runtimes-all.md) installs al
 | [`PhysX`](docs/packages/physx.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx-system-software/) (proprietary) | NVIDIA PhysX System Software, for PhysX games (SDK 2.7.1 and later) |
 | [`PhysX-Legacy`](docs/packages/physx-legacy.md) | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx/9_13_0604/physx-9-13-0604-legacy-driver/) (proprietary) | PhysX runtimes for games from 2007 and earlier |
 | [`Runtimes-All`](docs/packages/runtimes-all.md) | Microsoft (proprietary) | Every runtime below at once: VCRedist-All, DotNet-All, NetFx-All, XNA-All, DirectX-June2010, VSTOR-2010 |
+| [`Runtimes-Current`](docs/packages/runtimes-current.md) | Microsoft (proprietary) | Only the newest supported runtimes: VCRedist, DotNet and NetFx (aliases) |
 | [`DirectX-June2010`](docs/packages/directx-june2010.md) | [Microsoft](https://www.microsoft.com/download/details.aspx?id=8109) (proprietary) | Legacy DirectX extras for older games (D3DX, XInput 1.3, XAudio 2.7) |
 | [`VSTOR-2010`](docs/packages/vstor-2010.md) | [Microsoft](https://learn.microsoft.com/visualstudio/vsto/visual-studio-tools-for-office-runtime) (proprietary) | Visual Studio Tools for Office runtime, for Office add-ins |
 | [`XNA`](docs/packages/xna.md) | see XNA-4 | Alias: the newest XNA Framework (XNA-4) |
@@ -783,6 +784,7 @@ scoop install -g gesu/PhysX-All
 scoop install -g gesu/PhysX
 scoop install -g gesu/PhysX-Legacy
 scoop install -g gesu/Runtimes-All  # global, elevated shell; every runtime below
+scoop install -g gesu/Runtimes-Current  # global, elevated shell; only the newest supported ones
 scoop install -g gesu/DirectX-June2010
 scoop install -g gesu/VSTOR-2010
 scoop install -g gesu/XNA         # global, elevated shell; alias of XNA-4
