@@ -13,7 +13,8 @@
         "The version is the upload date on Yandex Disk; the app itself says 1.4.7 (a rebranded Otto Blockly).",
         "",
         "No drivers are installed. The USB-serial driver setups that come with it (CH340/CH341, CP210x) are in",
-        "%USERPROFILE%\\scoop\\apps\\Enjoy-Block\\current\\drivers: run the one your board needs as administrator.",
+        "%USERPROFILE%\\scoop\\apps\\Enjoy-Block\\current\\drivers. Newer WHQL builds come as packages: scoop install -g gesu/WCH-CH341SER-Driver",
+        "(CH340/CH341, most boards) or gesu/SiLabs-CP210x-Driver (CP210x), from an elevated shell.",
         "",
         "Settings ('Check for updates') are kept in %USERPROFILE%\\scoop\\persist\\Enjoy-Block. The chosen board, port",
         "and other app state live in %APPDATA%\\o++ EnjoyBlock and are not persisted by Scoop; your projects are",
@@ -62,6 +63,10 @@
         "$busy = @(& $busyCheck -ProcessName 'EnjoyBlock', 'arduino-cli')",
         "if ($busy) { error \"Enjoy Block is running. Close it and try again:`n  $($busy -join \"`n  \")\"; break }"
     ],
+    "suggest": {
+        "CH340/CH341 driver": "gesu/WCH-CH341SER-Driver",
+        "CP210x driver": "gesu/SiLabs-CP210x-Driver"
+    },
     "shortcuts": [
         [
             "EnjoyBlock.exe",
