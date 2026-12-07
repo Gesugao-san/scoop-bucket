@@ -118,8 +118,9 @@ function Get-ScoopAppsDir([string] $AppDir) {
   System.String: the version, or 'unknown version'.
 #>
 function Get-PackageVersion([string] $PackageDir) {
-  $manifest = Join-Path $PackageDir 'manifest.json'
-  if (-not (Test-Path -LiteralPath $manifest -PathType Leaf)) { return 'unknown version' }
+  # Scoop 0.6 (September 2026) names it scoop-manifest.json; older Scoop, manifest.json.
+  $manifest = @('scoop-manifest.json', 'manifest.json') | ForEach-Object { Join-Path $PackageDir $_ } | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+  if (-not $manifest) { return 'unknown version' }
   try {
     return (Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json).version
   } catch {

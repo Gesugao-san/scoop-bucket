@@ -57,7 +57,7 @@
         "",
         "# zapret-discord-youtube-1 (1.x on zapret) installs the same 'zapret' service and command: one at a time;",
         "# so do the names these packages had before 7 Dec 2026, if still installed as real packages.",
-        "$sibling = @('zapret-discord-youtube-1', 'zapret-discord-youtube', 'zapret-discord-youtube-rc' | Where-Object { (installed $_ $global) -and !((Get-Content -LiteralPath \"$(appdir $_ $global)\\current\\manifest.json\" -Raw -ErrorAction SilentlyContinue | ConvertFrom-Json).depends) }) | Select-Object -First 1",
+        "$sibling = @('zapret-discord-youtube-1', 'zapret-discord-youtube', 'zapret-discord-youtube-rc' | Where-Object { (installed $_ $global) -and !((Get-Content -Path \"$(appdir $_ $global)\\current\\*manifest.json\" -Raw -ErrorAction SilentlyContinue | Select-Object -First 1 | ConvertFrom-Json).depends) }) | Select-Object -First 1",
         "if ($cmd -eq 'install' -and $sibling) { error \"$app conflicts with $sibling, which is installed. Run 'scoop uninstall -g $sibling' first (it removes its 'zapret' service; your lists are copied over on install). Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall -g $app' or simply install again, which cleans that up.\"; break }",
         "",
         "# A 'zapret' service from another copy (Flowseal's zip unpacked elsewhere) would fight this one over the",

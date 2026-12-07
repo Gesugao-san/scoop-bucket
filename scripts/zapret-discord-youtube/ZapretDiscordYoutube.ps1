@@ -214,8 +214,9 @@ function Show-Status {
   Write-Host ''
   Write-Host 'Packages:'
   foreach ($name in @($AppName) + $Components) {
-    $manifest = Join-Path $AppsDir "$name\current\manifest.json"
-    $version = if (Test-Path -LiteralPath $manifest) { (Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json).version } else { 'not installed' }
+    # Scoop 0.6 (September 2026) names it scoop-manifest.json; older Scoop, manifest.json.
+    $manifest = @('scoop-manifest.json', 'manifest.json') | ForEach-Object { Join-Path $AppsDir "$name\current\$_" } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    $version = if ($manifest) { (Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json).version } else { 'not installed' }
     Write-Host ('  {0,-24} {1}' -f $name, $version)
   }
   $bundled = Test-Path -LiteralPath (Join-Path $AppDir 'settings\use-bundled')

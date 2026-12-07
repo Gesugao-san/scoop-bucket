@@ -98,10 +98,12 @@ function Get-ManagerPackage {
         if ($env:SCOOP -and !$global) { $root = "$env:SCOOP\apps" }
         if ($env:SCOOP_GLOBAL -and $global) { $root = "$env:SCOOP_GLOBAL\apps" }
         Get-ChildItem -LiteralPath $root -Directory -ErrorAction SilentlyContinue | ForEach-Object {
-          $install = Join-Path $_.FullName 'current\install.json'
-          $manifest = Join-Path $_.FullName 'current\manifest.json'
-          $info = if (Test-Path -LiteralPath $install) { Get-Content -LiteralPath $install -Raw | ConvertFrom-Json } else { $null }
-          $man = if (Test-Path -LiteralPath $manifest) { Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json } else { $null }
+          # Scoop 0.6 (September 2026) prefixes these with scoop-; older Scoop does not.
+          $appDir = $_.FullName
+          $install = @('scoop-install.json', 'install.json') | ForEach-Object { Join-Path $appDir "current\$_" } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+          $manifest = @('scoop-manifest.json', 'manifest.json') | ForEach-Object { Join-Path $appDir "current\$_" } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+          $info = if ($install) { Get-Content -LiteralPath $install -Raw | ConvertFrom-Json } else { $null }
+          $man = if ($manifest) { Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json } else { $null }
           [PSCustomObject]@{
             Source = 'Scoop'; Name = $_.Name; Version = $man.version; Publisher = $info.bucket; InstallDate = ''
             Scope = $(if ($global) { 'Machine' } else { 'User' }); Arch = $info.architecture
