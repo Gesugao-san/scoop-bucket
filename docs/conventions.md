@@ -89,6 +89,24 @@ Most are upstream's own channel names; `-dev` there is the dev channel of Chrome
 
 A rename that breaks installed copies goes in the [CHANGELOG](../CHANGELOG.md), in the same commit, and the old manifest moves to [`deprecated/`](../deprecated): Scoop then marks old installs *Deprecated* and `scoop info` shows that manifest's `notes` with what to do. Renaming a published package otherwise leaves its installed copies with *Manifest removed*; a name reused for something else (as `MTKClient` was on 2026-12-01) leaves them without updates, since Scoop only updates to a higher version.
 
+## Aliases
+
+Scoop has no package aliases (`scoop alias` only adds commands to Scoop itself). In this bucket an *alias* is a metapackage that installs another package under a second name and has nothing of its own, like [`Python`](../bucket/Python.json), which installs `Python-3`.
+
+**Several major versions.** When several major versions of a program are worth keeping and can be installed side by side (Python 2 and 3, Arduino IDE 1 and 2, Paint.NET 3 and 5), each is a real package with the major version in its name, `<Name>-<major>` (`Python-2`, `Python-3`), and the plain name `<Name>` is an alias of the newest one. Users who just want the program install `<Name>`; scripts and users who need a fixed line install `<Name>-<major>`. When a new major version becomes the newest, the alias moves to it: that is a breaking change (see [`CHANGELOG.md`](../CHANGELOG.md)). This is different from [release channels](#release-channels), which are one program's stable, beta or nightly builds of the same line.
+
+**Other second names**, such as a name users search for: only when it really helps, since every alias is one more name in `scoop list` and in search.
+
+**How an alias looks:**
+
+- `version`: `1.0`, and no `checkver` or `autoupdate` (nothing to update; the target updates itself).
+- `description`: starts with `Alias of <Target>:`, then what the user gets.
+- `homepage`: the alias's own page in `docs/packages/` (it explains the alias and links to the target), `license`: the target's.
+- `url` and `hash`: Scoop needs a download, so the bucket's `LICENSE` at a fixed commit (`https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/<commit>/LICENSE`), as in `Python.json`.
+- `depends`: `gesu/<Target>`. No `bin`, `shortcuts` or `persist`: the target has them.
+- `notes`: that it is an alias, which package does the work, and that `scoop uninstall <Alias>` leaves the target installed (`scoop uninstall <Target>` removes the program).
+- In the README, the alias gets its own row right after its target's, with *About* `Alias of <Target>` (as `Python` after `Python-3`), and its own short page in `docs/packages/`.
+
 ## Licenses
 
 Manifests give the license as an [SPDX](https://spdx.org/licenses/) identifier with a link to the license text, which UniGetUI shows next to the name. Links to GitHub use `blob/HEAD/`, so they follow the upstream default branch even if it is renamed. `NBT-Studio` stays `Unknown`: upstream has no license file.
