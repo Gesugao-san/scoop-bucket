@@ -45,6 +45,20 @@ Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and
 ### Launchers and tools
 
 - [ ] **Epic Games Launcher**: (proprietary) MSI, machine-wide, updates itself. To check: package that runs the MSI with `uninstaller`, or only a detection/shortcut package.
+- [ ] **Legendary**: open-source CLI client for the Epic Games Store ([legendary-gl/legendary](https://github.com/legendary-gl/legendary), GPL-3.0), alternative to Epic Games Launcher. To check: Windows exe in releases, config folder `%USERPROFILE%\.config\legendary` for `persist`, whether the project is still maintained (Heroic ships its own build); Extras has `legendary`?
+- [ ] **Heroic-Games-Launcher**: GUI for Epic, GOG and Amazon games ([Heroic-Games-Launcher/HeroicGamesLauncher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher), GPL-3.0); bundles Legendary, gogdl, Nile and comet. To check: portable build in releases, settings folder for `persist`, its updater; Extras has `heroic-games-launcher`?
+- [ ] **Rare**: PyQt GUI for Legendary ([RareDevs/Rare](https://github.com/RareDevs/Rare), GPL-3.0). To check: Windows build (installer or portable), whether it uses `gesu/Legendary` or bundles its own.
+- [ ] **Nile**: CLI client for Amazon Games / Prime Gaming ([imLinguin/nile](https://github.com/imLinguin/nile), GPL-3.0), used by Heroic. To check: Windows binary in releases.
+- [ ] **gogdl**: Heroic's CLI downloader for GOG ([Heroic-Games-Launcher/heroic-gogdl](https://github.com/Heroic-Games-Launcher/heroic-gogdl), GPL-3.0). To check: standalone Windows binary, whether it is usable outside Heroic.
+- [ ] **lgogdownloader**: CLI downloader for GOG ([Sude-/lgogdownloader](https://github.com/Sude-/lgogdownloader), WTFPL). To check: Windows builds exist at all (mostly Linux).
+- [ ] **comet**: GOG Galaxy emulation (achievements, overlay data) for Heroic ([imLinguin/comet](https://github.com/imLinguin/comet), GPL-3.0). To check: Windows binary, whether it makes sense outside Heroic.
+- [ ] **Playnite**: library manager for all stores ([JosefNemec/Playnite](https://github.com/JosefNemec/Playnite), MIT), with plugins for Epic, Steam, GOG, EA and others. To check: portable zip, `persist` for library and extensions, its updater; Extras has `playnite`.
+- [ ] **SteamCMD**: Valve's official console Steam client (proprietary, free), downloads games and dedicated servers. To check: `steamcmd.zip` from Valve's CDN, it updates itself on first run (persist the whole folder?); Main/Extras has `steamcmd`?
+- [ ] **DepotDownloader**: CLI for downloading Steam depots and manifests, including old game versions ([SteamRE/DepotDownloader](https://github.com/SteamRE/DepotDownloader), GPL-2.0). To check: self-contained build vs one needing .NET (`gesu/DotNet-*`); Extras has `depotdownloader`?
+- [ ] **steamctl**: Python CLI for Steam (depots, Workshop, Steam Guard codes) ([ValvePython/steamctl](https://github.com/ValvePython/steamctl), MIT). To check: pip-only (no exe)? then via Python, or skip.
+- [ ] **EA-App**: EA's launcher (proprietary), successor of Origin (Origin is discontinued). To check: as Epic Games Launcher.
+- [ ] **Maxima**: open-source EA launcher, CLI and GUI, alternative to EA App ([ArmchairDevelopers/Maxima](https://github.com/ArmchairDevelopers/Maxima), GPL-3.0). To check: whether it is still alive and has Windows builds.
+- [ ] **Lutris**, **GameHub**, **Bottles**, **Junk Store**: Linux-only alternatives (Lutris, Bottles and GameHub run Windows stores through Wine; Junk Store is a Decky plugin for Steam Deck). Most likely `NOT-PLANNED.md` (no Windows builds); confirm and move them there.
 - [ ] **Rockstar Games Launcher**: (proprietary) installer from rockstargames.com, updates itself. To check: as Epic Games Launcher.
 - [ ] **Ubisoft Connect**: (proprietary) launcher, updates itself. To check: as Epic Games Launcher.
 - [ ] **HoYoPlay**: HoYoverse's game launcher (proprietary), 1.18.0. To check: the official installer, whether it can live in Scoop (it installs games into its own folder and updates itself).
