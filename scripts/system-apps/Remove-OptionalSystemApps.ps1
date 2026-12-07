@@ -54,6 +54,10 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+# Windows PowerShell 5.1 sets the Appx aliases on first use, and -WhatIf
+# would reach those Set-Alias calls and print them; load the module up front.
+Import-Module Appx -WhatIf:$false -ErrorAction SilentlyContinue
+
 # Package name -> display name. Only apps nothing else depends on.
 $Apps = [ordered]@{
   'Microsoft.XboxGameCallableUI'              = 'Xbox Game UI'
@@ -99,6 +103,36 @@ function Find-Package([string] $Name) {
 
 <#
 .SYNOPSIS
+  Removes a package for all users; if Windows refuses that (0x80070032 on
+  some builds), removes it for each user that has it, one by one.
+#>
+function Remove-PackageEverywhere($Pkg) {
+  try {
+    Remove-AppxPackage -Package $Pkg.PackageFullName -AllUsers
+    return
+  }
+  catch {
+    Write-Verbose "All users at once failed, trying each user: $($_.Exception.Message)"
+  }
+  # SYSTEM holds the staged copy in SystemApps; -Undo registers from it.
+  $sids = $Pkg.PackageUserInformation | ForEach-Object { $_.UserSecurityId.Sid } |
+    Where-Object { $_ -and $_ -ne 'S-1-5-18' }
+  if (-not $sids) { throw 'No user has the package installed, and removal for all users failed.' }
+  $failed = 0
+  foreach ($sid in $sids) {
+    try {
+      Remove-AppxPackage -Package $Pkg.PackageFullName -User $sid
+    }
+    catch {
+      $failed++
+      Write-Warning "  user $sid - $(Hide-Profile $_.Exception.Message)"
+    }
+  }
+  if ($failed -eq @($sids).Count) { throw 'Removal failed for every user.' }
+}
+
+<#
+.SYNOPSIS
   Removes one package through EndOfLife keys.
 #>
 function Remove-SystemApp([string] $Name, [string] $Title) {
@@ -113,7 +147,7 @@ function Remove-SystemApp([string] $Name, [string] $Title) {
   try {
     $eolPaths | ForEach-Object { New-Item $_ -Force | Out-Null }
     New-Item "$DeprovKey\$($pkg.PackageFamilyName)" -Force | Out-Null
-    Remove-AppxPackage -Package $pkg.PackageFullName -AllUsers
+    Remove-PackageEverywhere $pkg
     Write-Host "ok     $Title"
   }
   catch {
