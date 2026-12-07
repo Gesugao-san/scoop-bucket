@@ -7,7 +7,7 @@
 | Install | `scoop install gesu/Paint.NET-3` |
 | UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Paint.NET-3) (`unigetui://package?manager=scoop&source=gesu&id=Paint.NET-3`) |
 
-Paint.NET 3.5.11, released in August 2013: the last version that runs on Windows XP (SP3) and Vista. For Windows 10 and 11 use [`Paint.NET`](paint.net.md); both can be installed side by side.
+Paint.NET 3.5.11, released in August 2013: the last version that runs on Windows XP (SP3) and Vista. For Windows 10 and 11 use [`Paint.NET-5`](paint.net-5.md); both can be installed side by side.
 
 ## Where the file comes from
 
@@ -22,7 +22,7 @@ The version is frozen, so there is no `checkver` or autoupdate.
 Paint.NET 3.5 needs:
 
 - **.NET Framework 3.5 SP1**: part of Windows 7; on XP and Vista install it from Microsoft, on Windows 10/11 [`NetFx-3.5`](netfx-3.5.md) turns it on;
-- **Visual C++ 2008 SP1 runtime**: [`VCRedist-2008`](vcredist-2008.md).
+- **Visual C++ 2008 SP1 runtime**: [`VCRedist-9`](vcredist-9.md).
 
 The manifest suggests both. Scoop does not run on XP or Vista, so there this package is a recipe more than an installer: the same file and hash, unpacked by hand with 7-Zip and lessmsi.
 

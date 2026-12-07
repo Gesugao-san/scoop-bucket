@@ -95,6 +95,10 @@ Scoop has no package aliases (`scoop alias` only adds commands to Scoop itself).
 
 **Several major versions.** When several major versions of a program are worth keeping and can be installed side by side (Python 2 and 3, Arduino IDE 1 and 2, Paint.NET 3 and 5), each is a real package with the major version in its name, `<Name>-<major>` (`Python-2`, `Python-3`), and the plain name `<Name>` is an alias of the newest one. Users who just want the program install `<Name>`; scripts and users who need a fixed line install `<Name>-<major>`. When a new major version becomes the newest, the alias moves to it: that is a breaking change (see [`CHANGELOG.md`](../CHANGELOG.md)). This is different from [release channels](#release-channels), which are one program's stable, beta or nightly builds of the same line.
 
+**Every level of the version.** The rule applies at each level: when a major version has several minor lines (`DotNet-Runtime-2.0`, `-2.1`, `-2.2`), `<Name>-<major>` is an alias of the newest minor (`DotNet-Runtime-2` installs `DotNet-Runtime-2.2`), and `<Name>` is an alias of the newest of all. The number in the name is the program's own major version, not a year from its marketing name (`VCRedist-12`, not `VCRedist-2013`), unless the year is the only version upstream has (`MiFlash-2020`).
+
+**Renames.** When a real package is renamed to follow this rule, its old name stays as an alias of the new one, so scripts and old instructions keep working. The old package's install does not turn into the alias by itself (the alias's `1.0` is lower than the installed version, so `scoop update` leaves it), so every rename gets a [`CHANGELOG.md`](../CHANGELOG.md) entry with the steps to move over, including `persist`.
+
 **Other second names**, such as a name users search for: only when it really helps, since every alias is one more name in `scoop list` and in search.
 
 **How an alias looks:**
@@ -105,7 +109,7 @@ Scoop has no package aliases (`scoop alias` only adds commands to Scoop itself).
 - `url` and `hash`: Scoop needs a download, so the bucket's `LICENSE` at a fixed commit (`https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/<commit>/LICENSE`), as in `Python.json`.
 - `depends`: `gesu/<Target>`. No `bin`, `shortcuts` or `persist`: the target has them.
 - `notes`: that it is an alias, which package does the work, and that `scoop uninstall <Alias>` leaves the target installed (`scoop uninstall <Target>` removes the program).
-- In the README, the alias gets its own row right after its target's, with *About* `Alias of <Target>` (as `Python` after `Python-3`), and its own short page in `docs/packages/`.
+- In the README, the alias has no row of its own: it is folded into its target's row as adjacent links, one per name, so the row reads as the full name and each part opens its package: [`Python`](packages/python.md)[`-3`](packages/python-3.md), [`DotNet-Runtime`](packages/dotnet-runtime.md)[`-2`](packages/dotnet-runtime-2.md)[`.2`](packages/dotnet-runtime-2.2.md). An alias that is not a prefix of its target's name (`DotNet`, an old name such as `VCRedist-2013`) is named in the row's *About*. Every alias still has its own short page in `docs/packages/`.
 
 ## Licenses
 

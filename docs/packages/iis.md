@@ -26,7 +26,7 @@ The set Windows ticks by default under *Internet Information Services*, plus com
 
 **Global install only** (`scoop install -g`, elevated shell). *Scoop Apps* gets **IIS Manager** (`inetmgr`). The default web site serves `%SystemDrive%\inetpub\wwwroot` on `http://localhost/`; logs go to `%SystemDrive%\inetpub\logs`.
 
-For sites: [`AspNet-4.8`](aspnet-4.8.md) adds ASP.NET on .NET Framework 4.8, and [`DotNet-AspNetCore`](dotnet-aspnetcore.md) the ASP.NET Core runtimes with their IIS module.
+For sites: [`AspNet-4`](aspnet-4.md) adds ASP.NET on .NET Framework 4.8, and [`DotNet-AspNetCore`](dotnet-aspnetcore.md) the ASP.NET Core runtimes with their IIS module.
 
 `scoop uninstall` leaves IIS on: other packages and your sites may rely on it. Turn it off in *Turn Windows features on or off* (`optionalfeatures`), or `dism /Online /Disable-Feature /FeatureName:IIS-WebServerRole`.
 

@@ -21,7 +21,7 @@ Not included, on purpose:
 - [`Universal-ADB-Driver`](universal-adb-driver.md): retired on 5 December 2026, because Windows 10 and 11 refuse its SHA-1 signature.
 - [`UsbDk`](usbdk.md): a USB filter driver that sits under every USB device; [`MTKClient`](mtkclient.md) needs it and installs it, nothing else does.
 - [`Zadig`](zadig.md): not a driver but a tool that replaces the driver of one device (with WinUSB or libusbK), for EDL and fastboot tools that need it.
-- Xiaomi's driver: MiFlash and Mi Unlock ([`MiFlash`](miflash.md), [`Mi-Unlock`](mi-unlock.md)) install their copy of `android_winusb.inf` themselves.
+- Xiaomi's driver: MiFlash and Mi Unlock ([`MiFlash-2020`](miflash-2020.md), [`Mi-Unlock`](mi-unlock.md)) install their copy of `android_winusb.inf` themselves.
 - Unisoc (Spreadtrum), Huawei, Sony and other vendors: see [`TODO.md`](../../TODO.md) for why they are not packaged yet.
 
 **Duplicates.** Several vendors' `android_winusb.inf` are Google's file with their own device IDs added and their own signature, so the Driver Store collects many copies of the same driver. To find them, list the third-party packages grouped by their original INF name, from an elevated Windows PowerShell (the DISM module fails in PowerShell 7 on some systems):

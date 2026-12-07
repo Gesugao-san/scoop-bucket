@@ -208,6 +208,8 @@ More drivers for [`Android-Drivers-All`](docs/packages/android-drivers-all.md), 
 
 - [ ] **`NetFx-1.1`**: .NET Framework 1.1 (1.1.4322). Researched on 5 Dec 2026, see [docs/research/netfx-1.1.md](docs/research/netfx-1.1.md): Microsoft no longer serves the files (only archive.org copies, signed by Microsoft) and does not support 1.1 on Windows 8 and later. Decided not to make the package for now.
 - [ ] **Windows-App-Runtime**: Microsoft's Windows App SDK runtime, as a redistributable like the other runtimes. To check: the official `WindowsAppRuntimeInstall-<arch>.exe` per 1.x line, silent install (`--quiet`), detection of installed versions, one package per line (1.6, 1.7, 1.8) and an `-All`.
+- [ ] **`AspNet-3.5`**: ASP.NET 3.5 for IIS (the `IIS-ASPNET` and `IIS-NetFxExtensibility` Windows features), next to [`AspNet-4`](docs/packages/aspnet-4.md); needs `NetFx-3.5`. To check: feature names on Windows 10/11 and Server, whether it can share AspNet-4's script.
+- [ ] **`VSTOR-3`** and **VSTO 2005 SE runtime**: older Visual Studio Tools for Office runtimes (3.0 for Office 2007 add-ins, 2005 SE), next to [`VSTOR-4`](docs/packages/vstor-4.md). To check: whether Microsoft still serves the installers, and whether VSTOR-4 already runs those add-ins.
 - [ ] **UCRT**: Universal CRT redistributable (10.0.26624, from the Windows SDK), as a redistributable for Windows 7/8.1 (KB2999226); on Windows 10+ it is part of the system.
 - [ ] **VB6-Runtime**: *Microsoft Visual Basic/C++ Runtime (x86)* 1.1.0 (VB6 runtime with common controls), as a redistributable.
 - [ ] **Microsoft GameInput**: redistributable MSI (10.1.26100). To check: official download (NuGet package `Microsoft.GameInput` or the redist MSI), global.

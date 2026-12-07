@@ -21,7 +21,7 @@ The 26 Windows depots of App 228980 (as SteamDB lists them) and what installs th
 
 | Steam depot | Here | Notes |
 |---|---|---|
-| VC 2005, 2008, 2010, 2012, 2013 | [`VCRedist-2005`](vcredist-2005.md) … [`VCRedist-2013`](vcredist-2013.md) | Microsoft's last standalone installers; Windows Update may bring newer builds, which the packages leave alone |
+| VC 2005, 2008, 2010, 2012, 2013 | [`VCRedist-8`](vcredist-8.md) … [`VCRedist-12`](vcredist-12.md) | Microsoft's last standalone installers; Windows Update may bring newer builds, which the packages leave alone |
 | VC 2015, 2017, 2019, 2022 | [`VCRedist-14`](vcredist-14.md) | One runtime since 2015: the newest v14 build replaces all four |
 | DirectX Jun 2010 | [`DirectX-June2010`](directx-june2010.md) | Same package |
 | .NET 3.5, .NET 3.5 Client Profile | [`NetFx-3.5`](netfx-3.5.md) | A Windows feature on current Windows; the Client Profile is a subset of the full 3.5 |
@@ -30,7 +30,7 @@ The 26 Windows depots of App 228980 (as SteamDB lists them) and what installs th
 | OpenAL 2.0.7.0 | [`OpenAL`](openal.md) | Same version |
 | PhysX System Software 8.09.04, 9.12.1031, 9.13.1220, 9.14.0702 | [`PhysX`](physx.md) | One cumulative runtime, 9.26.0703, covers all four |
 
-On top of Steam, it also installs what `Runtimes-All` adds: every [.NET](dotnet-all.md) line from 2.0 to 11, [VSTO 2010](vstor-2010.md), and [`PhysX-Legacy`](physx-legacy.md) for games from before 2008.
+On top of Steam, it also installs what `Runtimes-All` adds: every [.NET](dotnet-all.md) line from 2.0 to 11, [VSTO 2010](vstor-4.md), and [`PhysX-Legacy`](physx-legacy.md) for games from before 2008.
 
 ## What it does not do
 

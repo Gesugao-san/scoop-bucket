@@ -24,7 +24,7 @@ Deleting the `Steamworks Shared` folder, or "uninstalling" the app in BCU, only 
 
 | Steam depot | Size | In this bucket |
 |---|---|---|
-| VC 2005, 2008, 2010, 2012, 2013 | 5.6–18.4 MiB each | [`VCRedist-2005`](../packages/vcredist-2005.md) … [`VCRedist-2013`](../packages/vcredist-2013.md) |
+| VC 2005, 2008, 2010, 2012, 2013 | 5.6–18.4 MiB each | [`VCRedist-8`](../packages/vcredist-8.md) … [`VCRedist-12`](../packages/vcredist-12.md) |
 | VC 2015, 2017, 2019, 2022 | 24.5–28.4 MiB each | [`VCRedist-14`](../packages/vcredist-14.md) (one v14 runtime, newest build, replaces them all) |
 | DirectX Jun 2010 | 98.2 MiB | [`DirectX-June2010`](../packages/directx-june2010.md) |
 | .NET 3.5, 3.5 Client Profile | 231.5, 255.6 MiB | [`NetFx-3.5`](../packages/netfx-3.5.md) (Windows feature; Client Profile is a subset) |

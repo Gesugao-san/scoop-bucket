@@ -23,7 +23,7 @@ Commands of packages installed with `pip2` land in the app's `Scripts` folder, w
 
 ## Visual C++ runtime
 
-Python 2.7 is built with Visual C++ 2008 and the MSI carries its own copy of the runtime (`msvcr90.dll` 9.0.30729.1 with its manifest) next to `python.exe`, so it runs without anything else. Per the bucket's rule for legacy software, the newest compatible runtime is suggested: [`VCRedist-2008`](vcredist-2008.md) (`scoop install -g gesu/VCRedist-2008`) puts 9.0.30729.6161 into WinSxS, and Windows' publisher policy then loads that one instead of the private copy. Compiling C extensions with `pip2` needs the matching compiler, which Microsoft no longer offers for download.
+Python 2.7 is built with Visual C++ 2008 and the MSI carries its own copy of the runtime (`msvcr90.dll` 9.0.30729.1 with its manifest) next to `python.exe`, so it runs without anything else. Per the bucket's rule for legacy software, the newest compatible runtime is suggested: [`VCRedist-9`](vcredist-9.md) (`scoop install -g gesu/VCRedist-9`) puts 9.0.30729.6161 into WinSxS, and Windows' publisher policy then loads that one instead of the private copy. Compiling C extensions with `pip2` needs the matching compiler, which Microsoft no longer offers for download.
 
 ## Settings and data
 

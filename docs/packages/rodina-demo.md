@@ -20,7 +20,7 @@ The file is hosted on Cloudflare R2 (`*.r2.cloudflarestorage.com`) behind itch.i
 The zip comes with a *Prerequisites - Install Me* folder (DirectX June 2010 and Visual C++ 2013 x86 setups). The package leaves it out and suggests this bucket's packages instead:
 
 ```powershell
-scoop install -g gesu/DirectX-June2010 gesu/VCRedist-2013
+scoop install -g gesu/DirectX-June2010 gesu/VCRedist-12
 ```
 
 ## Saves

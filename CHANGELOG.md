@@ -4,6 +4,41 @@ Breaking changes in this bucket: packages renamed, removed or split, settings th
 
 Newest first. Each entry says what changed, whom it affects and what to do.
 
+## 2026-12-07: Major version names and aliases
+
+Packages with several major versions now carry the major version in their name, and the plain name is an [alias](docs/conventions.md#aliases) of the newest one. Old names stay as aliases of the new ones.
+
+| Old real package | Now the real package | The old name now installs |
+|---|---|---|
+| `Paint.NET` | [`Paint.NET-5`](docs/packages/paint.net-5.md) | `Paint.NET-5` |
+| `Twine` | [`Twine-2`](docs/packages/twine-2.md) | `Twine-2` |
+| `MiFlash` | [`MiFlash-2020`](docs/packages/miflash-2020.md) | **`MiFlash-2022`**, the newest build (not published by Xiaomi) |
+| `VCRedist-2005` … `VCRedist-2013` | [`VCRedist-8`](docs/packages/vcredist-8.md) … [`VCRedist-12`](docs/packages/vcredist-12.md) (the runtime's own major version) | the same runtime |
+| `VSTOR-2010` | [`VSTOR-4`](docs/packages/vstor-4.md) | `VSTOR-4` |
+| `AspNet-4.8` | [`AspNet-4`](docs/packages/aspnet-4.md) | `AspNet-4` |
+
+New aliases with no old package behind them: `VSTOR`, `AspNet`, `DotNet-Desktop`, `DotNet-Desktop-3`, `DotNet-Runtime`, `DotNet-Runtime-2`, `DotNet-AspNetCore-2`, `DotNet-AspNetCore-3`, `XNA-3`.
+
+**If you installed one of the old names before this change**, Scoop keeps the old install as it is: the alias is version `1.0`, lower than yours, so `scoop update` does not replace it. Switch to the new name.
+
+Paint.NET (settings and plugins in `persist`):
+
+```cmd
+scoop uninstall Paint.NET
+robocopy "%USERPROFILE%\scoop\persist\Paint.NET" "%USERPROFILE%\scoop\persist\Paint.NET-5" /E /MOVE
+scoop install gesu/Paint.NET-5
+```
+
+```powershell
+scoop uninstall Paint.NET
+robocopy "$env:USERPROFILE\scoop\persist\Paint.NET" "$env:USERPROFILE\scoop\persist\Paint.NET-5" /E /MOVE
+scoop install gesu/Paint.NET-5
+```
+
+MiFlash: the same with `MiFlash` and `MiFlash-2020` (its `persist` holds only `log`). Twine keeps its stories in `Documents\Twine` and `%APPDATA%\Twine`, so `scoop uninstall Twine` and `scoop install gesu/Twine-2` are enough.
+
+The runtimes (`VCRedist-*`, `VSTOR-2010`, `AspNet-4.8`) are global and keep nothing in `persist`: in an elevated shell, `scoop uninstall -g <old name>`, then `scoop install -g gesu/<new name>`. Uninstalling through Scoop does not remove the runtime from Windows, and the new package installs it only where Windows lacks it.
+
 ## 2026-12-05: Universal-ADB-Driver retired
 
 `Universal-ADB-Driver` (added the same day) never installs on Windows 10 and 11: `pnputil` refuses its SHA-1 catalog from 2012 (*No signature was present in the subject*). It is gone from `bucket/` and from [`Android-Drivers-All`](docs/packages/android-drivers-all.md); its manifest is in [`deprecated/`](deprecated/README.md). A failed install leaves only Scoop's record: `scoop uninstall -g Universal-ADB-Driver` removes it. Use [`Google-USB-Driver`](docs/packages/google-usb-driver.md) and the vendors' drivers.
