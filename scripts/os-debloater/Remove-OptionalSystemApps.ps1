@@ -151,7 +151,12 @@ function Remove-SystemApp([string] $Name, [string] $Title) {
   }
   if (-not $PSCmdlet.ShouldProcess($pkg.PackageFullName, 'Remove')) { return }
 
-  $eolPaths = Get-ProfileSid | ForEach-Object { "$EolKey\$_\$($pkg.PackageFullName)" }
+  # Users listed on the package can be missing from ProfileList (a deleted
+  # account); without their own EndOfLife key Windows refuses with 0x80073CFA.
+  $pkgSids = $pkg.PackageUserInformation | ForEach-Object { $_.UserSecurityId.Sid } |
+    Where-Object { $_ }
+  $eolPaths = @(Get-ProfileSid) + @($pkgSids) | Sort-Object -Unique |
+    ForEach-Object { "$EolKey\$_\$($pkg.PackageFullName)" }
   try {
     $eolPaths | ForEach-Object { New-Item $_ -Force | Out-Null }
     New-Item "$DeprovKey\$($pkg.PackageFamilyName)" -Force | Out-Null
