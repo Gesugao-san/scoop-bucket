@@ -551,6 +551,7 @@ scoop install gesu/Ollama-App     # install one of the three; tray app
 | Package | Upstream | About |
 |---|---|---|
 | 📌 [`Bulk-Crap-Uninstaller`](docs/packages/bulk-crap-uninstaller.md) | [BCUninstaller/Bulk-Crap-Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) | Bulk program uninstaller with leftover cleanup |
+| [`OS-Debloater`](docs/packages/os-debloater.md) | This bucket | Removes optional Windows system apps that refuse a normal uninstall |
 | [`UltraDefrag`](docs/packages/ultradefrag.md) | [SourceForge](https://sourceforge.net/projects/ultradefrag/) (GPL, last open source release) | Disk defragmenter, last open source release |
 | [`JkDefrag`](docs/packages/jkdefrag.md) | [JkDefrag Portable](https://portableapps.com/apps/utilities/jkdefrag_portable) (PortableApps.com; JkDefrag by Jeroen Kessels) | Disk defragmenter and optimizer |
 | [`gsudo`](docs/packages/gsudo.md) | [gerardog/gsudo](https://github.com/gerardog/gsudo) (MIT) | sudo for Windows: elevated commands and shells in the same console, credentials cache; `gsudo` only, no `sudo` alias |
