@@ -37,7 +37,7 @@
         "# The repack removes runtimes installed by Microsoft's own setups, which is what the gesu VCRedist-* packages run:",
         "# they would stay recorded in Scoop while their runtimes are replaced. Stop a fresh install while any of them is installed.",
         "if ($cmd -eq 'install') {",
-        "  $others = @('VCRedist-All', 'VCRedist-14', 'VCRedist-2005', 'VCRedist-2008', 'VCRedist-2010', 'VCRedist-2012', 'VCRedist-2013') | Where-Object { (installed $_ $true) -or (installed $_ $false) }",
+        "  $others = @('VCRedist-All', 'VCRedist-14', 'VCRedist-8', 'VCRedist-9', 'VCRedist-10', 'VCRedist-11', 'VCRedist-12') | Where-Object { (installed $_ $true) -or (installed $_ $false) }",
         "  if ($others) {",
         "    $list = $others -join ' '",
         "    error \"$app replaces the runtimes that $($others -join ', ') installed. Run 'scoop uninstall -g $list' first (the runtimes stay), then install $app. Scoop has already downloaded ${app}: run 'scoop uninstall -g $app' or simply install again, which cleans that up.\"",
