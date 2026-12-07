@@ -25,6 +25,31 @@ Global install only (`scoop install -g`): a kernel driver loaded from a folder t
 
 Antivirus programs often flag WinDivert as a risk tool (`Not-a-virus:RiskTool.Multi.WinDivert` and similar) because malware can use it too. The driver is signed by its author and the files are upstream's; add an exclusion if yours quarantines them. Some games' anti-cheats refuse to start while WinDivert is loaded: [`WinDivert-hide`](windivert-hide.md).
 
+### Microsoft Defender blocks the download
+
+Microsoft Defender can block `WinDivert-2.2.2-A.zip` as soon as Scoop downloads it, in Scoop's cache. It was reported on 7 December 2026 as `Misleading:Win32/Malgent!AMTB` (threat ID `451610`), a generic, heuristic detection rather than one for WinDivert itself. Scoop then cannot read the file and reports a failed hash check with an empty *Actual* hash, after lines saying *the file contains a virus or potentially unwanted software*. The file is upstream's: its SHA-256 matches the manifest when downloaded from GitHub.
+
+To see what Defender found, in an elevated PowerShell:
+
+```powershell
+Get-MpThreatDetection | Sort-Object InitialDetectionTime -Descending | Select-Object -First 3 ThreatID, @{n='Name';e={(Get-MpThreat -ThreatID $_.ThreatID).ThreatName}}, Resources
+```
+
+Then pick one of these, knowing what each allows, and install again:
+
+```powershell
+# Allow this one detection; it is generic, so it is allowed for every file Defender flags with it, not only WinDivert.
+Add-MpPreference -ThreatIDDefaultAction_Ids 451610 -ThreatIDDefaultAction_Actions Allow
+
+# Or exclude only the folders WinDivert passes through (the cache folder holds every Scoop download).
+Add-MpPreference -ExclusionPath "$env:USERPROFILE\scoop\cache", "$env:ProgramData\scoop\apps\WinDivert"
+
+Remove-Item "$env:USERPROFILE\scoop\cache\WinDivert#*" -Force -ErrorAction SilentlyContinue
+scoop install -g gesu/WinDivert
+```
+
+The same can happen to the copies of `WinDivert.dll` and `WinDivert64.sys` in [`zapret`](zapret.md), [`zapret2`](zapret2.md) and [`zapret-discord-youtube-1`](zapret-discord-youtube-1.md) and [`-2`](zapret-discord-youtube-2.md); run the first command again to see the new detection.
+
 Not in Scoop's main or extras bucket (November 2026).
 
 ## Mirrors

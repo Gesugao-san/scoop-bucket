@@ -49,4 +49,6 @@ SourceForge's copy of the releases ([zapret-discord-youtube.mirror](https://sour
 
 **Before 7 December 2026** this package was `zapret-discord-youtube-rc`, now an alias of it. On first install the package copies your lists from the old persist folder; see the [changelog](../../CHANGELOG.md#2026-12-07-zapret-discord-youtube-1-and-2).
 
+**Antivirus.** Microsoft Defender and other antivirus programs often flag WinDivert, whose copies this package uses; if Defender blocks the WinDivert download (a failed hash check with an empty *Actual* hash), see [Microsoft Defender blocks the download](windivert.md#microsoft-defender-blocks-the-download).
+
 [All packages](../../README.md#packages)

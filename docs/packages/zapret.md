@@ -32,4 +32,6 @@ Global install only (`scoop install -g`, from an elevated shell): `winws.exe` ru
 
 SourceForge copies every release automatically ([zapret.mirror](https://sourceforge.net/projects/zapret.mirror/), not run by bol-van); the 72.13 zip there is byte-identical to GitHub's. `.\bin\Use-Mirror.ps1 gesu/zapret sourceforge`, then `scoop install -g gesu/zapret`.
 
+**Antivirus.** Microsoft Defender and other antivirus programs often flag WinDivert, whose copies this package uses; if Defender blocks the WinDivert download (a failed hash check with an empty *Actual* hash), see [Microsoft Defender blocks the download](windivert.md#microsoft-defender-blocks-the-download).
+
 [All packages](../../README.md#packages)

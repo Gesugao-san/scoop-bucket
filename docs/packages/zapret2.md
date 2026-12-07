@@ -31,4 +31,6 @@ Global install only, x64 only, nothing for ARM64, and no update or uninstall whi
 
 SourceForge copies every release automatically ([zapret2.mirror](https://sourceforge.net/projects/zapret2.mirror/), not run by bol-van); the 1.0.6 zip there is byte-identical to GitHub's. `.\bin\Use-Mirror.ps1 gesu/zapret2 sourceforge`.
 
+**Antivirus.** Microsoft Defender and other antivirus programs often flag WinDivert, whose copies this package uses; if Defender blocks the WinDivert download (a failed hash check with an empty *Actual* hash), see [Microsoft Defender blocks the download](windivert.md#microsoft-defender-blocks-the-download).
+
 [All packages](../../README.md#packages)
