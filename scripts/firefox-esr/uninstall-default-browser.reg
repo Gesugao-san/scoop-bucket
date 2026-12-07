@@ -1,0 +1,38 @@
+Windows Registry Editor Version 5.00
+
+; Remove what install-default-browser.reg added. If Firefox ESR was the default browser,
+; Windows asks which app to use the next time a link is opened.
+
+[-HKEY_CURRENT_USER\Software\Classes\FirefoxESRHTML.Scoop]
+
+[-HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxESR.Scoop]
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"FirefoxESR.Scoop"=-
+
+
+; Drop only Firefox ESR's "Open with" entries; the extension keys hold other apps' data
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=-

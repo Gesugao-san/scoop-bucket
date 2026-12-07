@@ -1,0 +1,38 @@
+Windows Registry Editor Version 5.00
+
+; Remove what install-default-browser.reg added. If Google Chrome was the default browser,
+; Windows asks which app to use the next time a link is opened.
+
+[-HKEY_CURRENT_USER\Software\Classes\GoogleChromeHTML.Scoop]
+
+[-HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChrome.Scoop]
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"GoogleChrome.Scoop"=-
+
+
+; Drop only Google Chrome's "Open with" entries; the extension keys hold other apps' data
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=-

@@ -1,0 +1,86 @@
+Windows Registry Editor Version 5.00
+
+; Register Firefox as a browser that Windows can offer in Settings > Apps > Default apps.
+; Every command passes -profile, so links open in the profile kept in Scoop's persist folder.
+; A link opened while Firefox is running goes to its open window with the same profile.
+; This changes no defaults by itself: the user picks "Firefox (Scoop)" in Windows Settings.
+
+; ProgID for links and web files
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxHTML.Scoop]
+@="Firefox HTML Document"
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxHTML.Scoop\Application]
+"ApplicationName"="Firefox (Scoop)"
+"ApplicationIcon"="{{app_dir}}\\firefox.exe,0"
+"ApplicationCompany"="Mozilla"
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxHTML.Scoop\DefaultIcon]
+@="{{app_dir}}\\firefox.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxHTML.Scoop\shell\open\command]
+@="\"{{app_dir}}\\firefox.exe\" -profile \"{{app_dir}}\\profile\" -osint -url \"%1\""
+
+
+; Browser entry and its capabilities
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\Firefox.Scoop]
+@="Firefox (Scoop)"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\Firefox.Scoop\Capabilities]
+"ApplicationName"="Firefox (Scoop)"
+"ApplicationDescription"="Firefox fork focused on privacy, installed with Scoop"
+"ApplicationIcon"="{{app_dir}}\\firefox.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\Firefox.Scoop\Capabilities\FileAssociations]
+".htm"="FirefoxHTML.Scoop"
+".html"="FirefoxHTML.Scoop"
+".shtml"="FirefoxHTML.Scoop"
+".xht"="FirefoxHTML.Scoop"
+".xhtml"="FirefoxHTML.Scoop"
+".pdf"="FirefoxHTML.Scoop"
+".svg"="FirefoxHTML.Scoop"
+".webp"="FirefoxHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\Firefox.Scoop\Capabilities\URLAssociations]
+"http"="FirefoxHTML.Scoop"
+"https"="FirefoxHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\Firefox.Scoop\Capabilities\StartMenu]
+"StartMenuInternet"="Firefox.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\Firefox.Scoop\DefaultIcon]
+@="{{app_dir}}\\firefox.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\Firefox.Scoop\shell\open\command]
+@="\"{{app_dir}}\\firefox.exe\" -profile \"{{app_dir}}\\profile\""
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"Firefox.Scoop"="Software\\Clients\\StartMenuInternet\\Firefox.Scoop\\Capabilities"
+
+
+; Offer Firefox in "Open with" for web files, without changing their current default
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"FirefoxHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"FirefoxHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"FirefoxHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"FirefoxHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"FirefoxHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"FirefoxHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"FirefoxHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"FirefoxHTML.Scoop"=hex(0):

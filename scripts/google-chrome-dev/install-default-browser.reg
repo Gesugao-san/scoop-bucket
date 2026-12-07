@@ -1,0 +1,85 @@
+Windows Registry Editor Version 5.00
+
+; Register Google Chrome Dev as a browser that Windows can offer in Settings > Apps > Default apps.
+; Every command passes --user-data-dir, so links open in the profile kept in Scoop's persist folder.
+; This changes no defaults by itself: the user picks "Google Chrome Dev (Scoop)" in Windows Settings.
+
+; ProgID for links and web files
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeDevHTML.Scoop]
+@="Google Chrome Dev HTML Document"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeDevHTML.Scoop\Application]
+"ApplicationName"="Google Chrome Dev (Scoop)"
+"ApplicationIcon"="{{app_dir}}\\chrome.exe,0"
+"ApplicationCompany"="Google LLC"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeDevHTML.Scoop\DefaultIcon]
+@="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeDevHTML.Scoop\shell\open\command]
+@="\"{{app_dir}}\\chrome.exe\" --user-data-dir=\"{{app_dir}}\\User Data\" --single-argument %1"
+
+
+; Browser entry and its capabilities
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeDev.Scoop]
+@="Google Chrome Dev (Scoop)"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeDev.Scoop\Capabilities]
+"ApplicationName"="Google Chrome Dev (Scoop)"
+"ApplicationDescription"="Google Chrome Dev, installed with Scoop"
+"ApplicationIcon"="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeDev.Scoop\Capabilities\FileAssociations]
+".htm"="GoogleChromeDevHTML.Scoop"
+".html"="GoogleChromeDevHTML.Scoop"
+".shtml"="GoogleChromeDevHTML.Scoop"
+".xht"="GoogleChromeDevHTML.Scoop"
+".xhtml"="GoogleChromeDevHTML.Scoop"
+".pdf"="GoogleChromeDevHTML.Scoop"
+".svg"="GoogleChromeDevHTML.Scoop"
+".webp"="GoogleChromeDevHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeDev.Scoop\Capabilities\URLAssociations]
+"http"="GoogleChromeDevHTML.Scoop"
+"https"="GoogleChromeDevHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeDev.Scoop\Capabilities\StartMenu]
+"StartMenuInternet"="GoogleChromeDev.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeDev.Scoop\DefaultIcon]
+@="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeDev.Scoop\shell\open\command]
+@="\"{{app_dir}}\\chrome.exe\" --user-data-dir=\"{{app_dir}}\\User Data\""
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"GoogleChromeDev.Scoop"="Software\\Clients\\StartMenuInternet\\GoogleChromeDev.Scoop\\Capabilities"
+
+
+; Offer Google Chrome Dev in "Open with" for web files, without changing their current default
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"GoogleChromeDevHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"GoogleChromeDevHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"GoogleChromeDevHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"GoogleChromeDevHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"GoogleChromeDevHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"GoogleChromeDevHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"GoogleChromeDevHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"GoogleChromeDevHTML.Scoop"=hex(0):

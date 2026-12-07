@@ -1,0 +1,38 @@
+Windows Registry Editor Version 5.00
+
+; Remove what install-default-browser.reg added. If Google Chrome Beta was the default browser,
+; Windows asks which app to use the next time a link is opened.
+
+[-HKEY_CURRENT_USER\Software\Classes\GoogleChromeBetaHTML.Scoop]
+
+[-HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeBeta.Scoop]
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"GoogleChromeBeta.Scoop"=-
+
+
+; Drop only Google Chrome Beta's "Open with" entries; the extension keys hold other apps' data
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=-
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=-

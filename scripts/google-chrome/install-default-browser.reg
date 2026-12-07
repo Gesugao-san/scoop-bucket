@@ -1,0 +1,85 @@
+Windows Registry Editor Version 5.00
+
+; Register Google Chrome as a browser that Windows can offer in Settings > Apps > Default apps.
+; Every command passes --user-data-dir, so links open in the profile kept in Scoop's persist folder.
+; This changes no defaults by itself: the user picks "Google Chrome (Scoop)" in Windows Settings.
+
+; ProgID for links and web files
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeHTML.Scoop]
+@="Google Chrome HTML Document"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeHTML.Scoop\Application]
+"ApplicationName"="Google Chrome (Scoop)"
+"ApplicationIcon"="{{app_dir}}\\chrome.exe,0"
+"ApplicationCompany"="Google LLC"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeHTML.Scoop\DefaultIcon]
+@="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeHTML.Scoop\shell\open\command]
+@="\"{{app_dir}}\\chrome.exe\" --user-data-dir=\"{{app_dir}}\\User Data\" --single-argument %1"
+
+
+; Browser entry and its capabilities
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChrome.Scoop]
+@="Google Chrome (Scoop)"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChrome.Scoop\Capabilities]
+"ApplicationName"="Google Chrome (Scoop)"
+"ApplicationDescription"="Google Chrome, installed with Scoop"
+"ApplicationIcon"="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChrome.Scoop\Capabilities\FileAssociations]
+".htm"="GoogleChromeHTML.Scoop"
+".html"="GoogleChromeHTML.Scoop"
+".shtml"="GoogleChromeHTML.Scoop"
+".xht"="GoogleChromeHTML.Scoop"
+".xhtml"="GoogleChromeHTML.Scoop"
+".pdf"="GoogleChromeHTML.Scoop"
+".svg"="GoogleChromeHTML.Scoop"
+".webp"="GoogleChromeHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChrome.Scoop\Capabilities\URLAssociations]
+"http"="GoogleChromeHTML.Scoop"
+"https"="GoogleChromeHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChrome.Scoop\Capabilities\StartMenu]
+"StartMenuInternet"="GoogleChrome.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChrome.Scoop\DefaultIcon]
+@="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChrome.Scoop\shell\open\command]
+@="\"{{app_dir}}\\chrome.exe\" --user-data-dir=\"{{app_dir}}\\User Data\""
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"GoogleChrome.Scoop"="Software\\Clients\\StartMenuInternet\\GoogleChrome.Scoop\\Capabilities"
+
+
+; Offer Google Chrome in "Open with" for web files, without changing their current default
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"GoogleChromeHTML.Scoop"=hex(0):

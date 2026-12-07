@@ -1,0 +1,86 @@
+Windows Registry Editor Version 5.00
+
+; Register Firefox ESR as a browser that Windows can offer in Settings > Apps > Default apps.
+; Every command passes -profile, so links open in the profile kept in Scoop's persist folder.
+; A link opened while Firefox ESR is running goes to its open window with the same profile.
+; This changes no defaults by itself: the user picks "Firefox ESR (Scoop)" in Windows Settings.
+
+; ProgID for links and web files
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxESRHTML.Scoop]
+@="Firefox ESR HTML Document"
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxESRHTML.Scoop\Application]
+"ApplicationName"="Firefox ESR (Scoop)"
+"ApplicationIcon"="{{app_dir}}\\firefox.exe,0"
+"ApplicationCompany"="Mozilla"
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxESRHTML.Scoop\DefaultIcon]
+@="{{app_dir}}\\firefox.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxESRHTML.Scoop\shell\open\command]
+@="\"{{app_dir}}\\firefox.exe\" -profile \"{{app_dir}}\\profile\" -osint -url \"%1\""
+
+
+; Browser entry and its capabilities
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxESR.Scoop]
+@="Firefox ESR (Scoop)"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxESR.Scoop\Capabilities]
+"ApplicationName"="Firefox ESR (Scoop)"
+"ApplicationDescription"="Firefox fork focused on privacy, installed with Scoop"
+"ApplicationIcon"="{{app_dir}}\\firefox.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxESR.Scoop\Capabilities\FileAssociations]
+".htm"="FirefoxESRHTML.Scoop"
+".html"="FirefoxESRHTML.Scoop"
+".shtml"="FirefoxESRHTML.Scoop"
+".xht"="FirefoxESRHTML.Scoop"
+".xhtml"="FirefoxESRHTML.Scoop"
+".pdf"="FirefoxESRHTML.Scoop"
+".svg"="FirefoxESRHTML.Scoop"
+".webp"="FirefoxESRHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxESR.Scoop\Capabilities\URLAssociations]
+"http"="FirefoxESRHTML.Scoop"
+"https"="FirefoxESRHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxESR.Scoop\Capabilities\StartMenu]
+"StartMenuInternet"="FirefoxESR.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxESR.Scoop\DefaultIcon]
+@="{{app_dir}}\\firefox.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxESR.Scoop\shell\open\command]
+@="\"{{app_dir}}\\firefox.exe\" -profile \"{{app_dir}}\\profile\""
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"FirefoxESR.Scoop"="Software\\Clients\\StartMenuInternet\\FirefoxESR.Scoop\\Capabilities"
+
+
+; Offer Firefox ESR in "Open with" for web files, without changing their current default
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"FirefoxESRHTML.Scoop"=hex(0):

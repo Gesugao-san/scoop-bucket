@@ -286,10 +286,26 @@ scoop install gesu/LocalSend   # conflicts with extras/localsend
 |---|---|---|
 | [`Cromite`](docs/packages/cromite.md) | [cromite.org](https://www.cromite.org/) ([uazo/cromite](https://github.com/uazo/cromite), GPL-3.0) | Privacy-focused Chromium fork with ad blocking; profile kept across updates, links open in it |
 | 📌 [`LibreWolf`](docs/packages/librewolf.md) | [librewolf.net](https://librewolf.net/) ([librewolf/bsys6](https://librewolf.dev/librewolf/bsys6), MPL-2.0) | Privacy-focused Firefox fork with uBlock Origin; x64 and ARM64, profile kept across updates, links open in it |
+| [`Firefox`](docs/packages/firefox.md) | [mozilla.org](https://www.mozilla.org/firefox/) (MPL-2.0) | Mozilla's browser, English; profile in persist, copied from an installed Firefox; updater off; can register as a browser |
+| [`Firefox-ESR`](docs/packages/firefox-esr.md) | [mozilla.org](https://www.mozilla.org/firefox/enterprise/) (MPL-2.0) | Firefox Extended Support Release, the same way |
+| [`Firefox-Developer`](docs/packages/firefox-developer.md) | [mozilla.org](https://www.mozilla.org/firefox/developer/) (MPL-2.0) | Firefox Developer Edition, the same way |
+| [`Firefox-Nightly`](docs/packages/firefox-nightly.md) | [mozilla.org](https://www.mozilla.org/firefox/channel/desktop/) (MPL-2.0) | Firefox Nightly, the same way |
+| [`Google-Chrome`](docs/packages/google-chrome.md) | [google.com/chrome](https://www.google.com/chrome/) (freeware) | Google Chrome unpacked from the offline installer; profile in persist, copied from an installed Chrome (passwords and cookies may not carry over); can register as a browser |
+| [`Google-Chrome-Beta`](docs/packages/google-chrome-beta.md) | [google.com/chrome/beta](https://www.google.com/chrome/beta/) (freeware) | Chrome Beta, the same way |
+| [`Google-Chrome-Dev`](docs/packages/google-chrome-dev.md) | [google.com/chrome/dev](https://www.google.com/chrome/dev/) (freeware) | Chrome Dev, the same way |
+| [`Google-Chrome-Canary`](docs/packages/google-chrome-canary.md) | [google.com/chrome/canary](https://www.google.com/chrome/canary/) (freeware) | Chrome Canary, the same way |
 
 ```powershell
 scoop install gesu/Cromite   # privacy-focused Chromium fork
 scoop install gesu/LibreWolf # privacy-focused Firefox fork
+scoop install gesu/Firefox              # same app name as extras/firefox
+scoop install gesu/Firefox-ESR          # same app name as extras/firefox-esr
+scoop install gesu/Firefox-Developer    # same app name as versions/firefox-developer
+scoop install gesu/Firefox-Nightly      # same app name as versions/firefox-nightly
+scoop install gesu/Google-Chrome        # copies an installed Chrome's profile
+scoop install gesu/Google-Chrome-Beta
+scoop install gesu/Google-Chrome-Dev
+scoop install gesu/Google-Chrome-Canary
 ```
 
 #### Proxies and VPN

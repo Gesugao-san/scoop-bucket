@@ -1,0 +1,85 @@
+Windows Registry Editor Version 5.00
+
+; Register Google Chrome Canary as a browser that Windows can offer in Settings > Apps > Default apps.
+; Every command passes --user-data-dir, so links open in the profile kept in Scoop's persist folder.
+; This changes no defaults by itself: the user picks "Google Chrome Canary (Scoop)" in Windows Settings.
+
+; ProgID for links and web files
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeCanaryHTML.Scoop]
+@="Google Chrome Canary HTML Document"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeCanaryHTML.Scoop\Application]
+"ApplicationName"="Google Chrome Canary (Scoop)"
+"ApplicationIcon"="{{app_dir}}\\chrome.exe,0"
+"ApplicationCompany"="Google LLC"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeCanaryHTML.Scoop\DefaultIcon]
+@="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeCanaryHTML.Scoop\shell\open\command]
+@="\"{{app_dir}}\\chrome.exe\" --user-data-dir=\"{{app_dir}}\\User Data\" --single-argument %1"
+
+
+; Browser entry and its capabilities
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeCanary.Scoop]
+@="Google Chrome Canary (Scoop)"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeCanary.Scoop\Capabilities]
+"ApplicationName"="Google Chrome Canary (Scoop)"
+"ApplicationDescription"="Google Chrome Canary, installed with Scoop"
+"ApplicationIcon"="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeCanary.Scoop\Capabilities\FileAssociations]
+".htm"="GoogleChromeCanaryHTML.Scoop"
+".html"="GoogleChromeCanaryHTML.Scoop"
+".shtml"="GoogleChromeCanaryHTML.Scoop"
+".xht"="GoogleChromeCanaryHTML.Scoop"
+".xhtml"="GoogleChromeCanaryHTML.Scoop"
+".pdf"="GoogleChromeCanaryHTML.Scoop"
+".svg"="GoogleChromeCanaryHTML.Scoop"
+".webp"="GoogleChromeCanaryHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeCanary.Scoop\Capabilities\URLAssociations]
+"http"="GoogleChromeCanaryHTML.Scoop"
+"https"="GoogleChromeCanaryHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeCanary.Scoop\Capabilities\StartMenu]
+"StartMenuInternet"="GoogleChromeCanary.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeCanary.Scoop\DefaultIcon]
+@="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeCanary.Scoop\shell\open\command]
+@="\"{{app_dir}}\\chrome.exe\" --user-data-dir=\"{{app_dir}}\\User Data\""
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"GoogleChromeCanary.Scoop"="Software\\Clients\\StartMenuInternet\\GoogleChromeCanary.Scoop\\Capabilities"
+
+
+; Offer Google Chrome Canary in "Open with" for web files, without changing their current default
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"GoogleChromeCanaryHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"GoogleChromeCanaryHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"GoogleChromeCanaryHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"GoogleChromeCanaryHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"GoogleChromeCanaryHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"GoogleChromeCanaryHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"GoogleChromeCanaryHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"GoogleChromeCanaryHTML.Scoop"=hex(0):

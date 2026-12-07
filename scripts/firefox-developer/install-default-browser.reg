@@ -1,0 +1,86 @@
+Windows Registry Editor Version 5.00
+
+; Register Firefox Developer Edition as a browser that Windows can offer in Settings > Apps > Default apps.
+; Every command passes -profile, so links open in the profile kept in Scoop's persist folder.
+; A link opened while Firefox Developer Edition is running goes to its open window with the same profile.
+; This changes no defaults by itself: the user picks "Firefox Developer Edition (Scoop)" in Windows Settings.
+
+; ProgID for links and web files
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxDeveloperHTML.Scoop]
+@="Firefox Developer Edition HTML Document"
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxDeveloperHTML.Scoop\Application]
+"ApplicationName"="Firefox Developer Edition (Scoop)"
+"ApplicationIcon"="{{app_dir}}\\firefox.exe,0"
+"ApplicationCompany"="Mozilla"
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxDeveloperHTML.Scoop\DefaultIcon]
+@="{{app_dir}}\\firefox.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\FirefoxDeveloperHTML.Scoop\shell\open\command]
+@="\"{{app_dir}}\\firefox.exe\" -profile \"{{app_dir}}\\profile\" -osint -url \"%1\""
+
+
+; Browser entry and its capabilities
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxDeveloper.Scoop]
+@="Firefox Developer Edition (Scoop)"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxDeveloper.Scoop\Capabilities]
+"ApplicationName"="Firefox Developer Edition (Scoop)"
+"ApplicationDescription"="Firefox fork focused on privacy, installed with Scoop"
+"ApplicationIcon"="{{app_dir}}\\firefox.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxDeveloper.Scoop\Capabilities\FileAssociations]
+".htm"="FirefoxDeveloperHTML.Scoop"
+".html"="FirefoxDeveloperHTML.Scoop"
+".shtml"="FirefoxDeveloperHTML.Scoop"
+".xht"="FirefoxDeveloperHTML.Scoop"
+".xhtml"="FirefoxDeveloperHTML.Scoop"
+".pdf"="FirefoxDeveloperHTML.Scoop"
+".svg"="FirefoxDeveloperHTML.Scoop"
+".webp"="FirefoxDeveloperHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxDeveloper.Scoop\Capabilities\URLAssociations]
+"http"="FirefoxDeveloperHTML.Scoop"
+"https"="FirefoxDeveloperHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxDeveloper.Scoop\Capabilities\StartMenu]
+"StartMenuInternet"="FirefoxDeveloper.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxDeveloper.Scoop\DefaultIcon]
+@="{{app_dir}}\\firefox.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\FirefoxDeveloper.Scoop\shell\open\command]
+@="\"{{app_dir}}\\firefox.exe\" -profile \"{{app_dir}}\\profile\""
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"FirefoxDeveloper.Scoop"="Software\\Clients\\StartMenuInternet\\FirefoxDeveloper.Scoop\\Capabilities"
+
+
+; Offer Firefox Developer Edition in "Open with" for web files, without changing their current default
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"FirefoxDeveloperHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"FirefoxDeveloperHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"FirefoxDeveloperHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"FirefoxDeveloperHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"FirefoxDeveloperHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"FirefoxDeveloperHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"FirefoxDeveloperHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"FirefoxDeveloperHTML.Scoop"=hex(0):

@@ -1,0 +1,154 @@
+{
+    "version": "161.0.1",
+    "description": "Firefox: Mozilla's web browser. English (en-US); profile in Scoop's persist folder.",
+    "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/firefox.md",
+    "license": "MPL-2.0",
+    "notes": [
+        "Firefox's profile (bookmarks, history, tabs, extensions, passwords, settings) is kept in",
+        "%USERPROFILE%\\scoop\\persist\\Firefox\\profile and survives updates; the shortcut and the",
+        "'firefox' command open it directly. On the first install the profile 'default-release' (or the default one) of",
+        "Firefox installed by Mozilla (%APPDATA%\\Mozilla\\Firefox\\profiles.ini) is copied there; the",
+        "installed Firefox and its profile are not touched.",
+        "Coming from Scoop's Extras or Versions bucket: same app name and persist folder, nothing to move.",
+        "",
+        "Firefox's own updater is off (distribution\\policies.json): update with 'scoop update Firefox'.",
+        "",
+        "To open links from other programs in this profile, register it as a browser:",
+        "In cmd:",
+        "  reg import \"%USERPROFILE%\\scoop\\apps\\Firefox\\current\\install-default-browser.reg\"",
+        "In PowerShell:",
+        "  reg import \"$env:USERPROFILE\\scoop\\apps\\Firefox\\current\\install-default-browser.reg\"",
+        "then pick 'Firefox (Scoop)' in Settings > Apps > Default apps. Do not use the browser's own",
+        "'Make default' button: it registers the browser without the profile folder."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://archive.mozilla.org/pub/firefox/releases/161.0.1/win64/en-US/Firefox%20Setup%20161.0.1.exe#/dl.7z",
+            "hash": "sha512:5fe75133890859aa83e96cd1415604a745a449c4be82dd1c9da1bbd322c682d56649b02f1911350426c179bc272af384e1ca9bf61c3c6f91677e601ba32303f5"
+        },
+        "32bit": {
+            "url": "https://archive.mozilla.org/pub/firefox/releases/161.0.1/win32/en-US/Firefox%20Setup%20161.0.1.exe#/dl.7z",
+            "hash": "sha512:7f8209f8f89378a3efb1eb643c987fd02962fb958aefdc950d0f3f43ba76f4d4864dbcafcbc956866704dfebd5d7debf38e6029dd12bf3f0a6b6645d9114ced4"
+        },
+        "arm64": {
+            "url": "https://archive.mozilla.org/pub/firefox/releases/161.0.1/win64-aarch64/en-US/Firefox%20Setup%20161.0.1.exe#/dl.7z",
+            "hash": "sha512:b5e35c9d3d97b8edef64e759d86e9d6a211f78f42d0f03b1cd44d67ce53ecd48ea4c06a5af4389a619aa33183c004ed51105204ca037a37f42673f5d9c2a78f1"
+        }
+    },
+    "extract_dir": "core",
+    "post_install": [
+        "# Write the browser registration files from the bucket's templates, with this install's folder",
+        "$templates = Join-Path (Find-BucketDirectory -Name $bucket -Root) \"scripts\\$($app.ToLowerInvariant())\"",
+        "if (Test-Path -LiteralPath $templates -PathType Container) {",
+        "  $app_dir = $dir -replace '\\\\', '\\\\'",
+        "  Get-ChildItem -Path $templates -Filter '*.reg' -File | ForEach-Object {",
+        "    $content = Get-Content -Path $_.FullName -Encoding utf8",
+        "    if ($global) { $content = $content -replace 'HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE' }",
+        "    $content -replace '{{app_dir}}', $app_dir | Set-Content -Path \"$dir\\$($_.Name)\" -Encoding unicode",
+        "  }",
+        "} else {",
+        "  warn \"Registry templates not found in '$($templates -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')', registering Firefox as a browser is unavailable.\"",
+        "}",
+        "",
+        "# Scoop updates this copy: Firefox's own updater would change files inside the version folder.",
+        "$policies = \"$persist_dir\\distribution\\policies.json\"",
+        "if (!(Test-Path -LiteralPath $policies -PathType Leaf)) {",
+        "  New-Item -ItemType Directory -Force -Path (Split-Path $policies) | Out-Null",
+        "  Set-Content -LiteralPath $policies -Value '{ \"policies\": { \"DisableAppUpdate\": true } }' -Encoding ascii",
+        "}",
+        "",
+        "$Addition = \"$persist_dir\\addition\"",
+        "if (Test-Path -LiteralPath $Addition) {",
+        "  info 'Copying additional items...'",
+        "  Copy-Item -Path \"$Addition\\*\" -Destination $dir -Force -Recurse -ErrorAction SilentlyContinue",
+        "}",
+        "",
+        "# Copy the profile of Firefox installed by Mozilla into the empty persist folder; the original stays.",
+        "$data = \"$persist_dir\\profile\"",
+        "$root = \"$env:APPDATA\\Mozilla\\Firefox\"",
+        "$empty = !(Get-ChildItem -LiteralPath $data -Force -ErrorAction SilentlyContinue | Select-Object -First 1)",
+        "if (!$global -and $empty -and (Test-Path -LiteralPath \"$root\\profiles.ini\" -PathType Leaf)) {",
+        "  $profiles = @(); $section = $null",
+        "  foreach ($line in Get-Content -LiteralPath \"$root\\profiles.ini\") {",
+        "    if ($line -match '^\\[(.+)\\]$') { $section = @{ Section = $Matches[1] }; $profiles += $section }",
+        "    elseif ($section -and $line -match '^([^=]+)=(.*)$') { $section[$Matches[1]] = $Matches[2] }",
+        "  }",
+        "  $profiles = $profiles | Where-Object { $_.Section -like 'Profile*' -and $_.Path }",
+        "  $p = $profiles | Where-Object { $_.Name -eq 'default-release' } | Select-Object -First 1",
+        "  if (!$p) { $p = $profiles | Where-Object { $_.Default -eq '1' } | Select-Object -First 1 }",
+        "  if ($p) {",
+        "    $old = if ($p.IsRelative -eq '1') { Join-Path $root ($p.Path -replace '/', '\\') } else { $p.Path }",
+        "    $old_shown = $old -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "    if (!(Test-Path -LiteralPath $old -PathType Container)) {",
+        "    } elseif (Get-Process -Name 'firefox' -ErrorAction SilentlyContinue) {",
+        "      warn \"Firefox is running, so the profile in '$old_shown' was not copied. Close every Firefox and run: scoop update $app -f\"",
+        "    } else {",
+        "      info \"Copying the profile '$($p.Name)' from '$old_shown' (the original stays in place)...\"",
+        "      robocopy $old $data /E /XF 'parent.lock' 'lock' /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null",
+        "      if ($LASTEXITCODE -ge 8) { warn \"Copying the profile failed (robocopy exit code $LASTEXITCODE); the original is untouched.\" }",
+        "      else { info 'Copied: bookmarks, history, open tabs, extensions, passwords and settings.' }",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "bin": [
+        [
+            "firefox.exe",
+            "firefox",
+            "-profile \"$dir\\profile\""
+        ]
+    ],
+    "shortcuts": [
+        [
+            "firefox.exe",
+            "Firefox",
+            "-profile \"$dir\\profile\""
+        ],
+        [
+            "firefox.exe",
+            "Firefox Profile Manager",
+            "-P -no-remote"
+        ]
+    ],
+    "persist": [
+        "distribution",
+        "profile"
+    ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "  reg import \"$dir\\uninstall-default-browser.reg\" *> $null",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://product-details.mozilla.org/1.0/firefox_versions.json",
+        "jsonpath": "$.LATEST_FIREFOX_VERSION",
+        "regex": "([\\d.]+(?:b\\d+)?)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://archive.mozilla.org/pub/firefox/releases/$version/win64/en-US/Firefox%20Setup%20$version.exe#/dl.7z",
+                "hash": {
+                    "url": "https://archive.mozilla.org/pub/firefox/releases/$version/SHA512SUMS",
+                    "regex": "$sha512\\s+win64/en-US/$basename"
+                }
+            },
+            "32bit": {
+                "url": "https://archive.mozilla.org/pub/firefox/releases/$version/win32/en-US/Firefox%20Setup%20$version.exe#/dl.7z",
+                "hash": {
+                    "url": "https://archive.mozilla.org/pub/firefox/releases/$version/SHA512SUMS",
+                    "regex": "$sha512\\s+win32/en-US/$basename"
+                }
+            },
+            "arm64": {
+                "url": "https://archive.mozilla.org/pub/firefox/releases/$version/win64-aarch64/en-US/Firefox%20Setup%20$version.exe#/dl.7z",
+                "hash": {
+                    "url": "https://archive.mozilla.org/pub/firefox/releases/$version/SHA512SUMS",
+                    "regex": "$sha512\\s+win64-aarch64/en-US/$basename"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,85 @@
+Windows Registry Editor Version 5.00
+
+; Register Google Chrome Beta as a browser that Windows can offer in Settings > Apps > Default apps.
+; Every command passes --user-data-dir, so links open in the profile kept in Scoop's persist folder.
+; This changes no defaults by itself: the user picks "Google Chrome Beta (Scoop)" in Windows Settings.
+
+; ProgID for links and web files
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeBetaHTML.Scoop]
+@="Google Chrome Beta HTML Document"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeBetaHTML.Scoop\Application]
+"ApplicationName"="Google Chrome Beta (Scoop)"
+"ApplicationIcon"="{{app_dir}}\\chrome.exe,0"
+"ApplicationCompany"="Google LLC"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeBetaHTML.Scoop\DefaultIcon]
+@="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\GoogleChromeBetaHTML.Scoop\shell\open\command]
+@="\"{{app_dir}}\\chrome.exe\" --user-data-dir=\"{{app_dir}}\\User Data\" --single-argument %1"
+
+
+; Browser entry and its capabilities
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeBeta.Scoop]
+@="Google Chrome Beta (Scoop)"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeBeta.Scoop\Capabilities]
+"ApplicationName"="Google Chrome Beta (Scoop)"
+"ApplicationDescription"="Google Chrome Beta, installed with Scoop"
+"ApplicationIcon"="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeBeta.Scoop\Capabilities\FileAssociations]
+".htm"="GoogleChromeBetaHTML.Scoop"
+".html"="GoogleChromeBetaHTML.Scoop"
+".shtml"="GoogleChromeBetaHTML.Scoop"
+".xht"="GoogleChromeBetaHTML.Scoop"
+".xhtml"="GoogleChromeBetaHTML.Scoop"
+".pdf"="GoogleChromeBetaHTML.Scoop"
+".svg"="GoogleChromeBetaHTML.Scoop"
+".webp"="GoogleChromeBetaHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeBeta.Scoop\Capabilities\URLAssociations]
+"http"="GoogleChromeBetaHTML.Scoop"
+"https"="GoogleChromeBetaHTML.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeBeta.Scoop\Capabilities\StartMenu]
+"StartMenuInternet"="GoogleChromeBeta.Scoop"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeBeta.Scoop\DefaultIcon]
+@="{{app_dir}}\\chrome.exe,0"
+
+[HKEY_CURRENT_USER\Software\Clients\StartMenuInternet\GoogleChromeBeta.Scoop\shell\open\command]
+@="\"{{app_dir}}\\chrome.exe\" --user-data-dir=\"{{app_dir}}\\User Data\""
+
+[HKEY_CURRENT_USER\Software\RegisteredApplications]
+"GoogleChromeBeta.Scoop"="Software\\Clients\\StartMenuInternet\\GoogleChromeBeta.Scoop\\Capabilities"
+
+
+; Offer Google Chrome Beta in "Open with" for web files, without changing their current default
+
+[HKEY_CURRENT_USER\Software\Classes\.htm\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.html\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.shtml\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xht\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.xhtml\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.pdf\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.svg\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\.webp\OpenWithProgids]
+"GoogleChromeBetaHTML.Scoop"=hex(0):
