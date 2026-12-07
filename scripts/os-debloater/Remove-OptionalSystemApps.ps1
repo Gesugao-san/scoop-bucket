@@ -59,8 +59,12 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Windows PowerShell 5.1 sets the Appx aliases on first use, and -WhatIf
-# would reach those Set-Alias calls and print them; load the module up front.
-Import-Module Appx -WhatIf:$false -ErrorAction SilentlyContinue
+# would reach those Set-Alias calls and print them; load the module up front
+# with -WhatIf switched off (Import-Module has no -WhatIf parameter of its own).
+& {
+  $WhatIfPreference = $false
+  Import-Module Appx -ErrorAction SilentlyContinue
+}
 
 # Package name -> display name. Only apps nothing else depends on.
 $Apps = [ordered]@{
