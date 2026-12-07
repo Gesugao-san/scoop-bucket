@@ -266,6 +266,7 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`WinDirStat`](windirstat.md)
 - [`WinDivert`](windivert.md)
 - [`WinDivert-hide`](windivert-hide.md)
+- [`Windows-Calculator`](windows-calculator.md)
 - [`Windows-Terminal`](windows-terminal.md)
 - [`WinGet`](winget.md)
 - [`WinMX`](winmx.md)

@@ -531,6 +531,7 @@ scoop install gesu/yt-dlp-nightly   # nightly; install one of the two; installs 
 | [`DesktopOK`](docs/packages/desktopok.md) | [softwareok.com](https://www.softwareok.com/?seite=Freeware/DesktopOK) (freeware) | Saves and restores desktop icon positions per resolution; portable, layouts in persist |
 | [`Everything`](docs/packages/everything.md) | [voidtools.com](https://www.voidtools.com) (freeware) | Instant file and folder name search; settings in %APPDATA%\Everything like the installer |
 | 📌 [`Everything-beta`](docs/packages/everything-beta.md) | [voidtools.com](https://www.voidtools.com/everything-1.5/) (freeware) | Everything 1.5 beta: dark mode, preview, filters sidebar |
+| [`Windows-Calculator`](docs/packages/windows-calculator.md) | [microsoft/calculator](https://github.com/microsoft/calculator) (MIT), Microsoft Store | Windows' own Calculator, put back from the Store's delivery service with its frameworks; per user |
 
 ```powershell
 scoop install gesu/ShareX   # conflicts with extras/sharex; per user only
@@ -546,6 +547,7 @@ scoop install gesu/OpenClaw-Hub   # per user; runs the official setup
 scoop install gesu/Ollama         # install one of the three; conflicts with main/ollama
 scoop install gesu/Ollama-ROCm    # install one of the three; AMD Radeon with ROCm
 scoop install gesu/Ollama-App     # install one of the three; tray app
+scoop install gesu/Windows-Calculator   # Store app, per user
 ```
 
 ### OS maintenance
