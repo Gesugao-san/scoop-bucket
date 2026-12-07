@@ -4,6 +4,19 @@ Breaking changes in this bucket: packages renamed, removed or split, settings th
 
 Newest first. Each entry says what changed, whom it affects and what to do.
 
+## 2026-12-07: DotNet-SDK is now DotNet-SDK-11
+
+`DotNet-SDK` was renamed [`DotNet-SDK-11`](docs/packages/dotnet-sdk-11.md), following the [major-version naming](docs/conventions.md#aliases); `DotNet-SDK` is now an [alias](docs/packages/dotnet-sdk.md) of the newest SDK line and moves to the next one when it comes out. Its micro-launcher and shortcut are now `DotNet-SDK-11.cmd` and *.NET SDK 11*.
+
+**If you installed `gesu/DotNet-SDK` before this change**: the SDK itself is installed machine-wide and stays where it is; only Scoop's record moves. In an elevated shell:
+
+```powershell
+scoop uninstall -g DotNet-SDK
+scoop install -g gesu/DotNet-SDK-11
+```
+
+The second command finds the SDK already installed and only records the package.
+
 ## 2026-12-07: Major version names and aliases
 
 Packages with several major versions now carry the major version in their name, and the plain name is an [alias](docs/conventions.md#aliases) of the newest one. Old names stay as aliases of the new ones.

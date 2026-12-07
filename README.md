@@ -49,6 +49,7 @@ Breaking changes (renamed or removed packages and what to do about them) are lis
     - [.NET](#net)
     - [Visual C++](#visual-c)
     - [Other](#other)
+  - [Developer redistributables](#developer-redistributables)
   - [Databases](#databases)
 - [Documentation](#documentation)
 - [License](#license)
@@ -619,7 +620,6 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`vcpkg`](docs/packages/vcpkg.md) | [microsoft/vcpkg](https://github.com/microsoft/vcpkg) ([vcpkg.io](https://vcpkg.io), MIT) | C and C++ library manager with Visual Studio and CMake integration |
 | [`Claude-Code`](docs/packages/claude-code.md) | [code.claude.com](https://code.claude.com) (Anthropic, proprietary) | Anthropic's agentic coding tool for the terminal; updated by Scoop |
 | [`opencode`](docs/packages/opencode.md) | [anomalyco/opencode](https://github.com/anomalyco/opencode) ([opencode.ai](https://opencode.ai), MIT) | Open source AI coding agent for the terminal; AVX2 or baseline build picked for the CPU |
-| [`DotNet-SDK`](docs/packages/dotnet-sdk.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download) ([dotnet/sdk](https://github.com/dotnet/sdk), MIT) | .NET SDK, newest line, with its runtimes; official installer, machine-wide |
 | [`Git`](docs/packages/git.md) | [git-for-windows/git](https://github.com/git-for-windows/git) (GPL-2.0-only) | Git for Windows (PortableGit): git, Git Bash, Git GUI, Credential Manager |
 | [`aria2`](docs/packages/aria2.md) | [aria2/aria2](https://github.com/aria2/aria2) (GPL-2.0-or-later) | Multi-connection downloader; Scoop's download helper |
 
@@ -643,7 +643,6 @@ scoop install gesu/Lua          # conflicts with main/lua; Lua for Windows' lua.
 scoop install gesu/PowerShell     # not with main/pwsh installed
 scoop install gesu/Rustup         # conflicts with main/rustup; needs VS Build Tools for the msvc toolchain
 scoop install gesu/vcpkg          # conflicts with main/vcpkg; Git recommended
-scoop install -g gesu/DotNet-SDK  # global, elevated; conflicts with main/dotnet-sdk
 scoop install gesu/Git            # conflicts with main/git
 scoop install gesu/aria2           # conflicts with main/aria2; Scoop then downloads with it
 scoop install gesu/Claude-Code     # conflicts with main/claude-code
@@ -863,6 +862,19 @@ scoop install gesu/Cygwin-Runtime
 scoop install -g gesu/WebView2-Runtime                    # global, elevated shell; replaces Evergreen for apps
 scoop install -g gesu/WebView2-Runtime-Debloated          # global, elevated shell; or this one
 scoop install -g gesu/Steamworks-Common-Redistributables  # global, elevated shell; everything Steam installs
+```
+
+### Developer redistributables
+
+SDKs, developer and targeting packs: what building programs needs, next to the [runtimes](#redistributables) that running them needs.
+
+| Package | Upstream | About |
+|---|---|---|
+| [`DotNet-SDK`](docs/packages/dotnet-sdk.md)[`-11`](docs/packages/dotnet-sdk-11.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download) ([dotnet/sdk](https://github.com/dotnet/sdk), MIT) | .NET SDK 11.0 with its runtimes; official installer, machine-wide; `DotNet-SDK` follows the newest line |
+
+```powershell
+scoop install -g gesu/DotNet-SDK     # global, elevated; alias of the newest line; conflicts with main/dotnet-sdk
+scoop install -g gesu/DotNet-SDK-11  # global, elevated
 ```
 
 ### Databases
