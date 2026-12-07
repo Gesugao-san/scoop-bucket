@@ -294,6 +294,7 @@ scoop install gesu/LocalSend   # conflicts with extras/localsend
 | [`Google-Chrome-Beta`](docs/packages/google-chrome-beta.md) | [google.com/chrome/beta](https://www.google.com/chrome/beta/) (freeware) | Chrome Beta, the same way |
 | [`Google-Chrome-Dev`](docs/packages/google-chrome-dev.md) | [google.com/chrome/dev](https://www.google.com/chrome/dev/) (freeware) | Chrome Dev, the same way |
 | [`Google-Chrome-Canary`](docs/packages/google-chrome-canary.md) | [google.com/chrome/canary](https://www.google.com/chrome/canary/) (freeware) | Chrome Canary, the same way |
+| [`Browsers-All`](docs/packages/browsers-all.md) | this bucket | Firefox, Google-Chrome, Cromite and LibreWolf at once |
 
 ```powershell
 scoop install gesu/Cromite   # privacy-focused Chromium fork
@@ -306,6 +307,7 @@ scoop install gesu/Google-Chrome        # copies an installed Chrome's profile
 scoop install gesu/Google-Chrome-Beta
 scoop install gesu/Google-Chrome-Dev
 scoop install gesu/Google-Chrome-Canary
+scoop install gesu/Browsers-All         # Firefox, Chrome, Cromite and LibreWolf
 ```
 
 #### Proxies and VPN
