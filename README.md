@@ -795,13 +795,15 @@ Visual C++ Redistributables, one package per version, and abbodi1406's unofficia
 
 | Package | Upstream | About |
 |---|---|---|
-| 📌 [`VCRedist-All`](docs/packages/vcredist-all.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Every Visual C++ runtime below at once (2005 to v14), through their packages |
+| 📌 [`VCRedist-All`](docs/packages/vcredist-all.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Every Visual C++ runtime below at once (2002 to v14), through their packages |
 | [`VCRedist`](docs/packages/vcredist.md)[`-14`](docs/packages/vcredist-14.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ v14 runtime (2015 to 2026), installed only where Windows lacks this version; for KeePassXC; not with extras/vcredist |
 | [`VCRedist-12`](docs/packages/vcredist-12.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2013 runtime (12.0, last standalone installer), installed only where Windows lacks it; old name `VCRedist-2013` |
 | [`VCRedist-11`](docs/packages/vcredist-11.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2012 Update 4 runtime (11.0, last standalone installer), installed only where Windows lacks it; old name `VCRedist-2012` |
 | [`VCRedist-10`](docs/packages/vcredist-10.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2010 SP1 runtime (10.0, last standalone installer), installed only where Windows lacks it; old name `VCRedist-2010` |
 | [`VCRedist-9`](docs/packages/vcredist-9.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist#visual-studio-2008-vc-90-sp1-no-longer-supported) (proprietary) | Visual C++ 2008 SP1 runtime (9.0, last standalone installer), installed only where Windows lacks it; for Twine-1; old name `VCRedist-2008` |
 | [`VCRedist-8`](docs/packages/vcredist-8.md) | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) | Visual C++ 2005 SP1 runtime (8.0, last standalone installer), installed only where Windows lacks it; old name `VCRedist-2005` |
+| [`VCRedist-7`](docs/packages/vcredist-7.md)[`.1`](docs/packages/vcredist-7.1.md) | Microsoft (proprietary), from Microsoft-signed installers | Visual C++ .NET 2003 runtime (7.1): msvcr71, msvcp71, MFC and ATL, x86; Microsoft never shipped a standalone installer |
+| [`VCRedist-7.0`](docs/packages/vcredist-7.0.md) | Microsoft (proprietary), from Microsoft-signed installers | Visual C++ .NET 2002 runtime (7.0): msvcr70, msvcp70, MFC and ATL, x86 |
 | [`VCRedist-AIO`](docs/packages/vcredist-aio.md) | [abbodi1406/vcredist](https://github.com/abbodi1406/vcredist) (Unlicense) | Unofficial all-in-one repack: every Visual C++ runtime in its newest build, VSTOR and VB runtimes; not with VCRedist-* |
 
 ```powershell
@@ -813,6 +815,8 @@ scoop install -g gesu/VCRedist-11  # global, elevated shell
 scoop install -g gesu/VCRedist-10  # global, elevated shell
 scoop install -g gesu/VCRedist-9  # global, elevated shell; for Twine-1
 scoop install -g gesu/VCRedist-8  # global, elevated shell
+scoop install -g gesu/VCRedist-7   # global, elevated shell; alias of VCRedist-7.1
+scoop install -g gesu/VCRedist-7.0 # global, elevated shell
 scoop install -g gesu/VCRedist-AIO   # global, elevated shell; unofficial, newest builds; not with VCRedist-*
 ```
 
