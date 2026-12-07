@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-  Removes optional Windows system apps that Windows marks as non-removable.
+  Removes optional Windows system apps that Windows marks as non-removable,
+  and known unwanted desktop programs with their leftovers.
 
 .DESCRIPTION
   Packages under %SystemRoot%\SystemApps refuse a normal uninstall with
@@ -21,6 +22,13 @@
   -Undo removes the Deprovisioned keys and registers the packages again
   from their AppxManifest.xml.
 
+  Desktop programs (the $Programs list) are removed with their own silent
+  uninstaller, after the script has stopped their processes and removed
+  services and drivers that point into the program folder. Afterwards it
+  removes scheduled tasks and Run entries that point there, and the folder
+  itself. The uninstall key's Publisher must match, so a reused GUID does
+  not hit some other program. -Undo can not bring these back.
+
   Not supported by Microsoft. A cumulative update can bring the packages
   back; run the script again then. Make a restore point first.
 
@@ -29,8 +37,8 @@
   packages again for the current user.
 
 .PARAMETER Only
-  Package family base names to process instead of the whole list, for
-  example -Only Microsoft.ECApp.
+  Names from either list to process instead of the whole list, for
+  example -Only Microsoft.ECApp or -Only MusicPlug.
 
 .EXAMPLE
   .\Remove-OptionalSystemApps.ps1 -WhatIf
@@ -76,6 +84,26 @@ $Apps = [ordered]@{
   'Microsoft.Windows.ParentalControls'        = 'Microsoft Family Safety'
   'Microsoft.Windows.AssignedAccessLockApp'   = 'Assigned Access Lock app'
 }
+
+# Desktop programs: list name -> uninstall key name, expected Publisher,
+# process names to stop. Only programs that come bundled, not chosen.
+$Programs = [ordered]@{
+  # "Music" 1.0.0.0 by "MusicPlug" (OcySoftware), Inno Setup. Sensor widget
+  # that ships the WinRing0 driver renamed to OpenHardwareMonitorServer.sys,
+  # a known vulnerable driver (Defender: HackTool:Win32/Winring0).
+  'MusicPlug' = @{
+    Title     = 'Music (MusicPlug)'
+    Key       = '{E3C5D9A1-2B8F-4C3A-9D7E-6F1A4B9C2D8E}_is1'
+    Publisher = 'MusicPlug'
+    Processes = @('MusicPlug', 'OpenHardwareMonitorServer', 'OpenHardwareMonitorServer.vshost')
+  }
+}
+
+$UninstallRoots = @(
+  'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'
+  'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall'
+  'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'
+)
 
 $StoreKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore'
 $EolKey = "$StoreKey\EndOfLife"
@@ -199,14 +227,123 @@ function Restore-SystemApp([string] $Name, [string] $Title) {
   }
 }
 
-# Guard: unknown names in -Only
-$names = if ($Only) { $Only } else { @($Apps.Keys) }
-$unknown = $names | Where-Object { -not $Apps.Contains($_) }
-if ($unknown) {
-  throw "Not on the list: $($unknown -join ', '). Known: $($Apps.Keys -join ', ')"
+<#
+.SYNOPSIS
+  Finds the uninstall entry of a program, or $null when it is missing or
+  the Publisher does not match.
+#>
+function Find-UninstallEntry($Program) {
+  $entry = $UninstallRoots | ForEach-Object { "$_\$($Program.Key)" } |
+    Where-Object { Test-Path $_ } |
+    ForEach-Object { Get-ItemProperty $_ } |
+    Select-Object -First 1
+  if (-not $entry) { return $null }
+  if ($entry.PSObject.Properties['Publisher'] -and $entry.Publisher -eq $Program.Publisher) { return $entry }
+  Write-Warning "skip   $($Program.Title) - key found, but Publisher is not '$($Program.Publisher)'"
+  return $null
 }
 
-$action = if ($Undo) { 'Restore-SystemApp' } else { 'Remove-SystemApp' }
+<#
+.SYNOPSIS
+  Returns the program folder from InstallLocation or the uninstaller path.
+#>
+function Get-ProgramFolder($Entry) {
+  if ($Entry.PSObject.Properties['InstallLocation'] -and $Entry.InstallLocation) {
+    return $Entry.InstallLocation.Trim('"').TrimEnd('\')
+  }
+  $exe = ($Entry.UninstallString -split '"' | Where-Object { $_ -like '*.exe' } | Select-Object -First 1)
+  return Split-Path $exe -Parent
+}
+
+<#
+.SYNOPSIS
+  Stops and deletes services and drivers whose image is in the folder.
+#>
+function Remove-FolderService([string] $Folder) {
+  Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' | ForEach-Object {
+    $image = (Get-ItemProperty $_.PSPath -Name ImagePath -ErrorAction SilentlyContinue).ImagePath
+    if (-not $image) { return }
+    $path = [Environment]::ExpandEnvironmentVariables($image) -replace '^\\\?\?\\', '' -replace '"', ''
+    if ($path -notlike "$Folder\*") { return }
+    Write-Host "       service $($_.PSChildName)"
+    & sc.exe stop $_.PSChildName | Out-Null
+    & sc.exe delete $_.PSChildName | Out-Null
+  }
+}
+
+<#
+.SYNOPSIS
+  Removes scheduled tasks and Run entries that point into the folder.
+#>
+function Remove-FolderAutostart([string] $Folder) {
+  Get-ScheduledTask -ErrorAction SilentlyContinue |
+    Where-Object { $_.Actions | Where-Object { $_.PSObject.Properties['Execute'] -and $_.Execute -and $_.Execute.Trim('"') -like "$Folder\*" } } |
+    ForEach-Object {
+      Write-Host "       task $($_.TaskPath)$($_.TaskName)"
+      Unregister-ScheduledTask -TaskName $_.TaskName -TaskPath $_.TaskPath -Confirm:$false
+    }
+  $runKeys = @(
+    'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run'
+    'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run'
+    'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run'
+  )
+  foreach ($key in $runKeys | Where-Object { Test-Path $_ }) {
+    $values = (Get-ItemProperty $key).PSObject.Properties | Where-Object { $_.Name -notlike 'PS*' }
+    $values | Where-Object { "$($_.Value)" -like "*$Folder\*" } | ForEach-Object {
+      Write-Host "       run $($_.Name)"
+      Remove-ItemProperty $key -Name $_.Name
+    }
+  }
+}
+
+<#
+.SYNOPSIS
+  Removes one desktop program with its uninstaller and leftovers.
+#>
+function Remove-Program([string] $Name, $Program) {
+  $entry = Find-UninstallEntry $Program
+  if (-not $entry) {
+    Write-Host "skip   $($Program.Title) - not installed"
+    return
+  }
+  if (-not $PSCmdlet.ShouldProcess($Program.Title, 'Uninstall')) { return }
+
+  $folder = Get-ProgramFolder $entry
+  try {
+    Get-Process -Name $Program.Processes -ErrorAction SilentlyContinue | Stop-Process -Force
+    Remove-FolderService $folder
+
+    $exe = ($entry.UninstallString -split '"' | Where-Object { $_ -like '*.exe' } | Select-Object -First 1)
+    if ($exe -and (Test-Path $exe)) {
+      $p = Start-Process $exe -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+      if ($p.ExitCode -ne 0) { Write-Warning "  uninstaller exit code $($p.ExitCode)" }
+    }
+
+    Remove-FolderAutostart $folder
+    if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
+    $UninstallRoots | ForEach-Object { "$_\$($Program.Key)" } |
+      Where-Object { Test-Path $_ } | ForEach-Object { Remove-Item $_ -Recurse -Force }
+    Write-Host "ok     $($Program.Title)"
+  }
+  catch {
+    Write-Warning "failed $($Program.Title) - $(Hide-Profile $_.Exception.Message)"
+  }
+}
+
+# Guard: unknown names in -Only
+$names = if ($Only) { $Only } else { @($Apps.Keys) + @($Programs.Keys) }
+$unknown = $names | Where-Object { -not $Apps.Contains($_) -and -not $Programs.Contains($_) }
+if ($unknown) {
+  $known = @($Apps.Keys) + @($Programs.Keys)
+  throw "Not on the list: $($unknown -join ', '). Known: $($known -join ', ')"
+}
+
 foreach ($name in $names) {
-  & $action $name $Apps[$name]
+  if ($Programs.Contains($name)) {
+    if ($Undo) { Write-Host "skip   $($Programs[$name].Title) - can not be restored"; continue }
+    Remove-Program $name $Programs[$name]
+    continue
+  }
+  if ($Undo) { Restore-SystemApp $name $Apps[$name]; continue }
+  Remove-SystemApp $name $Apps[$name]
 }
