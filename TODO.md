@@ -113,6 +113,7 @@ Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and
 - [ ] **Open-Shell**: classic Start menu ([Open-Shell/Open-Shell-Menu](https://github.com/Open-Shell/Open-Shell-Menu), MIT), 4.4.198. To check: the setup's MSIs, Explorer shell extension registration (global, restart Explorer), uninstall cleanly; Nonportable has one?
 - [ ] **OneDrive**: (Microsoft, proprietary) per-user `OneDriveSetup.exe`. To check: whether a package that runs Microsoft's installer makes sense (it is preinstalled on Windows 11 and updates itself), or only a removal/restore helper.
 - [ ] **Power Automate Desktop**: (Microsoft, proprietary); Microsoft also ships an MSI installer. To check: that MSI, machine-wide.
+- [ ] **windows_exporter**: Prometheus exporter for Windows metrics: CPU, memory, disks, network, services, IIS and more ([prometheus-community/windows_exporter](https://github.com/prometheus-community/windows_exporter), MIT); scraped on port 9182. Releases ship signed MSIs that set it up as a Windows service. To check: the latest version and architectures (amd64, arm64?), whether the release also has a plain exe for a Scoop-managed service (global install, `sc.exe create` / `New-Service` with the chosen collectors, as other service packages do) rather than running the MSI; config file `config.yaml` in persist; firewall rule for 9182; conflict check for an MSI install (service `windows_exporter`); stop the service in `pre_uninstall` (Test-AppBusy). Next to it: Grafana/Prometheus themselves?
 
 ## OS maintenance
 
