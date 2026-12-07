@@ -152,6 +152,18 @@ Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and
 - [ ] **Visual Studio 2019 Build Tools** with the C++ workload. To check: a bootstrapper package like the runtimes (installs, does not uninstall), 2019 vs 2022/2026 Build Tools, which workloads; Rustup and Python's C extensions need them.
 - [ ] **.NET Framework 4.5.1 and 4.5.2 Developer Packs**: reference assemblies for building projects that target 4.5.1/4.5.2 (out of support since April 2022); not needed to run programs. Only for building such projects with VS 2019 Build Tools; the NuGet packages `Microsoft.NETFramework.ReferenceAssemblies.net451`/`net452` do the same per project. Probably no package; decide with the user.
 
+### Microcontrollers
+
+For ESP32, Arduino and similar boards (for example ESP32-S3 boards with a touch screen, which list Arduino IDE, ESP-IDF, MicroPython, PlatformIO and Scratch). USB drivers are already in the bucket: `WCH-CH341SER-Driver`, `SiLabs-CP210x-Driver`.
+
+- [ ] **Arduino IDE**: Arduino IDE 2 ([arduino/arduino-ide](https://github.com/arduino/arduino-ide), AGPL-3.0). To check: the Windows zip in releases (portable?), where it keeps boards, libraries and sketches (`%LOCALAPPDATA%\Arduino15`, `Documents\Arduino`) and whether a `portable` setup is possible, its self-updater; Extras has `arduino`.
+- [ ] **arduino-cli**: command-line Arduino ([arduino/arduino-cli](https://github.com/arduino/arduino-cli), GPL-3.0). Single exe in a zip; `arduino-cli.yaml` and the data folder (`directories.data`, `directories.user`) for `persist`; Main has `arduino-cli`.
+- [ ] **esptool**: Espressif's flasher for ESP8266/ESP32 ([espressif/esptool](https://github.com/espressif/esptool), GPL-2.0). To check: the standalone Windows build in releases (no Python needed), `esptool`, `espefuse`, `espsecure` shims.
+- [ ] **ESP-IDF**: Espressif's official framework ([espressif/esp-idf](https://github.com/espressif/esp-idf), Apache-2.0). Heavy: toolchains, Python env, Git. To check: the new `eim` (ESP-IDF Installation Manager) CLI as the package, with ESP-IDF versions installed by it outside Scoop; size; PATH and `IDF_PATH`.
+- [ ] **PlatformIO Core**: build system for many boards ([platformio/platformio-core](https://github.com/platformio/platformio-core), Apache-2.0), usually used from the VS Code extension. To check: installing it with `uv tool`/`pipx` from a package vs. its own installer script, `%USERPROFILE%\.platformio` (large: toolchains), the `pio` shim.
+- [ ] **Thonny**: Python IDE for beginners with MicroPython/CircuitPython support for boards ([thonny/thonny](https://github.com/thonny/thonny), MIT). To check: the portable zip in releases, settings in `user_dir` next to the exe (`portable_thonny.ini`?) for `persist`; Extras has `thonny`.
+- [ ] **mpremote**: MicroPython's command-line tool for boards ([micropython/micropython](https://github.com/micropython/micropython/tree/master/tools/mpremote), MIT), from PyPI. To check: a package on `uv tool`/`pipx` like other Python CLIs, or skip in favour of Thonny.
+
 ### Game development
 
 - [ ] **Unity Hub** and **Unity Editor**: (Unity, proprietary, free Personal licence), Hub 3.18.3, Editor 6000.3.11f1. To check: Hub's electron-builder setup unpacked; editors are better installed by the Hub (one package per editor version is impractical).
