@@ -1,5 +1,5 @@
 {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Removes optional Windows system apps that refuse a normal uninstall (Xbox Game UI, Take a Test, Barcode Preview, Eye Control, Narrator QuickStart, Family Safety, Assigned Access Lock app).",
     "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/main/docs/packages/os-debloater.md",
     "license": "Unlicense",
@@ -15,11 +15,11 @@
         "'scoop uninstall OS-Debloater' does not restore anything; run 'os-debloater -Undo' first if you want the apps back."
     ],
     "url": [
-        "https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/c27d1293ea3042210bd5297da14525ae777612d8/scripts/os-debloater/Remove-OptionalSystemApps.ps1",
-        "https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/c27d1293ea3042210bd5297da14525ae777612d8/scripts/os-debloater/Remove-OptionalSystemApps.cmd"
+        "https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/ec67bd8ffcb32a0eb057a66c17b977c02a651436/scripts/os-debloater/Remove-OptionalSystemApps.ps1",
+        "https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/ec67bd8ffcb32a0eb057a66c17b977c02a651436/scripts/os-debloater/Remove-OptionalSystemApps.cmd"
     ],
     "hash": [
-        "c96d177f6951ccb3e52bc559268fd11376ff75b327a14bb15cc2195032b4e529",
+        "f5507f7ca65f0526fb2ef9d12dc745dc1f7f13447a10d7fdb0af4b1ea7a0f528",
         "72605a7e245f1a654be0675272c8bc2cdca8e8b77db4e5cd4de862e23b216bd1"
     ],
     "bin": [
