@@ -45,6 +45,18 @@ d34e939b8deddd4350aba7b42030e891fc65b27a93b6b5efdf3f041a0ca949d5  EVE-IPH@5.1.97
 fa3fe1883e1800386e44527bb123d11997120a3333b2bcce03613b0440f2368d  FFmpeg-yt-dlp@20261206-129634-g20ecb7c5bf/32bit/ffmpeg-N-129634-g20ecb7c5bf-win32-gpl-shared.zip
 03c8323f8ee1cd8824fd3d6a8b8584a702a29c88797498542f5ba73f0e50b0eb  FFmpeg-yt-dlp@20261206-129634-g20ecb7c5bf/64bit/ffmpeg-N-129634-g20ecb7c5bf-win64-gpl-shared.zip
 93f317bd300ea1bdc16db698539ee017a02d80a38b048df115f23c335925f63f  FFmpeg-yt-dlp@20261206-129634-g20ecb7c5bf/arm64/ffmpeg-N-129634-g20ecb7c5bf-winarm64-gpl-shared.zip
+49a1848f084113096369bb5ad24747a0adbc1aedc308218fd3b0af29349849c2  Firefox@161.0.1/64bit/Firefox Setup 161.0.1.exe
+122028b1457fca2ddde9a5bd4c494b34ea126f97c28398d3492abcf4c83b87b7  Firefox@161.0.1/32bit/Firefox Setup 161.0.1.exe
+eec49e45799ab5b9849376aa8bf25e877c524b3c889617ce81dccc0377fa5cff  Firefox@161.0.1/arm64/Firefox Setup 161.0.1.exe
+0f6e2c88f35e52097d64b1dd6145358611eb0c50dca8059c2c77899af4e23f32  Firefox-Developer@162.0b5/64bit/Firefox Setup 162.0b5.exe
+0ba5ae6b1dd5ed0d2a5319f31060226aba8591dc245bc9a0c02816ec2af2f1ec  Firefox-Developer@162.0b5/32bit/Firefox Setup 162.0b5.exe
+a2e54e35e4d88151f63e30492484e72e3e62db097a124817b63247bedda91da8  Firefox-Developer@162.0b5/arm64/Firefox Setup 162.0b5.exe
+a32e94b7f43447cf76527fc27fad966c34d869e48095ea9b24462beb0b605eb8  Firefox-ESR@153.8.0/64bit/Firefox Setup 153.8.0esr.exe
+655f0a25764a1c04ef147111dca9cb1edde83352679c149657eb7300e46936c7  Firefox-ESR@153.8.0/32bit/Firefox Setup 153.8.0esr.exe
+9bcc61cd9368c8849f84b58a49b1972baf80a84055d94db74ae54a10ea45fec2  Firefox-ESR@153.8.0/arm64/Firefox Setup 153.8.0esr.exe
+f7e2f5e4d842e1515adff9436760419cd95586de03cfb90b280e9a04e16233ad  Firefox-Nightly@164.0a1.20261207095226/64bit/firefox-164.0a1.en-US.win64.installer.exe
+53c14ae0656333232da7a07c9da53936327ffb568e9ef5e33c4554932430188a  Firefox-Nightly@164.0a1.20261207095226/32bit/firefox-164.0a1.en-US.win32.installer.exe
+5cdfecd6a82064b11fe55e81d3ef31680880be559bd6a2c765c37f7c2cbcd298  Firefox-Nightly@164.0a1.20261207095226/arm64/firefox-164.0a1.en-US.win64-aarch64.installer.exe
 794bcd7177f105c3cbd07a344246dea6e8128a9d1cb1c644e59bccca85f87e86  Fopnu@1.68/32bit/fopnu-1.68-1.win32-install.exe
 0bdfe08456266779b487096eeb12715c7037bb6ad11408f187c8a386c62311ca  Fopnu@1.68/64bit/fopnu-1.68-1.win64-install.exe
 b7a73413a0931731f24b036f4f2f64f6785c598ddcc1bc5233e035c297dbed6f  Fort-Firewall@3.21.7/64bit/FortFirewall-3.21.7-windows10-x86_64.exe
@@ -53,6 +65,15 @@ f96b4eb69ccfcbb2755bfe7f10d83e8520f0cdef86050b52b8d027816635040c  Fort-Firewall@
 e068fc349abf4d32de8dc9a215b72f58df793ad736c6aaa7aaf0d4b12b218129  Freesm-Launcher@2.3.2/arm64/FreesmLauncher-Windows-MSVC-arm64-Portable-2.3.2.zip
 3e721f6f6b03e318a5b72730290c4e4d11752bff9c7ddafbe5553f7bae7742bc  Gale@1.24.0/64bit/Gale_1.24.0_x64_en-US.msi
 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  Ghidra@12.2/64bit/ghidra_12.2_PUBLIC_20261016.zip
+40f774f330cd4a5bb80bfb503219cecb3181016920d806da180786f44f9e7dfe  Google-Chrome@158.0.8127.108/64bit/158.0.8127.108_chrome_installer_uncompressed.exe
+2372aea2544d526f1830aa9a40f22f04c76f30979e8ba8ec5cbf78abacf05024  Google-Chrome@158.0.8127.108/32bit/158.0.8127.108_chrome_installer_uncompressed.exe
+a174171e376bfde16df8de8b38faab6184d2b54459c81d586498d21b8701b99d  Google-Chrome@158.0.8127.108/arm64/158.0.8127.108_chrome_installer_uncompressed.exe
+568109f3583f24afa72e19492bc278a98b33664843df2433a22ba267a141a0af  Google-Chrome-Beta@160.0.8195.7/64bit/160.0.8195.7_chrome_installer_uncompressed.exe
+f54ef5b5f3ad3ef59274827b7eede9da737c87ad299d94acd9ef74c8ebfcdac8  Google-Chrome-Beta@160.0.8195.7/32bit/160.0.8195.7_chrome_installer_uncompressed.exe
+ad9bf0d84ecf469fa48921359ed226916cbee941cfca5f03391ee02d2a49f9b0  Google-Chrome-Canary@161.0.8206.0/64bit/161.0.8206.0_chrome_installer_uncompressed.exe
+f2af33515999a926c4e3b46c07cf0f9ee35649182a66d97bfaf3b721d6e4ebfc  Google-Chrome-Canary@161.0.8206.0/arm64/161.0.8206.0_chrome_installer_uncompressed.exe
+4d73868e5cfcbac7eaccfecf38dba65e082f492b349c0ae4720e640c2ad220a5  Google-Chrome-Dev@161.0.8198.0/64bit/161.0.8198.0_chrome_installer_uncompressed.exe
+d81e4f90316866cdf79fef6bc487566f9eb86865d91ac0fc3190ba1946e81be9  Google-Chrome-Dev@161.0.8198.0/32bit/161.0.8198.0_chrome_installer_uncompressed.exe
 360b01d3dfb6c41621a3a64ae570dfac2c9a40cca1b5a1f136ae90d02f5e9e0b  Google-USB-Driver@13/usb_driver_r13-windows.zip
 21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44  gsudo@2.6.1/32bit/gsudo.portable.zip
 21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44  gsudo@2.6.1/64bit/gsudo.portable.zip
