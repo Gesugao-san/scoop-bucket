@@ -38,14 +38,18 @@
 
 .EXAMPLE
   .\Remove-OptionalSystemApps.ps1
-  Removes every package on the list.
+  Removes every package on the list, asking before each one.
+
+.EXAMPLE
+  .\Remove-OptionalSystemApps.ps1 -Confirm:$false
+  Removes every package on the list without asking.
 
 .EXAMPLE
   .\Remove-OptionalSystemApps.ps1 -Undo
   Brings the packages back.
 #>
 #Requires -RunAsAdministrator
-[CmdletBinding(SupportsShouldProcess)]
+[CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
 param(
   [switch] $Undo,
   [string[]] $Only
