@@ -312,6 +312,7 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 
 - [ ] **`Tweego`**: no logo upstream, so an own SVG (see [Icons and screenshots](docs/icons.md)).
 - [ ] **`OpenAL-Soft`**: no logo upstream, so an own SVG.
+- [ ] **`Win11-Toggle-Rounded-Corners`**: upstream has no icon of its own (check the exe's resources, `app.rc`); otherwise an own SVG.
 - [ ] **`OpenAL`**: check whether `oalinst.exe` has a usable icon to extract; otherwise an own SVG.
 - [ ] **`Microsoft-Teams`**, **`Microsoft-Teams-Provisioned`**: the Teams logo is a Microsoft trademark, so probably the original from the MSIX (`Images/TeamsForWorkNewAppList.targetsize-96_altform-unplated.png`, scaled to 192x192) rather than an own SVG; settle first, and check whether UniGetUI already has an icon for Teams.
 
