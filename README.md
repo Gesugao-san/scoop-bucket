@@ -570,6 +570,7 @@ scoop install gesu/Ollama-App     # install one of the three; tray app
 
 ```powershell
 scoop install gesu/Bulk-Crap-Uninstaller   # runs elevated (UAC prompt)
+scoop install gesu/OS-Debloater            # run os-debloater elevated; -WhatIf first
 scoop install gesu/UltraDefrag             # runs elevated (UAC prompt)
 scoop install gesu/JkDefrag                # runs elevated (UAC prompt)
 scoop install gesu/Total-Registry
