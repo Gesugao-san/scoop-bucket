@@ -288,6 +288,8 @@ One page per package. The [main README](../../README.md#packages) has the same l
 - [`Zadig`](zadig.md)
 - [`zapret`](zapret.md)
 - [`zapret-discord-youtube`](zapret-discord-youtube.md)
+- [`zapret-discord-youtube-1`](zapret-discord-youtube-1.md)
+- [`zapret-discord-youtube-2`](zapret-discord-youtube-2.md)
 - [`zapret-discord-youtube-rc`](zapret-discord-youtube-rc.md)
 - [`zapret2`](zapret2.md)
 

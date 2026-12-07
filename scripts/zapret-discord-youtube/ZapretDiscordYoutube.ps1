@@ -5,11 +5,11 @@
   Scoop.
 
 .DESCRIPTION
-  The gesu/zapret-discord-youtube and gesu/zapret-discord-youtube-rc manifests copy this script into
+  The gesu/zapret-discord-youtube-1 and gesu/zapret-discord-youtube-2 manifests copy this script into
   the app folder and make it the 'zapret-discord-youtube' command (only one of the two packages can
   be installed); the shortcut in Scoop Apps (zapret-discord-youtube.cmd) runs it without a command.
-  The package is told by the app folder's name: zapret-discord-youtube runs winws.exe from
-  gesu/zapret, zapret-discord-youtube-rc (Flowseal's 2.x release candidates) winws2.exe from
+  The package is told by the app folder's name: zapret-discord-youtube-1 runs winws.exe from
+  gesu/zapret, zapret-discord-youtube-2 (Flowseal's 2.x) winws2.exe from
   gesu/zapret2. Every command except 'status', 'folder' and 'help' needs administrator rights: the
   script asks for them itself (UAC) and runs again in a new window.
 
@@ -54,19 +54,19 @@ param(
 
 Set-StrictMode -Version 2.0
 
-$AppDir = $PSScriptRoot                          # ...\apps\zapret-discord-youtube\current
-$AppRoot = Split-Path -Parent $AppDir            # ...\apps\zapret-discord-youtube
+$AppDir = $PSScriptRoot                          # ...\apps\zapret-discord-youtube-1\current
+$AppRoot = Split-Path -Parent $AppDir            # ...\apps\zapret-discord-youtube-1
 $AppsDir = Split-Path -Parent $AppRoot           # ...\apps
 $ServiceName = 'zapret'
 $DriverServices = @('WinDivert', 'WinDivert14', 'Monkey')
 
 # The package this copy belongs to, by its app folder: which winws it runs and which package brings it.
 $Variants = @{
-  'zapret-discord-youtube'    = @{ Engine = 'zapret'; Winws = 'winws' }
-  'zapret-discord-youtube-rc' = @{ Engine = 'zapret2'; Winws = 'winws2' }
+  'zapret-discord-youtube-1' = @{ Engine = 'zapret'; Winws = 'winws' }
+  'zapret-discord-youtube-2' = @{ Engine = 'zapret2'; Winws = 'winws2' }
 }
 $AppName = Split-Path -Leaf $AppRoot
-if (-not $Variants.ContainsKey($AppName)) { $AppName = 'zapret-discord-youtube' }
+if (-not $Variants.ContainsKey($AppName)) { $AppName = 'zapret-discord-youtube-2' }
 $Engine = $Variants[$AppName].Engine
 $Winws = $Variants[$AppName].Winws
 $Components = @('WinDivert', 'WinDivert-hide', 'Cygwin-Runtime', $Engine)

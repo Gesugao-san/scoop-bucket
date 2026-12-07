@@ -7,7 +7,7 @@
 | Install | `scoop install -g gesu/WinDivert   # driver, global, from an elevated shell` |
 | UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=WinDivert) (`unigetui://package?manager=scoop&source=gesu&id=WinDivert`) |
 
-Windows Packet Divert: a signed kernel driver (`WinDivert64.sys`) and a user-mode library (`WinDivert.dll`) that let a program capture network packets, filter them with a small expression language, change, drop or re-inject them. It is the Windows counterpart of Linux's NFQUEUE, and what [`zapret`](zapret.md), [`zapret2`](zapret2.md), [`zapret-discord-youtube`](zapret-discord-youtube.md) and GoodbyeDPI run on.
+Windows Packet Divert: a signed kernel driver (`WinDivert64.sys`) and a user-mode library (`WinDivert.dll`) that let a program capture network packets, filter them with a small expression language, change, drop or re-inject them. It is the Windows counterpart of Linux's NFQUEUE, and what [`zapret`](zapret.md), [`zapret2`](zapret2.md), [`zapret-discord-youtube-1`](zapret-discord-youtube-1.md) and GoodbyeDPI run on.
 
 Downloads `WinDivert-2.2.2-A.zip` from the GitHub release (2.2.2-A from September 2022 is still the newest) and keeps the files of the system's architecture in the app folder: `x64` on 64-bit Windows, `x86` (with `WinDivert32.sys`, and `WinDivert64.sys` for 32-bit programs on 64-bit Windows) on 32-bit Windows. The archive's SHA-256 was computed here; GitHub shows no digest for this older asset. The `WinDivert.dll` and `WinDivert64.sys` in it are byte-identical to the ones in zapret 72.13 and zapret-discord-youtube 1.10.4. `checkver` reads the asset name from the latest release (the `-A` suffix is part of the version).
 

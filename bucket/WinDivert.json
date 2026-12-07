@@ -10,7 +10,7 @@
         "Global install only, from an elevated (admin) shell: scoop install -g gesu/WinDivert",
         "Programs load the driver from the folder of their WinDivert.dll; it stays loaded until a reboot or windivertctl uninstall.",
         "",
-        "gesu/zapret, gesu/zapret2 and gesu/zapret-discord-youtube get copies of WinDivert.dll and WinDivert64.sys",
+        "gesu/zapret, gesu/zapret2 and gesu/zapret-discord-youtube-1 get copies of WinDivert.dll and WinDivert64.sys",
         "from this package each time it is installed or updated (while their winws is not running).",
         "",
         "Command: windivertctl list | watch | kill [filter] | uninstall (admin). Scoop Apps: 'WinDivert' shows them.",

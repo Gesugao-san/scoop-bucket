@@ -188,7 +188,14 @@
       '64bit'     = 'https://downloads.sourceforge.net/project/zapret2.mirror/$tag/zapret2-$tag.zip'
     }
   )
-  'zapret-discord-youtube' = @(
+  'zapret-discord-youtube-1' = @(
+    @{
+      name        = 'sourceforge'
+      description = "SourceForge's automatic copy of the GitHub releases (project zapret-discord-youtube.mirror), not run by Flowseal, who says he runs no other download pages; same SHA-256 as GitHub for 1.10.4"
+      '64bit'     = 'https://downloads.sourceforge.net/project/zapret-discord-youtube.mirror/$tag/zapret-discord-youtube-$tag.zip'
+    }
+  )
+  'zapret-discord-youtube-2' = @(
     @{
       name        = 'sourceforge'
       description = "SourceForge's automatic copy of the GitHub releases (project zapret-discord-youtube.mirror), not run by Flowseal, who says he runs no other download pages; same SHA-256 as GitHub for 1.10.4"

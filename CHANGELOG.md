@@ -4,6 +4,28 @@ Breaking changes in this bucket: packages renamed, removed or split, settings th
 
 Newest first. Each entry says what changed, whom it affects and what to do.
 
+## 2026-12-07: zapret-discord-youtube-1 and -2
+
+Flowseal released zapret-discord-youtube 2.0 as stable, on zapret2. The packages now carry the major version in their name, and the plain name is an [alias](docs/conventions.md#aliases) of the newest:
+
+| Old package | Now the real package | The old name now installs |
+|---|---|---|
+| `zapret-discord-youtube` (1.x) | [`zapret-discord-youtube-1`](docs/packages/zapret-discord-youtube-1.md) | **`zapret-discord-youtube-2`**, the 2.x line |
+| `zapret-discord-youtube-rc` (2.x release candidates) | [`zapret-discord-youtube-2`](docs/packages/zapret-discord-youtube-2.md), now following stable 2.x | `zapret-discord-youtube-2` |
+
+The shortcuts in Scoop Apps are now *zapret-discord-youtube-1* and *-2*; the `zapret-discord-youtube` command stays.
+
+**If you installed one of the old names before this change**: stop the bypass and switch, in an elevated shell. The new package copies your lists, the Game Filter setting (and for 2.x the YouTube WS setting) from the old persist folder on its first install:
+
+```powershell
+zapret-discord-youtube stop
+scoop uninstall -g zapret-discord-youtube          # or zapret-discord-youtube-rc; removes its 'zapret' service
+scoop install -g gesu/zapret-discord-youtube-1     # stay on 1.x
+scoop install -g gesu/zapret-discord-youtube-2     # or move to 2.x (zapret2)
+```
+
+Then install the service again from the service manager (*Install Service*). The old persist folder stays; delete `%ProgramData%\scoop\persist\zapret-discord-youtube` (or `-rc`) when you no longer need it.
+
 ## 2026-12-07: DotNet-SDK is now DotNet-SDK-11
 
 `DotNet-SDK` was renamed [`DotNet-SDK-11`](docs/packages/dotnet-sdk-11.md), following the [major-version naming](docs/conventions.md#aliases); `DotNet-SDK` is now an [alias](docs/packages/dotnet-sdk.md) of the newest SDK line and moves to the next one when it comes out. Its micro-launcher and shortcut are now `DotNet-SDK-11.cmd` and *.NET SDK 11*.

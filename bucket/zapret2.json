@@ -69,8 +69,8 @@
         "    error $_.Exception.Message",
         "    break",
         "}",
-        "# zapret-discord-youtube-rc runs winws2.exe and its Lua library from this package too.",
-        "& $sync -App 'zapret-discord-youtube-rc' -AppsDir (appsdir $global) | ForEach-Object { info $_ }"
+        "# zapret-discord-youtube-2 runs winws2.exe and its Lua library from this package too.",
+        "& $sync -App 'zapret-discord-youtube-2' -AppsDir (appsdir $global) | ForEach-Object { info $_ }"
     ],
     "pre_uninstall": [
         "# A driver service registered from this app's folder (by windivertctl or the samples here) would keep",

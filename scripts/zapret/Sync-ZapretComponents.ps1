@@ -2,8 +2,8 @@
 .SYNOPSIS
   Copies the files that winws.exe and winws2.exe need from their own gesu packages into the folders
   the zapret packages run them from: cygwin1.dll from Cygwin-Runtime, WinDivert from WinDivert (or
-  WinDivert-hide), for zapret-discord-youtube also winws.exe from zapret, and for
-  zapret-discord-youtube-rc winws2.exe with its Lua library from zapret2.
+  WinDivert-hide), for zapret-discord-youtube-1 also winws.exe from zapret, and for
+  zapret-discord-youtube-2 winws2.exe with its Lua library from zapret2.
 
 .DESCRIPTION
   winws.exe and winws2.exe load cygwin1.dll and WinDivert.dll from their own folder, and WinDivert.dll
@@ -15,8 +15,8 @@
   |---------------------------|--------|------------------------------------------------------------|
   | zapret                    | (app)  | cygwin1.dll, WinDivert.dll + driver                        |
   | zapret2                   | (app)  | cygwin1.dll, WinDivert.dll + driver                        |
-  | zapret-discord-youtube    | bin    | winws.exe (from zapret), cygwin1.dll, WinDivert + driver   |
-  | zapret-discord-youtube-rc | bin    | winws2.exe (from zapret2), cygwin1.dll, WinDivert + driver |
+  | zapret-discord-youtube-1  | bin    | winws.exe (from zapret), cygwin1.dll, WinDivert + driver   |
+  | zapret-discord-youtube-2  | bin    | winws2.exe (from zapret2), cygwin1.dll, WinDivert + driver |
   |                           | lua    | zapret-lib.lua, zapret-antidpi.lua (from zapret2)          |
 
   winws2.exe refuses Lua scripts from another zapret2 release (NFQWS2_COMPAT_VER), so the library
@@ -26,7 +26,7 @@
   The driver is WinDivert64.sys from gesu/WinDivert or, when gesu/WinDivert-hide is installed,
   Monkey64.sys with its patched WinDivert.dll; the file of the other variant is removed.
 
-  zapret-discord-youtube(-rc) can keep Flowseal's own winws.exe (winws2.exe with its Lua library) and
+  zapret-discord-youtube-1 and -2 can keep Flowseal's own winws.exe (winws2.exe with its Lua library) and
   cygwin1.dll, the files its strategies were tested with: when 'settings\use-bundled' exists in its
   app folder, those come from its 'bundled' folder instead ('zapret-discord-youtube bundled on').
 
@@ -59,7 +59,7 @@
 #>
 [CmdletBinding()]
 param(
-  [ValidateSet('zapret', 'zapret2', 'zapret-discord-youtube', 'zapret-discord-youtube-rc')]
+  [ValidateSet('zapret', 'zapret2', 'zapret-discord-youtube-1', 'zapret-discord-youtube-2')]
   [string[]] $App = @(),
 
   [Parameter(Mandatory)]
@@ -75,8 +75,8 @@ Set-StrictMode -Version 2.0
 $Consumers = [ordered]@{
   'zapret'                    = @{ Folder = ''; Engine = '' }
   'zapret2'                   = @{ Folder = ''; Engine = '' }
-  'zapret-discord-youtube'    = @{ Folder = 'bin'; Engine = 'zapret' }
-  'zapret-discord-youtube-rc' = @{ Folder = 'bin'; Engine = 'zapret2' }
+  'zapret-discord-youtube-1' = @{ Folder = 'bin'; Engine = 'zapret' }
+  'zapret-discord-youtube-2' = @{ Folder = 'bin'; Engine = 'zapret2' }
 }
 
 # Files of each engine package: Target relative to the consumer's Folder, Source relative to the

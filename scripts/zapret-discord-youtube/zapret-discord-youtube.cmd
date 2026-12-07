@@ -1,8 +1,8 @@
 @ECHO OFF
 :: zapret-discord-youtube: opens Flowseal's service manager (service.bat) with administrator rights.
-:: Copied into the app folder by the gesu Scoop bucket; the 'zapret-discord-youtube' shortcut in
-:: Scoop Apps opens it (zapret-discord-youtube-rc for the -rc package). ZapretDiscordYoutube.ps1
-:: copies winws.exe (winws2.exe and its Lua library for -rc), cygwin1.dll and WinDivert from their
+:: Copied into the app folder by the gesu Scoop bucket; the 'zapret-discord-youtube-1' shortcut in
+:: Scoop Apps opens it ('zapret-discord-youtube-2' for the 2.x package). ZapretDiscordYoutube.ps1
+:: copies winws.exe (winws2.exe and its Lua library for 2.x), cygwin1.dll and WinDivert from their
 :: gesu packages into the app folder first, then starts service.bat in an administrator window.
 SETLOCAL
 TITLE zapret-discord-youtube

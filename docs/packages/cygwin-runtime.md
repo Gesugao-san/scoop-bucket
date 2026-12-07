@@ -15,7 +15,7 @@ The hash is the SHA-512 from the mirror's `sha512.sum` (the same value on mirror
 
 ## Who uses it
 
-[`Sync-ZapretComponents.ps1`](../../scripts/zapret/Sync-ZapretComponents.ps1) copies `usr\bin\cygwin1.dll` next to `winws.exe` / `winws2.exe` in zapret, zapret2 and [zapret-discord-youtube](zapret-discord-youtube.md) whenever this package is installed or updated, except while their `winws` runs. A global zapret takes it only from a global Cygwin-Runtime (Scoop installs dependencies in the same scope), never from `%USERPROFILE%\scoop`, which a non-admin user could change.
+[`Sync-ZapretComponents.ps1`](../../scripts/zapret/Sync-ZapretComponents.ps1) copies `usr\bin\cygwin1.dll` next to `winws.exe` / `winws2.exe` in zapret, zapret2 and [zapret-discord-youtube](zapret-discord-youtube-1.md) whenever this package is installed or updated, except while their `winws` runs. A global zapret takes it only from a global Cygwin-Runtime (Scoop installs dependencies in the same scope), never from `%USERPROFILE%\scoop`, which a non-admin user could change.
 
 zapret's releases ship Cygwin **3.4.10**, the last version that runs on Windows 7 and 8; Cygwin 3.5 and later need Windows 8.1 or newer, 64-bit. Cygwin keeps old programs working with newer runtimes, so `winws.exe` built against 3.4 runs on 3.6. On Windows 7, zapret-discord-youtube can go back to its bundled 3.4.10 with `zapret-discord-youtube bundled on`.
 
