@@ -161,7 +161,6 @@ Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and
 - [ ] **CMake**: build system ([Kitware/CMake](https://github.com/Kitware/CMake), BSD-3-Clause), 4.3.1. Official zip in releases; Main has `cmake` (compare in `docs/compared.md`).
 - [ ] **LLVM**: compilers and tools ([llvm/llvm-project](https://github.com/llvm/llvm-project), Apache-2.0 with LLVM exception), 23.1.0. To check: the Windows tarball in releases (or the NSIS setup unpacked), size; Main has `llvm`.
 - [ ] **Slik Subversion**: command-line SVN client ([sliksvn.com](https://sliksvn.com/download/), Apache-2.0), 1.14.5. MSI: unpack with lessmsi into a portable layout.
-- [ ] **Vulkan SDK**: (LunarG, mixed open-source licences), 1.4.350.0. To check: the Qt installer framework installer, `VULKAN_SDK` and PATH variables, size; global.
 - [ ] **Lua-Source** (name to decide): Lua 5.5.1 built from lua.org's sources, since LuaBinaries has no Windows build of it yet; [`Lua`](docs/packages/lua.md) (LuaBinaries 5.5.0) is in the bucket. Plan: a workflow in this bucket builds the tarball (SHA-256 from lua.org) with MinGW-w64 for x64/x86/ARM64 and publishes the zip in the bucket's GitHub Releases; the manifest downloads it from there. Same mechanism as the planned Git and 7zip mirror copies.
 - [ ] **BusyBox**: [frippery.org/busybox](https://frippery.org/busybox/) (GPL-2.0). Main has `busybox`. Its `sh`, `bash` and other shims collide with `gesu/Git`: decide which applets get shims.
 - [ ] **jq**: JSON processor (MIT). Single exe; Main has it.

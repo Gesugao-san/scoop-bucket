@@ -2,6 +2,11 @@
 
 Entries moved out of [`TODO.md`](TODO.md): packages that were added, and entries that were dropped or replaced, newest first, each with what became of it.
 
+## 8 Dec 2026
+
+- [x] **Vulkan SDK**: (LunarG, mixed open-source licences), 1.4.350.0. To check: the Qt installer framework installer, `VULKAN_SDK` and PATH variables, size; global.
+  Added as [`Vulkan-SDK`](docs/packages/vulkan-sdk.md) 1.4.363.1: unpacked with `copy_only=1`, per user or global, layers registered under `ExplicitLayers`.
+
 ## 6 Dec 2026
 
 - [x] **Ventoy**: multiboot USB: copy ISO, WIM, IMG and VHD files onto the stick and pick one at boot ([ventoy/Ventoy](https://github.com/ventoy/Ventoy), GPL-3.0). Windows zip in releases (`Ventoy2Disk.exe`, also VentoyPlugson for the plugin config); Extras has `ventoy`. To check: x64/x86/arm64 exes in the zip, admin rights (it writes to disks), where it keeps its language and log files (next to the exe: `persist`?), and the shortcuts (Ventoy2Disk, VentoyPlugson, VentoyVlnk).
