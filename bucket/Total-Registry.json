@@ -1,5 +1,5 @@
 {
-    "version": "0.9.8",
+    "version": "1.4",
     "description": "Registry editor to replace Regedit: the real registry (\\REGISTRY), Find All, undo/redo, copy/paste of keys and values, a hex editor, key details, open key handles, remote registry.",
     "homepage": "https://github.com/zodiacon/TotalRegistry",
     "license": {
@@ -16,8 +16,8 @@
         "Options > Replace RegEdit.exe (elevated) makes every 'regedit' start Total Registry instead.",
         "'scoop uninstall Total-Registry' undoes it when run from an elevated shell; otherwise it says how."
     ],
-    "url": "https://github.com/zodiacon/TotalRegistry/releases/download/v0.9.8/TotalReg.exe",
-    "hash": "e5b603efad3138900df44735e7b430bfd1bc5e34a265c7e92c01e444e848b211",
+    "url": "https://github.com/zodiacon/TotalRegistry/releases/download/v1.4/TotalReg.exe",
+    "hash": "5462aad07aec9bc42d0b438724ed4e266f2e0b9b22b0da55113724bd7c39af0e",
     "pre_install": [
         "# TotalReg.exe reads its settings from TotalReg.ini next to it when that file exists, else from HKCU.",
         "# An empty file would turn every missing setting into 0 (no toolbar, address bar, status bar, nothing",
