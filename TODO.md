@@ -338,8 +338,17 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 - [ ] **`Tweego`**: no logo upstream, so an own SVG (see [Icons and screenshots](docs/icons.md)).
 - [ ] **`OpenAL-Soft`**: no logo upstream, so an own SVG.
 - [ ] **`Win11-Toggle-Rounded-Corners`**: upstream has no icon of its own (check the exe's resources, `app.rc`); otherwise an own SVG.
+- [ ] **`Vulkan-SDK`**: the Vulkan logo is a Khronos trademark; check whether UniGetUI already has an icon for the Vulkan SDK, otherwise the SDK's own icon from `vkconfig-gui.exe` or `vulkanCapsViewer.exe`, scaled to 192x192.
+- [ ] **`RenderDoc`**: the original logo from the repository (`qrenderdoc/Resources/logo.svg`?), rendered at 192x192.
 - [ ] **`OpenAL`**: check whether `oalinst.exe` has a usable icon to extract; otherwise an own SVG.
 - [ ] **`Microsoft-Teams`**, **`Microsoft-Teams-Provisioned`**: the Teams logo is a Microsoft trademark, so probably the original from the MSIX (`Images/TeamsForWorkNewAppList.targetsize-96_altform-unplated.png`, scaled to 192x192) rather than an own SVG; settle first, and check whether UniGetUI already has an icon for Teams.
+
+## Checks on Windows
+
+- [ ] **`SHA256SUMS`**: run `.\bin\Test-Hashes.ps1 -App <Package> -UpdateSums` for the packages added on 7 and 8 Dec 2026 without it (`OS-Debloater`, `Win11-Toggle-Rounded-Corners`, `DotNet-SDK-10`, `Vulkan-SDK`, `RenderDoc`), and commit the sums.
+- [ ] **`Vulkan-SDK`**: install on Windows; check that the Qt installer accepts the arguments, the folder layout after the move (`Bin`, `Include`, `Lib`), the shortcut targets (`vkconfig-gui.exe`, `vulkanCapsViewer.exe`) and that `vkconfig` sees the registered layers.
+- [ ] **`RenderDoc`**: install on Windows; no "Vulkan layer not registered" warning in RenderDoc, and a Vulkan capture works.
+- [ ] **`Win11-Toggle-Rounded-Corners`**: install, the logon task, the `Autostart-*.cmd` and mode launchers, reboot, uninstall.
 
 ## Upstream fixes
 
