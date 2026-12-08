@@ -4,6 +4,8 @@ Entries moved out of [`TODO.md`](TODO.md): packages that were added, and entries
 
 ## 8 Dec 2026
 
+- [x] **Ahwoo Neutrino**: the Ahwoo desktop client ([neutrino.ahwoo.com](https://neutrino.ahwoo.com/), by RocketWerkz; store and launcher for Kitten Space Agency and others), beta, 2026.12.41.1788 (6 Dec 2026). Signed `AhwooInstaller.exe` for win-x64 (57.9 MB) from `https://neutrino.ahwoo.com/download`; also Linux tar.gz. To check: licence, installer type (Velopack/Squirrel? unpackable?), its own updater (a self-updating client: Scoop only installs, `checkver` against the download redirect?), where it keeps settings and games (games stay on uninstall, says the page), name (`Ahwoo-Neutrino` or `Ahwoo`).
+  Added as [`Ahwoo`](docs/packages/ahwoo.md) 2026.12.41.1788: Inno Setup 6.7, which nothing unpacks yet, so the official installer runs; the client updates itself.
 - [x] **Vulkan SDK**: (LunarG, mixed open-source licences), 1.4.350.0. To check: the Qt installer framework installer, `VULKAN_SDK` and PATH variables, size; global.
   Added as [`Vulkan-SDK`](docs/packages/vulkan-sdk.md) 1.4.363.1: unpacked with `copy_only=1`, per user or global, layers registered under `ExplicitLayers`.
 

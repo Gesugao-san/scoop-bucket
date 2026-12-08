@@ -179,10 +179,12 @@ scoop install gesu/King-Arthurs-Gold        # asks: Steam or standalone
 | [`KSP-Mod-Admin`](docs/packages/ksp-mod-admin.md) | [MacTee/KSP-Mod-Admin-aOS](https://github.com/MacTee/KSP-Mod-Admin-aOS) (CC BY-NC-SA 3.0 DE) | Mod manager for Kerbal Space Program from archives and URLs (abandoned since 2019) |
 | [`KSP-Retooled-Launcher`](docs/packages/ksp-retooled-launcher.md) | [KSP1Retooled/launcher](https://github.com/KSP1Retooled/launcher) | Installs KSP Retooled, the community continuation of Kerbal Space Program 1, by patching a stock KSP 1.12.5 |
 | [`Borderless-Gaming`](docs/packages/borderless-gaming.md) | [legacy.borderlessgam.ing](https://legacy.borderlessgam.ing) ([andrewmd5/Borderless-Gaming](https://github.com/andrewmd5/Borderless-Gaming), GPL-2.0) | Borderless fullscreen for windowed games (free legacy edition) |
+| [`Ahwoo`](docs/packages/ahwoo.md) | [neutrino.ahwoo.com](https://neutrino.ahwoo.com/) (RocketWerkz, proprietary) | Ahwoo client (Neutrino beta), store and launcher for Kitten Space Agency; official installer, updates itself |
 | [`Steam`](docs/packages/steam.md) | [store.steampowered.com](https://store.steampowered.com/about/) (freeware) | Steam client; updates itself, games, logins and user data in persist |
 | [`Steam-Link`](docs/packages/steam-link.md) | [store.steampowered.com/remoteplay](https://store.steampowered.com/remoteplay) (freeware) | Streams games from a PC running Steam over the local network; portable, from Valve's MSI |
 
 ```powershell
+scoop install gesu/Ahwoo        # beta; runs the official installer for your account
 scoop install gesu/Gale            # Thunderstore mod manager
 scoop install gesu/RimSort         # RimWorld mod manager; conflicts with games/rimsort
 scoop install gesu/CKAN            # KSP mod manager, .NET 10 build
