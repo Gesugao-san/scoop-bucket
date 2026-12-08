@@ -895,11 +895,13 @@ SDKs, developer and targeting packs: what building programs needs, next to the [
 
 | Package | Upstream | About |
 |---|---|---|
+| [`DotNet-SDK-10`](docs/packages/dotnet-sdk-10.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download) ([dotnet/sdk](https://github.com/dotnet/sdk), MIT) | .NET SDK 10.0 (LTS) with its runtimes; official installer, machine-wide; side by side with 11 |
 | [`DotNet-SDK`](docs/packages/dotnet-sdk.md)[`-11`](docs/packages/dotnet-sdk-11.md) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download) ([dotnet/sdk](https://github.com/dotnet/sdk), MIT) | .NET SDK 11.0 with its runtimes; official installer, machine-wide; `DotNet-SDK` follows the newest line |
 
 ```powershell
 scoop install -g gesu/DotNet-SDK     # global, elevated; alias of the newest line; conflicts with main/dotnet-sdk
 scoop install -g gesu/DotNet-SDK-11  # global, elevated
+scoop install -g gesu/DotNet-SDK-10  # global, elevated; LTS, side by side with 11
 ```
 
 ### Databases
