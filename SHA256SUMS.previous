@@ -1,5 +1,7 @@
 4b7d9dc15b3609ac7c952edff6b26fc131dff531a864692903676a886ea9b5b2  Android-CLI@1.1.16919734/64bit/android-cli.exe
 c8a53ac252ef03cfeb87cbf2fd8bca90a7c5ad55cdb30818cbd15c0bcfd3fc51  Chocolate4U-Iran-v2ray-rules@202612040530/geoip.dat
+10fcc12c5e06d1207e8844aedbab99226d74ebeaa7eaf599336afab1f038e3f3  Chocolate4U-Iran-v2ray-rules@202612040530/geosite.dat
+54ba2b37ee28698775b258017fb4de18058ee1281b38029e38a6793e2f7851ae  Chocolate4U-Iran-v2ray-rules@202612040530/geoip-lite.dat
 9565898d4079a9659a311270d7ac3b7c38266c34ccc39abcb321a29fbe12fce2  Chocolate4U-Iran-v2ray-rules@202612040530/geosite-lite.dat
 578c651a3d9a7eee82b0a8b3c0e46d9d957f1707f2b9704da1e60bb06f870eed  Chocolate4U-Iran-v2ray-rules@202612040530/geoip-services.dat
 9a70ceda290ae2893e3f7946efacf93c3ffd4d9db540f85cf39906cc5073334f  Chocolate4U-Iran-v2ray-rules@202612040530/security.dat
@@ -8,21 +10,25 @@ c8a53ac252ef03cfeb87cbf2fd8bca90a7c5ad55cdb30818cbd15c0bcfd3fc51  Chocolate4U-Ir
 42f4960f0c1bd8f84d937aa9d59d733d5babb751c5f05be94085fad8ed617840  Chocolate4U-Iran-v2ray-rules@202612040530/Country-lite.mmdb
 d43e7244301b4c53a6fca268c6978413288d482e4ae44f57dc4c209f8d987885  Chocolate4U-Iran-v2ray-rules@202612040530/Services.mmdb
 23c10bba5cffb8605521854f93a3e6d028cc19b8a591ccf7de9bad8d08884036  Chocolate4U-Iran-v2ray-rules@202612040530/Security-ip.mmdb
-10fcc12c5e06d1207e8844aedbab99226d74ebeaa7eaf599336afab1f038e3f3  Chocolate4U-Iran-v2ray-rules@202612040530/geosite.dat
-54ba2b37ee28698775b258017fb4de18058ee1281b38029e38a6793e2f7851ae  Chocolate4U-Iran-v2ray-rules@202612040530/geoip-lite.dat
-700bcc0ae6c8012deff9830ba09f8b8ac80639e05cf5079db1eecc12f19ddf59  FFmpeg-yt-dlp@20261205-129585-g292e7e1b8f/32bit/ffmpeg-N-129585-g292e7e1b8f-win32-gpl-shared.zip
-c7b2a8b8694d9a92d8d678b517899793b14226ebc6d3309813be5ffc704ff107  FFmpeg-yt-dlp@20261205-129585-g292e7e1b8f/64bit/ffmpeg-N-129585-g292e7e1b8f-win64-gpl-shared.zip
-621121aaa2c04779f5fcab09ba7fd669f3a6840b6958ff747ceb1c2c176bc071  FFmpeg-yt-dlp@20261205-129585-g292e7e1b8f/arm64/ffmpeg-N-129585-g292e7e1b8f-winarm64-gpl-shared.zip
+fa3fe1883e1800386e44527bb123d11997120a3333b2bcce03613b0440f2368d  FFmpeg-yt-dlp@20261206-129634-g20ecb7c5bf/32bit/ffmpeg-N-129634-g20ecb7c5bf-win32-gpl-shared.zip
+03c8323f8ee1cd8824fd3d6a8b8584a702a29c88797498542f5ba73f0e50b0eb  FFmpeg-yt-dlp@20261206-129634-g20ecb7c5bf/64bit/ffmpeg-N-129634-g20ecb7c5bf-win64-gpl-shared.zip
+93f317bd300ea1bdc16db698539ee017a02d80a38b048df115f23c335925f63f  FFmpeg-yt-dlp@20261206-129634-g20ecb7c5bf/arm64/ffmpeg-N-129634-g20ecb7c5bf-winarm64-gpl-shared.zip
 0ba5ae6b1dd5ed0d2a5319f31060226aba8591dc245bc9a0c02816ec2af2f1ec  Firefox-Developer@162.0b5/32bit/Firefox Setup 162.0b5.exe
 0f6e2c88f35e52097d64b1dd6145358611eb0c50dca8059c2c77899af4e23f32  Firefox-Developer@162.0b5/64bit/Firefox Setup 162.0b5.exe
 a2e54e35e4d88151f63e30492484e72e3e62db097a124817b63247bedda91da8  Firefox-Developer@162.0b5/arm64/Firefox Setup 162.0b5.exe
-53c14ae0656333232da7a07c9da53936327ffb568e9ef5e33c4554932430188a  Firefox-Nightly@164.0a1.20261207095226/32bit/firefox-164.0a1.en-US.win32.installer.exe
-f7e2f5e4d842e1515adff9436760419cd95586de03cfb90b280e9a04e16233ad  Firefox-Nightly@164.0a1.20261207095226/64bit/firefox-164.0a1.en-US.win64.installer.exe
-5cdfecd6a82064b11fe55e81d3ef31680880be559bd6a2c765c37f7c2cbcd298  Firefox-Nightly@164.0a1.20261207095226/arm64/firefox-164.0a1.en-US.win64-aarch64.installer.exe
+655f0a25764a1c04ef147111dca9cb1edde83352679c149657eb7300e46936c7  Firefox-ESR@153.8.0/32bit/Firefox Setup 153.8.0esr.exe
+a32e94b7f43447cf76527fc27fad966c34d869e48095ea9b24462beb0b605eb8  Firefox-ESR@153.8.0/64bit/Firefox Setup 153.8.0esr.exe
+9bcc61cd9368c8849f84b58a49b1972baf80a84055d94db74ae54a10ea45fec2  Firefox-ESR@153.8.0/arm64/Firefox Setup 153.8.0esr.exe
+ec42c0d53f46509a1e6f90d579a4a93e3997832df00689db6d1a1f970351f46c  Firefox-Nightly@164.0a1.20261207214853/32bit/firefox-164.0a1.en-US.win32.installer.exe
+726acd344a62cf6e84f2fe9f5f60c2b9e1d84ceaf0ed4c108ecd22e7e3f23e4d  Firefox-Nightly@164.0a1.20261207214853/64bit/firefox-164.0a1.en-US.win64.installer.exe
+5885b05d0860c1caf589fc6b1df599e2c7d41116cd594ec630f16e473da0e0d5  Firefox-Nightly@164.0a1.20261207214853/arm64/firefox-164.0a1.en-US.win64-aarch64.installer.exe
+122028b1457fca2ddde9a5bd4c494b34ea126f97c28398d3492abcf4c83b87b7  Firefox@161.0.1/32bit/Firefox Setup 161.0.1.exe
+49a1848f084113096369bb5ad24747a0adbc1aedc308218fd3b0af29349849c2  Firefox@161.0.1/64bit/Firefox Setup 161.0.1.exe
+eec49e45799ab5b9849376aa8bf25e877c524b3c889617ce81dccc0377fa5cff  Firefox@161.0.1/arm64/Firefox Setup 161.0.1.exe
 e70171ac17fb8ca8b5fcdd128fd52a31b79c41e5a553cc08a08178f12845a90b  Fort-Firewall@3.21.6/64bit/FortFirewall-3.21.6-windows10-x86_64.exe
 6cb6dd0af9d6623a2a8af1c12602a81c1f804bc1d743f3b7980f5c973672edb0  Fort-Firewall@3.21.6/arm64/FortFirewall-3.21.6-windows10-arm64.exe
-ad9bf0d84ecf469fa48921359ed226916cbee941cfca5f03391ee02d2a49f9b0  Google-Chrome-Canary@161.0.8206.0/64bit/161.0.8206.0_chrome_installer_uncompressed.exe
-f2af33515999a926c4e3b46c07cf0f9ee35649182a66d97bfaf3b721d6e4ebfc  Google-Chrome-Canary@161.0.8206.0/arm64/161.0.8206.0_chrome_installer_uncompressed.exe
+99431708ebda9a6ccc106a7b1c02e9bc37fa0a69b110eef8d4c00bd09aa7ebe9  Google-Chrome-Canary@161.0.8207.0/64bit/161.0.8207.0_chrome_installer_uncompressed.exe
+9c827ba2ff437e62c33745857c11e683e024cc20c4d617e013fab1bc5e21e8a0  Google-Chrome-Canary@161.0.8207.0/arm64/161.0.8207.0_chrome_installer_uncompressed.exe
 80f5cffa2b4094fa19698ce5e36dc04d573aea96e60b76c5558b001935b1847b  KSP-Retooled-Launcher@0.2.8/64bit/KSPRetooled.Launcher-windows-x64-Portable.zip
 b035e5d10beb6291fe7033e4479d8e6c79a8281c29c5904ec9fbe6fab3d83c0a  LibreWolf@161.0-1/64bit/librewolf-161.0-1-windows-x86_64-portable.zip
 ccd59cf41c80653471d84dd06d8f738ac62aaca542b55a9e18db6998a9e4bc16  LibreWolf@161.0-1/arm64/librewolf-161.0-1-windows-arm64-portable.zip
@@ -43,13 +49,14 @@ a634263aa24290198f2b65a1ea01dbd1f4c24f4a0f9859acc0a38a0dbb4da574  Microsoft-Team
 25118cfe0a79554cc4b0e22c9c4e4e599c9dc0623a41f4202fab191c3ad7d978  Microsoft-Teams@26304.1207.5384.858/64bit/MSTeams-x64.msix
 a634263aa24290198f2b65a1ea01dbd1f4c24f4a0f9859acc0a38a0dbb4da574  Microsoft-Teams@26304.1207.5384.858/arm64/MSTeams-arm64.msix
 a78f6b4dd7336be31f25721565b286b8ee932b832054c38feda11e8151d1556a  OCCT@17.2.6/os:Windows
-3022f659e396161056adf407fc8c7dea67491dbe804748744fee78b64ca9fcc9  OpenClaw@2026.12.3/openclaw-2026.12.3.tgz
+2709021defe90381cc92b84d0da551de5bf821d1e70cbb982fda686be435e884  OpenClaw@2026.12.4/openclaw-2026.12.4.tgz
 c09a9f04955e1b711424ec5b0236b064ce53bd20cd8c9ca7de1c9687ec8bd850  OpenSSL-Light@4.1.0/32bit/Win32OpenSSL_Light-4_1_0.exe
 7d1d4022eea9b89c5c6b691b01145f2e0f69aeaf6668635c8010a5f3f1c8c25d  OpenSSL-Light@4.1.0/64bit/Win64OpenSSL_Light-4_1_0.exe
 c8c78294710f7dced49f125d5f2d9b9892789c8dbab44aa41b32de9c9793b968  OpenSSL-Light@4.1.0/arm64/Win64ARMOpenSSL_Light-4_1_0.exe
+89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d  platform-tools@37.0.3/platform-tools_r37.0.3-win.zip
 9116f22aae024fb01ec3213dc448ce88562bf4d2415ddbaeaf0110227c80e08c  Pomme@0.2.13/64bit/pomme-client-windows-x64.zip
-cd133983c7d65f08987b16b7e838b04e385dcebcec3f8d9af87aa5192b989742  runetfreedom-russia-v2ray-rules-dat@202612062226/geoip.dat
-28866b5740ba5da5671e9fbe7fd224d543a2923c43110b71e8784c1a94b5e893  runetfreedom-russia-v2ray-rules-dat@202612062226/geosite.dat
+777793635e047d2f8b08a3eeca7adb12dc20970028be403103500ff75cb77515  runetfreedom-russia-v2ray-rules-dat@202612071400/geoip.dat
+e71c68552affb0d98cc20e73008c7efbf793eb6e6a329010ef85b79be1d70823  runetfreedom-russia-v2ray-rules-dat@202612071400/geosite.dat
 27f6bfb48a93d524860dd7f4a79e349be14b6dc71295746cf132a060ba4869c8  RustDesk-Service@1.5.3/64bit/rustdesk-1.5.3-x86_64.msi
 b41893aed2cf411d557babc3cd02b74836dd199fc152a3b63147591f52f981aa  RustDesk-Service@1.5.3/arm64/rustdesk-1.5.3-aarch64.msi
 5f4a42c16d0326efee52a3bb84649f2d7d08352193266e94bdc10d6a0fd75dc0  RustDesk@1.5.3/32bit/rustdesk-1.5.3-x86-sciter.exe
