@@ -1,0 +1,77 @@
+{
+    "version": "1.47",
+    "description": "Stand-alone graphics debugger: frame capture and inspection for Vulkan, D3D11, D3D12, OpenGL and OpenGL ES.",
+    "homepage": "https://renderdoc.org",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/baldurk/renderdoc/blob/HEAD/LICENSE.md"
+    },
+    "notes": [
+        "The Vulkan capture layer (VK_LAYER_RENDERDOC_Capture) is registered for your account under",
+        "HKCU\\SOFTWARE\\Khronos\\Vulkan\\ImplicitLayers (HKLM with -g); it only activates in programs RenderDoc launches.",
+        "'scoop uninstall RenderDoc' removes it again.",
+        "",
+        "Settings and recent captures are kept in %APPDATA%\\qrenderdoc, outside Scoop."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://renderdoc.org/stable/1.47/RenderDoc_1.47_64.zip",
+            "hash": "b51712e58d40066b34ca30c7869d15f72e4b5c001b2d92232f6783a636d5a3c1",
+            "extract_dir": "RenderDoc_1.47_64"
+        },
+        "32bit": {
+            "url": "https://renderdoc.org/stable/1.47/RenderDoc_1.47_32.zip",
+            "hash": "61f23904bbd5da74131a0c02b645ff6348cee34869d3b4322585511613c28a09",
+            "extract_dir": "RenderDoc_1.47_32"
+        }
+    },
+    "pre_install": [
+        "# The MSI registers the same capture layer machine-wide; two registered copies confuse the Vulkan loader.",
+        "if ($env:GESU_ALLOW_EXISTING -ne '1') {",
+        "  $roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "  $other = Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue |",
+        "    Where-Object { $_.DisplayName -like 'RenderDoc*' } | Select-Object -First 1",
+        "  if ($other) {",
+        "    error \"$($other.DisplayName) is already installed with its MSI. Uninstall it first (Settings > Apps), then install again; or set `$env:GESU_ALLOW_EXISTING = '1' to keep both side by side (both then register a Vulkan capture layer). This failed install is cleaned up by the next 'scoop install', or by 'scoop uninstall RenderDoc'.\"",
+        "    break",
+        "  }",
+        "}"
+    ],
+    "post_install": [
+        "# Register the capture layer through 'current', so updates keep it valid.",
+        "$key = if ($global) { 'HKLM:\\SOFTWARE\\Khronos\\Vulkan\\ImplicitLayers' } else { 'HKCU:\\SOFTWARE\\Khronos\\Vulkan\\ImplicitLayers' }",
+        "New-Item $key -Force | Out-Null",
+        "New-ItemProperty -Path $key -Name (Join-Path (Split-Path $dir) 'current\\renderdoc.json') -Value 0 -PropertyType DWord -Force | Out-Null"
+    ],
+    "bin": [
+        "qrenderdoc.exe",
+        "renderdoccmd.exe"
+    ],
+    "shortcuts": [
+        [
+            "qrenderdoc.exe",
+            "RenderDoc"
+        ]
+    ],
+    "pre_uninstall": [
+        "if ($cmd -ne 'uninstall') { return }",
+        "$key = if ($global) { 'HKLM:\\SOFTWARE\\Khronos\\Vulkan\\ImplicitLayers' } else { 'HKCU:\\SOFTWARE\\Khronos\\Vulkan\\ImplicitLayers' }",
+        "Remove-ItemProperty -Path $key -Name (Join-Path (Split-Path $dir) 'current\\renderdoc.json') -Force -ErrorAction SilentlyContinue"
+    ],
+    "checkver": {
+        "url": "https://renderdoc.org/builds",
+        "regex": "stable/([\\d.]+)/RenderDoc_[\\d.]+_64\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://renderdoc.org/stable/$version/RenderDoc_$version_64.zip",
+                "extract_dir": "RenderDoc_$version_64"
+            },
+            "32bit": {
+                "url": "https://renderdoc.org/stable/$version/RenderDoc_$version_32.zip",
+                "extract_dir": "RenderDoc_$version_32"
+            }
+        }
+    }
+}

@@ -646,6 +646,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`Claude-Code`](docs/packages/claude-code.md) | [code.claude.com](https://code.claude.com) (Anthropic, proprietary) | Anthropic's agentic coding tool for the terminal; updated by Scoop |
 | [`opencode`](docs/packages/opencode.md) | [anomalyco/opencode](https://github.com/anomalyco/opencode) ([opencode.ai](https://opencode.ai), MIT) | Open source AI coding agent for the terminal; AVX2 or baseline build picked for the CPU |
 | [`Git`](docs/packages/git.md) | [git-for-windows/git](https://github.com/git-for-windows/git) (GPL-2.0-only) | Git for Windows (PortableGit): git, Git Bash, Git GUI, Credential Manager |
+| [`RenderDoc`](docs/packages/renderdoc.md) | [baldurk/renderdoc](https://github.com/baldurk/renderdoc) ([renderdoc.org](https://renderdoc.org), MIT) | Graphics debugger: frame capture for Vulkan, D3D11/12 and OpenGL; Vulkan capture layer registered |
 | [`aria2`](docs/packages/aria2.md) | [aria2/aria2](https://github.com/aria2/aria2) (GPL-2.0-or-later) | Multi-connection downloader; Scoop's download helper |
 
 ```powershell
@@ -672,6 +673,7 @@ scoop install gesu/Git            # conflicts with main/git
 scoop install gesu/aria2           # conflicts with main/aria2; Scoop then downloads with it
 scoop install gesu/Claude-Code     # conflicts with main/claude-code
 scoop install gesu/opencode        # conflicts with main/opencode
+scoop install gesu/RenderDoc      # conflicts with extras/renderdoc
 ```
 
 ### Reverse engineering
