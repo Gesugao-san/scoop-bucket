@@ -7,6 +7,8 @@ f8026c1b7e78c80e8e85ddbbfe96f76cae6fc0bf3d09fb06a85c68aefadc8a6a  Borderless-Gam
 1ab75c8fdb88cfc8c05012ef21136f35e7c477bb58b7f69d7d3b4495179c5dc3  Bulk-Crap-Uninstaller@6.3.0/64bit/BCUninstaller_6.3.0_portable.7z
 1ab75c8fdb88cfc8c05012ef21136f35e7c477bb58b7f69d7d3b4495179c5dc3  Bulk-Crap-Uninstaller@6.3.0/arm64/BCUninstaller_6.3.0_portable.7z
 3576c9fcc8a87648db3a5696a720eb2ac0bb1ed7dd30d21f1b9e0859d29505eb  Chocolate4U-Iran-v2ray-rules@202612081552/geoip.dat
+1a7a5f6b1186174c60187cdb870485788c90e59aabc9bca2cbcce61ea0346c46  Chocolate4U-Iran-v2ray-rules@202612081552/Country.mmdb
+6d94afb59ec3edd62cd5ffbe428ae7c95fcce882522f771c20d217a13227de5e  Chocolate4U-Iran-v2ray-rules@202612081552/Country-lite.mmdb
 80fb9ec259ad611be77dc4795e8b7ce2b5452456810d2e8bd03f78e9e1abafcf  Chocolate4U-Iran-v2ray-rules@202612081552/Services.mmdb
 929d4e67d38204982863faec6c55d444eb6f4e21ba2bb7a1c7258d20eab2ca03  Chocolate4U-Iran-v2ray-rules@202612081552/Security-ip.mmdb
 f0d739d7c4f533aadb1348696523ab3ad04de802654a59ac4839bcf145db5b00  Chocolate4U-Iran-v2ray-rules@202612081552/geosite.dat
@@ -15,8 +17,6 @@ b765fb01ab029a1a23aecd3c591cffedb3975c9836d3c4b6427f263ebb4af50e  Chocolate4U-Ir
 f2eed31bc0e01195af2039524efeb333dbd778e99d471250b4140ed9badbdcbe  Chocolate4U-Iran-v2ray-rules@202612081552/geoip-services.dat
 c71216e6ed774d3ffbc2d408d51f4ccea9d07e2d63a39ea058f82c54a17fec4e  Chocolate4U-Iran-v2ray-rules@202612081552/security.dat
 30c15ded7dc37567e2b052d35ced394b827a5ca55f318df4947f2220bb8d0821  Chocolate4U-Iran-v2ray-rules@202612081552/security-ip.dat
-1a7a5f6b1186174c60187cdb870485788c90e59aabc9bca2cbcce61ea0346c46  Chocolate4U-Iran-v2ray-rules@202612081552/Country.mmdb
-6d94afb59ec3edd62cd5ffbe428ae7c95fcce882522f771c20d217a13227de5e  Chocolate4U-Iran-v2ray-rules@202612081552/Country-lite.mmdb
 7748082cdfcf2dbb5f502261b18afc85003193894c60427d04b0ac7a8dfef7de  CKAN-NetFx@1.36.4/ckan.exe
 2b5ae365540766cd338e1b55bc82b696f7186d93a8bef647fa6825eaefa84656  CKAN@1.36.4/64bit/ckan-windows.exe
 6466721a0dc2f6829ae84018084f825e8ea91c24b6a98b22e64fd85cbbaa2a6b  Claude-Code@2.1.340/64bit/claude.exe
@@ -81,8 +81,8 @@ bb980853e6f881ac0d9f9a49b019667803a63ad7a4df801822f2f1d383c14793  Firefox@162.0/
 0bdfe08456266779b487096eeb12715c7037bb6ad11408f187c8a386c62311ca  Fopnu@1.68/64bit/fopnu-1.68-1.win64-install.exe
 b7a73413a0931731f24b036f4f2f64f6785c598ddcc1bc5233e035c297dbed6f  Fort-Firewall@3.21.7/64bit/FortFirewall-3.21.7-windows10-x86_64.exe
 f96b4eb69ccfcbb2755bfe7f10d83e8520f0cdef86050b52b8d027816635040c  Fort-Firewall@3.21.7/arm64/FortFirewall-3.21.7-windows10-arm64.exe
-0c2cb45799d3f1aa668289dbca48e77b90fc359534d81cd82431ab4a45f953d1  Freesm-Launcher@2.3.2/64bit/FreesmLauncher-Windows-MSVC-Portable-2.3.2.zip
-e068fc349abf4d32de8dc9a215b72f58df793ad736c6aaa7aaf0d4b12b218129  Freesm-Launcher@2.3.2/arm64/FreesmLauncher-Windows-MSVC-arm64-Portable-2.3.2.zip
+e60d341ed2aa93e7dbd35c4f7735628a1a80892248509261fe7e82647850917b  Freesm-Launcher@3.0.0/64bit/FreesmLauncher-Windows-MSVC-Portable-3.0.0.zip
+3616b556177b25b6ca7cd2c7d63f7888c9f4ca2eeaa5508873ff2fa2b44b4f9e  Freesm-Launcher@3.0.0/arm64/FreesmLauncher-Windows-MSVC-arm64-Portable-3.0.0.zip
 3e721f6f6b03e318a5b72730290c4e4d11752bff9c7ddafbe5553f7bae7742bc  Gale@1.24.0/64bit/Gale_1.24.0_x64_en-US.msi
 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  Ghidra@12.2/64bit/ghidra_12.2_PUBLIC_20261016.zip
 f54ef5b5f3ad3ef59274827b7eede9da737c87ad299d94acd9ef74c8ebfcdac8  Google-Chrome-Beta@160.0.8195.7/32bit/160.0.8195.7_chrome_installer_uncompressed.exe

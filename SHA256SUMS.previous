@@ -1,5 +1,7 @@
 4b7d9dc15b3609ac7c952edff6b26fc131dff531a864692903676a886ea9b5b2  Android-CLI@1.1.16919734/64bit/android-cli.exe
 69b1ebfc54cd7265284f7c231f20235f2ac4b4443d94520604ef04dd2c9d2f06  Chocolate4U-Iran-v2ray-rules@202612071609/geoip.dat
+90d632671aa5d307064a07435d9e017910c3917913c7380a73a06a2ee3acc188  Chocolate4U-Iran-v2ray-rules@202612071609/geosite-lite.dat
+785facf56606579fa60dbb830e1f996bd88517bf4dadcfdfb1324f7c0a4a9b71  Chocolate4U-Iran-v2ray-rules@202612071609/geoip-services.dat
 debb394ffa39067d4c3777714be02ef4c9a70b8c6bde2538d3e8b82b18e281ee  Chocolate4U-Iran-v2ray-rules@202612071609/security.dat
 c6ee0fe6b05d782833f295aa55348d0bf40bb5edaffde54a2d2658d3c41b4c4b  Chocolate4U-Iran-v2ray-rules@202612071609/security-ip.dat
 7e56eb65575f25c59eb90af2c9d2fd73d63f1da90d062d828de3550765db2470  Chocolate4U-Iran-v2ray-rules@202612071609/Country.mmdb
@@ -8,8 +10,6 @@ af8a795e02ae56b420652ce159896093a222ca494ddde798864f9b2bc8930781  Chocolate4U-Ir
 f12b2fde39d2ca7917d0400347c8d9182cc36f28f5e55387859338c1f8fd5175  Chocolate4U-Iran-v2ray-rules@202612071609/Security-ip.mmdb
 d69743004eca459d4ae2071c6e761df048ce9d352f854ed362d1fa898f62fcef  Chocolate4U-Iran-v2ray-rules@202612071609/geosite.dat
 54ba2b37ee28698775b258017fb4de18058ee1281b38029e38a6793e2f7851ae  Chocolate4U-Iran-v2ray-rules@202612071609/geoip-lite.dat
-90d632671aa5d307064a07435d9e017910c3917913c7380a73a06a2ee3acc188  Chocolate4U-Iran-v2ray-rules@202612071609/geosite-lite.dat
-785facf56606579fa60dbb830e1f996bd88517bf4dadcfdfb1324f7c0a4a9b71  Chocolate4U-Iran-v2ray-rules@202612071609/geoip-services.dat
 b09df519e9b550892781d4fecba40e8bf6308be4e0feb68c652448f921213a25  Claude-Code@2.1.339/64bit/claude.exe
 d81a8b591fbd69fdb744556a898d09d583bc7b3315b9f44f44c9e457bb9fccb0  Claude-Code@2.1.339/arm64/claude.exe
 6f1a452909d8ae6be1e92bbcad509cfac3545219f5232d11a12fe716cee6644b  DotNet-SDK-10@10.0.404/32bit/dotnet-sdk-10.0.404-win-x86.exe
@@ -35,6 +35,8 @@ c464f906ead7eb7516b63d57561ba9012068d16d8b5eadb822a8d9c88516d848  Firefox-Nightl
 eec49e45799ab5b9849376aa8bf25e877c524b3c889617ce81dccc0377fa5cff  Firefox@161.0.1/arm64/Firefox Setup 161.0.1.exe
 e70171ac17fb8ca8b5fcdd128fd52a31b79c41e5a553cc08a08178f12845a90b  Fort-Firewall@3.21.6/64bit/FortFirewall-3.21.6-windows10-x86_64.exe
 6cb6dd0af9d6623a2a8af1c12602a81c1f804bc1d743f3b7980f5c973672edb0  Fort-Firewall@3.21.6/arm64/FortFirewall-3.21.6-windows10-arm64.exe
+0c2cb45799d3f1aa668289dbca48e77b90fc359534d81cd82431ab4a45f953d1  Freesm-Launcher@2.3.2/64bit/FreesmLauncher-Windows-MSVC-Portable-2.3.2.zip
+e068fc349abf4d32de8dc9a215b72f58df793ad736c6aaa7aaf0d4b12b218129  Freesm-Launcher@2.3.2/arm64/FreesmLauncher-Windows-MSVC-arm64-Portable-2.3.2.zip
 5340f7a2f27a861b54438f6c22762b5c34d53fe8beeb5d047412b9caac3f4faa  Google-Chrome-Canary@161.0.8208.0/64bit/161.0.8208.0_chrome_installer_uncompressed.exe
 78f820bcffb9ed50f9b59b702e904a48219eb8cfabb0a1d12e700c865dcaf20e  Google-Chrome-Canary@161.0.8208.0/arm64/161.0.8208.0_chrome_installer_uncompressed.exe
 2372aea2544d526f1830aa9a40f22f04c76f30979e8ba8ec5cbf78abacf05024  Google-Chrome@158.0.8127.108/32bit/158.0.8127.108_chrome_installer_uncompressed.exe
