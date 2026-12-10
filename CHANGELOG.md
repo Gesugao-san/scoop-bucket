@@ -4,6 +4,16 @@ Breaking changes in this bucket: packages renamed, removed or split, settings th
 
 Newest first. Each entry says what changed, whom it affects and what to do.
 
+## 2026-12-10: My nickname and scoop bucket name changed
+
+| Old | New |
+|---|---|
+| [`Gesugao-san`](https://github.com/Gesugao-san) | [`ges4`](https://github.com/ges4)
+| [`scoop-bucket`](https://github.com/Gesugao-san/scoop-bucket) | [`bucket`](https://github.com/ges4/bucket)
+
+### Reason:
+Short domain for username, [bucket](https://scoop.sh) and [open](https://github.com/ges4/open) repos and domains.
+
 ## 2026-12-07: zapret-discord-youtube-1 and -2
 
 Flowseal released zapret-discord-youtube 2.0 as stable, on zapret2. The packages now carry the major version in their name, and the plain name is an [alias](docs/conventions.md#aliases) of the newest:
