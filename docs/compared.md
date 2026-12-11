@@ -61,6 +61,7 @@ Checked on 2026-12-03 against Main `fb6015a`, Extras `0344177`, Games `60086b1`,
 | [`Ollama-App`](packages/ollama-app.md) | `extras/ollama-full` | Same file and hash, another app name. Stops while another Ollama package or Ollama's setup is installed, and an update while Ollama runs | |
 | [`Codex`](packages/codex.md) | `main/codex` | Shortcut in Scoop Apps that opens it in the profile folder; stops on another Scoop app owning `codex` and warns about an npm copy | — |
 | [`opencode`](packages/opencode.md) | `main/opencode` | Same files. Picks the AVX2 or the baseline x64 build for the CPU; shortcut that starts it in your profile folder; checks for other `opencode` | |
+| [`Zed`](packages/zed.md) | `extras/zed` | Stops on a copy from Zed's installer; tells how to turn the self-updater off | — |
 | [`OpenSSH`](packages/openssh.md) | `main/openssh` | Same files and hashes. Micro-launcher shortcut that shows which `ssh` answers; checks for Windows' own client and other copies; server setup documented | `sshd` and the helpers as shims |
 | [`OpenSSL-Light`](packages/openssl-light.md) | `main/openssl-light` | Same layout. Stops while another OpenSSL package from Main is installed, since all add `openssl` and set `OPENSSL_CONF`; shortcut | |
 | [`OrcaSlicer`](packages/orcaslicer.md) | `extras/orcaslicer` | Same zips. Settings in a persisted `data_dir`, so they survive updates | Settings in `%APPDATA%\OrcaSlicer`, shared with an installed copy |

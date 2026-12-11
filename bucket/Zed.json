@@ -1,0 +1,67 @@
+{
+    "version": "1.32.0",
+    "description": "Zed: fast, collaborative code editor written in Rust, with built-in AI agents and language servers.",
+    "homepage": "https://zed.dev/",
+    "license": {
+        "identifier": "GPL-3.0-or-later,AGPL-3.0-or-later,Apache-2.0",
+        "url": "https://github.com/zed-industries/zed#licensing"
+    },
+    "notes": [
+        "Zed updates itself by default, which would install a second copy outside Scoop. Turn it off: put",
+        "\"auto_update\": false into %APPDATA%\\Zed\\settings.json and update with 'scoop update Zed'.",
+        "Settings and extensions live in %APPDATA%\\Zed and %LOCALAPPDATA%\\Zed, outside Scoop."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-x86_64.exe",
+            "hash": "d42f86ec6ee91b26a33cceaea2a2ded8c04dd78fa164cc03e1a4ba40c4d3aa51"
+        },
+        "arm64": {
+            "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.exe",
+            "hash": "c2a1fa62d3bd8628017808f07109485a20f7af1bd7aec210951af59ec43c5e37"
+        }
+    },
+    "pre_install": [
+        "# A copy from Zed's own installer would update itself and fight this one over the same settings.",
+        "if ($cmd -eq 'install' -and $env:GESU_ALLOW_EXISTING -ne '1') {",
+        "  $roots = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
+        "  $other = Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq 'Zed' -and $_.UninstallString -notlike '*\\scoop\\*' } | Select-Object -First 1",
+        "  if ($other) {",
+        "    error \"Zed is already installed with its own installer ($($other.InstallLocation -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')). Uninstall it first (Settings > Apps, or BCU); your settings in %APPDATA%\\Zed stay. Or set `$env:GESU_ALLOW_EXISTING = '1' to keep both side by side. This failed install is cleaned up by the next 'scoop install', or by 'scoop uninstall Zed'.\"",
+        "    break",
+        "  }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "# Inno Setup installer, unpacked with innounp instead of run: {app} is the program, the second pass drops what the installer would put elsewhere.",
+            "Expand-InnoArchive -Path \"$dir\\$fname\" -ExtractDir '{app}'",
+            "Remove-Item -LiteralPath \"$dir\\$fname\" -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "bin": [
+        [
+            "bin\\zed.exe",
+            "zed"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "zed.exe",
+            "Zed"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/zed-industries/zed"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/zed-industries/zed/releases/download/v$version/Zed-x86_64.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/zed-industries/zed/releases/download/v$version/Zed-aarch64.exe"
+            }
+        }
+    }
+}
