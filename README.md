@@ -215,7 +215,12 @@ scoop install gesu/Impactor
 |---|---|---|
 | [`Android-CLI`](docs/packages/android-cli.md) | [developer.android.com](https://developer.android.com/tools/agents/android-cli) (Google, proprietary) | Google's `android` command: projects, builds, SDK, devices, skills for coding agents |
 | [`EDLClient`](docs/packages/edlclient.md) | [bkerler/edl](https://github.com/bkerler/edl) | Qualcomm EDL client (Sahara/Firehose): read, write, erase; tracks upstream master |
-| [`Mi-Unlock`](docs/packages/mi-unlock.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | Xiaomi bootloader unlock tool |
+| [`Mi-Unlock`](docs/packages/mi-unlock.md)[`-7`](docs/packages/mi-unlock-7.md)[`.6.727.43-EN`](docs/packages/mi-unlock-7.6.727.43-en.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | Xiaomi bootloader unlock tool, newest build, English; also [`Mi-Unlock-7-EN`](docs/packages/mi-unlock-7-en.md) |
+| [`Mi-Unlock-7.6.727.43-CN`](docs/packages/mi-unlock-7.6.727.43-cn.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | The same, Chinese build for China-market phones; also [`Mi-Unlock-7-CN`](docs/packages/mi-unlock-7-cn.md) |
+| [`Mi-Unlock-6`](docs/packages/mi-unlock-6.md)[`.6`](docs/packages/mi-unlock-6.6.md)[`.510.37-EN`](docs/packages/mi-unlock-6.6.510.37-en.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | Last 6.x build, the usual fallback, English; also [`Mi-Unlock-6-EN`](docs/packages/mi-unlock-6-en.md), [`Mi-Unlock-6.6-EN`](docs/packages/mi-unlock-6.6-en.md) |
+| [`Mi-Unlock-6.6.510.37-CN`](docs/packages/mi-unlock-6.6.510.37-cn.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | The same, Chinese build; also [`Mi-Unlock-6-CN`](docs/packages/mi-unlock-6-cn.md) |
+| [`Mi-Unlock-6.5`](docs/packages/mi-unlock-6.5.md)[`.406.31-EN`](docs/packages/mi-unlock-6.5.406.31-en.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | Newest 6.5 build, English; also [`Mi-Unlock-6.5-EN`](docs/packages/mi-unlock-6.5-en.md) |
+| [`Mi-Unlock-5.5`](docs/packages/mi-unlock-5.5.md)[`.224.55-EN`](docs/packages/mi-unlock-5.5.224.55-en.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | Newest 5.5 build for old MIUI phones, English; also [`Mi-Unlock-5.5-EN`](docs/packages/mi-unlock-5.5-en.md) |
 | [`MiFlash-2020`](docs/packages/miflash-2020.md) | Xiaomi (freeware), [download links](https://xiaomirom.com/en/download-xiaomi-flash-tool-miflash/) | Xiaomi flash tool for fastboot ROMs, last build on Xiaomi's server (2020.3.14) |
 | [`MiFlash`](docs/packages/miflash.md)[`-2022`](docs/packages/miflash-2022.md) | Xiaomi (freeware), [repack by xiaomiflashtool.com](https://xiaomiflashtool.com/download/xiaomi-flash-tool-20220507/) | Newest MiFlash build (20220507), never published by Xiaomi itself |
 | [`MTKClient`](docs/packages/mtkclient.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, latest release (was `MTKClient-Release` until 2026-12-01, see [CHANGELOG](CHANGELOG.md)) |
@@ -229,7 +234,12 @@ scoop install gesu/Impactor
 ```powershell
 scoop install gesu/Android-CLI         # without Google's self-updating launcher; sets no ANDROID_HOME
 scoop install gesu/EDLClient           # builds with uv, needs internet; installs the loaders
-scoop install gesu/Mi-Unlock
+scoop install gesu/Mi-Unlock                  # alias: newest build, English (7.6.727.43)
+scoop install gesu/Mi-Unlock-7.6.727.43-CN    # Chinese build, for China-market phones
+scoop install gesu/Mi-Unlock-6                # alias: last 6.x (6.6.510.37), the usual fallback
+scoop install gesu/Mi-Unlock-6.6.510.37-CN
+scoop install gesu/Mi-Unlock-6.5              # alias: 6.5.406.31
+scoop install gesu/Mi-Unlock-5.5              # alias: 5.5.224.55; all Mi Unlock packages can sit side by side
 scoop install gesu/MiFlash-2020             # last official build, 2020.3.14
 scoop install gesu/MiFlash-2022        # newest build, from a fan site; both can be installed
 scoop install gesu/MiFlash             # alias of MiFlash-2022

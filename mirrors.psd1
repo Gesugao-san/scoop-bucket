@@ -17,11 +17,32 @@
       '32bit'     = 'https://download.trueconf.ru/download/client/windows/trueconf_client_x86.msi'
     }
   )
-  'Mi-Unlock' = @(
+  'Mi-Unlock-7.6.727.43-EN' = @(
     @{
       name        = 'miuirom.xiaomi.com'
-      description = "Xiaomi's ROM server: the same English archive as the CDN link on miui.com (same SHA-256 for 7.6.727.43)"
-      url         = 'https://miuirom.xiaomi.com/rom/u1106245679/$version/miflash_unlock_en_$version.zip'
+      description = "Xiaomi's ROM server: the same English archive as the CDN (same SHA-256)"
+      url         = 'https://miuirom.xiaomi.com/rom/u1106245679/$version/miflash_unlock_en_7.6.727.43.zip'
+    }
+  )
+  'Mi-Unlock-7.6.727.43-CN' = @(
+    @{
+      name        = 'miuirom.xiaomi.com'
+      description = "Xiaomi's ROM server: the same Chinese archive as the CDN (same SHA-256)"
+      url         = 'https://miuirom.xiaomi.com/rom/u1106245679/$version/miflash_unlock_7.6.727.43.zip'
+    }
+  )
+  'Mi-Unlock-6.6.510.37-EN' = @(
+    @{
+      name        = 'miuirom.xiaomi.com'
+      description = "Xiaomi's ROM server: the same English archive as the CDN (same SHA-256)"
+      url         = 'https://miuirom.xiaomi.com/rom/u1106245679/$version/miflash_unlock_en_6.6.510.37.zip'
+    }
+  )
+  'Mi-Unlock-6.6.510.37-CN' = @(
+    @{
+      name        = 'miuirom.xiaomi.com'
+      description = "Xiaomi's ROM server: the same Chinese archive as the CDN (same SHA-256)"
+      url         = 'https://miuirom.xiaomi.com/rom/u1106245679/$version/miflash_unlock_6.6.510.37.zip'
     }
   )
   Victoria = @(

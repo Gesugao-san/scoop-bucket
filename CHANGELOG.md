@@ -4,6 +4,29 @@ Breaking changes in this bucket: packages renamed, removed or split, settings th
 
 Newest first. Each entry says what changed, whom it affects and what to do.
 
+## 2026-12-12: Mi-Unlock split by version and language
+
+[`Mi-Unlock`](docs/packages/mi-unlock.md) was the real package (7.6.727.43, English build). Mi Unlock is now one package per build, with the version in its name, and `Mi-Unlock` is an [alias](docs/conventions.md#aliases) of the newest English build:
+
+| Package | Build |
+|---|---|
+| [`Mi-Unlock-7.6.727.43-EN`](docs/packages/mi-unlock-7.6.727.43-en.md) | what `Mi-Unlock` used to be |
+| [`Mi-Unlock-7.6.727.43-CN`](docs/packages/mi-unlock-7.6.727.43-cn.md) | Chinese build, for China-market phones |
+| [`Mi-Unlock-6.6.510.37-EN`](docs/packages/mi-unlock-6.6.510.37-en.md), [`-CN`](docs/packages/mi-unlock-6.6.510.37-cn.md) | last 6.x |
+| [`Mi-Unlock-6.5.406.31-EN`](docs/packages/mi-unlock-6.5.406.31-en.md) | newest 6.5 |
+| [`Mi-Unlock-5.5.224.55-EN`](docs/packages/mi-unlock-5.5.224.55-en.md) | newest 5.5 |
+
+Aliases: `Mi-Unlock` → `Mi-Unlock-7` → `Mi-Unlock-7-EN`; `Mi-Unlock-7-CN`; `Mi-Unlock-6` → `Mi-Unlock-6-EN`; `Mi-Unlock-6-CN`; `Mi-Unlock-6.6` → `Mi-Unlock-6.6-EN`; `Mi-Unlock-6.5` → `Mi-Unlock-6.5-EN`; `Mi-Unlock-5.5` → `Mi-Unlock-5.5-EN`.
+
+**If you installed `Mi-Unlock` before this change**: `scoop update` does not turn it into the alias (the alias's `1.0` is lower than `7.6.727.43`). Reinstall it; `Mi-Unlock-7.6.727.43-EN` imports `config.ini` and `history.ini` from the old persist folder (`%USERPROFILE%\scoop\persist\Mi-Unlock`) on install:
+
+```powershell
+scoop uninstall Mi-Unlock
+scoop install gesu/Mi-Unlock
+```
+
+The *Mi Unlock* shortcut in Scoop Apps becomes *Mi Unlock 7.6.727.43 EN*. The pinned packages have no autoupdate; a new Mi Unlock version gets a package of its own, and moving the aliases to it will be listed here.
+
 ## 2026-12-11: OpenClaw split into OpenClaw, OpenClaw-Gateway and OpenClaw-Dashboard
 
 [`OpenClaw`](docs/packages/openclaw.md) used to install the CLI and stand for the Gateway: onboarding with `--install-daemon` and refreshing the Gateway's Scheduled Task after updates. It is now split by role:
