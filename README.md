@@ -648,6 +648,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`Claude-Code`](docs/packages/claude-code.md) | [code.claude.com](https://code.claude.com) (Anthropic, proprietary) | Anthropic's agentic coding tool for the terminal; updated by Scoop |
 | [`Codex`](docs/packages/codex.md) | [openai/codex](https://github.com/openai/codex) (Apache-2.0) | OpenAI's Codex CLI, AI coding agent for the terminal |
 | [`opencode`](docs/packages/opencode.md) | [anomalyco/opencode](https://github.com/anomalyco/opencode) ([opencode.ai](https://opencode.ai), MIT) | Open source AI coding agent for the terminal; AVX2 or baseline build picked for the CPU |
+| [`OpenCode-Desktop`](docs/packages/opencode-desktop.md) | [anomalyco/opencode](https://github.com/anomalyco/opencode) ([opencode.ai](https://opencode.ai), MIT) | Desktop app of opencode; unpacked from the installer, side by side with the CLI |
 | [`Zed`](docs/packages/zed.md) | [zed-industries/zed](https://github.com/zed-industries/zed) ([zed.dev](https://zed.dev/), GPL-3.0-or-later) | Fast code editor in Rust with an agent panel; unpacked from the installer, no self-update needed |
 | [`Git`](docs/packages/git.md) | [git-for-windows/git](https://github.com/git-for-windows/git) (GPL-2.0-only) | Git for Windows (PortableGit): git, Git Bash, Git GUI, Credential Manager |
 | [`RenderDoc`](docs/packages/renderdoc.md) | [baldurk/renderdoc](https://github.com/baldurk/renderdoc) ([renderdoc.org](https://renderdoc.org), MIT) | Graphics debugger: frame capture for Vulkan, D3D11/12 and OpenGL; Vulkan capture layer registered |
@@ -678,6 +679,7 @@ scoop install gesu/aria2           # conflicts with main/aria2; Scoop then downl
 scoop install gesu/Claude-Code     # conflicts with main/claude-code
 scoop install gesu/Codex           # conflicts with main/codex
 scoop install gesu/opencode        # conflicts with main/opencode
+scoop install gesu/OpenCode-Desktop  # conflicts with extras/opencode-desktop
 scoop install gesu/Zed             # conflicts with extras/zed
 scoop install gesu/RenderDoc      # conflicts with extras/renderdoc
 ```
