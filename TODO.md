@@ -321,6 +321,7 @@ More drivers for [`Android-Drivers-All`](docs/packages/android-drivers-all.md), 
 
 ## AI
 
+- [ ] **Batch asked for on 11 Dec 2026** (decisions taken): Zed; Cline and Kilo Code as CLI packages (npm) **plus** a package each that installs the VS Code/Cursor extension (`code --install-extension`); OpenCode Desktop (next to `opencode`, the CLI); Codex CLI and Codex Desktop; WSL (MSI from microsoft/WSL, global only) plus `WSL-pre` for pre-releases; Cursor; ClawHub ([openclaw/clawhub](https://github.com/openclaw/clawhub)); *OpenClaw UI*: a separate app, still to be named by the user (OpenClaw Gateway is `OpenClaw`, OpenClaw Companion is `OpenClaw-Hub`).
 - [ ] **From [Lists of open-source artificial intelligence software](https://enwp.org/Lists_of_open-source_artificial_intelligence_software)**:; go through the list and pick the programs that make sense as Windows packages. Libraries, frameworks (PyTorch, TensorFlow, scikit-learn, LangChain…), model weights and hosted services (Colab) are not packages here. Candidates seen on the page:
  - coding agents: Codex CLI, Cline (CLI), goose (desktop and CLI), Kilo Code (CLI), Hermes Agent, Pi, Oh My Pi, OpenHands; OpenCode is in the bucket (`opencode`, 5 Dec 2026);
  - editor: Zed;
@@ -351,6 +352,7 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 
 ## Checks on Windows
 
+- [ ] **`vcpkg`: hash mismatch** (issue #6, monthly hash check of 11 Dec 2026): `https://github.com/microsoft/vcpkg/archive/refs/tags/2026.10.16.zip` now has another SHA-256 under the same tag. GitHub's generated source archives are not guaranteed byte-stable. To decide: re-hash and keep the archive, or install with `git clone --depth 1 --branch <tag>` (needs `depends: git`) so no archive hash is involved; close #6 with the fix.
 - [ ] **Schema errors in four manifests**, found by a manual CI run on 11 Dec 2026 (CI on push only checks changed manifests, so they slipped through): `Claude-Desktop` and `OpenClaw-Hub` (`checkver.useHeadRequest` inside an object the schema does not allow there), `Microsoft-Teams` and `Microsoft-Teams-Provisioned` (`autoupdate` URLs with `$matchHost` fail the `uri` format, and an array where the schema wants a string). Fix them, and consider running the full schema check on a schedule.
 - [ ] **`SHA256SUMS`**: run `.\bin\Test-Hashes.ps1 -App <Package> -UpdateSums` for the packages added on 7 and 8 Dec 2026 without it (`OS-Debloater`, `Win11-Toggle-Rounded-Corners`, `DotNet-SDK-10`, `Vulkan-SDK`, `RenderDoc`), and commit the sums.
 - [ ] **`Vulkan-SDK`**: install on Windows; check that the Qt installer accepts the arguments, the folder layout after the move (`Bin`, `Include`, `Lib`), the shortcut targets (`vkconfig-gui.exe`, `vulkanCapsViewer.exe`) and that `vkconfig` sees the registered layers.
