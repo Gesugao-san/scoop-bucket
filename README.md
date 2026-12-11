@@ -221,11 +221,15 @@ scoop install gesu/Impactor
 | [`Mi-Unlock-6.6.510.37-CN`](docs/packages/mi-unlock-6.6.510.37-cn.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | The same, Chinese build; also [`Mi-Unlock-6-CN`](docs/packages/mi-unlock-6-cn.md) |
 | [`Mi-Unlock-6.5`](docs/packages/mi-unlock-6.5.md)[`.406.31-EN`](docs/packages/mi-unlock-6.5.406.31-en.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | Newest 6.5 build, English; also [`Mi-Unlock-6.5-EN`](docs/packages/mi-unlock-6.5-en.md) |
 | [`Mi-Unlock-5.5`](docs/packages/mi-unlock-5.5.md)[`.224.55-EN`](docs/packages/mi-unlock-5.5.224.55-en.md) | [miui.com/unlock](https://www.miui.com/unlock/) (Xiaomi, freeware) | Newest 5.5 build for old MIUI phones, English; also [`Mi-Unlock-5.5-EN`](docs/packages/mi-unlock-5.5-en.md) |
+| [`MiCommunityTool`](docs/packages/micommunitytool.md) | [MiForge/MiCommunityTool](https://github.com/MiForge/MiCommunityTool) (MIT) | `miapply`: files the Xiaomi Community bootloader unlock request at the daily quota reset; from PyPI with uv |
 | [`MiFlash-2020`](docs/packages/miflash-2020.md) | Xiaomi (freeware), [download links](https://xiaomirom.com/en/download-xiaomi-flash-tool-miflash/) | Xiaomi flash tool for fastboot ROMs, last build on Xiaomi's server (2020.3.14) |
 | [`MiFlash`](docs/packages/miflash.md)[`-2022`](docs/packages/miflash-2022.md) | Xiaomi (freeware), [repack by xiaomiflashtool.com](https://xiaomiflashtool.com/download/xiaomi-flash-tool-20220507/) | Newest MiFlash build (20220507), never published by Xiaomi itself |
+| [`MiTool`](docs/packages/mitool.md) | [MiForge/MiTool](https://github.com/MiForge/MiTool) (Apache-2.0) | `mitool`: Xiaomi CLI for unlocking, unlock requests, flashing ROMs, Mi Assistant and firmware downloads; from PyPI with uv |
+| [`MiUnlockTool`](docs/packages/miunlocktool.md) | [MiForge/MiUnlockTool](https://github.com/MiForge/MiUnlockTool) (Apache-2.0) | `miunlock`: open-source replacement for Mi Unlock; from PyPI with uv |
 | [`MTKClient`](docs/packages/mtkclient.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, latest release (was `MTKClient-Release` until 2026-12-01, see [CHANGELOG](CHANGELOG.md)) |
 | [`MTKClient-Git`](docs/packages/mtkclient-git.md) | [bkerler/mtkclient](https://github.com/bkerler/mtkclient) | MediaTek flash tool, tracks upstream main (was `MTKClient` until 2026-12-01, see [CHANGELOG](CHANGELOG.md)) |
 | [`mtk_uartboot`](docs/packages/mtk-uartboot.md) | [981213/mtk_uartboot](https://github.com/981213/mtk_uartboot) (Chuanhong Guo) | Boots MediaTek router SoCs over UART |
+| [`Penumbra`](docs/packages/penumbra.md) | [shomykohai/penumbra](https://github.com/shomykohai/penumbra) (AGPL-3.0) | `antumbra`: MediaTek download-mode tool; unlocks some MediaTek phones without the vendor's permission |
 | 📌 [`platform-tools`](docs/packages/platform-tools.md) | [developer.android.com](https://developer.android.com/tools/releases/platform-tools) (Google, proprietary) | Android SDK Platform-Tools: adb and fastboot |
 | [`QDL`](docs/packages/qdl.md) | [qualcomm/qdl](https://github.com/qualcomm/qdl) (Qualcomm, BSD-3-Clause) | Qualcomm EDL flasher (Sahara/Firehose), FLOSS alternative to QFIL |
 | [`UAD-ng`](docs/packages/uad-ng.md) | [Universal-Debloater-Alliance/universal-android-debloater-next-generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation) | Removes preinstalled apps without root over adb, GUI and CLI |
@@ -240,12 +244,16 @@ scoop install gesu/Mi-Unlock-6                # alias: last 6.x (6.6.510.37), th
 scoop install gesu/Mi-Unlock-6.6.510.37-CN
 scoop install gesu/Mi-Unlock-6.5              # alias: 6.5.406.31
 scoop install gesu/Mi-Unlock-5.5              # alias: 5.5.224.55; all Mi Unlock packages can sit side by side
+scoop install gesu/MiCommunityTool       # miapply; from PyPI with uv, needs internet
 scoop install gesu/MiFlash-2020             # last official build, 2020.3.14
 scoop install gesu/MiFlash-2022        # newest build, from a fan site; both can be installed
 scoop install gesu/MiFlash             # alias of MiFlash-2022
+scoop install gesu/MiTool                # mitool; from PyPI with uv, needs internet
+scoop install gesu/MiUnlockTool          # miunlock; from PyPI with uv, needs internet
 scoop install gesu/MTKClient           # latest release; builds with uv, needs internet
 scoop install gesu/MTKClient-Git       # upstream main; install one of the two
 scoop install gesu/mtk_uartboot
+scoop install gesu/Penumbra              # antumbra, MediaTek; USB through MediaTek VCOM or Zadig
 scoop install gesu/platform-tools      # adb and fastboot; conflicts with main/adb
 scoop install gesu/QDL                 # EDL; USB through the Qualcomm driver or Zadig
 scoop install gesu/UAD-ng              # installs gesu/platform-tools for adb

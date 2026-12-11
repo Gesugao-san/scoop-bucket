@@ -58,10 +58,10 @@ From [awesome-xiaomi-bootloader-unlock](https://github.com/topminipie/awesome-xi
 
 | Tool | License | Notes |
 |---|---|---|
-| [MiForge](https://github.com/orgs/MiForge/repositories): MiUnlockTool, MiTool, MiCommunityTool | Apache-2.0 | Open-source replacements for Mi Unlock and for the Xiaomi Community application step; Windows, Linux, macOS, Termux. Candidates for the bucket. |
-| [XiaoMiToolV2](https://github.com/francescotescari/XiaoMiToolV2) | Apache-2.0 | Abandoned; a fork fixes Linux, Windows untested. |
+| [MiForge](https://github.com/orgs/MiForge/repositories): MiUnlockTool, MiTool, MiCommunityTool | Apache-2.0; MiCommunityTool MIT (the awesome list says Apache-2.0) | Open-source replacements for Mi Unlock and for the Xiaomi Community application step; Windows, Linux, macOS, Termux. In the bucket as [`MiUnlockTool`](../packages/miunlocktool.md), [`MiTool`](../packages/mitool.md) and [`MiCommunityTool`](../packages/micommunitytool.md). |
+| [XiaoMiToolV2](https://github.com/francescotescari/XiaoMiToolV2) | Apache-2.0 | Abandoned upstream; already in the bucket as [`XiaoMiTool-V2`](../packages/xiaomitool-v2.md). |
 | [MTKClient](https://github.com/bkerler/mtkclient) | GPL-3.0 | Already in the bucket ([`MTKClient`](../packages/mtkclient.md)); unlocks some MediaTek phones without Xiaomi's permission. |
-| [Penumbra](https://github.com/shomykohai/penumbra), [Umbrage](https://github.com/progzone122/umbrage) | AGPL-3.0 | The same for MediaTek, Umbrage being a GUI on Penumbra. Candidates for the bucket. |
+| [Penumbra](https://github.com/shomykohai/penumbra), [Umbrage](https://github.com/progzone122/umbrage) | AGPL-3.0 | The same for MediaTek, Umbrage being a GUI on Penumbra. Penumbra is in the bucket as [`Penumbra`](../packages/penumbra.md); Umbrage has no Windows release yet (`TODO.md`). |
 | [HyperSploit](https://github.com/TheAirBlow/HyperSploit), [Xiaomi HyperOS BootLoader Bypass](https://github.com/MlgmXyysd/Xiaomi-HyperOS-BootLoader-Bypass) | MPL-2.0, custom | Patched by Xiaomi in HyperOS 2.0.203.0; not planned. |
 | [Termux-MiUnlock](https://github.com/RohitVerma882/termux-miunlock) | closed source | For Termux; not planned. |
 | [miunlocktool](https://github.com/AsInsideOut/miunlocktool) | no license | Times the Xiaomi Community application at midnight Beijing time; cannot be packaged without a license. |
