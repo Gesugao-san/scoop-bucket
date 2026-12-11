@@ -8,13 +8,16 @@
     },
     "notes": [
         "antumbra is the command (a text UI and CLI); upstream's docs: https://penumbra.itssho.my/",
-        "USB driver: the MediaTek preloader/BROM port needs MediaTek's VCOM driver, or WinUSB/libusb bound with Zadig",
+        "USB driver: the MediaTek preloader/BROM port needs MediaTek's VCOM driver (suggested gesu/MediaTek-VCOM-Driver), or WinUSB/libusb bound with Zadig",
         "(suggested gesu/Zadig) for the 'linecode' (Kamakiri2) exploit.",
         "Settings: %APPDATA%\\antumbra\\config.toml (outside Scoop's persist, kept on uninstall).",
         "Writing, erasing and unlocking change the device and can brick it; unlocking wipes userdata."
     ],
     "suggest": {
-        "USB driver": "gesu/Zadig"
+        "USB driver": [
+            "gesu/MediaTek-VCOM-Driver",
+            "gesu/Zadig"
+        ]
     },
     "architecture": {
         "64bit": {
