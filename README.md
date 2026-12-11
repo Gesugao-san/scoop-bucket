@@ -525,8 +525,11 @@ scoop install gesu/yt-dlp-nightly   # nightly; install one of the two; installs 
 |---|---|---|
 | 📌 [`ShareX`](docs/packages/sharex.md) | [getsharex.com](https://getsharex.com/) ([ShareX/ShareX](https://github.com/ShareX/ShareX), GPL-3.0 or later) | Screen capture, recording, OCR and uploads with hotkeys and workflows; portable, data in persist, imports a standalone copy's settings |
 | [`Claude-Desktop`](docs/packages/claude-desktop.md) | [claude.com/download](https://claude.com/download) (Anthropic, proprietary) | Claude app for Windows, official MSIX for all users (Cowork included) |
-| [`OpenClaw`](docs/packages/openclaw.md) | [openclaw/openclaw](https://github.com/openclaw/openclaw) ([openclaw.ai](https://openclaw.ai), MIT) | Self-hosted AI assistant in your chat apps: CLI and Gateway from npm; needs Node.js |
+| [`OpenClaw`](docs/packages/openclaw.md) | [openclaw/openclaw](https://github.com/openclaw/openclaw) ([openclaw.ai](https://openclaw.ai), MIT) | Self-hosted AI assistant through your chat apps: the CLI, from npm (since 11 Dec 2026 without the Gateway) |
+| [`OpenClaw-Gateway`](docs/packages/openclaw-gateway.md) | [openclaw/openclaw](https://github.com/openclaw/openclaw) (MIT) | The OpenClaw Gateway as a Scheduled Task; sets up the service of OpenClaw |
+| [`OpenClaw-Dashboard`](docs/packages/openclaw-dashboard.md) | [openclaw/openclaw](https://github.com/openclaw/openclaw) (MIT) | Scoop Apps shortcut to the Gateway's web Control UI |
 | [`OpenClaw-Hub`](docs/packages/openclaw-hub.md) | [openclaw/openclaw-windows-node](https://github.com/openclaw/openclaw-windows-node) (MIT) | OpenClaw's Windows tray app (OpenClaw Companion); official per-user setup |
+| [`ClawHub`](docs/packages/clawhub.md) | [openclaw/clawhub](https://github.com/openclaw/clawhub) ([clawhub.ai](https://clawhub.ai), MIT) | CLI of ClawHub, the public skill and plugin registry for OpenClaw; from npm |
 | [`Ollama`](docs/packages/ollama.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Runs large language models locally with an API; CLI and server, NVIDIA CUDA, Vulkan, CPU |
 | [`Ollama-ROCm`](docs/packages/ollama-rocm.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Ollama plus upstream's ROCm libraries for AMD Radeon GPUs |
 | [`Ollama-App`](docs/packages/ollama-app.md) | [ollama/ollama](https://github.com/ollama/ollama) ([ollama.com](https://ollama.com), MIT) | Ollama with its official tray app and chat window, unpacked from the setup |
@@ -548,7 +551,10 @@ scoop install gesu/Everything       # stable; install one of the two
 scoop install gesu/Everything-beta  # 1.5 beta; install one of the two
 scoop install -g gesu/Claude-Desktop   # global, elevated
 scoop install gesu/OpenClaw       # needs Node.js 24.16+ or 26.1+: scoop install gesu/NodeJS-LTS
+scoop install gesu/OpenClaw-Gateway  # the Gateway as a Scheduled Task; installs OpenClaw
+scoop install gesu/OpenClaw-Dashboard  # shortcut to the Control UI
 scoop install gesu/OpenClaw-Hub   # per user; runs the official setup
+scoop install gesu/ClawHub        # needs Node.js 22.13+ or 24+
 scoop install gesu/Ollama         # install one of the three; conflicts with main/ollama
 scoop install gesu/Ollama-ROCm    # install one of the three; AMD Radeon with ROCm
 scoop install gesu/Ollama-App     # install one of the three; tray app

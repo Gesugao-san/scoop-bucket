@@ -4,6 +4,26 @@ Breaking changes in this bucket: packages renamed, removed or split, settings th
 
 Newest first. Each entry says what changed, whom it affects and what to do.
 
+## 2026-12-11: OpenClaw split into OpenClaw, OpenClaw-Gateway and OpenClaw-Dashboard
+
+[`OpenClaw`](docs/packages/openclaw.md) used to install the CLI and stand for the Gateway: onboarding with `--install-daemon` and refreshing the Gateway's Scheduled Task after updates. It is now split by role:
+
+| Package | Role |
+|---|---|
+| `OpenClaw` | the CLI and the code, from npm; still stops and refreshes a running Gateway task around its own updates, since the task runs `node` from its folder |
+| [`OpenClaw-Gateway`](docs/packages/openclaw-gateway.md) (new) | registers the Gateway as a Scheduled Task on install, removes it on uninstall, *OpenClaw Gateway* status shortcut |
+| [`OpenClaw-Dashboard`](docs/packages/openclaw-dashboard.md) (new) | *OpenClaw Dashboard* shortcut to the Control UI |
+
+**If you installed `OpenClaw` before this change and run the Gateway**: install the Gateway package, which takes the existing task over as it is (nothing is re-registered), so uninstalling it later removes the task cleanly:
+
+```powershell
+scoop update OpenClaw
+scoop install gesu/OpenClaw-Gateway
+scoop install gesu/OpenClaw-Dashboard   # optional
+```
+
+Data in `%USERPROFILE%\.openclaw` is not touched. Without `OpenClaw-Gateway`, the Gateway keeps running and updating as before; only `scoop uninstall OpenClaw` now points to `OpenClaw-Gateway` for removing the task.
+
 ## 2026-12-10: My nickname and scoop bucket name changed
 
 | Old | New |

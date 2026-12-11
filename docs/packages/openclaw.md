@@ -7,7 +7,19 @@
 | Install | `scoop install gesu/OpenClaw` |
 | UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=OpenClaw) (`unigetui://package?manager=scoop&source=gesu&id=OpenClaw`) |
 
-[OpenClaw](https://openclaw.ai), a self-hosted AI assistant: you talk to it through chat apps you already use (Telegram, Discord, Slack, WhatsApp, iMessage and others), and it runs on your own machine with the model provider you choose. This package is the command-line interface and the **Gateway**, the local service that holds sessions, tools and channel connections. The desktop tray app is the separate package [`OpenClaw-Hub`](openclaw-hub.md).
+[OpenClaw](https://openclaw.ai), a self-hosted AI assistant: you talk to it through chat apps you already use (Telegram, Discord, Slack, WhatsApp, iMessage and others), and it runs on your own machine with the model provider you choose. This package is the command-line interface. OpenClaw is split into packages by role:
+
+| Package | Role |
+|---|---|
+| `OpenClaw` (this one) | the CLI and the code, from npm |
+| [`OpenClaw-Gateway`](openclaw-gateway.md) | runs the **Gateway**, the local service that holds sessions, tools and channel connections, as a Scheduled Task |
+| [`OpenClaw-Dashboard`](openclaw-dashboard.md) | a Scoop Apps shortcut to the Gateway's web Control UI |
+| [`OpenClaw-Hub`](openclaw-hub.md) | the Windows tray app |
+| [`ClawHub`](clawhub.md) | the CLI of the public skill registry |
+
+The CLI alone is enough to talk to a Gateway on another machine or to manage config and skills.
+
+**Since 11 December 2026** this package no longer stands for the Gateway: see the [CHANGELOG](../../CHANGELOG.md#2026-12-11-openclaw-split-into-openclaw-openclaw-gateway-and-openclaw-dashboard).
 
 ## How it installs
 
@@ -18,10 +30,11 @@ OpenClaw is published as the npm package [`openclaw`](https://www.npmjs.com/pack
 ## First run
 
 ```powershell
-openclaw onboard --install-daemon
+openclaw onboard
+scoop install gesu/OpenClaw-Gateway
 ```
 
-Onboarding asks for a model provider and its key, the channels to connect, and sets up the Gateway to start on its own: a Scheduled Task named *OpenClaw Gateway* (from an elevated console it can start before you log on), or a login item in the Startup folder when the task cannot be created. Then `openclaw gateway status` and `openclaw dashboard` (the Control UI in the browser). *Scoop Apps* gets an **OpenClaw** shortcut to `OpenClaw-help.cmd`, a micro-launcher (not `OpenClaw.cmd`: Windows ignores case, and that name is npm's `openclaw.cmd`) that shows the version and these first steps.
+Onboarding asks for a model provider and its key and the channels to connect. [`OpenClaw-Gateway`](openclaw-gateway.md) then registers the Gateway to start on its own (`openclaw onboard --install-daemon` does both in one go): a Scheduled Task named *OpenClaw Gateway* (from an elevated console it can start before you log on), or a login item in the Startup folder when the task cannot be created. Then `openclaw gateway status` and `openclaw dashboard` (the Control UI in the browser). *Scoop Apps* gets an **OpenClaw** shortcut to `OpenClaw-help.cmd`, a micro-launcher (not `OpenClaw.cmd`: Windows ignores case, and that name is npm's `openclaw.cmd`) that shows the version and these first steps.
 
 ## Updates
 
@@ -33,7 +46,7 @@ Everything OpenClaw keeps is in `%USERPROFILE%\.openclaw` (or the folder in `OPE
 
 ## Uninstalling
 
-Run `openclaw gateway uninstall` first, which removes the Scheduled Task. If you do not, `scoop uninstall OpenClaw` warns that the task stays and will fail to start; delete it in Task Scheduler. See upstream's [uninstall guide](https://github.com/openclaw/openclaw/blob/HEAD/docs/install/uninstall.md) for removing the data too.
+Uninstall `OpenClaw-Gateway` first (it runs `openclaw gateway uninstall`, which removes the Scheduled Task), or run that command yourself. If the task is still there, `scoop uninstall OpenClaw` warns that it stays and will fail to start; delete it in Task Scheduler. See upstream's [uninstall guide](https://github.com/openclaw/openclaw/blob/HEAD/docs/install/uninstall.md) for removing the data too.
 
 ## Security
 
