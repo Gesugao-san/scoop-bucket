@@ -1,0 +1,65 @@
+{
+    "version": "26.1201.5006.0",
+    "description": "Codex app: OpenAI's desktop app for Codex agents (parallel threads, worktrees, review), Windows sandbox. The Microsoft Store package, installed from Microsoft's own Store delivery service.",
+    "homepage": "https://developers.openai.com/codex/app/windows",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://openai.com/policies/terms-of-use"
+    },
+    "notes": [
+        "Installs the Store package OpenAI.Codex (Store ID 9PLM9XGG6VKS) for your account, downloaded from the Microsoft",
+        "Store's delivery service (the same files the Store gets), with the frameworks it needs. Nothing is downloaded if this",
+        "version or a newer one is installed already. Sign in with your ChatGPT account.",
+        "'scoop uninstall' leaves the app installed; to remove it: Get-AppxPackage OpenAI.Codex | Remove-AppxPackage",
+        "The Store may also update the app; Scoop's version then only records what was installed through it.",
+        "The terminal version is gesu/Codex; both share %USERPROFILE%\\.codex."
+    ],
+    "url": "https://raw.githubusercontent.com/ges4/bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE",
+    "hash": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+    "pre_install": [
+        "if ($global) { error \"Store apps are installed per user: install without -g: scoop install $app\"; break }"
+    ],
+    "installer": {
+        "script": [
+            "# scripts/common/StoreApp.ps1 asks the Store's delivery service (FE3) for this version, checks each file against",
+            "# Microsoft's SHA-256 and installs it with Add-AppxPackage.",
+            "$script = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\StoreApp.ps1'",
+            "try {",
+            "  & $script -CategoryId 'fdf7dba1-a7bc-4592-ad8e-04aa3b974675' -Name 'OpenAI.Codex' -Version $version -WorkDir \"$dir\\_download\" | ForEach-Object { info $_ }",
+            "} catch { error $_.Exception.Message; break }",
+            "finally { Remove-Item -LiteralPath \"$dir\\_download\" -Recurse -Force -ErrorAction SilentlyContinue }",
+            "",
+            "# The 'Codex Desktop' shortcut in Scoop Apps starts the Store app; its AppID is looked up, not guessed.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: Codex Desktop: starts the Store app OpenAI.Codex.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'powershell -NoProfile -Command \"$a = Get-StartApps | Where-Object AppID -like ''OpenAI.Codex_*'' | Select-Object -First 1; if ($a) { Start-Process (''shell:AppsFolder\\'' + $a.AppID) } else { Write-Host ''The Codex app is not installed.''; pause }\"',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\Codex-Desktop.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -ne 'uninstall') { return }",
+            "info 'The Codex app stays installed: remove it with Get-AppxPackage OpenAI.Codex | Remove-AppxPackage'"
+        ]
+    },
+    "shortcuts": [
+        [
+            "Codex-Desktop.cmd",
+            "Codex Desktop"
+        ]
+    ],
+    "checkver": {
+        "script": [
+            "# $Dir is the bucket folder checkver runs on; the script asks the Store's delivery service for the newest version. A failure is skipped and recorded, so it does not abort the whole Excavator run (docs/automation.md#failing-checkver-scripts).",
+            "try { & (Join-Path $Dir '..\\scripts\\common\\StoreApp.ps1') -CategoryId 'fdf7dba1-a7bc-4592-ad8e-04aa3b974675' -Name 'OpenAI.Codex' -Latest } catch { Write-Warning \"Codex-Desktop: checkver failed, skipped: $($_.Exception.Message)\"; if ($env:CHECKVER_FAILURES) { Add-Content -LiteralPath $env:CHECKVER_FAILURES -Value \"Codex-Desktop: $($_.Exception.Message)\" } }"
+        ],
+        "regex": "^([\\d.]+)$"
+    },
+    "autoupdate": {
+        "url": "https://raw.githubusercontent.com/ges4/bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE"
+    }
+}
