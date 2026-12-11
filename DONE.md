@@ -2,6 +2,11 @@
 
 Entries moved out of [`TODO.md`](TODO.md): packages that were added, and entries that were dropped or replaced, newest first, each with what became of it.
 
+## 11 Dec 2026
+
+- [x] **`Samsung-Magician` does not update** (reported 11 Dec 2026; stuck at 9.0.2.500). Cause found: Samsung renamed the file, `Samsung_Magician_installer_Official_9.1.0.230.exe` (lower-case *installer*, uploaded 10 Dec 2026 under `SW/202612/20261210160815011/`), and the `checkver` regex matches only `Installer`. Fix: make the regex case-insensitive and take the file name into the URL (`$matchName`) instead of rebuilding it in `autoupdate`; then check that the 9.1 installer still unpacks the same way.
+  Fixed in `Samsung-Magician` 9.1.0.230: the `checkver` regex is case-insensitive and captures the whole file name (`Installer` or `Setup`, any suffix, optional `v`), and autoupdate uses it as found (`$matchFile`).
+
 ## 8 Dec 2026
 
 - [x] **Ahwoo Neutrino**: the Ahwoo desktop client ([neutrino.ahwoo.com](https://neutrino.ahwoo.com/), by RocketWerkz; store and launcher for Kitten Space Agency and others), beta, 2026.12.41.1788 (6 Dec 2026). Signed `AhwooInstaller.exe` for win-x64 (57.9 MB) from `https://neutrino.ahwoo.com/download`; also Linux tar.gz. To check: licence, installer type (Velopack/Squirrel? unpackable?), its own updater (a self-updating client: Scoop only installs, `checkver` against the download redirect?), where it keeps settings and games (games stay on uninstall, says the page), name (`Ahwoo-Neutrino` or `Ahwoo`).
