@@ -111,7 +111,7 @@
             "    $Result[$Arch] = @{ Version = $Version; Path = ($Codebase -replace '^https://dl\\.google\\.com/release2/chrome/', '') + $Package.GetAttribute('name') }",
             "}",
             "$Versions = @($Result.Values.Version | Select-Object -Unique)",
-            "if ($Versions.Count -ne 1) { throw \"Architectures disagree ($($Versions -join ', ')): wait until Google ships one version for all.\" }",
+            "if ($Versions.Count -ne 1) { Write-Warning \"Architectures disagree ($($Versions -join ', ')): skipped until Google ships one version for all.\"; return }",
             "Write-Output (@($Versions[0]) + ($Archs | ForEach-Object { $Result[$_].Path }) -join ',')"
         ],
         "regex": "(?<version>[\\d.]+),(?<archx64>[^,]+),(?<archx86>[^,]+),(?<archarm64>[^,]+)"
