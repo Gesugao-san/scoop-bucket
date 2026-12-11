@@ -11,7 +11,7 @@ The Calculator that comes with Windows, for putting it back after it was removed
 
 ## How it installs
 
-The package downloads nothing itself but the bucket's `LICENSE` (Scoop needs a download). Its installer, [`scripts/windows-calculator/StoreApp.ps1`](../../scripts/windows-calculator/StoreApp.ps1), does what the Store does:
+The package downloads nothing itself but the bucket's `LICENSE` (Scoop needs a download). Its installer, [`scripts/common/StoreApp.ps1`](../../scripts/common/StoreApp.ps1), does what the Store does:
 
 1. asks the Store's delivery service (FE3, `fe3.delivery.mp.microsoft.com`) for Calculator's packages, by its Store category `e632fe90-a5ba-43aa-bf81-9de8413e83d8`; the answer lists every version and the frameworks with their SHA-256 digests;
 2. takes the bundle of the package's version, gets a short-lived download link for it and checks the file against Microsoft's SHA-256;
