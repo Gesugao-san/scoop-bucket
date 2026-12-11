@@ -321,7 +321,7 @@ More drivers for [`Android-Drivers-All`](docs/packages/android-drivers-all.md), 
 
 ## AI
 
-- [ ] **Batch asked for on 11 Dec 2026** (decisions taken): Zed; Cline and Kilo Code as CLI packages (npm) **plus** a package each that installs the VS Code/Cursor extension (`code --install-extension`); OpenCode Desktop (next to `opencode`, the CLI); Codex CLI and Codex Desktop; WSL (MSI from microsoft/WSL, global only) plus `WSL-pre` for pre-releases; Cursor; ClawHub ([openclaw/clawhub](https://github.com/openclaw/clawhub)); *OpenClaw UI*: a separate app, still to be named by the user (OpenClaw Gateway is `OpenClaw`, OpenClaw Companion is `OpenClaw-Hub`).
+- [ ] **Batch asked for on 11 Dec 2026**: all added (Zed, Cline and Kilo-Code with their -Extension packages, OpenCode-Desktop, Codex, Codex-Desktop, WSL and WSL-pre, Cursor, ClawHub, OpenClaw split); to move to DONE.md once checked on Windows.
 - [ ] **From [Lists of open-source artificial intelligence software](https://enwp.org/Lists_of_open-source_artificial_intelligence_software)**:; go through the list and pick the programs that make sense as Windows packages. Libraries, frameworks (PyTorch, TensorFlow, scikit-learn, LangChain…), model weights and hosted services (Colab) are not packages here. Candidates seen on the page:
  - coding agents: Codex CLI, Cline (CLI), goose (desktop and CLI), Kilo Code (CLI), Hermes Agent, Pi, Oh My Pi, OpenHands; OpenCode is in the bucket (`opencode`, 5 Dec 2026);
  - editor: Zed;

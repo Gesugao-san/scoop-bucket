@@ -9,7 +9,7 @@
     "notes": [
         "Command: cline. The 'Cline' shortcut in Scoop Apps opens it in your profile folder.",
         "Config, sessions and keys live in %USERPROFILE%\\.cline, outside Scoop: they survive updates and uninstall.",
-        "The VS Code / Cursor extension is a separate package: gesu/Cline-Extension (planned)."
+        "The VS Code / Cursor extension is a separate package: gesu/Cline-Extension."
     ],
     "architecture": {
         "64bit": {
@@ -81,5 +81,8 @@
                 }
             }
         }
+    },
+    "suggest": {
+        "Editor extension": "gesu/Cline-Extension"
     }
 }

@@ -9,7 +9,7 @@
     "notes": [
         "Commands: kilo (and kilocode). The 'Kilo Code' shortcut in Scoop Apps opens it in your profile folder.",
         "Config, sessions and keys live in your profile, outside Scoop: they survive updates and uninstall.",
-        "The VS Code / Cursor extension is a separate package: gesu/Kilo-Code-Extension (planned)."
+        "The VS Code / Cursor extension is a separate package: gesu/Kilo-Code-Extension."
     ],
     "architecture": {
         "64bit": {
@@ -109,5 +109,8 @@
                 }
             }
         }
+    },
+    "suggest": {
+        "Editor extension": "gesu/Kilo-Code-Extension"
     }
 }
