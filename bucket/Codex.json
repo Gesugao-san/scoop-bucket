@@ -1,0 +1,83 @@
+{
+    "version": "0.177.0",
+    "description": "Codex CLI: OpenAI's AI coding agent for the terminal (TUI), with the Windows sandbox and ripgrep it ships with.",
+    "homepage": "https://github.com/openai/codex",
+    "license": {
+        "identifier": "Apache-2.0",
+        "url": "https://github.com/openai/codex/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Command: codex. The 'Codex' shortcut in Scoop Apps opens it in your profile folder.",
+        "Sign in with 'codex login' (ChatGPT account) or set OPENAI_API_KEY.",
+        "Config, sessions and credentials live in %USERPROFILE%\\.codex (CODEX_HOME), outside Scoop: they survive updates and uninstall."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.0/codex-package-x86_64-pc-windows-msvc.tar.gz",
+            "hash": "3df6357fd386ac8426ae8ada2e4749b0fea33f0ef23b0ea56dcd8af949f82f08"
+        },
+        "arm64": {
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.0/codex-package-aarch64-pc-windows-msvc.tar.gz",
+            "hash": "6221f390eb9971d33b9c6ce54c0bea022285419cc04ae74bc50b03aaf822491f"
+        }
+    },
+    "pre_install": [
+        "# Other copies of the same commands (scripts/common/Find-CommandConflict.ps1): another Scoop app with the same shims",
+        "# stops a fresh install; a copy installed without Scoop only gets a warning.",
+        "if ($cmd -eq 'install') {",
+        "  $bucketDir = if ($bucket) { Find-BucketDirectory -Name $bucket -Root } else { $null }",
+        "  $finder = if ($bucketDir) { Join-Path $bucketDir 'scripts\\common\\Find-CommandConflict.ps1' } else { $null }",
+        "  if ($finder -and (Test-Path -LiteralPath $finder)) {",
+        "    $found = @(& $finder -App $app -Command 'codex' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
+        "    $owners = @($found | Where-Object Kind -eq 'Scoop' | ForEach-Object Owner | Select-Object -Unique)",
+        "    if ($owners) {",
+        "      $list = $owners -join ', '",
+        "      error \"$app conflicts with $list, which is installed and owns the same commands (codex). Run 'scoop uninstall $list' first. Scoop has already downloaded and unpacked ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"",
+        "      break",
+        "    }",
+        "    foreach ($copy in @($found | Where-Object Kind -eq 'Outside')) {",
+        "      $where = $copy.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "      warn \"Another $($copy.Command) is on the PATH, installed without Scoop: $where. Both work; whichever comes first on the PATH answers '$($copy.Command)'. Remove that copy if you want this one to answer.\"",
+        "    }",
+        "  }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "# Codex is a full-screen terminal app working on the current folder. The shortcut opens this micro-launcher,",
+            "# which starts it in your profile folder instead of the app folder.",
+            "$lines = @('@ECHO OFF', ':: Codex: starts the Codex CLI in your profile folder.', ':: Written by the gesu Scoop bucket at install time.', 'CD /D \"%USERPROFILE%\"', 'CALL \"%~dp0bin\\codex.exe\" %*', 'IF ERRORLEVEL 1 PAUSE', '')",
+            "[IO.File]::WriteAllText(\"$dir\\codex-start.cmd\", ($lines -join \"`r`n\"))"
+        ]
+    },
+    "bin": [
+        [
+            "bin\\codex.exe",
+            "codex"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "codex-start.cmd",
+            "Codex"
+        ]
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/openai/codex/releases",
+        "jsonpath": "$..tag_name",
+        "regex": "rust-v(\\d+\\.\\d+\\.\\d+)(?![^\\d]*alpha|[^\\d]*beta|[^\\d]*rc|[^\\d]*preview)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/openai/codex/releases/download/rust-v$version/codex-package-x86_64-pc-windows-msvc.tar.gz"
+            },
+            "arm64": {
+                "url": "https://github.com/openai/codex/releases/download/rust-v$version/codex-package-aarch64-pc-windows-msvc.tar.gz"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/codex-package_SHA256SUMS"
+        }
+    }
+}

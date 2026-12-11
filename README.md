@@ -646,6 +646,7 @@ scoop install gesu/OrcaSlicer        # conflicts with extras/orcaslicer
 | [`Rustup`](docs/packages/rustup.md) | [rustup.rs](https://rustup.rs) ([rust-lang/rustup](https://github.com/rust-lang/rustup), MIT or Apache-2.0) | Rust toolchain installer and manager: rustc and cargo in %USERPROFILE%\.cargo |
 | [`vcpkg`](docs/packages/vcpkg.md) | [microsoft/vcpkg](https://github.com/microsoft/vcpkg) ([vcpkg.io](https://vcpkg.io), MIT) | C and C++ library manager with Visual Studio and CMake integration |
 | [`Claude-Code`](docs/packages/claude-code.md) | [code.claude.com](https://code.claude.com) (Anthropic, proprietary) | Anthropic's agentic coding tool for the terminal; updated by Scoop |
+| [`Codex`](docs/packages/codex.md) | [openai/codex](https://github.com/openai/codex) (Apache-2.0) | OpenAI's Codex CLI, AI coding agent for the terminal |
 | [`opencode`](docs/packages/opencode.md) | [anomalyco/opencode](https://github.com/anomalyco/opencode) ([opencode.ai](https://opencode.ai), MIT) | Open source AI coding agent for the terminal; AVX2 or baseline build picked for the CPU |
 | [`Git`](docs/packages/git.md) | [git-for-windows/git](https://github.com/git-for-windows/git) (GPL-2.0-only) | Git for Windows (PortableGit): git, Git Bash, Git GUI, Credential Manager |
 | [`RenderDoc`](docs/packages/renderdoc.md) | [baldurk/renderdoc](https://github.com/baldurk/renderdoc) ([renderdoc.org](https://renderdoc.org), MIT) | Graphics debugger: frame capture for Vulkan, D3D11/12 and OpenGL; Vulkan capture layer registered |
@@ -674,6 +675,7 @@ scoop install gesu/vcpkg          # conflicts with main/vcpkg; Git recommended
 scoop install gesu/Git            # conflicts with main/git
 scoop install gesu/aria2           # conflicts with main/aria2; Scoop then downloads with it
 scoop install gesu/Claude-Code     # conflicts with main/claude-code
+scoop install gesu/Codex           # conflicts with main/codex
 scoop install gesu/opencode        # conflicts with main/opencode
 scoop install gesu/RenderDoc      # conflicts with extras/renderdoc
 ```
