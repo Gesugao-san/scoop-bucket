@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Dependency-Walker.json`](../../bucket/Dependency-Walker.json) |
 | Upstream | [dependencywalker.com](https://www.dependencywalker.com/) (Steve P. Miller, freeware) |
 | Install | `scoop install gesu/Dependency-Walker` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Dependency-Walker) (`unigetui://package?manager=scoop&source=gesu&id=Dependency-Walker`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Dependency-Walker) (`unigetui://package?manager=scoop&source=gesu&id=Dependency-Walker`) |
 
 Dependency Walker (`depends.exe`): the classic tool that shows the tree of DLLs an exe or DLL loads, with the functions each one imports and exports, and can profile a program to see what it loads at run time. Command `depends`; *Scoop Apps* gets **Dependency Walker**. Help is in `depends.chm` next to the exe.
 

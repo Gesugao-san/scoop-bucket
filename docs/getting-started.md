@@ -69,13 +69,13 @@ If UniGetUI was open, restart it so it finds Scoop.
 
 `main` is already there. Add `extras` (most desktop programs live there, not in `main`) and this bucket:
 
-**In UniGetUI:** *Package Managers* > *Scoop* > *Manage Scoop sources* > *Add source*. For `extras`, pick it from the list. For this bucket, keep *Other*, type `gesu` as *Source name* and `https://github.com/Gesugao-san/scoop-bucket` as *Source URL*, then *Add*.
+**In UniGetUI:** *Package Managers* > *Scoop* > *Manage Scoop sources* > *Add source*. For `extras`, pick it from the list. For this bucket, keep *Other*, type `gesu` as *Source name* and `https://github.com/ges4/bucket` as *Source URL*, then *Add*.
 
 **Or in PowerShell:**
 
 ```powershell
 scoop bucket add extras
-scoop bucket add gesu https://github.com/Gesugao-san/scoop-bucket
+scoop bucket add gesu https://github.com/ges4/bucket
 ```
 
 `gesu` is only a local name; any other works, but the commands in this bucket's documentation use `gesu`. Well-known buckets (`extras`, `games`, `versions`, `nirsoft`, `java` and others) are added by name alone; others need the URL. Add only buckets you trust: a bucket decides what gets downloaded and run on your computer.
@@ -91,7 +91,7 @@ scoop search halloy          # which buckets have it
 scoop install gesu/Halloy    # bucket/program: install from this bucket
 ```
 
-**Or from a link:** every [package page](packages/README.md) of this bucket has a *UniGetUI* line with an **Open in UniGetUI** link. Click it: a small page on [gesugao-san.github.io/open](https://github.com/Gesugao-san/open) turns it into the app link `unigetui://package?manager=scoop&source=gesu&id=Halloy`, the browser asks whether to open UniGetUI, and UniGetUI opens with that package's details; you install it from there. The `unigetui://` link is shown next to it too: paste it into *Run* (`Win+R`) or the address bar if you prefer. The link only finds the package once this bucket is added (step 3), and needs a UniGetUI version that knows these links; an older one does nothing with it. GitHub does not make `unigetui://` links clickable, which is why the page in between exists.
+**Or from a link:** every [package page](packages/README.md) of this bucket has a *UniGetUI* line with an **Open in UniGetUI** link. Click it: a small page on [ges4.github.io/open](https://github.com/ges4/open) turns it into the app link `unigetui://package?manager=scoop&source=gesu&id=Halloy`, the browser asks whether to open UniGetUI, and UniGetUI opens with that package's details; you install it from there. The `unigetui://` link is shown next to it too: paste it into *Run* (`Win+R`) or the address bar if you prefer. The link only finds the package once this bucket is added (step 3), and needs a UniGetUI version that knows these links; an older one does nothing with it. GitHub does not make `unigetui://` links clickable, which is why the page in between exists.
 
 Without `bucket/`, Scoop takes the first bucket that has a program with that name. Read what Scoop prints at the end: the *Notes* tell you where settings are kept and what to do next.
 

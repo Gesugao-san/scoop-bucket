@@ -5,7 +5,7 @@
 | Manifest | [`bucket/NetFx-3.5.json`](../../bucket/NetFx-3.5.json) |
 | Upstream | [Microsoft](https://learn.microsoft.com/dotnet/framework/install/dotnet-35-windows) (proprietary) |
 | Install | `scoop install -g gesu/NetFx-3.5           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=NetFx-3.5) (`unigetui://package?manager=scoop&source=gesu&id=NetFx-3.5`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=NetFx-3.5) (`unigetui://package?manager=scoop&source=gesu&id=NetFx-3.5`) |
 
 .NET Framework 3.5 SP1, which includes 2.0 and 3.0, for programs built for those versions. Microsoft also points 1.1 programs to it, since 1.1 itself cannot be installed on Windows 8 and later ([research](../research/netfx-1.1.md)). Unlike 4.x ([`NetFx-4`](netfx-4.md)), 3.5 is not a download but an optional Windows feature, `NetFx3`, off by default. [`NetFx-3`](netfx-3.md) is an alias of this package, named like `NetFx-4`.
 

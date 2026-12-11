@@ -5,7 +5,7 @@
 | Manifest | [`bucket/VCRedist-7.0.json`](../../bucket/VCRedist-7.0.json) |
 | Upstream | [Microsoft](https://learn.microsoft.com/previous-versions/troubleshoot/visualstudio/general/redistribution-shared-c-runtime-component) (proprietary) |
 | Install | `scoop install -g gesu/VCRedist-7.0           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=VCRedist-7.0) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-7.0`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=VCRedist-7.0) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-7.0`) |
 
 The runtime of Visual C++ .NET 2002 (MSVC 7.0): `msvcr70.dll`, `msvcp70.dll` (7.00.9466), MFC (`mfc70.dll`, `mfc70u.dll` and the nine language DLLs `mfc70chs.dll` … `mfc70kor.dll`) and ATL (`atl70.dll`), 32-bit only, for old programs that expect them in the system folder instead of carrying them next to their exe. [`VCRedist-7`](vcredist-7.md) is an alias of the newest, [`VCRedist-7.1`](vcredist-7.1.md).
 

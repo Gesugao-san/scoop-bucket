@@ -26,20 +26,20 @@ Notes:
 
 ## Running workflows by hand
 
-The three Excavators, TLS, Hashes and CI can be started from the [Actions tab](https://github.com/Gesugao-san/scoop-bucket/actions) (pick the workflow, then **Run workflow**) or with the [GitHub CLI](https://cli.github.com/):
+The three Excavators, TLS, Hashes and CI can be started from the [Actions tab](https://github.com/ges4/bucket/actions) (pick the workflow, then **Run workflow**) or with the [GitHub CLI](https://cli.github.com/):
 
 ```powershell
-gh workflow run excavator-4h.yml -R Gesugao-san/scoop-bucket
-gh workflow run excavator-1d.yml -R Gesugao-san/scoop-bucket
-gh workflow run excavator-4h.yml -R Gesugao-san/scoop-bucket -f force=NetTime,Privoxy
-gh workflow run tls.yml -R Gesugao-san/scoop-bucket
-gh workflow run excavator-1mo.yml -R Gesugao-san/scoop-bucket
-gh workflow run excavator-1mo.yml -R Gesugao-san/scoop-bucket -f dry_run=true
-gh workflow run tls.yml -R Gesugao-san/scoop-bucket -f app=PlanetSide-2*
-gh workflow run hashes.yml -R Gesugao-san/scoop-bucket
-gh workflow run hashes.yml -R Gesugao-san/scoop-bucket -f app=NetTime,Privoxy
-gh workflow run ci.yml -R Gesugao-san/scoop-bucket
-gh run watch -R Gesugao-san/scoop-bucket
+gh workflow run excavator-4h.yml -R ges4/bucket
+gh workflow run excavator-1d.yml -R ges4/bucket
+gh workflow run excavator-4h.yml -R ges4/bucket -f force=NetTime,Privoxy
+gh workflow run tls.yml -R ges4/bucket
+gh workflow run excavator-1mo.yml -R ges4/bucket
+gh workflow run excavator-1mo.yml -R ges4/bucket -f dry_run=true
+gh workflow run tls.yml -R ges4/bucket -f app=PlanetSide-2*
+gh workflow run hashes.yml -R ges4/bucket
+gh workflow run hashes.yml -R ges4/bucket -f app=NetTime,Privoxy
+gh workflow run ci.yml -R ges4/bucket
+gh run watch -R ges4/bucket
 ```
 
 `force` lists manifests that Excavator re-downloads and re-hashes even when the version is unchanged, for when upstream replaces a file without a new version number. `app` limits the TLS check to these manifests (comma-separated, wildcards allowed); in the Hashes run it names manifests to check whatever their hash source. `dry_run` makes the Excavator 1mo run only report: no change to `update-tiers.json`, no issues, no Excavator run. Each Excavator sees only the manifests of its own tier, so `force` works for those only: force a Daily package in Excavator 1d; for an EOL package, run Excavator 1mo or take it out of the EOL list. The issue and PR handlers have no manual run: they need the issue or PR that triggered them.

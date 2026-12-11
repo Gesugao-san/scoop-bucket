@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Netinstall.json`](../../bucket/Netinstall.json) |
 | Upstream | [mikrotik.com](https://mikrotik.com/download) (MikroTik, proprietary; [guide](https://help.mikrotik.com/docs/spaces/ROS/pages/24805390/Netinstall)) |
 | Install | `scoop install gesu/Netinstall` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Netinstall) (`unigetui://package?manager=scoop&source=gesu&id=Netinstall`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Netinstall) (`unigetui://package?manager=scoop&source=gesu&id=Netinstall`) |
 
 MikroTik Netinstall: reinstalls RouterOS on a MikroTik router or switch over Ethernet. The device boots from the network (Etherboot), Netinstall answers its BOOTP request and sends it the RouterOS packages you picked, with or without the old configuration. It is the way back for a device that no longer boots, has a broken RouterOS or a lost password. *Scoop Apps* gets **Netinstall**.
 

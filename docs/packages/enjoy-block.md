@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Enjoy-Block.json`](../../bucket/Enjoy-Block.json) |
 | Upstream | [enjoy-robotics.ru](https://enjoy-robotics.ru/download) (Enjoy Robotics; a rebrand of [OttoDIY/blockly](https://github.com/OttoDIY/blockly), GPL-2.0), [download on Yandex Disk](https://disk.yandex.ru/d/xPntgPoDjNVviw) |
 | Install | `scoop install gesu/Enjoy-Block` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Enjoy-Block) (`unigetui://package?manager=scoop&source=gesu&id=Enjoy-Block`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Enjoy-Block) (`unigetui://package?manager=scoop&source=gesu&id=Enjoy-Block`) |
 
 Enjoy Block is the block-based programming environment that [Enjoy Robotics](https://enjoy-robotics.ru) ships with its robotics kits (Otto, the quadruped, the manipulator, the smart house and others): Blockly blocks that turn into Arduino C++ or MicroPython, with the code shown side by side, a serial monitor and a MicroPython REPL. It compiles and uploads by itself, with the Arduino CLI, the AVR, ESP8266, ESP32, STM32 and Digistump cores, Arduino libraries and a Python 3.7 that come in its own folder; no Arduino IDE is needed. Under the hood it is [Otto Blockly](https://github.com/OttoDIY/blockly) 1.4.7 (an Electron app, `package.json` says `GPL-2.0`) with Enjoy Robotics' name and blocks. Windows x64 only.
 

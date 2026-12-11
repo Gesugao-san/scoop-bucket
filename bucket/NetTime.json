@@ -4,7 +4,7 @@
     "homepage": "https://www.timesynctool.com",
     "license": {
         "identifier": "LicenseRef-NetTime",
-        "url": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/licenses/NetTime.txt"
+        "url": "https://github.com/ges4/bucket/blob/HEAD/licenses/NetTime.txt"
     },
     "notes": [
         "NetTime runs as the Windows service NetTimeSvc (as SYSTEM), created from %ProgramData%\\scoop\\apps\\NetTime\\current\\NetTimeService.exe.",

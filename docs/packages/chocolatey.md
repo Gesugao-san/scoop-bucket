@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Chocolatey.json`](../../bucket/Chocolatey.json) |
 | Upstream | [chocolatey.org](https://chocolatey.org) ([chocolatey/choco](https://github.com/chocolatey/choco), Apache-2.0) |
 | Install | `scoop install -g gesu/Chocolatey` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Chocolatey) (`unigetui://package?manager=scoop&source=gesu&id=Chocolatey`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Chocolatey) (`unigetui://package?manager=scoop&source=gesu&id=Chocolatey`) |
 
 [Chocolatey](https://chocolatey.org), the package manager for Windows programs from the [Community Repository](https://community.chocolatey.org/packages). UniGetUI has a **Chocolatey** source; it can use its own bundled copy or a system one.
 

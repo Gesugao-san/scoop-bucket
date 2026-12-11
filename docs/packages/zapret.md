@@ -5,7 +5,7 @@
 | Manifest | [`bucket/zapret.json`](../../bucket/zapret.json) |
 | Upstream | [bol-van/zapret](https://github.com/bol-van/zapret) (MIT) |
 | Install | `scoop install -g gesu/zapret   # global, from an elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=zapret) (`unigetui://package?manager=scoop&source=gesu&id=zapret`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=zapret) (`unigetui://package?manager=scoop&source=gesu&id=zapret`) |
 
 bol-van's DPI circumvention tool. On Windows it is `winws.exe`, the Windows build of `nfqws`: through [WinDivert](windivert.md) it catches the first packets of TLS, QUIC, HTTP and other connections and splits, reorders or precedes them with fake packets, so that the provider's DPI cannot read the site name, while the site itself gets the real request. Which tricks work depends on the provider; [`zapret-discord-youtube-1`](zapret-discord-youtube-1.md) is a set of ready-made strategies for it, and bol-van's [`docs\readme.md`](https://github.com/bol-van/zapret/blob/HEAD/docs/readme.md) (Russian; `readme.en.md` in English) describes every option.
 

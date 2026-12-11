@@ -13,13 +13,13 @@ Both read the same registry keys as *Add or Remove Programs* and Bulk Crap Unins
 
 Download the files from GitHub (*Raw*, then save) onto that computer, or put them on a USB stick:
 
-- Windows 10, 11, Server 2016 and later: [`Export-InstalledApps.ps1`](https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/main/bin/Export-InstalledApps.ps1). Open *Windows PowerShell* (not PowerShell 7: the Appx module that lists Store apps fails there on some systems) in the folder with the file and run:
+- Windows 10, 11, Server 2016 and later: [`Export-InstalledApps.ps1`](https://raw.githubusercontent.com/ges4/bucket/main/bin/Export-InstalledApps.ps1). Open *Windows PowerShell* (not PowerShell 7: the Appx module that lists Store apps fails there on some systems) in the folder with the file and run:
 
   ```powershell
   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Export-InstalledApps.ps1
   ```
 
-- Any Windows from XP on: [`Export-InstalledApps-Legacy.cmd`](https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/main/bin/Export-InstalledApps-Legacy.cmd) and [`Export-InstalledApps-Legacy.vbs`](https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/main/bin/Export-InstalledApps-Legacy.vbs) into the same folder; double-click the `.cmd`. On 64-bit Windows it starts the 64-bit `cscript`, so both registry views are read.
+- Any Windows from XP on: [`Export-InstalledApps-Legacy.cmd`](https://raw.githubusercontent.com/ges4/bucket/main/bin/Export-InstalledApps-Legacy.cmd) and [`Export-InstalledApps-Legacy.vbs`](https://raw.githubusercontent.com/ges4/bucket/main/bin/Export-InstalledApps-Legacy.vbs) into the same folder; double-click the `.cmd`. On 64-bit Windows it starts the 64-bit `cscript`, so both registry views are read.
 
 Run them as the user whose programs you want: per-user programs and Store apps are those of the account that runs the script. No elevated shell is needed. Windows 11 may come without VBScript in later releases (Microsoft is phasing it out); use the PowerShell script there.
 

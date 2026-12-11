@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DotNet-AspNetCore-10.json`](../../bucket/DotNet-AspNetCore-10.json) |
 | Upstream | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) ([dotnet/aspnetcore](https://github.com/dotnet/aspnetcore), MIT) |
 | Install | `scoop install -g gesu/DotNet-AspNetCore-10           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-AspNetCore-10) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-AspNetCore-10`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=DotNet-AspNetCore-10) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-AspNetCore-10`) |
 
 The **ASP.NET Core 10.0 Hosting Bundle** at 10.0.15, the last release of the 10.0 line, from Microsoft's official installer: the .NET runtime and the ASP.NET Core runtime for x64 and x86, and the **ASP.NET Core Module** (ANCM V2, `aspnetcorev2.dll`), which lets IIS run ASP.NET Core sites. ASP.NET Core 10.0 is supported until 2028-11-14. Programs that bring their own web server on ASP.NET Core (Kestrel) need the runtime too, IIS or not. Every line installs side by side with the others; [`DotNet-AspNetCore-All`](dotnet-aspnetcore-all.md) installs them all, and [`DotNet-AspNetCore`](dotnet-aspnetcore.md) the newest.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/FileZilla.json`](../../bucket/FileZilla.json) |
 | Upstream | [filezilla-project.org](https://filezilla-project.org) (Tim Kosse, GPL-2.0-or-later) |
 | Install | `scoop install gesu/FileZilla` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=FileZilla) (`unigetui://package?manager=scoop&source=gesu&id=FileZilla`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=FileZilla) (`unigetui://package?manager=scoop&source=gesu&id=FileZilla`) |
 
 [FileZilla](https://filezilla-project.org) Client: an FTP, FTPS and SFTP client with local and remote panes, a site manager, a transfer queue, directory comparison and synchronized browsing.
 

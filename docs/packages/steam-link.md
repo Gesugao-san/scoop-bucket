@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Steam-Link.json`](../../bucket/Steam-Link.json) |
 | Upstream | [store.steampowered.com/remoteplay](https://store.steampowered.com/remoteplay) (Valve, freeware) |
 | Install | `scoop install gesu/Steam-Link` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Steam-Link) (`unigetui://package?manager=scoop&source=gesu&id=Steam-Link`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Steam-Link) (`unigetui://package?manager=scoop&source=gesu&id=Steam-Link`) |
 
 Steam Link: Valve's app that plays games from another PC running Steam on this one, streamed over the local network (Steam Remote Play): pair it with the gaming PC by PIN, then use controllers, keyboard and mouse here. *Scoop Apps* gets **Steam Link**. Windows 10 and later; Valve strongly recommends a wired network.
 

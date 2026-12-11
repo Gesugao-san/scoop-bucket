@@ -5,7 +5,7 @@
 | Manifest | [`bucket/simplewall-beta.json`](../../bucket/simplewall-beta.json) |
 | Upstream | [henrypp/simplewall](https://github.com/henrypp/simplewall) (Henry++, GPL-3.0) |
 | Install | `scoop install gesu/simplewall-beta` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=simplewall-beta) (`unigetui://package?manager=scoop&source=gesu&id=simplewall-beta`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=simplewall-beta) (`unigetui://package?manager=scoop&source=gesu&id=simplewall-beta`) |
 
 The beta builds of [simplewall](simplewall.md): the newest release upstream publishes, stable or not. Today that is the 3.9 branch (3.9.2.1, 21 November 2026), which upstream's own history marks *Beta*; the stable package stays on 3.8.7. Everything else (portable settings, filters removed on uninstall, startup task, warnings about other firewalls) works as in [`simplewall`](simplewall.md).
 

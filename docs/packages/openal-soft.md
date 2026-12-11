@@ -5,7 +5,7 @@
 | Manifest | [`bucket/OpenAL-Soft.json`](../../bucket/OpenAL-Soft.json) |
 | Upstream | [openal-soft.org](https://openal-soft.org) ([kcat/openal-soft](https://github.com/kcat/openal-soft), LGPL-2.0-or-later) |
 | Install | `scoop install -g gesu/OpenAL-Soft          # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=OpenAL-Soft) (`unigetui://package?manager=scoop&source=gesu&id=OpenAL-Soft`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=OpenAL-Soft) (`unigetui://package?manager=scoop&source=gesu&id=OpenAL-Soft`) |
 
 OpenAL Soft, the software implementation of the OpenAL 3D audio API: HRTF for headphones, surround output up to 7.1 and Ambisonics, and devices for every Windows audio endpoint. Upstream's `openal-soft-<version>-bin.zip` from the GitHub release, unpacked as it is; one archive for 32-bit and 64-bit Windows. No ARM64 build exists.
 

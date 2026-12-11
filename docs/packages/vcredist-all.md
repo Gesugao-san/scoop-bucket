@@ -5,7 +5,7 @@
 | Manifest | [`bucket/VCRedist-All.json`](../../bucket/VCRedist-All.json) |
 | Upstream | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) |
 | Install | `scoop install -g gesu/VCRedist-All           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=VCRedist-All) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-All`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=VCRedist-All) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-All`) |
 
 Every Microsoft Visual C++ Redistributable at once, each in its last release: a package that `depends` on [`VCRedist-7.0`](vcredist-7.0.md), [`VCRedist-7.1`](vcredist-7.1.md), [`VCRedist-8`](vcredist-8.md), [`VCRedist-9`](vcredist-9.md), [`VCRedist-10`](vcredist-10.md), [`VCRedist-11`](vcredist-11.md), [`VCRedist-12`](vcredist-12.md) and [`VCRedist-14`](vcredist-14.md) (2015 to 2026). Each of them installs only what Windows does not have yet, for x64 and x86 (on 64-bit and ARM64 Windows) or x86 alone (on 32-bit Windows). Useful on a fresh Windows, before old programs and games ask for a runtime one at a time.
 

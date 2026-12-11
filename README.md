@@ -1,13 +1,13 @@
 <h1 align="center"><img src="misc/title/title.gif" alt="scoop-bucket"></h1>
 
 <p align="center">
-  <a href="#usage"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gesugao-san/presskit/main/badges/install-with-scoop-light.svg"><img src="https://raw.githubusercontent.com/Gesugao-san/presskit/main/badges/install-with-scoop.svg" alt="Install with Scoop" height="56"></picture></a>
-  <a href="#usage"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gesugao-san/presskit/main/badges/manage-with-unigetui-light.svg"><img src="https://raw.githubusercontent.com/Gesugao-san/presskit/main/badges/manage-with-unigetui.svg" alt="Manage with UniGetUI" height="56"></picture></a>
+  <a href="#usage"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ges4/presskit/main/badges/install-with-scoop-light.svg"><img src="https://raw.githubusercontent.com/ges4/presskit/main/badges/install-with-scoop.svg" alt="Install with Scoop" height="56"></picture></a>
+  <a href="#usage"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ges4/presskit/main/badges/manage-with-unigetui-light.svg"><img src="https://raw.githubusercontent.com/ges4/presskit/main/badges/manage-with-unigetui.svg" alt="Manage with UniGetUI" height="56"></picture></a>
 </p>
 
-[![CI](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/ci.yml/badge.svg)](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/ci.yml) [![Excavator 4h](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/excavator-4h.yml/badge.svg)](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/excavator-4h.yml) [![Excavator 1d](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/excavator-1d.yml/badge.svg)](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/excavator-1d.yml) [![Excavator 1mo](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/excavator-1mo.yml/badge.svg)](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/excavator-1mo.yml) [![TLS](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/tls.yml/badge.svg)](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/tls.yml) [![Hashes](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/hashes.yml/badge.svg)](https://github.com/Gesugao-san/scoop-bucket/actions/workflows/hashes.yml)
+[![CI](https://github.com/ges4/bucket/actions/workflows/ci.yml/badge.svg)](https://github.com/ges4/bucket/actions/workflows/ci.yml) [![Excavator 4h](https://github.com/ges4/bucket/actions/workflows/excavator-4h.yml/badge.svg)](https://github.com/ges4/bucket/actions/workflows/excavator-4h.yml) [![Excavator 1d](https://github.com/ges4/bucket/actions/workflows/excavator-1d.yml/badge.svg)](https://github.com/ges4/bucket/actions/workflows/excavator-1d.yml) [![Excavator 1mo](https://github.com/ges4/bucket/actions/workflows/excavator-1mo.yml/badge.svg)](https://github.com/ges4/bucket/actions/workflows/excavator-1mo.yml) [![TLS](https://github.com/ges4/bucket/actions/workflows/tls.yml/badge.svg)](https://github.com/ges4/bucket/actions/workflows/tls.yml) [![Hashes](https://github.com/ges4/bucket/actions/workflows/hashes.yml/badge.svg)](https://github.com/ges4/bucket/actions/workflows/hashes.yml)
 
-Personal [Scoop](https://scoop.sh) [bucket](https://github.com/ScoopInstaller/Scoop/wiki/Buckets) by [Gesugao-san](https://github.com/Gesugao-san), automated by [CI](https://github.com/ges4/bucket/tree/main/.github/workflows) and by [Claude](https://claude.ai): GitHub [Actions](https://github.com/features/actions) keep manifests up to date and check them (see [Automation](docs/automation.md)), and Claude researches, writes and maintains the packages with the [skill](skills/scoop-bucket-add/SKILL.md) kept here.
+Personal [Scoop](https://scoop.sh) [bucket](https://github.com/ScoopInstaller/Scoop/wiki/Buckets) by [ges4](https://github.com/ges4), automated by [CI](https://github.com/ges4/bucket/tree/main/.github/workflows) and by [Claude](https://claude.ai): GitHub [Actions](https://github.com/features/actions) keep manifests up to date and check them (see [Automation](docs/automation.md)), and Claude researches, writes and maintains the packages with the [skill](skills/scoop-bucket-add/SKILL.md) kept here.
 
 Breaking changes (renamed or removed packages and what to do about them) are listed in the [CHANGELOG](CHANGELOG.md).
 
@@ -77,7 +77,7 @@ scoop install 7zip git aria2
 Add the bucket once:
 
 ```powershell
-scoop bucket add gesu https://github.com/Gesugao-san/scoop-bucket
+scoop bucket add gesu https://github.com/ges4/bucket
 ```
 
 `gesu` is only a local name for the bucket; any other name works too.

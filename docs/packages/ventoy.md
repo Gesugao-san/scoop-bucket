@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Ventoy.json`](../../bucket/Ventoy.json) |
 | Upstream | [ventoy/Ventoy](https://github.com/ventoy/Ventoy) ([ventoy.net](https://www.ventoy.net/en/index.html), GPL-3.0-or-later) |
 | Install | `scoop install gesu/Ventoy   # conflicts with extras/ventoy` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Ventoy) (`unigetui://package?manager=scoop&source=gesu&id=Ventoy`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Ventoy) (`unigetui://package?manager=scoop&source=gesu&id=Ventoy`) |
 
 Ventoy makes a multiboot USB stick: install it on the stick once with **Ventoy2Disk**, then just copy ISO, WIM, IMG, VHD(x) and EFI files onto the stick's data partition and pick one from Ventoy's menu at boot, in BIOS or UEFI mode, Secure Boot included. **VentoyPlugson** edits the plugin configuration (`ventoy.json`: themes, auto-install answer files, persistence, menu aliases) in the browser, and **VentoyVlnk** makes `.vlnk` links to images stored elsewhere on the stick. Installing Ventoy on a stick erases it; updating Ventoy on it keeps the files.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Bun.json`](../../bucket/Bun.json) |
 | Upstream | [oven-sh/bun](https://github.com/oven-sh/bun) ([bun.sh](https://bun.sh), MIT) |
 | Install | `scoop install gesu/Bun` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Bun) (`unigetui://package?manager=scoop&source=gesu&id=Bun`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Bun) (`unigetui://package?manager=scoop&source=gesu&id=Bun`) |
 
 JavaScript and TypeScript runtime with its own package manager (`bun install`, which also reads `package.json` and `node_modules` like npm), bundler (`bun build`) and test runner (`bun test`), all in one `bun.exe`. UniGetUI lists Bun as a package manager: it uses `bun` for global packages.
 

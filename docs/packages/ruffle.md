@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Ruffle.json`](../../bucket/Ruffle.json) |
 | Upstream | [ruffle.rs](https://ruffle.rs/) ([ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle), MIT or Apache-2.0) |
 | Install | `scoop install gesu/Ruffle` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Ruffle) (`unigetui://package?manager=scoop&source=gesu&id=Ruffle`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Ruffle) (`unigetui://package?manager=scoop&source=gesu&id=Ruffle`) |
 
 Ruffle: a Flash Player emulator written in Rust, for playing SWF files and Flash games and animations now that Adobe's Flash Player is gone. It runs ActionScript 1 and 2 content well and a growing part of ActionScript 3, in a sandbox, so old SWF files cannot harm the system the way the real plugin could. The desktop app opens local files and URLs: `ruffle <file.swf>` or the **Ruffle** shortcut in *Scoop Apps*.
 

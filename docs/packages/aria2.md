@@ -5,7 +5,7 @@
 | Manifest | [`bucket/aria2.json`](../../bucket/aria2.json) |
 | Upstream | [aria2.github.io](https://aria2.github.io/) ([aria2/aria2](https://github.com/aria2/aria2), GPL-2.0-or-later) |
 | Install | `scoop install gesu/aria2` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=aria2) (`unigetui://package?manager=scoop&source=gesu&id=aria2`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=aria2) (`unigetui://package?manager=scoop&source=gesu&id=aria2`) |
 
 aria2: a command-line downloader for HTTP/HTTPS, FTP, SFTP, BitTorrent and Metalink that splits a download over several connections and mirrors. Command `aria2c`; *Scoop Apps* gets **aria2**, a micro-launcher (`aria2-help.cmd`) that shows a few common commands and `aria2c --help`.
 

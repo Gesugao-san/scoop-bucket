@@ -5,7 +5,7 @@
 | Manifest | [`bucket/3X-UI.json`](../../bucket/3X-UI.json) |
 | Upstream | [MHSanaei/3x-ui](https://github.com/MHSanaei/3x-ui) (GPL-3.0) |
 | Install | `scoop install gesu/3X-UI` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=3X-UI) (`unigetui://package?manager=scoop&source=gesu&id=3X-UI`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=3X-UI) (`unigetui://package?manager=scoop&source=gesu&id=3X-UI`) |
 
 Web panel for [Xray-core](xray-core.md): inbounds for VLESS, VMess, Trojan, Shadowsocks, WireGuard, Hysteria, TUIC, MASQUE, MTProto and AmneziaWG with many clients each, traffic and expiry limits per client, subscription links (raw, JSON, Clash), a Telegram bot, routing and outbound settings, and master/node management of several servers. Upstream builds it mainly for Linux servers; the Windows build is the same panel without the Linux-only parts (fail2ban for the IP limit, the `x-ui` bash menu, the self-update script, the AmneziaWG kernel module).
 

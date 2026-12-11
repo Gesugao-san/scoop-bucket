@@ -5,7 +5,7 @@
 | Manifest | [`bucket/zapret-discord-youtube-2.json`](../../bucket/zapret-discord-youtube-2.json) |
 | Upstream | [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) (MIT) |
 | Install | `scoop install -g gesu/zapret-discord-youtube-2   # global, from an elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=zapret-discord-youtube-2) (`unigetui://package?manager=scoop&source=gesu&id=zapret-discord-youtube-2`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=zapret-discord-youtube-2) (`unigetui://package?manager=scoop&source=gesu&id=zapret-discord-youtube-2`) |
 
 Flowseal's 2.x line; [`zapret-discord-youtube`](zapret-discord-youtube.md) is an alias of it. Release candidates were this package's channel until 2.0.0 came out; it now follows the stable 2.x releases. From 2.0.0 on, zapret-discord-youtube runs on [zapret2](zapret2.md): `winws2.exe` with strategies written in Lua (`lua\`) instead of `winws.exe` from [zapret](zapret.md). The `general*.bat` strategies, the lists and `service.bat` are rewritten for it, and the service manager gains a **YouTube WS** mode, on by default: a separate profile for googlevideo (YouTube's video servers) that shrinks the TCP window (`wssize`) to get video through, at some cost in speed. Flowseal's notes for 2.0.0-rc3 (2 December 2026) say it is probably the last candidate; feedback goes to his [discussion #19253](https://github.com/Flowseal/zapret-discord-youtube/discussions/19253).
 

@@ -34,7 +34,7 @@
 .EXAMPLE
   # The copy in the bucket may be the broken one, so download the script first:
   $script = Join-Path $env:TEMP 'Repair-BucketHistory.ps1'
-  Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/main/bin/Repair-BucketHistory.ps1' -OutFile $script
+  Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ges4/bucket/main/bin/Repair-BucketHistory.ps1' -OutFile $script
   powershell -NoProfile -ExecutionPolicy Bypass -File $script -WhatIf
   powershell -NoProfile -ExecutionPolicy Bypass -File $script
 
@@ -52,7 +52,7 @@ $ErrorActionPreference = 'Stop'
 
 $branch = 'main'
 # Matches https://, ssh and git@ URLs of the repository, with or without .git.
-$originPattern = 'github\.com[:/]Gesugao-san/scoop-bucket(\.git)?/?$'
+$originPattern = 'github\.com[:/](ges4/bucket|Gesugao-san/scoop-bucket)(\.git)?/?$'
 $profileDir = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
 
 <#
@@ -199,14 +199,14 @@ if (!(Get-Command git -ErrorAction SilentlyContinue)) {
 if ($Path) {
   $resolved = (Resolve-Path -LiteralPath $Path).Path
   $copies = @(Find-BucketCopy @($resolved))
-  if ($copies.Count -eq 0) { throw "$(Hide-Profile $resolved) is not a git clone of Gesugao-san/scoop-bucket (checked by its origin URL)." }
+  if ($copies.Count -eq 0) { throw "$(Hide-Profile $resolved) is not a git clone of ges4/bucket (checked by its origin URL)." }
 } else {
   $roots = @(Get-BucketRoot)
   if ($roots.Count -eq 0) { throw 'No Scoop buckets folder was found. Give the clone with -Path.' }
   $folders = @($roots | ForEach-Object { Get-ChildItem -LiteralPath $_ -Directory | ForEach-Object { $_.FullName } })
   $copies = @(Find-BucketCopy $folders)
   if ($copies.Count -eq 0) {
-    Write-Host "No copy of Gesugao-san/scoop-bucket in: $((($roots | ForEach-Object { Hide-Profile $_ }) -join ', '))."
+    Write-Host "No copy of ges4/bucket in: $((($roots | ForEach-Object { Hide-Profile $_ }) -join ', '))."
     return
   }
 }

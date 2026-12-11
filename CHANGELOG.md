@@ -159,7 +159,7 @@ The bucket's history was rewritten and force-pushed, to give that day's commits 
 
 ```powershell
 $script = Join-Path $env:TEMP 'Repair-BucketHistory.ps1'
-Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/main/bin/Repair-BucketHistory.ps1' -OutFile $script
+Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ges4/bucket/main/bin/Repair-BucketHistory.ps1' -OutFile $script
 powershell -NoProfile -ExecutionPolicy Bypass -File $script -WhatIf   # shows what it would do
 powershell -NoProfile -ExecutionPolicy Bypass -File $script
 ```

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/PrusaSlicer.json`](../../bucket/PrusaSlicer.json) |
 | Upstream | [prusa3d.com/prusaslicer](https://www.prusa3d.com/prusaslicer/) ([prusa3d/PrusaSlicer](https://github.com/prusa3d/PrusaSlicer), AGPL-3.0) |
 | Install | `scoop install gesu/PrusaSlicer` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=PrusaSlicer) (`unigetui://package?manager=scoop&source=gesu&id=PrusaSlicer`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=PrusaSlicer) (`unigetui://package?manager=scoop&source=gesu&id=PrusaSlicer`) |
 
 Prusa Research's slicer for FDM and SLA 3D printers, with profiles for Prusa and many other brands, Prusa Connect and printables.com built in, and a standalone G-code viewer. It is based on Slic3r by Alessandro Ranellucci and is the upstream of [Bambu Studio](bambu-studio.md), which [OrcaSlicer](orcaslicer.md) forked in turn.
 

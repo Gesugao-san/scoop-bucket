@@ -5,7 +5,7 @@
 | Manifest | [`bucket/IIS.json`](../../bucket/IIS.json) |
 | Upstream | [Microsoft](https://learn.microsoft.com/iis/) (part of Windows) |
 | Install | `scoop install -g gesu/IIS           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=IIS) (`unigetui://package?manager=scoop&source=gesu&id=IIS`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=IIS) (`unigetui://package?manager=scoop&source=gesu&id=IIS`) |
 
 **Internet Information Services (IIS) 10**, the web server built into Windows. It is a Windows feature, not a download: the package turns it on with DISM, from the files of the Windows image, like [`NetFx-3.5`](netfx-3.5.md) does for .NET Framework 3.5. Its only download is the bucket's `LICENSE`, pinned to a commit, because Scoop installs nothing without one.
 

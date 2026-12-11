@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Lua.json`](../../bucket/Lua.json) |
 | Upstream | [lua.org](https://www.lua.org) (MIT); Windows build from [LuaBinaries](https://luabinaries.sourceforge.net/) |
 | Install | `scoop install gesu/Lua` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Lua) (`unigetui://package?manager=scoop&source=gesu&id=Lua`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Lua) (`unigetui://package?manager=scoop&source=gesu&id=Lua`) |
 
 Lua: a small, fast scripting language made for embedding, also used on its own. Commands `lua` (interpreter), `luac` (bytecode compiler) and `wlua` (runs a script without a console window), each also under its versioned name (`lua55`, `luac55`, `wlua55`). *Scoop Apps* gets **Lua**: a micro-launcher (`Lua-help.cmd`) that shows how to use the commands and then starts interactive Lua.
 

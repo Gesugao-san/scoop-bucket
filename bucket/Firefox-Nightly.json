@@ -1,7 +1,7 @@
 {
     "version": "164.0a1.20261209085151",
     "description": "Firefox Nightly: Mozilla's web browser, daily builds. English (en-US); profile in Scoop's persist folder.",
-    "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/firefox-nightly.md",
+    "homepage": "https://github.com/ges4/bucket/blob/HEAD/docs/packages/firefox-nightly.md",
     "license": "MPL-2.0",
     "notes": [
         "Firefox Nightly's profile (bookmarks, history, tabs, extensions, passwords, settings) is kept in",

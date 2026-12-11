@@ -5,7 +5,7 @@
 | Manifest | [`bucket/YubiKey-Manager.json`](../../bucket/YubiKey-Manager.json) |
 | Upstream | [developers.yubico.com/yubikey-manager](https://developers.yubico.com/yubikey-manager/) ([Yubico/yubikey-manager](https://github.com/Yubico/yubikey-manager), BSD-2-Clause) |
 | Install | `scoop install gesu/YubiKey-Manager` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=YubiKey-Manager) (`unigetui://package?manager=scoop&source=gesu&id=YubiKey-Manager`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=YubiKey-Manager) (`unigetui://package?manager=scoop&source=gesu&id=YubiKey-Manager`) |
 
 YubiKey Manager CLI, `ykman`: Yubico's command-line tool for every interface of a YubiKey: the FIDO2 PIN, passkeys and resident SSH keys, OATH (TOTP/HOTP), PIV, OpenPGP, the OTP slots, and which applications are enabled over USB and NFC. It goes with [`KeePassXC`](keepassxc.md) (YubiKey challenge-response to unlock a database) and with SSH keys kept on the key (`ssh-keygen -t ed25519-sk`).
 

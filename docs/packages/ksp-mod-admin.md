@@ -5,7 +5,7 @@
 | Manifest | [`bucket/KSP-Mod-Admin.json`](../../bucket/KSP-Mod-Admin.json) |
 | Upstream | [MacTee/KSP-Mod-Admin-aOS](https://github.com/MacTee/KSP-Mod-Admin-aOS) (CC BY-NC-SA 3.0 DE), [forum thread](https://forum.kerbalspaceprogram.com/topic/24011-anyos-ksp-mod-admin-v2-mod-install-with-a-few-clicks/) |
 | Install | `scoop install gesu/KSP-Mod-Admin   # KSP mod manager, abandoned` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=KSP-Mod-Admin) (`unigetui://package?manager=scoop&source=gesu&id=KSP-Mod-Admin`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=KSP-Mod-Admin) (`unigetui://package?manager=scoop&source=gesu&id=KSP-Mod-Admin`) |
 
 KSP Mod Admin aOS (KMA², by Bastian Heinrich, "MacTee") manages Kerbal Space Program mods without a central index: you add a mod archive (ZIP, RAR, 7z) by drag and drop, file or URL (KSP forum, CurseForge, SpaceDock, GitHub, BitBucket), tick the parts of it to install, and KMA² copies them into the game, finds the destination folder, detects files shared by several mods and checks the mods' pages for updates. Plugins add tabs for backups, flags, and parts and crafts. It grew out of MacTee's *KSP Mod Manager* from 2013 (0.9.0, the same author and the same readme), renamed KSP Mod Admin later.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Windows-Terminal.json`](../../bucket/Windows-Terminal.json) |
 | Upstream | [microsoft/terminal](https://github.com/microsoft/terminal) (MIT) |
 | Install | `scoop install gesu/Windows-Terminal` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Windows-Terminal) (`unigetui://package?manager=scoop&source=gesu&id=Windows-Terminal`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Windows-Terminal) (`unigetui://package?manager=scoop&source=gesu&id=Windows-Terminal`) |
 
 Windows Terminal: Microsoft's terminal for PowerShell, cmd, WSL, SSH and anything else with a console, with tabs, split panes, profiles, themes, a GPU text renderer and the Cascadia fonts. Commands `wt` and `WindowsTerminal`; *Scoop Apps* gets **Windows Terminal**.
 

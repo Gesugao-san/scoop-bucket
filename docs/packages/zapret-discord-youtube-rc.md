@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/zapret-discord-youtube-rc.json`](../../bucket/zapret-discord-youtube-rc.json) |
 | Install | `scoop install -g gesu/zapret-discord-youtube-rc   # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=zapret-discord-youtube-rc) (`unigetui://package?manager=scoop&source=gesu&id=zapret-discord-youtube-rc`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=zapret-discord-youtube-rc) (`unigetui://package?manager=scoop&source=gesu&id=zapret-discord-youtube-rc`) |
 
 An alias of [`zapret-discord-youtube-2`](zapret-discord-youtube-2.md): a package with nothing of its own that `depends` on it, so that the old name of the release-candidate package keeps working. See [Aliases](../conventions.md#aliases).
 

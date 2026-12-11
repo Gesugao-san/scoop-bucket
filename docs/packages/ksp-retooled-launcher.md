@@ -5,7 +5,7 @@
 | Manifest | [`bucket/KSP-Retooled-Launcher.json`](../../bucket/KSP-Retooled-Launcher.json) |
 | Upstream | [KSP1Retooled/launcher](https://github.com/KSP1Retooled/launcher) (MIT); game patches from [KSP1Retooled/retooled](https://github.com/KSP1Retooled/retooled) |
 | Install | `scoop install gesu/KSP-Retooled-Launcher   # needs a stock KSP 1.12.5` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=KSP-Retooled-Launcher) (`unigetui://package?manager=scoop&source=gesu&id=KSP-Retooled-Launcher`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=KSP-Retooled-Launcher) (`unigetui://package?manager=scoop&source=gesu&id=KSP-Retooled-Launcher`) |
 
 The launcher and patcher for [KSP Retooled](https://github.com/KSP1Retooled), a community continuation of Kerbal Space Program 1 (1.13.0 release candidates as of December 2026: performance work, fixes, TAA/DLSS/FSR/XeSS). Retooled is not a separate game: the launcher finds a stock KSP 1.12.5 install (Steam, other stores or a folder you pick), downloads the chosen Retooled release, patches the game folder in place and starts the game. Besides the default channel it offers debug patches, pull-request builds (`KSP1Retooled/experimental`) and channels you add; the default channel falls back to the GitCode copy (`gitcode.com/ksp1retooled/retooled`) when GitHub cannot be reached.
 

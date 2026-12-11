@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/Browsers-All.json`](../../bucket/Browsers-All.json) |
 | Install | `scoop install gesu/Browsers-All` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Browsers-All) (`unigetui://package?manager=scoop&source=gesu&id=Browsers-All`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Browsers-All) (`unigetui://package?manager=scoop&source=gesu&id=Browsers-All`) |
 
 The four main browsers of this bucket at once: a package that `depends` on [`Firefox`](firefox.md), [`Google-Chrome`](google-chrome.md), [`Cromite`](cromite.md) and [`LibreWolf`](librewolf.md). Each keeps its profile in Scoop's persist folder and, on its first install, copies the profile of a copy installed without Scoop; see their pages. The other channels (Firefox ESR, Developer, Nightly; Chrome Beta, Dev, Canary) are left out: install them one by one.
 

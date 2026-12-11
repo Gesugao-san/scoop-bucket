@@ -5,7 +5,7 @@
 | Manifest | [`bucket/PhysX.json`](../../bucket/PhysX.json) |
 | Upstream | [NVIDIA](https://www.nvidia.com/en-us/drivers/physx-system-software/) (proprietary) |
 | Install | `scoop install -g gesu/PhysX           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=PhysX) (`unigetui://package?manager=scoop&source=gesu&id=PhysX`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=PhysX) (`unigetui://package?manager=scoop&source=gesu&id=PhysX`) |
 
 NVIDIA PhysX System Software 9.26.0703: the PhysX runtime (`PhysXLoader`, and `PhysXCore` for every SDK from 2.7.1 to 2.8.4 in `Engine\v2.8.x`) that PhysX games load. It is cumulative: NVIDIA says it includes the latest runtime builds for all released PhysX content, so it covers the four System Software versions Steam keeps (8.09.04, 9.12.1031, 9.13.1220, 9.14.0702). On NVIDIA GPUs it can run PhysX on the GPU; on AMD and Intel it runs on the CPU, and games still need it. NVIDIA's graphics driver may already have installed it.
 

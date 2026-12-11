@@ -5,7 +5,7 @@
 | Manifest | [`bucket/q-DNS.json`](../../bucket/q-DNS.json) |
 | Upstream | [natesales/q](https://github.com/natesales/q) (Nate Sales, GPL-3.0) |
 | Install | `scoop install gesu/q-DNS` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=q-DNS) (`unigetui://package?manager=scoop&source=gesu&id=q-DNS`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=q-DNS) (`unigetui://package?manager=scoop&source=gesu&id=q-DNS`) |
 
 Small command-line DNS client with the widest protocol support of the common ones: plain UDP and TCP, DNS-over-TLS, DNS-over-HTTPS (HTTP/2 and HTTP/3), DNS-over-QUIC, Oblivious DoH (ODoH) and DNSCrypt. It queries several record types at once (by default A, AAAA, NS, MX, TXT and CNAME), prints `dig`-style, JSON, YAML or column output, and can show the ASN of returned addresses (`-w`).
 

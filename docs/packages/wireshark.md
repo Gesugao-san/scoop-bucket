@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Wireshark.json`](../../bucket/Wireshark.json) |
 | Upstream | [wireshark.org](https://www.wireshark.org) ([GitLab](https://gitlab.com/wireshark/wireshark), GPL-2.0-or-later) |
 | Install | `scoop install gesu/Wireshark` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Wireshark) (`unigetui://package?manager=scoop&source=gesu&id=Wireshark`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Wireshark) (`unigetui://package?manager=scoop&source=gesu&id=Wireshark`) |
 
 The network protocol analyzer: captures packets and decodes thousands of protocols, with the command-line tools that come with it (TShark, dumpcap, editcap, mergecap, capinfos, text2pcap, reordercap, rawshark, randpkt).
 

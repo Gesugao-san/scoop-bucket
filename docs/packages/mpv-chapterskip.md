@@ -5,7 +5,7 @@
 | Manifest | [`bucket/mpv-chapterskip.json`](../../bucket/mpv-chapterskip.json) |
 | Upstream | [po5/chapterskip](https://github.com/po5/chapterskip) (no license) |
 | Install | `scoop install gesu/mpv-chapterskip` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=mpv-chapterskip) (`unigetui://package?manager=scoop&source=gesu&id=mpv-chapterskip`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=mpv-chapterskip) (`unigetui://package?manager=scoop&source=gesu&id=mpv-chapterskip`) |
 
 [mpv](mpv.md) script that skips chapters by their title: when playback reaches a chapter whose title matches one of the categories listed in `skip`, it seeks to the next chapter that does not match (or to the next file of the playlist). Built-in categories cover anime-style openings, endings, prologues and previews; custom ones are Lua patterns. This package sets it up to skip the SponsorBlock chapters that [`yt-dlp`](yt-dlp.md) writes into downloaded videos with `--sponsorblock-mark` (`[SponsorBlock]: Sponsor`, `[SponsorBlock]: Intermission/Intro Animation` and so on).
 

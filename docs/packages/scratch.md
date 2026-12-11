@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Scratch.json`](../../bucket/Scratch.json) |
 | Upstream | [scratch.mit.edu/download](https://scratch.mit.edu/download) (Scratch Foundation, [scratch-desktop](https://github.com/scratchfoundation/scratch-desktop), AGPL-3.0) |
 | Install | `scoop install gesu/Scratch   # conflicts with extras/scratch` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Scratch) (`unigetui://package?manager=scoop&source=gesu&id=Scratch`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Scratch) (`unigetui://package?manager=scoop&source=gesu&id=Scratch`) |
 
 Scratch 3, the Scratch Foundation's block-based programming editor for kids, as the official offline desktop app (*Scratch app*): the same editor as on [scratch.mit.edu](https://scratch.mit.edu), with its extensions (micro:bit, LEGO and others through Scratch Link), sprites, sounds and tutorials, without an account or a connection. [`TurboWarp`](turbowarp.md) is a faster modified editor for the same `.sb3` files.
 

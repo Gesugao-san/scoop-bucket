@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DesktopOK.json`](../../bucket/DesktopOK.json) |
 | Upstream | [softwareok.com](https://www.softwareok.com/?seite=Freeware/DesktopOK) (Nenad Hrg, SoftwareOK; freeware) |
 | Install | `scoop install gesu/DesktopOK` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DesktopOK) (`unigetui://package?manager=scoop&source=gesu&id=DesktopOK`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=DesktopOK) (`unigetui://package?manager=scoop&source=gesu&id=DesktopOK`) |
 
 DesktopOK saves the positions of the icons on the desktop and puts them back when Windows has shuffled them: after a resolution change, a second monitor coming and going, a game in another resolution, or Explorer restarting. It keeps layouts per screen resolution, can save on a schedule and restore at login, and has a few desktop tools besides (hide icons, minimize all windows, mouse tweaks).
 

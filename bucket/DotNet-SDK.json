@@ -1,7 +1,7 @@
 {
     "version": "1.0",
     "description": "Alias of DotNet-SDK-11: the newest .NET SDK line under the plain name. Nothing of its own; it only installs gesu/DotNet-SDK-11.",
-    "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/dotnet-sdk.md",
+    "homepage": "https://github.com/ges4/bucket/blob/HEAD/docs/packages/dotnet-sdk.md",
     "license": {
         "identifier": "MIT",
         "url": "https://github.com/dotnet/sdk/blob/HEAD/LICENSE.TXT"
@@ -12,7 +12,7 @@
         "",
         "Before 7 Dec 2026 this was the real package: see CHANGELOG.md."
     ],
-    "url": "https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE",
+    "url": "https://raw.githubusercontent.com/ges4/bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE",
     "hash": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
     "depends": "gesu/DotNet-SDK-11"
 }

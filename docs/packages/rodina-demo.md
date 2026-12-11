@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Rodina-Demo.json`](../../bucket/Rodina-Demo.json) |
 | Upstream | [raptormeat.itch.io/rodina](https://raptormeat.itch.io/rodina) (Elliptic Games, demo free; full game on itch.io and [Steam](https://store.steampowered.com/app/314230/)) |
 | Install | `scoop install gesu/Rodina-Demo` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Rodina-Demo) (`unigetui://package?manager=scoop&source=gesu&id=Rodina-Demo`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Rodina-Demo) (`unigetui://package?manager=scoop&source=gesu&id=Rodina-Demo`) |
 
 The free demo of Rodina 1.4: a space exploration game with a seamless, full-scale solar system, where you fly from deep space through the atmosphere to a planet's surface, explore procedural Xeno bases and fight on foot and in your ship. *Scoop Apps* gets **Rodina Demo**. Runs on Windows Vista and later with a DirectX 11 graphics card (the demo's README warns about Intel graphics).
 

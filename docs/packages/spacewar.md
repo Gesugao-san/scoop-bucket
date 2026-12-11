@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Spacewar.json`](../../bucket/Spacewar.json) |
 | Upstream | [Steam app 480](https://steamdb.info/app/480/) (Valve, free) |
 | Install | `scoop install gesu/Spacewar` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Spacewar) (`unigetui://package?manager=scoop&source=gesu&id=Spacewar`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Spacewar) (`unigetui://package?manager=scoop&source=gesu&id=Spacewar`) |
 
 Spacewar: the example game of Valve's Steamworks SDK, a small two-player space shooter in the spirit of the 1962 original. Steam lists it as app 480 and anyone can install it for free; Steamworks developers use its app ID for testing (achievements, stats, lobbies and so on), which is why it also turns up in other games' setups. This package does what `steam://run/480` does, with install and uninstall through Scoop.
 

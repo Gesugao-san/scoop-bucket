@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/AspNet.json`](../../bucket/AspNet.json) |
 | Install | `scoop install -g gesu/AspNet` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=AspNet) (`unigetui://package?manager=scoop&source=gesu&id=AspNet`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=AspNet) (`unigetui://package?manager=scoop&source=gesu&id=AspNet`) |
 
 An alias of [`AspNet-4`](aspnet-4.md): a package with nothing of its own that `depends` on it, so that the name without a version gives the newest one. See [Aliases](../conventions.md#aliases).
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/MiFlash-2020.json`](../../bucket/MiFlash-2020.json) |
 | Upstream | Xiaomi (freeware), no project page; [xiaomirom.com](https://xiaomirom.com/en/download-xiaomi-flash-tool-miflash/) lists Xiaomi's own download links |
 | Install | `scoop install gesu/MiFlash-2020` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=MiFlash-2020) (`unigetui://package?manager=scoop&source=gesu&id=MiFlash-2020`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=MiFlash-2020) (`unigetui://package?manager=scoop&source=gesu&id=MiFlash-2020`) |
 
 MiFlash (Xiaomi Flash Tool, `XiaoMiFlash.exe`), Xiaomi's tool for flashing fastboot ROMs on Xiaomi, Redmi and POCO phones, also over EDL (Qualcomm 9008, through the bundled `fh_loader` and `QSaharaServer`) and on MediaTek (through the bundled `SP_Download_tool`); *MiFlash* shortcut in Scoop Apps. Fastboot flashing needs an unlocked bootloader ([`Mi-Unlock`](mi-unlock.md)); EDL flashing of newer phones needs an authorised Mi account (`mi\account_auth.exe`).
 

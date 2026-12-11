@@ -5,7 +5,7 @@
 | Manifest | [`bucket/SteelMC.json`](../../bucket/SteelMC.json) |
 | Upstream | [steelmc.dev](https://steelmc.dev/) ([Steel-Foundation/SteelMC](https://github.com/Steel-Foundation/SteelMC), AGPL-3.0-or-later) |
 | Install | `scoop install gesu/SteelMC` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=SteelMC) (`unigetui://package?manager=scoop&source=gesu&id=SteelMC`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=SteelMC) (`unigetui://package?manager=scoop&source=gesu&id=SteelMC`) |
 
 Steel, a Minecraft: Java Edition server written in Rust that tracks the latest Java release (26.3 as of November 2026). It aims at vanilla behaviour and uses lock-free data structures to spread the work over all cores. Upstream calls it pre-alpha: survival mechanics and mobs are incomplete, there is no plugin system, and Bukkit, Paper, Fabric or (Neo)Forge plugins and mods do not run. [Pomme](pomme.md) embeds the same server for its singleplayer worlds.
 

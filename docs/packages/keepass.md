@@ -5,7 +5,7 @@
 | Manifest | [`bucket/KeePass.json`](../../bucket/KeePass.json) |
 | Upstream | [keepass.info](https://keepass.info/) (Dominik Reichl, GPL-2.0 or later; files on [SourceForge](https://sourceforge.net/projects/keepass/files/KeePass%202.x/)) |
 | Install | `scoop install gesu/KeePass` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=KeePass) (`unigetui://package?manager=scoop&source=gesu&id=KeePass`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=KeePass) (`unigetui://package?manager=scoop&source=gesu&id=KeePass`) |
 
 > **[`KeePassXC`](keepassxc.md) is the default here.** It has browser integration, an SSH agent, TOTP and passkeys built in, without plugins. Use KeePass when you need a plugin KeePassXC has no equivalent for.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/RustDesk-Server.json`](../../bucket/RustDesk-Server.json) |
 | Upstream | [rustdesk.com/docs/en/self-host](https://rustdesk.com/docs/en/self-host/) ([rustdesk/rustdesk-server](https://github.com/rustdesk/rustdesk-server), AGPL-3.0) |
 | Install | `scoop install gesu/RustDesk-Server` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=RustDesk-Server) (`unigetui://package?manager=scoop&source=gesu&id=RustDesk-Server`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=RustDesk-Server) (`unigetui://package?manager=scoop&source=gesu&id=RustDesk-Server`) |
 
 RustDesk Server OSS, the self-hosted servers for [`RustDesk`](rustdesk.md) clients: `hbbs`, the ID (rendezvous) server, which tells clients how to reach each other, and `hbbr`, the relay for connections that cannot go direct. With them, IDs and relayed traffic go through your own machine instead of RustDesk's public servers. A white (public) IP or port forwarding is needed for clients outside your network.
 

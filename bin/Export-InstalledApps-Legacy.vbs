@@ -7,7 +7,7 @@
 ' reads it as Unicode, Cyrillic included). It only reads; nothing is changed.
 '
 ' Run it with Export-InstalledApps-Legacy.cmd, or: cscript //nologo Export-InstalledApps-Legacy.vbs [/all]
-' Part of the gesu Scoop bucket: https://github.com/Gesugao-san/scoop-bucket (docs/export-apps.md).
+' Part of the gesu Scoop bucket: https://github.com/ges4/bucket (docs/export-apps.md).
 ' On Windows 10 and later, bin\Export-InstalledApps.ps1 also lists Store apps and Scoop, Chocolatey and
 ' winget packages.
 Option Explicit

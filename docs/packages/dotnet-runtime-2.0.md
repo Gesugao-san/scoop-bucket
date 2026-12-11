@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DotNet-Runtime-2.0.json`](../../bucket/DotNet-Runtime-2.0.json) |
 | Upstream | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/2.0) ([dotnet/runtime](https://github.com/dotnet/runtime), MIT) |
 | Install | `scoop install -g gesu/DotNet-Runtime-2.0           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-Runtime-2.0) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-Runtime-2.0`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=DotNet-Runtime-2.0) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-Runtime-2.0`) |
 
 .NET Core Runtime 2.0 at 2.0.9, the last release of the 2.0 line, from Microsoft's official installer. Before 3.0 there was no Desktop Runtime: this is the plain runtime, for console programs. .NET 2.0 is out of support since 2018-10-01: it gets no security fixes any more, so install it only for programs that need it. Every line installs side by side with the others; [`DotNet-All`](dotnet-all.md) installs them all.
 

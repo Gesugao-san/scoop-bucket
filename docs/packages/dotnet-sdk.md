@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/DotNet-SDK.json`](../../bucket/DotNet-SDK.json) |
 | Install | `scoop install -g gesu/DotNet-SDK` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-SDK) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-SDK`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=DotNet-SDK) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-SDK`) |
 
 An alias of [`DotNet-SDK-11`](dotnet-sdk-11.md): a package with nothing of its own that `depends` on it, so that the name without a version gives the newest .NET SDK line. When a new line comes out, the alias moves to it. See [Aliases](../conventions.md#aliases).
 

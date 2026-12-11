@@ -34,7 +34,7 @@
   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Export-InstalledApps.ps1 -IncludeHidden -Path D:\apps.csv
 
 .NOTES
-  Part of the gesu Scoop bucket: https://github.com/Gesugao-san/scoop-bucket (docs/export-apps.md).
+  Part of the gesu Scoop bucket: https://github.com/ges4/bucket (docs/export-apps.md).
   Run it as the user whose programs you want: per-user programs and Store apps are read for the current
   user only. An elevated shell is not needed.
 #>

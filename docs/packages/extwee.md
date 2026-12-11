@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Extwee.json`](../../bucket/Extwee.json) |
 | Upstream | [videlais/extwee](https://github.com/videlais/extwee) (Dan Cox, MIT), [npm](https://www.npmjs.com/package/extwee) |
 | Install | `scoop install gesu/Extwee` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Extwee) (`unigetui://package?manager=scoop&source=gesu&id=Extwee`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Extwee) (`unigetui://package?manager=scoop&source=gesu&id=Extwee`) |
 
 Compiler and decompiler for [Twee 3](https://github.com/iftechfoundation/twine-specs/blob/master/twee-3-specification.md), the plain-text notation of Twine stories, written in JavaScript: it compiles Twee 3 into Twine 2 HTML (with a story format's `format.js`) or Twine 1 HTML (with a Twine 1 format's `engine.js`, `header.html` and `code.js`), and decompiles Twine 2 HTML back into Twee 3. Without arguments it reads its settings from `extwee.config.json` in the current folder. It is the other Twee 3 compiler next to [`Tweego`](tweego.md), and still maintained; Twee 3 itself is a specification, not a program.
 

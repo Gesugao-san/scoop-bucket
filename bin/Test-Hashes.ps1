@@ -358,7 +358,7 @@ function Open-HashIssue([string] $Name, [object[]] $Mismatches) {
     Write-Host "Issue already open: $title"
     return
   }
-  $repository = if ($env:GITHUB_REPOSITORY) { $env:GITHUB_REPOSITORY } else { 'Gesugao-san/scoop-bucket' }
+  $repository = if ($env:GITHUB_REPOSITORY) { $env:GITHUB_REPOSITORY } else { 'ges4/bucket' }
   $rehash = Get-RehashCommand $Name $repository
   $files = foreach ($m in $Mismatches) {
     "- $($m.Field): $($m.Url)`n  - manifest: ``$($m.Expected)```n  - download: ``$($m.Actual)``"

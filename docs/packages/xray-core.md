@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Xray-core.json`](../../bucket/Xray-core.json) |
 | Upstream | [XTLS/Xray-core](https://github.com/XTLS/Xray-core) (Project X / XTLS, MPL-2.0) |
 | Install | `scoop install gesu/Xray-core` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Xray-core) (`unigetui://package?manager=scoop&source=gesu&id=Xray-core`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Xray-core) (`unigetui://package?manager=scoop&source=gesu&id=Xray-core`) |
 
 The proxy core of Project X: VLESS (with XTLS Vision and REALITY), VMess, Trojan, Shadowsocks, WireGuard, Hysteria and more, with routing by `geoip:`/`geosite:` rules. It is the engine behind [`3X-UI`](3x-ui.md) and most V2Ray-style clients; on its own it runs from a JSON (or TOML/YAML) config.
 

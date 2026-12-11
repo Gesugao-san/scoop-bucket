@@ -41,7 +41,7 @@
         "}",
         "",
         "# Package manager mode: no self-update and no update prompts; Scoop delivers new versions.",
-        "Set-Content \"$dir\\packagemanager.properties\" @('maintainers=gesu Scoop bucket (github.com/Gesugao-san/scoop-bucket)', 'notifyUpdates=false') -Encoding Ascii",
+        "Set-Content \"$dir\\packagemanager.properties\" @('maintainers=gesu Scoop bucket (github.com/ges4/bucket)', 'notifyUpdates=false') -Encoding Ascii",
         "",
         "# Heap size for jmemory.jar. Created only once; after that the persisted copy is used.",
         "if (!(Test-Path \"$persist_dir\\jmemory.properties\")) { Set-Content \"$dir\\jmemory.properties\" 'xmx=1g' -Encoding Ascii }",

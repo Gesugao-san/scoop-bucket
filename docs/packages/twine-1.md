@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Twine-1.json`](../../bucket/Twine-1.json) |
 | Upstream | [tweecode/twine](https://github.com/tweecode/twine) (Chris Klimas and contributors, GPL-3.0) |
 | Install | `scoop install gesu/Twine-1` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Twine-1) (`unigetui://package?manager=scoop&source=gesu&id=Twine-1`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Twine-1) (`unigetui://package?manager=scoop&source=gesu&id=Twine-1`) |
 
 Twine 1, the classic desktop edition of [Twine](https://en.wikipedia.org/wiki/Twine_(software)) written in Python with wxPython: stories are maps of passages in a `.tws` file, built into HTML with the Jonah, Sugarcane or Responsive story formats (and others added to `targets`). Development has stopped; [`Twine-2`](twine-2.md) (Twine 2) is its successor, and both can be installed side by side (shortcuts *Twine 1* and *Twine*). Kept for old `.tws` projects and the Twine 1 story formats. To compile stories written as text, see [`Tweego`](tweego.md), which also supports Twine 1 formats.
 

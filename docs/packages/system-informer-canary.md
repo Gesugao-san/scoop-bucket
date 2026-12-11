@@ -5,7 +5,7 @@
 | Manifest | [`bucket/System-Informer-Canary.json`](../../bucket/System-Informer-Canary.json) |
 | Upstream | [winsiderss/si-builds](https://github.com/winsiderss/si-builds) (unstable pre-release builds of [System Informer](https://github.com/winsiderss/systeminformer), MIT) |
 | Install | `scoop install gesu/System-Informer-Canary # canary; install one of the two` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=System-Informer-Canary) (`unigetui://package?manager=scoop&source=gesu&id=System-Informer-Canary`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=System-Informer-Canary) (`unigetui://package?manager=scoop&source=gesu&id=System-Informer-Canary`) |
 
 [`System-Informer`](system-informer.md) on upstream's canary builds: unstable pre-releases, published every few days while development is active (4.0.26255.346 of 12 September 2026 is the newest; four more came out in the 17 days before it). Same commands as the stable package, so only one of the two can be installed; the shortcuts are *System Informer Canary* and *PE Viewer Canary (System Informer)*. Each build is three zips (`win64`, `win32`, `arm64`), all flat; they also carry `simcp.exe`, which the stable release does not have and which is not put on the `PATH`. The hashes match Scoop's Versions bucket (`systeminformer-nightly`); `checkver` follows si-builds' releases.
 

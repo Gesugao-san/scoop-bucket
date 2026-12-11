@@ -5,7 +5,7 @@
 | Manifest | [`bucket/OpenAL.json`](../../bucket/OpenAL.json) |
 | Upstream | [openal.org](https://www.openal.org/downloads/) (Creative Labs, freeware) |
 | Install | `scoop install -g gesu/OpenAL               # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=OpenAL) (`unigetui://package?manager=scoop&source=gesu&id=OpenAL`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=OpenAL) (`unigetui://package?manager=scoop&source=gesu&id=OpenAL`) |
 
 Creative's *OpenAL 1.1 Windows Installer* (`oalinst.exe` 2.0.7.0, from 2009 and still the file openal.org offers): the system `OpenAL32.dll` router and Creative's `wrap_oal.dll`, in `System32` (and `SysWOW64` on 64-bit Windows). Games built for OpenAL that do not ship their own copy fail without it, typically with *OpenAL32.dll was not found*. The router also lets other implementations, such as [`OpenAL-Soft`](openal-soft.md), offer their devices to every program.
 

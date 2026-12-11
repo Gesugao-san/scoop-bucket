@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Otto-Blockly.json`](../../bucket/Otto-Blockly.json) |
 | Upstream | [OttoDIY/blockly](https://github.com/OttoDIY/blockly) ([ottodiy.com](https://www.ottodiy.com/software), GPL-2.0) |
 | Install | `scoop install gesu/Otto-Blockly` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Otto-Blockly) (`unigetui://package?manager=scoop&source=gesu&id=Otto-Blockly`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Otto-Blockly) (`unigetui://package?manager=scoop&source=gesu&id=Otto-Blockly`) |
 
 Otto Blockly is the block-based programming environment of [Otto DIY](https://www.ottodiy.com), the open-source, 3D-printable robot: Blockly blocks that turn into Arduino C++ or MicroPython, with the code shown side by side, examples for the Otto robots, a serial monitor and a MicroPython REPL. It compiles and uploads by itself, with the Arduino CLI, the AVR, megaAVR, SAMD, ESP8266 and ESP32 cores, Arduino libraries and a Python 3.7 that come in its own folder; no Arduino IDE is needed. It is an Electron app, Windows only (32-bit, runs on 64-bit Windows). [`Enjoy-Block`](enjoy-block.md) is Enjoy Robotics' rebrand of an older version (1.4.7).
 

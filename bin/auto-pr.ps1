@@ -1,6 +1,6 @@
 param(
     # overwrite upstream param
-    [String]$upstream = "Gesugao-san/scoop-bucket:main"
+    [String]$upstream = "ges4/bucket:main"
 )
 
 if (!$env:SCOOP_HOME) { $env:SCOOP_HOME = Convert-Path (scoop prefix scoop) }

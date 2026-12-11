@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DirectX-June2010.json`](../../bucket/DirectX-June2010.json) |
 | Upstream | [Microsoft](https://www.microsoft.com/download/details.aspx?id=8109) (proprietary) |
 | Install | `scoop install -g gesu/DirectX-June2010           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DirectX-June2010) (`unigetui://package?manager=scoop&source=gesu&id=DirectX-June2010`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=DirectX-June2010) (`unigetui://package?manager=scoop&source=gesu&id=DirectX-June2010`) |
 
 DirectX End-User Runtime June 2010, Microsoft's last standalone package of the legacy DirectX extras that older games load but Windows does not ship: D3DX 9, 10 and 11, XInput 1.3, XAudio 2.7, XACT and Managed DirectX. DirectX itself (12) is part of Windows; this adds only the old libraries.
 

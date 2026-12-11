@@ -1,7 +1,7 @@
 {
     "version": "159.0.8154.59",
     "description": "Google Chrome: Google's web browser. Unpacked from Google's offline installer, profile in Scoop's persist folder.",
-    "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/google-chrome.md",
+    "homepage": "https://github.com/ges4/bucket/blob/HEAD/docs/packages/google-chrome.md",
     "license": {
         "identifier": "Freeware",
         "url": "https://www.google.com/chrome/terms/"

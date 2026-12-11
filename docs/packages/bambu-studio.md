@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Bambu-Studio.json`](../../bucket/Bambu-Studio.json) |
 | Upstream | [bambulab/BambuStudio](https://github.com/bambulab/BambuStudio) (AGPL-3.0) |
 | Install | `scoop install gesu/Bambu-Studio` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Bambu-Studio) (`unigetui://package?manager=scoop&source=gesu&id=Bambu-Studio`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Bambu-Studio) (`unigetui://package?manager=scoop&source=gesu&id=Bambu-Studio`) |
 
 Bambu Lab's slicer for its own and other FDM 3D printers: projects with several plates, AMS multi-material painting, and printer control over the LAN or Bambu's cloud. It is a fork of [PrusaSlicer](prusaslicer.md), which comes from Slic3r; [OrcaSlicer](orcaslicer.md) is in turn a fork of Bambu Studio. Bambu Studio has been drifting away from PrusaSlicer for years and only picks up some of its changes.
 

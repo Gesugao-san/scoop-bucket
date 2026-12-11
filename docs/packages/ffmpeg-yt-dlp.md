@@ -5,7 +5,7 @@
 | Manifest | [`bucket/FFmpeg-yt-dlp.json`](../../bucket/FFmpeg-yt-dlp.json) |
 | Upstream | [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds) (builds of [FFmpeg](https://ffmpeg.org) by the yt-dlp team; build scripts MIT, binaries GPL-3.0-or-later) |
 | Install | `scoop install gesu/FFmpeg-yt-dlp` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=FFmpeg-yt-dlp) (`unigetui://package?manager=scoop&source=gesu&id=FFmpeg-yt-dlp`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=FFmpeg-yt-dlp) (`unigetui://package?manager=scoop&source=gesu&id=FFmpeg-yt-dlp`) |
 
 FFmpeg's `ffmpeg`, `ffprobe` and `ffplay` (converting, cutting, merging, inspecting and playing video and audio), built by the yt-dlp team for use with [`yt-dlp`](yt-dlp.md), which suggests this package. yt-dlp needs ffmpeg to merge separate video and audio streams (the best formats on YouTube come that way), to extract and convert audio, and to embed subtitles, thumbnails and metadata; it finds `ffmpeg` and `ffprobe` on the `PATH`. The builds work as an ordinary FFmpeg too.
 

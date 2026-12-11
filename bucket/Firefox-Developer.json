@@ -1,7 +1,7 @@
 {
     "version": "163.0b2",
     "description": "Firefox Developer Edition: Mozilla's web browser, the beta-based edition for web developers. English (en-US); profile in Scoop's persist folder.",
-    "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/firefox-developer.md",
+    "homepage": "https://github.com/ges4/bucket/blob/HEAD/docs/packages/firefox-developer.md",
     "license": "MPL-2.0",
     "notes": [
         "Firefox Developer Edition's profile (bookmarks, history, tabs, extensions, passwords, settings) is kept in",

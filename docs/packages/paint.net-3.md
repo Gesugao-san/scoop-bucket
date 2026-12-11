@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Paint.NET-3.json`](../../bucket/Paint.NET-3.json) |
 | Upstream | [getpaint.net](https://www.getpaint.net) (dotPDN LLC, freeware); file from [archive.org](https://archive.org/details/morc_Paint.NET.3.5.11.Install) |
 | Install | `scoop install gesu/Paint.NET-3` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Paint.NET-3) (`unigetui://package?manager=scoop&source=gesu&id=Paint.NET-3`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Paint.NET-3) (`unigetui://package?manager=scoop&source=gesu&id=Paint.NET-3`) |
 
 Paint.NET 3.5.11, released in August 2013: the last version that runs on Windows XP (SP3) and Vista. For Windows 10 and 11 use [`Paint.NET-5`](paint.net-5.md); both can be installed side by side.
 

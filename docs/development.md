@@ -13,7 +13,7 @@ How to try changes to this bucket on your own machine before they reach GitHub: 
 Scoop reads buckets as git repositories: `scoop update` runs `git pull` in each, and `scoop bucket add` clones. A downloaded zip of the bucket is not a repository, so clone it:
 
 ```powershell
-git clone https://github.com/Gesugao-san/scoop-bucket.git "$env:USERPROFILE\repos\scoop-bucket"
+git clone https://github.com/ges4/bucket.git "$env:USERPROFILE\repos\scoop-bucket"
 ```
 
 Git comes with `scoop install git`. The examples below use that folder; any other works.
@@ -61,7 +61,7 @@ Installed packages keep their bucket name, so `scoop update`, `scoop status` and
 
 ```powershell
 Remove-Item "$env:USERPROFILE\scoop\buckets\gesu"     # removes only the junction, not your clone
-scoop bucket add gesu https://github.com/Gesugao-san/scoop-bucket
+scoop bucket add gesu https://github.com/ges4/bucket
 ```
 
 For a global install (`-g`) the same applies to `%ProgramData%\scoop\buckets`, if Scoop keeps a separate global bucket folder on your machine; by default buckets are shared from `%USERPROFILE%\scoop\buckets`.

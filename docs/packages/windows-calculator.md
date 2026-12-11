@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Windows-Calculator.json`](../../bucket/Windows-Calculator.json) |
 | Upstream | [microsoft/calculator](https://github.com/microsoft/calculator) (MIT; the graphing engine is Microsoft's own), delivered through the [Microsoft Store](https://apps.microsoft.com/detail/9wzdncrfhvn5) |
 | Install | `scoop install gesu/Windows-Calculator` (not with `-g`) |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Windows-Calculator) (`unigetui://package?manager=scoop&source=gesu&id=Windows-Calculator`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Windows-Calculator) (`unigetui://package?manager=scoop&source=gesu&id=Windows-Calculator`) |
 
 The Calculator that comes with Windows, for putting it back after it was removed (with [`Bulk-Crap-Uninstaller`](bulk-crap-uninstaller.md), for example) or on a Windows without the Store. Microsoft publishes no build of it outside the Store: the GitHub repository has no releases, and a build from its sources lacks graphing.
 

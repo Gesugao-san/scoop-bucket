@@ -5,7 +5,7 @@
 | Manifest | [`bucket/VCRedist-AIO.json`](../../bucket/VCRedist-AIO.json) |
 | Upstream | [abbodi1406/vcredist](https://github.com/abbodi1406/vcredist) (Unlicense; Microsoft's runtimes inside) |
 | Install | `scoop install -g gesu/VCRedist-AIO           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=VCRedist-AIO) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-AIO`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=VCRedist-AIO) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-AIO`) |
 
 *Visual C++ Redistributable Runtimes All-in-One*, an **unofficial** repack by abbodi1406 (built on ricktendo64's AIO): every Visual C++ runtime from 2005 to the current v14 in its newest build, plus the older x86 runtimes 2002 and 2003, VSTOR 2010 (Visual Studio Tools for Office) and the Visual Basic runtimes, without Microsoft's setup wrappers. The point is the builds: Microsoft's last standalone installers ([`VCRedist-8`](vcredist-8.md) to [`VCRedist-12`](vcredist-12.md)) are older than what it later shipped through Windows Update, and the repack carries those newer builds (2005 8.0.50727.6229, 2008 9.0.30729.7523, 2010 10.0.40219.473, 2012 11.0.61135.400, per its README).
 

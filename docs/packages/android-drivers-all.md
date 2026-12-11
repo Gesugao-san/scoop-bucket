@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Android-Drivers-All.json`](../../bucket/Android-Drivers-All.json) |
 | Upstream | several vendors (see the table) |
 | Install | `scoop install -g gesu/Android-Drivers-All           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Android-Drivers-All) (`unigetui://package?manager=scoop&source=gesu&id=Android-Drivers-All`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Android-Drivers-All) (`unigetui://package?manager=scoop&source=gesu&id=Android-Drivers-All`) |
 
 Every Android USB driver of this bucket at once: a package with nothing of its own that `depends` on the driver packages. One merged driver is not possible: each vendor's INF is signed through its catalog, and changing it breaks the signature, so the drivers stay separate packages and Windows picks the best match for each device.
 

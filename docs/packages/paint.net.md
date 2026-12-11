@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/Paint.NET.json`](../../bucket/Paint.NET.json) |
 | Install | `scoop install gesu/Paint.NET` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Paint.NET) (`unigetui://package?manager=scoop&source=gesu&id=Paint.NET`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Paint.NET) (`unigetui://package?manager=scoop&source=gesu&id=Paint.NET`) |
 
 An alias of [`Paint.NET-5`](paint.net-5.md): a package with nothing of its own that `depends` on it, so that the name without a version gives the newest one. See [Aliases](../conventions.md#aliases).
 

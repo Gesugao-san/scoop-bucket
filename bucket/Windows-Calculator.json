@@ -1,7 +1,7 @@
 {
     "version": "11.2607.0.0",
     "description": "Windows Calculator: the calculator that ships with Windows (standard, scientific, programmer, graphing, converters). Installed from Microsoft's own Store delivery service.",
-    "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/windows-calculator.md",
+    "homepage": "https://github.com/ges4/bucket/blob/HEAD/docs/packages/windows-calculator.md",
     "license": {
         "identifier": "MIT",
         "url": "https://github.com/microsoft/calculator/blob/HEAD/LICENSE"
@@ -15,7 +15,7 @@
         "",
         "The Store may also update Calculator; Scoop's version then only records what was installed through it."
     ],
-    "url": "https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE",
+    "url": "https://raw.githubusercontent.com/ges4/bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE",
     "hash": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
     "pre_install": [
         "if ($global) { error \"Store apps are installed per user: install without -g: scoop install $app\"; break }"
@@ -61,6 +61,6 @@
         "regex": "^([\\d.]+)$"
     },
     "autoupdate": {
-        "url": "https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE"
+        "url": "https://raw.githubusercontent.com/ges4/bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE"
     }
 }

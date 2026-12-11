@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Nmap.json`](../../bucket/Nmap.json) |
 | Upstream | [nmap.org](https://nmap.org) ([nmap/nmap](https://github.com/nmap/nmap), [Nmap Public Source License](https://nmap.org/npsl/)) |
 | Install | `scoop install gesu/Nmap` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Nmap) (`unigetui://package?manager=scoop&source=gesu&id=Nmap`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Nmap) (`unigetui://package?manager=scoop&source=gesu&id=Nmap`) |
 
 Nmap, the network scanner (host discovery, port scans, service and OS detection, NSE scripts), together with the tools that ship with it: the Zenmap GUI, Ncat (a netcat with SSL and proxies), Nping (packet generation) and Ndiff (compares scan results).
 

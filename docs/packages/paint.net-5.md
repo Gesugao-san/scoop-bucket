@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Paint.NET-5.json`](../../bucket/Paint.NET-5.json) |
 | Upstream | [getpaint.net](https://www.getpaint.net) ([paintdotnet/release](https://github.com/paintdotnet/release), dotPDN LLC, freeware) |
 | Install | `scoop install gesu/Paint.NET-5` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Paint.NET-5) (`unigetui://package?manager=scoop&source=gesu&id=Paint.NET-5`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Paint.NET-5) (`unigetui://package?manager=scoop&source=gesu&id=Paint.NET-5`) |
 
 Paint.NET: an image and photo editor with layers, unlimited history, adjustments and effects, and a large plugin ecosystem (effects, file types, shapes). Free for any use, commercial included; the license forbids selling or modifying it.
 

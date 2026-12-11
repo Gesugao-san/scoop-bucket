@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Microsoft-Teams-Provisioned.json`](../../bucket/Microsoft-Teams-Provisioned.json) |
 | Upstream | [microsoft.com/microsoft-teams](https://www.microsoft.com/microsoft-teams/download-app) (Microsoft, proprietary; [bulk install guide](https://learn.microsoft.com/microsoftteams/new-teams-bulk-install-client)) |
 | Install | `scoop install -g gesu/Microsoft-Teams-Provisioned   # global, from an elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Microsoft-Teams-Provisioned) (`unigetui://package?manager=scoop&source=gesu&id=Microsoft-Teams-Provisioned`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Microsoft-Teams-Provisioned) (`unigetui://package?manager=scoop&source=gesu&id=Microsoft-Teams-Provisioned`) |
 
 New Microsoft Teams for every user of the machine, present and future. **Global install only** (`scoop install -g`, elevated shell); updates and uninstall need admin too. For the current user only, without admin rights, use [`Microsoft-Teams`](microsoft-teams.md); only one of the two can be installed.
 

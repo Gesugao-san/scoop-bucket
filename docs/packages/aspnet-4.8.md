@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/AspNet-4.8.json`](../../bucket/AspNet-4.8.json) |
 | Install | `scoop install -g gesu/AspNet-4.8` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=AspNet-4.8) (`unigetui://package?manager=scoop&source=gesu&id=AspNet-4.8`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=AspNet-4.8) (`unigetui://package?manager=scoop&source=gesu&id=AspNet-4.8`) |
 
 An alias of [`AspNet-4`](aspnet-4.md): a package with nothing of its own that `depends` on it, so that the old name keeps working after the package was renamed to `AspNet-4` (versions are named by major, not by year). See [Aliases](../conventions.md#aliases).
 

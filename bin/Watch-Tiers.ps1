@@ -352,7 +352,7 @@ function Open-ManualUpdateIssue {
     Write-Host "Issue already open: $title"
     return
   }
-  $repository = if ($env:GITHUB_REPOSITORY) { $env:GITHUB_REPOSITORY } else { 'Gesugao-san/scoop-bucket' }
+  $repository = if ($env:GITHUB_REPOSITORY) { $env:GITHUB_REPOSITORY } else { 'ges4/bucket' }
   $page = "docs/packages/$($Name.ToLowerInvariant()).md"
   $howTo = ''
   if (Test-Path (Join-Path $Root $page)) { $howTo = " (see [$page](https://github.com/$repository/blob/HEAD/$page))" }

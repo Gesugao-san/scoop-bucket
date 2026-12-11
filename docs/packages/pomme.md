@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Pomme.json`](../../bucket/Pomme.json) |
 | Upstream | [PommeMC/Client](https://github.com/PommeMC/Client) (GPL-3.0-or-later) |
 | Install | `scoop install gesu/Pomme` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Pomme) (`unigetui://package?manager=scoop&source=gesu&id=Pomme`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Pomme) (`unigetui://package?manager=scoop&source=gesu&id=Pomme`) |
 
 A Minecraft: Java Edition client written from scratch in Rust, drawing with Vulkan. It joins vanilla servers from 1.20 to 26.3, signs in with a Microsoft account (you need to own Java Edition), and runs singleplayer worlds on [SteelMC](steelmc.md), a Rust server built into the client. On first start it downloads Minecraft's own assets (textures, sounds, the version JSON) from Mojang. It runs no Java mods, so modded servers (Forge, NeoForge, Fabric) are out of reach. Upstream says it is in active development: expect missing features and bugs.
 

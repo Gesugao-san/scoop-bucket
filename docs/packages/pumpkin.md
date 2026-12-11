@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Pumpkin.json`](../../bucket/Pumpkin.json) |
 | Upstream | [pumpkinmc.org](https://pumpkinmc.org/) ([Pumpkin-MC/Pumpkin](https://github.com/Pumpkin-MC/Pumpkin), GPL-3.0; plugin API MIT or Apache-2.0) |
 | Install | `scoop install gesu/Pumpkin` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Pumpkin) (`unigetui://package?manager=scoop&source=gesu&id=Pumpkin`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Pumpkin) (`unigetui://package?manager=scoop&source=gesu&id=Pumpkin`) |
 
 A Minecraft server written from scratch in Rust, multithreaded (Tokio and Rayon) instead of one tick thread. It speaks the protocol of Java Edition 26.3 and of Bedrock clients, loads and saves vanilla worlds, and has RCON, query and a plugin API compiled to WebAssembly. Upstream calls it under heavy development: mobs, villagers and parts of redstone are incomplete, and Bukkit, Paper, Fabric or (Neo)Forge plugins and mods do not run.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/RimSort.json`](../../bucket/RimSort.json) |
 | Upstream | [RimSort/RimSort](https://github.com/RimSort/RimSort) (GPL-3.0-or-later) |
 | Install | `scoop install gesu/RimSort` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=RimSort) (`unigetui://package?manager=scoop&source=gesu&id=RimSort`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=RimSort) (`unigetui://package?manager=scoop&source=gesu&id=RimSort`) |
 
 RimSort: a mod manager for RimWorld. It sorts the load order from the mods' declared dependencies and community rules, warns about missing dependencies and incompatibilities, keeps named mod lists, downloads and updates Steam Workshop mods without Steam through SteamCMD, and can compress textures with the bundled [todds](https://github.com/todds-encoder/todds). *Scoop Apps* gets **RimSort**. x64 only.
 

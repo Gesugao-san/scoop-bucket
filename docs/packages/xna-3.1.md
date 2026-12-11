@@ -5,7 +5,7 @@
 | Manifest | [`bucket/XNA-3.1.json`](../../bucket/XNA-3.1.json) |
 | Upstream | [Microsoft](https://www.microsoft.com/download/details.aspx?id=15163) (proprietary) |
 | Install | `scoop install -g gesu/XNA-3.1           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=XNA-3.1) (`unigetui://package?manager=scoop&source=gesu&id=XNA-3.1`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=XNA-3.1) (`unigetui://package?manager=scoop&source=gesu&id=XNA-3.1`) |
 
 Microsoft XNA Framework Redistributable 3.1 (3.1.10527.0): the runtime of games built with XNA Game Studio 3.1. Each XNA version is a separate runtime that installs side by side with the others: [`XNA-4`](xna-4.md) does not replace it. [`XNA-All`](xna-all.md) installs them all.
 

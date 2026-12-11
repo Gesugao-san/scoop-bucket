@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Syncthing-Tray.json`](../../bucket/Syncthing-Tray.json) |
 | Upstream | [Martchus/syncthingtray](https://github.com/Martchus/syncthingtray) (GPL-2.0-or-later) |
 | Install | `scoop install gesu/Syncthing-Tray` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Syncthing-Tray) (`unigetui://package?manager=scoop&source=gesu&id=Syncthing-Tray`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Syncthing-Tray) (`unigetui://package?manager=scoop&source=gesu&id=Syncthing-Tray`) |
 
 Syncthing Tray: a tray icon for [Syncthing](https://syncthing.net/) that shows its status and transfers, sends notifications, opens the web UI and edits the connection settings. It can also run Syncthing itself: the Windows builds carry a built-in Syncthing (*Use built-in Syncthing library* in its settings), so no separate Syncthing is needed. Command-line tool `syncthingtray-cli`; *Scoop Apps* gets **Syncthing Tray**.
 

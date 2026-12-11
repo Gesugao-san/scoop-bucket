@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Dependencies.json`](../../bucket/Dependencies.json) |
 | Upstream | [lucasg/Dependencies](https://github.com/lucasg/Dependencies) (MIT) |
 | Install | `scoop install gesu/Dependencies` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Dependencies) (`unigetui://package?manager=scoop&source=gesu&id=Dependencies`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Dependencies) (`unigetui://package?manager=scoop&source=gesu&id=Dependencies`) |
 
 Dependencies: a rewrite of [Dependency Walker](dependency-walker.md) in C# for finding why a DLL or an exe does not load. It knows what Dependency Walker predates: API sets (`api-ms-win-*`), side-by-side manifests (WinSxS), known DLLs and .NET assemblies, so it does not flag them as missing on Windows 7 and later. GUI (**Dependencies** in *Scoop Apps*, command `DependenciesGui`) and a command-line tool (`Dependencies -chain <file>`, `-imports`, `-exports`, `-json`).
 

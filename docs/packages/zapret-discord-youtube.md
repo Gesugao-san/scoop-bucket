@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/zapret-discord-youtube.json`](../../bucket/zapret-discord-youtube.json) |
 | Install | `scoop install -g gesu/zapret-discord-youtube   # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=zapret-discord-youtube) (`unigetui://package?manager=scoop&source=gesu&id=zapret-discord-youtube`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=zapret-discord-youtube) (`unigetui://package?manager=scoop&source=gesu&id=zapret-discord-youtube`) |
 
 An alias of [`zapret-discord-youtube-2`](zapret-discord-youtube-2.md): a package with nothing of its own that `depends` on it, so that the name without a version gives the newest line, Flowseal's 2.x on zapret2. The 1.x line on zapret is [`zapret-discord-youtube-1`](zapret-discord-youtube-1.md). See [Aliases](../conventions.md#aliases).
 

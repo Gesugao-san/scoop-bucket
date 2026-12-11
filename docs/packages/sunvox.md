@@ -5,7 +5,7 @@
 | Manifest | [`bucket/SunVox.json`](../../bucket/SunVox.json) |
 | Upstream | [warmplace.ru](https://warmplace.ru/soft/sunvox/) (Alexander Zolotov, freeware) |
 | Install | `scoop install gesu/SunVox` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=SunVox) (`unigetui://package?manager=scoop&source=gesu&id=SunVox`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=SunVox) (`unigetui://package?manager=scoop&source=gesu&id=SunVox`) |
 
 SunVox: a modular synthesizer with a pattern-based sequencer (a tracker): you connect synth and effect modules on a canvas and play them from patterns. The zip comes with curves, effects, instruments and example songs. Free on desktop systems (the Android and iOS versions are paid); you may pass copies on freely, and there are no restrictions on what you make with it.
 

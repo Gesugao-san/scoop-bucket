@@ -32,7 +32,7 @@ import re
 import sys
 import urllib.request
 
-OWNER_REPO = "Gesugao-san/scoop-bucket"
+OWNER_REPO = "ges4/bucket"
 BRANCH = "main"
 PAGE_HOST = "github.com"
 

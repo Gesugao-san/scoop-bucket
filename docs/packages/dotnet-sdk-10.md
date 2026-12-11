@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DotNet-SDK-10.json`](../../bucket/DotNet-SDK-10.json) |
 | Upstream | [dotnet.microsoft.com](https://dotnet.microsoft.com/download) ([dotnet/sdk](https://github.com/dotnet/sdk), MIT) |
 | Install | `scoop install -g gesu/DotNet-SDK-10` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-SDK-10) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-SDK-10`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=DotNet-SDK-10) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-SDK-10`) |
 
 The [.NET SDK](https://learn.microsoft.com/dotnet/core/sdk) 10.0, the long-term support (LTS) line released in November 2025 and supported until November 2028; the newest line is [`DotNet-SDK-11`](dotnet-sdk-11.md) (alias [`DotNet-SDK`](dotnet-sdk.md)). Projects that target `net10.0` or pin a 10.0 SDK in `global.json` need it, for example the samples of the [BRUTAL](https://github.com/ahwootech/BRUTAL) game framework. It brings `dotnet new`, `build`, `run`, `test`, `publish`, `dotnet tool` and the rest of the CLI, together with the matching .NET, ASP.NET Core and Windows Desktop runtimes, which the SDK installer brings along. UniGetUI's **.NET Tool** source needs it (`dotnet tool install -g`).
 

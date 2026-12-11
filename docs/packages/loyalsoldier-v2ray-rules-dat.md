@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Loyalsoldier-v2ray-rules-dat.json`](../../bucket/Loyalsoldier-v2ray-rules-dat.json) |
 | Upstream | [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat) (GPL-3.0; `geoip.dat` includes MaxMind GeoLite2 data) |
 | Install | `scoop install gesu/Loyalsoldier-v2ray-rules-dat` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Loyalsoldier-v2ray-rules-dat) (`unigetui://package?manager=scoop&source=gesu&id=Loyalsoldier-v2ray-rules-dat`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Loyalsoldier-v2ray-rules-dat) (`unigetui://package?manager=scoop&source=gesu&id=Loyalsoldier-v2ray-rules-dat`) |
 
 Enhanced routing rules for Xray and V2Ray, rebuilt by upstream's [workflow](https://github.com/Loyalsoldier/v2ray-rules-dat/blob/HEAD/.github/workflows/run.yml) every day at 22:00 UTC. These are the default `geoip.dat` and `geosite.dat` of [`3X-UI`](3x-ui.md), which is why that package depends on this one.
 

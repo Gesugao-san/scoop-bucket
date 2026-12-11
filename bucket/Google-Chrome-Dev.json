@@ -1,7 +1,7 @@
 {
     "version": "161.0.8198.0",
     "description": "Google Chrome Dev: Google's web browser, dev channel. Unpacked from Google's offline installer, profile in Scoop's persist folder.",
-    "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/google-chrome-dev.md",
+    "homepage": "https://github.com/ges4/bucket/blob/HEAD/docs/packages/google-chrome-dev.md",
     "license": {
         "identifier": "Freeware",
         "url": "https://www.google.com/chrome/terms/"

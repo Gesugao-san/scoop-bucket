@@ -5,7 +5,7 @@
 | Manifest | [`bucket/XiaoMiTool-V2.json`](../../bucket/XiaoMiTool-V2.json) |
 | Upstream | [francescotescari/XiaoMiToolV2](https://github.com/francescotescari/XiaoMiToolV2) (Francesco Tescari, Apache-2.0) |
 | Install | `scoop install gesu/XiaoMiTool-V2` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=XiaoMiTool-V2) (`unigetui://package?manager=scoop&source=gesu&id=XiaoMiTool-V2`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=XiaoMiTool-V2) (`unigetui://package?manager=scoop&source=gesu&id=XiaoMiTool-V2`) |
 
 XiaoMiTool V2, a GUI modding tool for Xiaomi, Redmi and POCO phones: bootloader unlock, MIUI, Xiaomi.eu and custom ROM installation, TWRP, Magisk root and unbricking; *XiaoMiTool V2* shortcut in Scoop Apps (upstream's own `XiaoMiTool.exe` does not start, see *Launcher*). **Abandoned upstream**: the [README](https://github.com/francescotescari/XiaoMiToolV2/blob/HEAD/README.md#state-of-the-project) calls the project semi-abandoned (Java 1.8, no CI, tests or documentation, an architecture the author found not worth fixing) and suggests forking it; the last release is 20.7.28 beta from July 2020, the last commit on `master` is from October 2021. Much of the tool depends on Xiaomi's servers (`account.xiaomi.com`, `update.miui.com`, `unlock.update.miui.com`) and on `xiaomitool.com`, so features may have stopped working since, especially on HyperOS; Xiaomi's own unlock rules (waiting time, applying in the Xiaomi Community app) apply regardless. [`Mi-Unlock`](mi-unlock.md) is Xiaomi's official unlock tool.
 

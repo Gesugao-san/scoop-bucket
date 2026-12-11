@@ -5,7 +5,7 @@
 | Manifest | [`bucket/NotepadPP.json`](../../bucket/NotepadPP.json) |
 | Upstream | [notepad-plus-plus.org](https://notepad-plus-plus.org) ([notepad-plus-plus/notepad-plus-plus](https://github.com/notepad-plus-plus/notepad-plus-plus), GPL-3.0 or later) |
 | Install | `scoop install gesu/NotepadPP` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=NotepadPP) (`unigetui://package?manager=scoop&source=gesu&id=NotepadPP`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=NotepadPP) (`unigetui://package?manager=scoop&source=gesu&id=NotepadPP`) |
 
 Notepad++: a source code editor and Notepad replacement for Windows, with syntax highlighting and folding for over 80 languages, tabs, split view, macros, regular-expression search across files and a plugin system (Plugins Admin). The name writes `++` as `PP`, as [`DismPP`](dismpp.md) does.
 

@@ -76,7 +76,7 @@ Checked against UniGetUI's source at commit [`b852884`](https://github.com/Devol
 
 ## Screenshots
 
-[`screenshots/`](../screenshots) holds screenshots for UniGetUI's package details page (the `images` list in the [icon database](https://github.com/Devolutions/UniGetUI/blob/main/WebBasedData/screenshot-database-v2.json)). Taken by Gesugao-san on Windows 11, NBT Studio v1.15.3, a sample world:
+[`screenshots/`](../screenshots) holds screenshots for UniGetUI's package details page (the `images` list in the [icon database](https://github.com/Devolutions/UniGetUI/blob/main/WebBasedData/screenshot-database-v2.json)). Taken by ges4 on Windows 11, NBT Studio v1.15.3, a sample world:
 
 | File | Shows |
 |---|---|

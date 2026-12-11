@@ -1,7 +1,7 @@
 {
     "version": "161.0.8210.0",
     "description": "Google Chrome Canary: Google's web browser, canary channel. Unpacked from Google's offline installer, profile in Scoop's persist folder.",
-    "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/google-chrome-canary.md",
+    "homepage": "https://github.com/ges4/bucket/blob/HEAD/docs/packages/google-chrome-canary.md",
     "license": {
         "identifier": "Freeware",
         "url": "https://www.google.com/chrome/terms/"

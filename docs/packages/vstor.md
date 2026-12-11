@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/VSTOR.json`](../../bucket/VSTOR.json) |
 | Install | `scoop install -g gesu/VSTOR` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=VSTOR) (`unigetui://package?manager=scoop&source=gesu&id=VSTOR`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=VSTOR) (`unigetui://package?manager=scoop&source=gesu&id=VSTOR`) |
 
 An alias of [`VSTOR-4`](vstor-4.md): a package with nothing of its own that `depends` on it, so that the name without a version gives the newest one. See [Aliases](../conventions.md#aliases).
 

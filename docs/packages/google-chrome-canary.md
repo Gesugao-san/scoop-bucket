@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Google-Chrome-Canary.json`](../../bucket/Google-Chrome-Canary.json) |
 | Upstream | [google.com/chrome](https://www.google.com/chrome/) (Google, freeware) |
 | Install | `scoop install gesu/Google-Chrome-Canary` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Google-Chrome-Canary) (`unigetui://package?manager=scoop&source=gesu&id=Google-Chrome-Canary`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Google-Chrome-Canary) (`unigetui://package?manager=scoop&source=gesu&id=Google-Chrome-Canary`) |
 
 [Google Chrome Canary](https://www.google.com/chrome/), the canary channel, unpacked from Google's offline installer (`Chrome-bin`), the same files the installer would put into Program Files; x64, ARM64. Google publishes no portable build, so this copy has no Google Update: it never updates itself, `scoop update` does. The version and download links come from Google's update service; the package only moves to a version that Google ships for every architecture it installs (32-bit builds lag behind, so x86 is left out).
 

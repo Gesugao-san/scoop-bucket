@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Steamworks-Common-Redistributables.json`](../../bucket/Steamworks-Common-Redistributables.json) |
 | Upstream | Valve's [App 228980](https://steamdb.info/app/228980/) (the original); here Microsoft, NVIDIA and OpenAL (proprietary) |
 | Install | `scoop install -g gesu/Steamworks-Common-Redistributables           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Steamworks-Common-Redistributables) (`unigetui://package?manager=scoop&source=gesu&id=Steamworks-Common-Redistributables`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Steamworks-Common-Redistributables) (`unigetui://package?manager=scoop&source=gesu&id=Steamworks-Common-Redistributables`) |
 
 An **alias** of Steam's *Steamworks Common Redistributables*: a package with nothing of its own that installs, from official sources, every runtime that Steam can install for games, through this bucket's packages. It `depends` on [`Runtimes-All`](runtimes-all.md), [`OpenAL`](openal.md) and [`PhysX-All`](physx-all.md).
 

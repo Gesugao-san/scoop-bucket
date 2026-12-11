@@ -71,13 +71,13 @@ scoop install 7zip git aria2
 
 `main` уже есть. Добавьте `extras` (большинство обычных программ лежит там, а не в `main`) и этот бакет:
 
-**В UniGetUI:** *Package Managers* → *Scoop* → *Manage Scoop sources* → *Add source*. `extras` выберите из списка. Для этого бакета оставьте *Other*, в *Source name* впишите `gesu`, в *Source URL* — `https://github.com/Gesugao-san/scoop-bucket`, затем *Add*.
+**В UniGetUI:** *Package Managers* → *Scoop* → *Manage Scoop sources* → *Add source*. `extras` выберите из списка. Для этого бакета оставьте *Other*, в *Source name* впишите `gesu`, в *Source URL* — `https://github.com/ges4/bucket`, затем *Add*.
 
 **Или в PowerShell:**
 
 ```powershell
 scoop bucket add extras
-scoop bucket add gesu https://github.com/Gesugao-san/scoop-bucket
+scoop bucket add gesu https://github.com/ges4/bucket
 ```
 
 `gesu` — просто местное имя, подойдёт любое, но в документации этого бакета команды написаны с `gesu`. Известные бакеты (`extras`, `games`, `versions`, `nirsoft`, `java` и другие) добавляются по одному имени, остальным нужен адрес. Добавляйте только бакеты, которым доверяете: бакет решает, что будет скачано и запущено на вашем компьютере.
@@ -93,7 +93,7 @@ scoop search halloy          # в каких бакетах она есть
 scoop install gesu/Halloy    # бакет/программа: поставить из этого бакета
 ```
 
-**Или по ссылке:** на [странице каждого пакета](packages/README.md) этого бакета в строке *UniGetUI* есть ссылка **Open in UniGetUI**. Нажмите её: маленькая страница на [gesugao-san.github.io/open](https://github.com/Gesugao-san/open) превратит её в ссылку приложения `unigetui://package?manager=scoop&source=gesu&id=Halloy`, браузер спросит, открыть ли UniGetUI, и UniGetUI откроется на карточке этого пакета; поставить его можно оттуда. Рядом показана и сама ссылка `unigetui://`: её можно вставить в окно *Выполнить* (`Win+R`) или в адресную строку. Пакет по ссылке найдётся, только когда этот бакет уже добавлен (шаг 3), и нужна версия UniGetUI, которая знает такие ссылки; старая ничего с ней не сделает. GitHub не делает ссылки `unigetui://` кликабельными, поэтому и нужна промежуточная страница.
+**Или по ссылке:** на [странице каждого пакета](packages/README.md) этого бакета в строке *UniGetUI* есть ссылка **Open in UniGetUI**. Нажмите её: маленькая страница на [ges4.github.io/open](https://github.com/ges4/open) превратит её в ссылку приложения `unigetui://package?manager=scoop&source=gesu&id=Halloy`, браузер спросит, открыть ли UniGetUI, и UniGetUI откроется на карточке этого пакета; поставить его можно оттуда. Рядом показана и сама ссылка `unigetui://`: её можно вставить в окно *Выполнить* (`Win+R`) или в адресную строку. Пакет по ссылке найдётся, только когда этот бакет уже добавлен (шаг 3), и нужна версия UniGetUI, которая знает такие ссылки; старая ничего с ней не сделает. GitHub не делает ссылки `unigetui://` кликабельными, поэтому и нужна промежуточная страница.
 
 Без `бакет/` Scoop берёт первый бакет, где есть программа с таким именем. Прочитайте, что Scoop напишет в конце: в *Notes* сказано, где хранятся настройки и что делать дальше.
 

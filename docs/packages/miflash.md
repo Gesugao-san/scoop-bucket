@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/MiFlash.json`](../../bucket/MiFlash.json) |
 | Install | `scoop install gesu/MiFlash` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=MiFlash) (`unigetui://package?manager=scoop&source=gesu&id=MiFlash`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=MiFlash) (`unigetui://package?manager=scoop&source=gesu&id=MiFlash`) |
 
 An alias of [`MiFlash-2022`](miflash-2022.md): a package with nothing of its own that `depends` on it, so that the name without a version gives the newest one. See [Aliases](../conventions.md#aliases).
 

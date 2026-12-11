@@ -106,7 +106,7 @@ Scoop has no package aliases (`scoop alias` only adds commands to Scoop itself).
 - `version`: `1.0`, and no `checkver` or `autoupdate` (nothing to update; the target updates itself).
 - `description`: starts with `Alias of <Target>:`, then what the user gets.
 - `homepage`: the alias's own page in `docs/packages/` (it explains the alias and links to the target), `license`: the target's.
-- `url` and `hash`: Scoop needs a download, so the bucket's `LICENSE` at a fixed commit (`https://raw.githubusercontent.com/Gesugao-san/scoop-bucket/<commit>/LICENSE`), as in `Python.json`.
+- `url` and `hash`: Scoop needs a download, so the bucket's `LICENSE` at a fixed commit (`https://raw.githubusercontent.com/ges4/bucket/<commit>/LICENSE`), as in `Python.json`.
 - `depends`: `gesu/<Target>`. No `bin`, `shortcuts` or `persist`: the target has them.
 - `notes`: that it is an alias, which package does the work, and that `scoop uninstall <Alias>` leaves the target installed (`scoop uninstall <Target>` removes the program).
 - In the README, the alias has no row of its own: it is folded into its target's row as adjacent links, one per name, so the row reads as the full name and each part opens its package: [`Python`](packages/python.md)[`-3`](packages/python-3.md), [`DotNet-Runtime`](packages/dotnet-runtime.md)[`-2`](packages/dotnet-runtime-2.md)[`.2`](packages/dotnet-runtime-2.2.md). An alias that is not a prefix of its target's name (`DotNet`, an old name such as `VCRedist-2013`) is named in the row's *About*. Every alias still has its own short page in `docs/packages/`.

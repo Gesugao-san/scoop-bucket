@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Gale.json`](../../bucket/Gale.json) |
 | Upstream | [Kesomannen/gale](https://github.com/Kesomannen/gale) (GPL-3.0) |
 | Install | `scoop install gesu/Gale` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Gale) (`unigetui://package?manager=scoop&source=gesu&id=Gale`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Gale) (`unigetui://package?manager=scoop&source=gesu&id=Gale`) |
 
 A lightweight mod manager for games on [Thunderstore](https://thunderstore.io) (150+ games), an alternative to r2modman: profiles, one-click installs from the website, a mod config editor, profile sharing. Mod loaders such as BepInEx come in as ordinary dependencies of the mods.
 

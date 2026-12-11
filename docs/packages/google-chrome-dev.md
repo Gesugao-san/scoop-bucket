@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Google-Chrome-Dev.json`](../../bucket/Google-Chrome-Dev.json) |
 | Upstream | [google.com/chrome](https://www.google.com/chrome/) (Google, freeware) |
 | Install | `scoop install gesu/Google-Chrome-Dev` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Google-Chrome-Dev) (`unigetui://package?manager=scoop&source=gesu&id=Google-Chrome-Dev`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Google-Chrome-Dev) (`unigetui://package?manager=scoop&source=gesu&id=Google-Chrome-Dev`) |
 
 [Google Chrome Dev](https://www.google.com/chrome/), the dev channel, unpacked from Google's offline installer (`Chrome-bin`), the same files the installer would put into Program Files; x64, x86. Google publishes no portable build, so this copy has no Google Update: it never updates itself, `scoop update` does. The version and download links come from Google's update service; the package only moves to a version that Google ships for every architecture it installs (ARM64 builds of this channel lag behind, so ARM64 is left out).
 

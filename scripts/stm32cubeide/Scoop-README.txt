@@ -1,5 +1,5 @@
 STM32CubeIDE package of the gesu Scoop bucket
-https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/stm32cubeide.md
+https://github.com/ges4/bucket/blob/HEAD/docs/packages/stm32cubeide.md
 
 STMicroelectronics gives STM32CubeIDE out only to signed-in myST users (or by an
 e-mailed link), so Scoop cannot download it. Scoop downloads this file instead;

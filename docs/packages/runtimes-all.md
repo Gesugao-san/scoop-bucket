@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Runtimes-All.json`](../../bucket/Runtimes-All.json) |
 | Upstream | Microsoft (proprietary) |
 | Install | `scoop install -g gesu/Runtimes-All           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Runtimes-All) (`unigetui://package?manager=scoop&source=gesu&id=Runtimes-All`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Runtimes-All) (`unigetui://package?manager=scoop&source=gesu&id=Runtimes-All`) |
 
 Every runtime in this bucket at once, all from Microsoft's official installers: a package that `depends` on [`VCRedist-All`](vcredist-all.md), [`DotNet-All`](dotnet-all.md), [`NetFx-All`](netfx-all.md), [`XNA-All`](xna-all.md), [`DirectX-June2010`](directx-june2010.md) and [`VSTOR-4`](vstor-4.md). Each installs only what Windows does not have yet. The unofficial [`VCRedist-AIO`](vcredist-aio.md) is not part of it. For only the newest supported runtimes, use [`Runtimes-Current`](runtimes-current.md).
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Steam.json`](../../bucket/Steam.json) |
 | Upstream | [store.steampowered.com](https://store.steampowered.com/about/) (Valve, freeware) |
 | Install | `scoop install gesu/Steam` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Steam) (`unigetui://package?manager=scoop&source=gesu&id=Steam`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Steam) (`unigetui://package?manager=scoop&source=gesu&id=Steam`) |
 
 Steam: Valve's game store, library, launcher and community client. *Scoop Apps* gets **Steam**; the command is `steam`. Games installed through Steam, the [`Spacewar`](spacewar.md) and [`PlanetSide-2`](planetside-2.md) packages included, work with it as with any Steam.
 

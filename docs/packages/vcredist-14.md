@@ -5,7 +5,7 @@
 | Manifest | [`bucket/VCRedist-14.json`](../../bucket/VCRedist-14.json) |
 | Upstream | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (proprietary) |
 | Install | `scoop install -g gesu/VCRedist-14             # global, elevated shell; for KeePassXC` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=VCRedist-14) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-14`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=VCRedist-14) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-14`) |
 
 The Microsoft Visual C++ v14 Redistributable: the C and C++ runtime libraries (`vcruntime140.dll`, `msvcp140.dll` and the rest) that programs built with the MSVC 14.x toolsets of Visual Studio 2015, 2017, 2019, 2022 and 2026 need. All of them share one binary-compatible runtime, and the newest one replaces the older ones in place. It is here for programs that do not ship the runtime in their own folder, such as [`KeePassXC`](keepassxc.md) and [`KeePassXC-Beta`](keepassxc-beta.md), which suggest it.
 

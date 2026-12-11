@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Deno.json`](../../bucket/Deno.json) |
 | Upstream | [denoland/deno](https://github.com/denoland/deno) ([deno.com](https://deno.com), MIT) |
 | Install | `scoop install gesu/Deno` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Deno) (`unigetui://package?manager=scoop&source=gesu&id=Deno`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Deno) (`unigetui://package?manager=scoop&source=gesu&id=Deno`) |
 
 Runtime for JavaScript and TypeScript, built on V8 and Rust, that runs code without access to files, the network or the environment until it is allowed (`--allow-read`, `--allow-net` and so on, or a prompt). It comes with its own formatter (`deno fmt`), linter (`deno lint`), test runner (`deno test`), task runner and a compiler to a single exe (`deno compile`), and runs most npm packages.
 

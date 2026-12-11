@@ -1,7 +1,7 @@
 {
     "version": "153.9.0",
     "description": "Firefox ESR: Mozilla's web browser, extended support release. English (en-US); profile in Scoop's persist folder.",
-    "homepage": "https://github.com/Gesugao-san/scoop-bucket/blob/HEAD/docs/packages/firefox-esr.md",
+    "homepage": "https://github.com/ges4/bucket/blob/HEAD/docs/packages/firefox-esr.md",
     "license": "MPL-2.0",
     "notes": [
         "Firefox ESR's profile (bookmarks, history, tabs, extensions, passwords, settings) is kept in",

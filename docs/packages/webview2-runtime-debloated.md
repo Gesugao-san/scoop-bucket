@@ -5,7 +5,7 @@
 | Manifest | [`bucket/WebView2-Runtime-Debloated.json`](../../bucket/WebView2-Runtime-Debloated.json) |
 | Upstream | [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) (Microsoft, proprietary, [license](https://developer.microsoft.com/microsoft-edge/api/eula/webview2)) |
 | Install | `scoop install -g gesu/WebView2-Runtime-Debloated   # global, from an elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=WebView2-Runtime-Debloated) (`unigetui://package?manager=scoop&source=gesu&id=WebView2-Runtime-Debloated`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=WebView2-Runtime-Debloated) (`unigetui://package?manager=scoop&source=gesu&id=WebView2-Runtime-Debloated`) |
 
 [`WebView2-Runtime`](webview2-runtime.md) without Copilot, the telemetry clients and parts of Edge that WebView2 apps do not use, and with only the languages this machine needs: everything on that page (global install, the machine-wide policy, rights for sandboxed apps, architectures, updates, the Evergreen runtime) applies here too. Only one of the two can be installed. If an app misbehaves, try `WebView2-Runtime`, which is Microsoft's runtime unchanged, before reporting it.
 

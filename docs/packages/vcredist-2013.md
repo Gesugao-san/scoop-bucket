@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/VCRedist-2013.json`](../../bucket/VCRedist-2013.json) |
 | Install | `scoop install -g gesu/VCRedist-2013` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=VCRedist-2013) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-2013`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=VCRedist-2013) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-2013`) |
 
 An alias of [`VCRedist-12`](vcredist-12.md): a package with nothing of its own that `depends` on it, so that the old name keeps working after the package was renamed to `VCRedist-12` (versions are named by major, not by year). See [Aliases](../conventions.md#aliases).
 

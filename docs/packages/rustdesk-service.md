@@ -5,7 +5,7 @@
 | Manifest | [`bucket/RustDesk-Service.json`](../../bucket/RustDesk-Service.json) |
 | Upstream | [rustdesk.com](https://rustdesk.com/) ([rustdesk/rustdesk](https://github.com/rustdesk/rustdesk), AGPL-3.0) |
 | Install | `scoop install -g gesu/RustDesk-Service           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=RustDesk-Service) (`unigetui://package?manager=scoop&source=gesu&id=RustDesk-Service`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=RustDesk-Service) (`unigetui://package?manager=scoop&source=gesu&id=RustDesk-Service`) |
 
 [RustDesk](rustdesk.md) with its Windows service, for **unattended access** to this PC: the service starts with Windows and runs as SYSTEM, so the person connecting can work at the sign-in screen, answer UAC prompts and reconnect after a restart. The RustDesk window and tray icon are included; only one of `RustDesk` and `RustDesk-Service` can be installed.
 

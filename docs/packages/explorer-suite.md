@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Explorer-Suite.json`](../../bucket/Explorer-Suite.json) |
 | Upstream | [ntcore.com](https://ntcore.com/explorer-suite/) (Daniel Pistelli, freeware) |
 | Install | `scoop install gesu/Explorer-Suite` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Explorer-Suite) (`unigetui://package?manager=scoop&source=gesu&id=Explorer-Suite`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Explorer-Suite) (`unigetui://package?manager=scoop&source=gesu&id=Explorer-Suite`) |
 
 NTCore's Explorer Suite, version III: tools for looking inside Windows executables.
 

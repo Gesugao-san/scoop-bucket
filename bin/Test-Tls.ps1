@@ -530,7 +530,7 @@ function Get-BaselinePath {
   if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw '-CompareWithCI needs the gh CLI (scoop install gh, then gh auth login).' }
   $dir = Join-Path ([IO.Path]::GetTempPath()) ('gesu-tls-' + [guid]::NewGuid().ToString('N'))
   # Without a run ID, gh takes the latest artifact of that name.
-  gh run download --repo Gesugao-san/scoop-bucket --name tls-results --dir $dir | Out-Host
+  gh run download --repo ges4/bucket --name tls-results --dir $dir | Out-Host
   if ($LASTEXITCODE) { throw "gh could not download the 'tls-results' artifact." }
   return Join-Path $dir 'tls-results.json'
 }

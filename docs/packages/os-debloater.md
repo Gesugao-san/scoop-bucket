@@ -5,7 +5,7 @@
 | Manifest | [`bucket/OS-Debloater.json`](../../bucket/OS-Debloater.json) |
 | Upstream | This bucket: [`scripts/os-debloater/`](../../scripts/os-debloater) |
 | Install | `scoop install gesu/OS-Debloater` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=OS-Debloater) (`unigetui://package?manager=scoop&source=gesu&id=OS-Debloater`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=OS-Debloater) (`unigetui://package?manager=scoop&source=gesu&id=OS-Debloater`) |
 
 Removes optional Windows system apps that nothing else depends on: Xbox Game UI, Take a Test, Windows Barcode Preview, Eye Control, Narrator QuickStart, Microsoft Family Safety and Assigned Access Lock app. They live in `%SystemRoot%\SystemApps`, and Windows refuses to uninstall them with `0x80073CFA` ("This app is part of Windows and cannot be uninstalled on a per-user basis"); [Bulk-Crap-Uninstaller](bulk-crap-uninstaller.md) gets the same refusal, shown as `0x80131620`.
 

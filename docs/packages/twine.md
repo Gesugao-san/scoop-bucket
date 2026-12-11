@@ -4,7 +4,7 @@
 |---|---|
 | Manifest | [`bucket/Twine.json`](../../bucket/Twine.json) |
 | Install | `scoop install gesu/Twine` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Twine) (`unigetui://package?manager=scoop&source=gesu&id=Twine`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Twine) (`unigetui://package?manager=scoop&source=gesu&id=Twine`) |
 
 An alias of [`Twine-2`](twine-2.md): a package with nothing of its own that `depends` on it, so that the name without a version gives the newest one. See [Aliases](../conventions.md#aliases).
 

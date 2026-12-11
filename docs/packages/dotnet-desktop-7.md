@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DotNet-Desktop-7.json`](../../bucket/DotNet-Desktop-7.json) |
 | Upstream | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/7.0) ([dotnet/runtime](https://github.com/dotnet/runtime), MIT) |
 | Install | `scoop install -g gesu/DotNet-Desktop-7           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-Desktop-7) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-Desktop-7`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=DotNet-Desktop-7) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-Desktop-7`) |
 
 .NET Desktop Runtime 7.0 at 7.0.20, the last release of the 7.0 line, from Microsoft's official installer. The Desktop Runtime carries the plain .NET runtime too, plus WPF and Windows Forms, so it serves desktop and console programs alike. .NET 7.0 is out of support since 2024-05-14: it gets no security fixes any more, so install it only for programs that need it. Every line installs side by side with the others; [`DotNet-All`](dotnet-all.md) installs them all.
 

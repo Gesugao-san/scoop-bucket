@@ -5,7 +5,7 @@
 | Manifest | [`bucket/mpv.json`](../../bucket/mpv.json) |
 | Upstream | [mpv-player/mpv](https://github.com/mpv-player/mpv) ([mpv.io](https://mpv.io), GPL-2.0-or-later for these builds) |
 | Install | `scoop install gesu/mpv` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=mpv) (`unigetui://package?manager=scoop&source=gesu&id=mpv`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=mpv) (`unigetui://package?manager=scoop&source=gesu&id=mpv`) |
 
 Free and open-source media player, a fork of MPlayer and mplayer2: plays nearly every audio and video format through FFmpeg, renders with libplacebo (GPU shaders, HDR tone mapping, interpolation), has a minimal on-screen controller instead of menus and is driven by the keyboard, `mpv.conf` and `input.conf`. It is scriptable in Lua and JavaScript, and plays URLs of YouTube and other sites through [`yt-dlp`](yt-dlp.md).
 

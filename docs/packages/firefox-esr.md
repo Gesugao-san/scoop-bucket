@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Firefox-ESR.json`](../../bucket/Firefox-ESR.json) |
 | Upstream | [mozilla.org](https://www.mozilla.org/firefox/) ([mozilla-firefox/firefox](https://github.com/mozilla-firefox/firefox), MPL-2.0) |
 | Install | `scoop install gesu/Firefox-ESR` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Firefox-ESR) (`unigetui://package?manager=scoop&source=gesu&id=Firefox-ESR`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Firefox-ESR) (`unigetui://package?manager=scoop&source=gesu&id=Firefox-ESR`) |
 
 [Firefox ESR](https://www.mozilla.org/firefox/), the Extended Support Release (one major version a year, security fixes in between), in English (en-US); x64, x86 and ARM64. Unpacked from Mozilla's installer (`core`) on archive.mozilla.org, with hashes from Mozilla's `SHA512SUMS`. Firefox's own updater is turned off with `distribution\policies.json` (`DisableAppUpdate`), because it would change files inside Scoop's version folder: `scoop update` does the updates. Other languages: install a language pack from addons.mozilla.org.
 

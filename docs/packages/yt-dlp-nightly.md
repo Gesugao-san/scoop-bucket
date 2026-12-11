@@ -5,7 +5,7 @@
 | Manifest | [`bucket/yt-dlp-nightly.json`](../../bucket/yt-dlp-nightly.json) |
 | Upstream | [yt-dlp/yt-dlp-nightly-builds](https://github.com/yt-dlp/yt-dlp-nightly-builds) (daily builds of [yt-dlp](https://github.com/yt-dlp/yt-dlp), Unlicense) |
 | Install | `scoop install gesu/yt-dlp-nightly # nightly; install one of the two` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=yt-dlp-nightly) (`unigetui://package?manager=scoop&source=gesu&id=yt-dlp-nightly`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=yt-dlp-nightly) (`unigetui://package?manager=scoop&source=gesu&id=yt-dlp-nightly`) |
 
 [`yt-dlp`](yt-dlp.md) on upstream's nightly channel: a build of the master branch, published on days with changes (versions `<date>.<time>`, such as 2026.12.02.154008), so fixes for YouTube and other sites arrive days or weeks before a stable release. Upstream recommends the nightly channel to regular users for that reason. Its other pre-release channel, master builds after every push ([yt-dlp-master-builds](https://github.com/yt-dlp/yt-dlp-master-builds)), has no package here; Scoop's Versions bucket has it as `yt-dlp-master`.
 

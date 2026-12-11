@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Tweego.json`](../../bucket/Tweego.json) |
 | Upstream | [motoslave.net/tweego](https://www.motoslave.net/tweego/) ([tmedwards/tweego](https://github.com/tmedwards/tweego), Thomas Michael Edwards, BSD-2-Clause) |
 | Install | `scoop install gesu/Tweego` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Tweego) (`unigetui://package?manager=scoop&source=gesu&id=Tweego`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Tweego) (`unigetui://package?manager=scoop&source=gesu&id=Tweego`) |
 
 Command-line compiler for [Twine](https://en.wikipedia.org/wiki/Twine_(software)) stories written in Twee, Twine's plain-text notation: it turns Twee, CSS and JavaScript files into a single playable HTML story, with any Twine 1 or Twine 2 story format. It reads [Twee 3](https://github.com/iftechfoundation/twine-specs/blob/master/twee-3-specification.md) and Twee 1 sources (and Twee2 sources with `--twee2-compat`), watches sources and recompiles on change (`-w`), and decompiles a story published by Twine back into Twee (`-d`). Written in Go by the author of the SugarCube story format, as an alternative to editing stories in Twine itself, for example under version control.
 

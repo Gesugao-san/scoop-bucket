@@ -5,7 +5,7 @@
 | Manifest | [`bucket/VCRedist-9.json`](../../bucket/VCRedist-9.json) |
 | Upstream | [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist#visual-studio-2008-vc-90-sp1-no-longer-supported) (proprietary) |
 | Install | `scoop install -g gesu/VCRedist-9           # global, elevated shell; for Twine-1` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=VCRedist-9) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-9`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=VCRedist-9) (`unigetui://package?manager=scoop&source=gesu&id=VCRedist-9`) |
 
 The Microsoft Visual C++ 2008 SP1 Redistributable: the C and C++ runtime of Visual Studio 2008 (MSVC 9.0: `msvcr90.dll`, `msvcp90.dll`, MFC, ATL and OpenMP), installed into the side-by-side store (`%WINDIR%\WinSxS`) and found there through each program's manifest (`Microsoft.VC90.CRT`). Programs built with Visual Studio 2008 that do not carry the runtime themselves need it, Python 2.7 among them, and so [`Twine-1`](twine-1.md), which bundles Python 2.7 and suggests this package.
 

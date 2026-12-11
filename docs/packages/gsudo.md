@@ -5,7 +5,7 @@
 | Manifest | [`bucket/gsudo.json`](../../bucket/gsudo.json) |
 | Upstream | [gerardog/gsudo](https://github.com/gerardog/gsudo) ([gerardog.github.io/gsudo](https://gerardog.github.io/gsudo/), MIT) |
 | Install | `scoop install gesu/gsudo   # conflicts with main/gsudo` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=gsudo) (`unigetui://package?manager=scoop&source=gesu&id=gsudo`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=gsudo) (`unigetui://package?manager=scoop&source=gesu&id=gsudo`) |
 
 gsudo is sudo for Windows: `gsudo <command>` runs a command as administrator in the same console window and returns its output there, and plain `gsudo` elevates the current shell (cmd, PowerShell, Git Bash, WSL) until `exit`. It can also open an elevated new window (`--new`), run as SYSTEM (`--system`) or TrustedInstaller (`--ti`), and keep a credentials cache (`gsudo cache on`, ended with `gsudo -k`) so UAC asks once per session. The PowerShell module `gsudoModule` adds `gsudo !!` (elevate the last command) and `Invoke-gsudo`.
 

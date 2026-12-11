@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Firefox-Nightly.json`](../../bucket/Firefox-Nightly.json) |
 | Upstream | [mozilla.org](https://www.mozilla.org/firefox/) ([mozilla-firefox/firefox](https://github.com/mozilla-firefox/firefox), MPL-2.0) |
 | Install | `scoop install gesu/Firefox-Nightly` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Firefox-Nightly) (`unigetui://package?manager=scoop&source=gesu&id=Firefox-Nightly`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Firefox-Nightly) (`unigetui://package?manager=scoop&source=gesu&id=Firefox-Nightly`) |
 
 [Firefox Nightly](https://www.mozilla.org/firefox/), daily builds from mozilla-central, in English (en-US); x64, x86 and ARM64. Unpacked from Mozilla's installer (`core`) on archive.mozilla.org, with hashes from Mozilla's checksums files. Firefox's own updater is turned off with `distribution\policies.json` (`DisableAppUpdate`), because it would change files inside Scoop's version folder: `scoop update` does the updates. Other languages: install a language pack from addons.mozilla.org.
 

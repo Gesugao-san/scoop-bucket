@@ -5,7 +5,7 @@
 | Manifest | [`bucket/DotNet-Desktop-8.json`](../../bucket/DotNet-Desktop-8.json) |
 | Upstream | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/8.0) ([dotnet/runtime](https://github.com/dotnet/runtime), MIT) |
 | Install | `scoop install -g gesu/DotNet-Desktop-8           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=DotNet-Desktop-8) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-Desktop-8`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=DotNet-Desktop-8) (`unigetui://package?manager=scoop&source=gesu&id=DotNet-Desktop-8`) |
 
 .NET Desktop Runtime 8.0 at 8.0.34, the last release of the 8.0 line, from Microsoft's official installer. The Desktop Runtime carries the plain .NET runtime too, plus WPF and Windows Forms, so it serves desktop and console programs alike. .NET 8.0 is out of support since 2026-11-10: it gets no security fixes any more, so install it only for programs that need it. Every line installs side by side with the others; [`DotNet-All`](dotnet-all.md) installs them all.
 

@@ -5,7 +5,7 @@
 | Manifest | [`bucket/Npcap.json`](../../bucket/Npcap.json) |
 | Upstream | [npcap.com](https://npcap.com) ([nmap/npcap](https://github.com/nmap/npcap), Npcap License, free edition) |
 | Install | `scoop install -g gesu/Npcap` (global, from an elevated shell) |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=Npcap) (`unigetui://package?manager=scoop&source=gesu&id=Npcap`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=Npcap) (`unigetui://package?manager=scoop&source=gesu&id=Npcap`) |
 
 The packet capture and injection driver for Windows from the Nmap project, WinPcap's successor. [Nmap](nmap.md) needs it for raw-packet scans and [Wireshark](wireshark.md) for capturing; many other capture tools use it too. Npcap is one driver for the whole system, so the package installs globally only.
 

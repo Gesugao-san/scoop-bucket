@@ -5,7 +5,7 @@
 | Manifest | [`bucket/VSTOR-4.json`](../../bucket/VSTOR-4.json) |
 | Upstream | [Microsoft](https://learn.microsoft.com/visualstudio/vsto/visual-studio-tools-for-office-runtime) (proprietary) |
 | Install | `scoop install -g gesu/VSTOR-4           # global, elevated shell` |
-| UniGetUI | [Open in UniGetUI](https://gesugao-san.github.io/open/unigetui?s=gesu&i=VSTOR-4) (`unigetui://package?manager=scoop&source=gesu&id=VSTOR-4`) |
+| UniGetUI | [Open in UniGetUI](https://ges4.github.io/open/unigetui?s=gesu&i=VSTOR-4) (`unigetui://package?manager=scoop&source=gesu&id=VSTOR-4`) |
 
 Visual Studio 2010 Tools for Office Runtime (VSTO 4.0): the runtime for Office add-ins and document solutions built with Visual Studio (2010 to 2022). Office 2013 and later usually install it themselves.
 
