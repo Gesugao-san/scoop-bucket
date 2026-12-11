@@ -13,6 +13,6 @@
 
 The Scoop Apps shortcut starts the app through a micro-launcher (`START shell:AppsFolder\<package family>!<app id>`); the app id is read from the installed package's manifest at install time. `scoop uninstall` leaves the app installed, since the Store may also manage it: remove it with `Get-AppxPackage 58027.265370AB8DB33 | Remove-AppxPackage`. Settings live in the app's own package data, outside Scoop.
 
-Other character maps in the bucket: [`Windows-Character-Map`](windows-character-map.md) (the built-in one). Not in Scoop's official buckets.
+Other character maps in the bucket: [`Windows-Character-Map`](windows-character-map.md) (the built-in one), [`BabelMap`](babelmap.md) (the most complete). Not in Scoop's official buckets.
 
 [All packages](../../README.md#packages)

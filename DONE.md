@@ -4,6 +4,7 @@ Entries moved out of [`TODO.md`](TODO.md): packages that were added, and entries
 
 ## 12 Dec 2026
 
+- [x] **BabelMap**: added as [`BabelMap`](docs/packages/babelmap.md) 16.0.0.6.
 - [x] **Reset-Windows-Update-Tool**: [wureset.com](https://wureset.com/) (Manuel Gil). To check: the official download, needs administrator rights.
   Added as [`Reset-Windows-Update-Tool-11`](docs/packages/reset-windows-update-tool-11.md) 11.1.0 (compiled, `Portable.zip`; upstream archived) and [`Reset-Windows-Update-Tool-10`](docs/packages/reset-windows-update-tool-10.md) 10.5.5 (the batch edition from wureset-tools/script-wureset), with the plain name as an alias of `-11`. Both need administrator rights at run time.
 

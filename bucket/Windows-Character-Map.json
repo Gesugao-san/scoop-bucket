@@ -6,7 +6,7 @@
     "notes": [
         "Character Map is part of Windows (%SystemRoot%\\System32\\charmap.exe): this package only adds the",
         "'Character Map (Windows)' shortcut to Scoop Apps, through a micro-launcher. 'scoop uninstall' removes the shortcut;",
-        "Windows keeps Character Map. A newer replacement is gesu/Character-Map-UWP, a fuller one gesu/BabelMap (when added)."
+        "Windows keeps Character Map. A newer replacement is gesu/Character-Map-UWP, a fuller one gesu/BabelMap."
     ],
     "url": "https://raw.githubusercontent.com/ges4/bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE",
     "hash": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",

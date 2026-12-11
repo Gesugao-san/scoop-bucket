@@ -1,0 +1,27 @@
+{
+    "version": "16.0.0.6",
+    "description": "BabelMap: Unicode character map by Andrew West (BabelStone). Browses every Unicode block, searches by name or code point, analyses font coverage, and has lookups for Han ideographs and other scripts.",
+    "homepage": "https://www.babelstone.co.uk/Software/BabelMap.html",
+    "license": "Freeware",
+    "notes": [
+        "BabelMap keeps its options in the registry (HKCU), not next to its exe, so Scoop's persist does not cover them.",
+        "The download URL has no version in it: when BabelStone publishes a new build, 'scoop install' fails with a hash",
+        "mismatch until the bucket's Excavator has picked the new version up (within about 4 hours)."
+    ],
+    "url": "https://www.babelstone.co.uk/Software/Download/BabelMap.zip",
+    "hash": "9a604dd61529751e1d715e214c1f6ed4fdfe77d1b4d54545c0401fc51d35bfcd",
+    "bin": "BabelMap.exe",
+    "shortcuts": [
+        [
+            "BabelMap.exe",
+            "BabelMap"
+        ]
+    ],
+    "checkver": {
+        "url": "https://www.babelstone.co.uk/Software/BabelMap.html",
+        "regex": ">BabelMap</td>\\s*<td[^>]*>Version ([\\d.]+)"
+    },
+    "autoupdate": {
+        "url": "https://www.babelstone.co.uk/Software/Download/BabelMap.zip"
+    }
+}

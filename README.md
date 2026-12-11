@@ -557,6 +557,7 @@ scoop install gesu/yt-dlp-nightly   # nightly; install one of the two; installs 
 | [`DesktopOK`](docs/packages/desktopok.md) | [softwareok.com](https://www.softwareok.com/?seite=Freeware/DesktopOK) (freeware) | Saves and restores desktop icon positions per resolution; portable, layouts in persist |
 | [`Everything`](docs/packages/everything.md) | [voidtools.com](https://www.voidtools.com) (freeware) | Instant file and folder name search; settings in %APPDATA%\Everything like the installer |
 | 📌 [`Everything-beta`](docs/packages/everything-beta.md) | [voidtools.com](https://www.voidtools.com/everything-1.5/) (freeware) | Everything 1.5 beta: dark mode, preview, filters sidebar |
+| [`BabelMap`](docs/packages/babelmap.md) | [babelstone.co.uk](https://www.babelstone.co.uk/Software/BabelMap.html) (Andrew West, freeware) | Unicode character map: every block, font coverage, Han lookups; portable |
 | [`Character-Map-UWP`](docs/packages/character-map-uwp.md) | [character-map-uwp/Character-Map-UWP](https://github.com/character-map-uwp/Character-Map-UWP) (MIT), [Microsoft Store](https://apps.microsoft.com/detail/9wzdncrdxf41) | Modern character map and font viewer; Store app, per user |
 | [`Windows-Calculator`](docs/packages/windows-calculator.md) | [microsoft/calculator](https://github.com/microsoft/calculator) (MIT), Microsoft Store | Windows' own Calculator, put back from the Store's delivery service with its frameworks; per user |
 | [`Windows-Character-Map`](docs/packages/windows-character-map.md) | part of Windows (Microsoft) | Scoop Apps shortcut to the built-in Character Map (`charmap.exe`) |
@@ -578,6 +579,7 @@ scoop install gesu/ClawHub        # needs Node.js 22.13+ or 24+
 scoop install gesu/Ollama         # install one of the three; conflicts with main/ollama
 scoop install gesu/Ollama-ROCm    # install one of the three; AMD Radeon with ROCm
 scoop install gesu/Ollama-App     # install one of the three; tray app
+scoop install gesu/BabelMap            # conflicts with extras/babelmap
 scoop install gesu/Character-Map-UWP    # Store app, per user
 scoop install gesu/Windows-Character-Map # shortcut to the built-in charmap.exe
 scoop install gesu/Windows-Calculator   # Store app, per user
