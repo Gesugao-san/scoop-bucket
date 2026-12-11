@@ -11,6 +11,8 @@ An [alias](../conventions.md#aliases) of [`Mi-Unlock-5.5-EN`](mi-unlock-5.5-en.m
 
 More on unlocking, other tools and known errors: [awesome-xiaomi-bootloader-unlock](https://github.com/topminipie/awesome-xiaomi-bootloader-unlock) and the [4PDA topic on Mi Unlock](https://4pda.to/forum/index.php?showtopic=721838) (in Russian) (older builds, including en-6.6.510.37 and the batch tool en-6.5.810.9, are collected in [this post](https://4pda.to/forum/index.php?showtopic=721838&view=findpost&p=122721321)).
 
+Versions, builds, hosts and hashes are in the [Mi Unlock research](../research/mi-unlock.md).
+
 ## All Mi Unlock packages
 
 | Package | Build | Aliases that lead to it |
