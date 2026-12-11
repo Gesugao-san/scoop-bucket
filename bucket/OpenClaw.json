@@ -1,5 +1,5 @@
 {
-    "version": "2026.12.6",
+    "version": "2026.12.8",
     "description": "OpenClaw: self-hosted AI assistant that answers through your chat apps (Telegram, Discord, WhatsApp and others). CLI and Gateway from the official npm package; needs Node.js.",
     "homepage": "https://openclaw.ai",
     "license": {
@@ -24,8 +24,8 @@
         ],
         "Desktop app": "gesu/OpenClaw-Hub"
     },
-    "url": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.6.tgz#/openclaw.bin",
-    "hash": "sha512:cfd05574fca1d8f7cf13c35e1371bb3d51e7e5cc61d7948bd197fe1f6b7f1f5a62e1d928b00dcbaca84e8ff88c518485dea5f44cd6c070160faa5be2fede1b4b",
+    "url": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.8.tgz#/openclaw.bin",
+    "hash": "sha512:d94a62793ed97cad2077e84e576e6265e2d4d66dbe50dd03474099c99c76f067d374c2b459e97cdf6e8b1a78b0169edb6a8e4efb2d7140309feb9ef4a0407a10",
     "pre_install": [
         "# OpenClaw runs on Node.js but does not depend on one package: gesu/NodeJS and gesu/NodeJS-LTS cannot be installed",
         "# together, and any supported Node.js on the PATH will do. It needs 24.16 or later on the 24 line, or 26.1 or later.",
