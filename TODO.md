@@ -351,6 +351,7 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 
 ## Checks on Windows
 
+- [ ] **Schema errors in four manifests**, found by a manual CI run on 11 Dec 2026 (CI on push only checks changed manifests, so they slipped through): `Claude-Desktop` and `OpenClaw-Hub` (`checkver.useHeadRequest` inside an object the schema does not allow there), `Microsoft-Teams` and `Microsoft-Teams-Provisioned` (`autoupdate` URLs with `$matchHost` fail the `uri` format, and an array where the schema wants a string). Fix them, and consider running the full schema check on a schedule.
 - [ ] **`SHA256SUMS`**: run `.\bin\Test-Hashes.ps1 -App <Package> -UpdateSums` for the packages added on 7 and 8 Dec 2026 without it (`OS-Debloater`, `Win11-Toggle-Rounded-Corners`, `DotNet-SDK-10`, `Vulkan-SDK`, `RenderDoc`), and commit the sums.
 - [ ] **`Vulkan-SDK`**: install on Windows; check that the Qt installer accepts the arguments, the folder layout after the move (`Bin`, `Include`, `Lib`), the shortcut targets (`vkconfig-gui.exe`, `vulkanCapsViewer.exe`) and that `vkconfig` sees the registered layers.
 - [ ] **`RenderDoc`**: install on Windows; no "Vulkan layer not registered" warning in RenderDoc, and a Vulkan capture works.
