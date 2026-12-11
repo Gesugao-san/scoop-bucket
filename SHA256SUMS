@@ -7,6 +7,8 @@ f8026c1b7e78c80e8e85ddbbfe96f76cae6fc0bf3d09fb06a85c68aefadc8a6a  Borderless-Gam
 1ab75c8fdb88cfc8c05012ef21136f35e7c477bb58b7f69d7d3b4495179c5dc3  Bulk-Crap-Uninstaller@6.3.0/64bit/BCUninstaller_6.3.0_portable.7z
 1ab75c8fdb88cfc8c05012ef21136f35e7c477bb58b7f69d7d3b4495179c5dc3  Bulk-Crap-Uninstaller@6.3.0/arm64/BCUninstaller_6.3.0_portable.7z
 c0d28739b9d8f3dc17ed38d340b075e40d586afe20c89638fa652f14d116afe5  Chocolate4U-Iran-v2ray-rules@202612102006/geoip.dat
+5ac67e7b4b4cf05bcdda9838e6fb3486842e06616cae75246a0dad3f019b48b5  Chocolate4U-Iran-v2ray-rules@202612102006/Country.mmdb
+4ab311cedf6017f9e7bbb5515dac48cb2badf10d247bb158c8e65e4aa722d67b  Chocolate4U-Iran-v2ray-rules@202612102006/Country-lite.mmdb
 8be952deddbc8bbe3502ecf24c942ee0f7f98ded33ea91aa6c198e7713bc7cae  Chocolate4U-Iran-v2ray-rules@202612102006/Services.mmdb
 a7cb763ad9e0dd6462660d9f9771df35dc86205ed9b280092107c097020ce25e  Chocolate4U-Iran-v2ray-rules@202612102006/Security-ip.mmdb
 517bbd0f9136bc3a6dbccab3292cf6b92e00e1e38c594f8eb7b86864615ba65c  Chocolate4U-Iran-v2ray-rules@202612102006/geosite.dat
@@ -15,8 +17,6 @@ c3a5ef8be55573c744013c209f26ee7c520487734a21d3c6f2b2df1da2ca14e7  Chocolate4U-Ir
 99ca1a259f2acc1b436c35cac6541d8d8546bd05f2b902d2167d037be54ee22f  Chocolate4U-Iran-v2ray-rules@202612102006/geoip-services.dat
 a07f80541f96d701f4454bb6b5a78c49292cfa588a0ea2f21d8c322babe08f8a  Chocolate4U-Iran-v2ray-rules@202612102006/security.dat
 2db70446f78fc326040e3149c2b5f8e99b2520201750b3d085a9f02011e8108f  Chocolate4U-Iran-v2ray-rules@202612102006/security-ip.dat
-5ac67e7b4b4cf05bcdda9838e6fb3486842e06616cae75246a0dad3f019b48b5  Chocolate4U-Iran-v2ray-rules@202612102006/Country.mmdb
-4ab311cedf6017f9e7bbb5515dac48cb2badf10d247bb158c8e65e4aa722d67b  Chocolate4U-Iran-v2ray-rules@202612102006/Country-lite.mmdb
 7748082cdfcf2dbb5f502261b18afc85003193894c60427d04b0ac7a8dfef7de  CKAN-NetFx@1.36.4/ckan.exe
 2b5ae365540766cd338e1b55bc82b696f7186d93a8bef647fa6825eaefa84656  CKAN@1.36.4/64bit/ckan-windows.exe
 80e6fb7edc7adc550fb0845e47e0b260ab1b94bd7a32c12e501966723a0da6e2  Claude-Code@2.1.345/64bit/claude.exe
@@ -192,7 +192,7 @@ a5ec688b22de39c0e5b1a5147a03e9adf4a8404c490ba1fe486759364b29e785  OrcaSlicer@2.5
 3c495447694e5e6a68b0de7408d533825d2c661fba35a7ec74415a83e8b28b99  Otto-Blockly@1.5.0/OttoBlockly.Setup.1.5.0.exe
 1796ca08747513530982f6f6a8bca05327f399268253557604abbe56f80abb40  Paint.NET-5@5.2.1/64bit/paint.net.5.2.1.portable.x64.zip
 1f66de3669f8b15ad6807edd804fbbf47d8c435f96dc55e9b09ab335d32386f5  Paint.NET-5@5.2.1/arm64/paint.net.5.2.1.portable.arm64.zip
-a4d1e12e2ff22c5db931aaa0161b609d76ceb78d85e42c4caf4ce69dd4753676  PlanetSide-2-LaunchPad@2026.05.26/PS2_setup.exe
+a201a152e9628ac6aedee23333e8d1bc0e6df9172900f97dded301ffef7c6944  PlanetSide-2-LaunchPad@2026.11.24/PS2_setup.exe
 514bf6124ba776525355cf39a2d530614c107eed1fff8149d4d29c5888f9b0ff  PlanetSide-2@steam/PlanetSide-2.cmd
 03970b47fa3fa4115287c1ed1a47226bbee4d7af467abf42b31ddcdbac02722a  platform-tools@37.0.4/platform-tools_r37.0.4-win.zip
 913f3b4ecb1c314ac622e214cd52d8163ce28c2406ce7b13cad4db141982bba3  Pomme@0.2.14/64bit/pomme-client-windows-x64.zip

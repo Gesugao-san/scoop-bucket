@@ -1,5 +1,7 @@
 4b7d9dc15b3609ac7c952edff6b26fc131dff531a864692903676a886ea9b5b2  Android-CLI@1.1.16919734/64bit/android-cli.exe
 3576c9fcc8a87648db3a5696a720eb2ac0bb1ed7dd30d21f1b9e0859d29505eb  Chocolate4U-Iran-v2ray-rules@202612081552/geoip.dat
+f0d739d7c4f533aadb1348696523ab3ad04de802654a59ac4839bcf145db5b00  Chocolate4U-Iran-v2ray-rules@202612081552/geosite.dat
+b765fb01ab029a1a23aecd3c591cffedb3975c9836d3c4b6427f263ebb4af50e  Chocolate4U-Iran-v2ray-rules@202612081552/geoip-lite.dat
 36941cbc93c4d2a27c7cd0f802bd76e77943d3b4cfb24cd427c14f0880c8778a  Chocolate4U-Iran-v2ray-rules@202612081552/geosite-lite.dat
 f2eed31bc0e01195af2039524efeb333dbd778e99d471250b4140ed9badbdcbe  Chocolate4U-Iran-v2ray-rules@202612081552/geoip-services.dat
 c71216e6ed774d3ffbc2d408d51f4ccea9d07e2d63a39ea058f82c54a17fec4e  Chocolate4U-Iran-v2ray-rules@202612081552/security.dat
@@ -8,8 +10,6 @@ c71216e6ed774d3ffbc2d408d51f4ccea9d07e2d63a39ea058f82c54a17fec4e  Chocolate4U-Ir
 6d94afb59ec3edd62cd5ffbe428ae7c95fcce882522f771c20d217a13227de5e  Chocolate4U-Iran-v2ray-rules@202612081552/Country-lite.mmdb
 80fb9ec259ad611be77dc4795e8b7ce2b5452456810d2e8bd03f78e9e1abafcf  Chocolate4U-Iran-v2ray-rules@202612081552/Services.mmdb
 929d4e67d38204982863faec6c55d444eb6f4e21ba2bb7a1c7258d20eab2ca03  Chocolate4U-Iran-v2ray-rules@202612081552/Security-ip.mmdb
-f0d739d7c4f533aadb1348696523ab3ad04de802654a59ac4839bcf145db5b00  Chocolate4U-Iran-v2ray-rules@202612081552/geosite.dat
-b765fb01ab029a1a23aecd3c591cffedb3975c9836d3c4b6427f263ebb4af50e  Chocolate4U-Iran-v2ray-rules@202612081552/geoip-lite.dat
 6466721a0dc2f6829ae84018084f825e8ea91c24b6a98b22e64fd85cbbaa2a6b  Claude-Code@2.1.340/64bit/claude.exe
 cb3197008c119357fad0905402be01eb0b50c81dc30a53053015ba8524a69bcd  Claude-Code@2.1.340/arm64/claude.exe
 cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf  Deno@2.9.8/64bit/deno-x86_64-pc-windows-msvc.zip
@@ -76,6 +76,7 @@ a7a816364acd5abb58a80953c5f9e67e32c9517bf0c368b3909a2bcbc3ba0e02  opencode@2.5.0
 c09a9f04955e1b711424ec5b0236b064ce53bd20cd8c9ca7de1c9687ec8bd850  OpenSSL-Light@4.1.0/32bit/Win32OpenSSL_Light-4_1_0.exe
 7d1d4022eea9b89c5c6b691b01145f2e0f69aeaf6668635c8010a5f3f1c8c25d  OpenSSL-Light@4.1.0/64bit/Win64OpenSSL_Light-4_1_0.exe
 c8c78294710f7dced49f125d5f2d9b9892789c8dbab44aa41b32de9c9793b968  OpenSSL-Light@4.1.0/arm64/Win64ARMOpenSSL_Light-4_1_0.exe
+a4d1e12e2ff22c5db931aaa0161b609d76ceb78d85e42c4caf4ce69dd4753676  PlanetSide-2-LaunchPad@2026.05.26/PS2_setup.exe
 89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d  platform-tools@37.0.3/platform-tools_r37.0.3-win.zip
 9116f22aae024fb01ec3213dc448ce88562bf4d2415ddbaeaf0110227c80e08c  Pomme@0.2.13/64bit/pomme-client-windows-x64.zip
 5d4f395aeb6c344b300e0e1be37a0e1931622b642c3c3085eb19cdae211bc008  PrusaSlicer@2.9.7/64bit/PrusaSlicer-2.9.7.zip
