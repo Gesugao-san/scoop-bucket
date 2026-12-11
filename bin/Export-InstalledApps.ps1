@@ -33,6 +33,12 @@
 .EXAMPLE
   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Export-InstalledApps.ps1 -IncludeHidden -Path D:\apps.csv
 
+.EXAMPLE
+  powershell -NoP -EP Bypass -C "[Net.ServicePointManager]::SecurityProtocol=3072;$f=$env:TEMP+'\eia.ps1';iwr https://raw.githubusercontent.com/ges4/bucket/main/bin/Export-InstalledApps.ps1 -OutFile $f -UseB;& $f;pause"
+
+  Downloads this script from the bucket to %TEMP% and runs it, without sending the file: paste the line into
+  Win+R. TLS 1.2 is turned on for Windows 7 and 8.1; the execution policy is bypassed for this process only.
+
 .NOTES
   Part of the gesu Scoop bucket: https://github.com/ges4/bucket (docs/export-apps.md).
   Run it as the user whose programs you want: per-user programs and Store apps are read for the current

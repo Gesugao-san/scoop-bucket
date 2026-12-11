@@ -11,7 +11,20 @@ Both read the same registry keys as *Add or Remove Programs* and Bulk Crap Unins
 
 ## Running them on someone else's computer
 
-Download the files from GitHub (*Raw*, then save) onto that computer, or put them on a USB stick:
+The quickest way on Windows 7 SP1 to 11 with PowerShell 5.1: press <kbd>Win</kbd>+<kbd>R</kbd>, paste this line and press <kbd>Enter</kbd>. It downloads [`Export-InstalledApps.ps1`](../bin/Export-InstalledApps.ps1) from this repository to `%TEMP%` and runs it, so no file has to be sent:
+
+```
+powershell -NoP -EP Bypass -C "[Net.ServicePointManager]::SecurityProtocol=3072;$f=$env:TEMP+'\eia.ps1';iwr https://raw.githubusercontent.com/ges4/bucket/main/bin/Export-InstalledApps.ps1 -OutFile $f -UseB;& $f;pause"
+```
+
+- `SecurityProtocol=3072` turns on TLS 1.2, which GitHub requires and Windows 7 and 8.1 do not use by default.
+- `-EP Bypass` applies to this one PowerShell process only; the machine's execution policy is not changed.
+- `pause` keeps the window open, to read the summary and where the CSV went.
+- The line is 217 characters long; the <kbd>Win</kbd>+<kbd>R</kbd> box takes up to 259.
+- It runs whatever is on `main` at that moment, without checking a hash. For a list you will rely on later, download the file and read it first.
+- It needs `raw.githubusercontent.com` to be reachable; where it is blocked, send the files instead.
+
+Otherwise, download the files from GitHub (*Raw*, then save) onto that computer, or put them on a USB stick:
 
 - Windows 10, 11, Server 2016 and later: [`Export-InstalledApps.ps1`](https://raw.githubusercontent.com/ges4/bucket/main/bin/Export-InstalledApps.ps1). Open *Windows PowerShell* (not PowerShell 7: the Appx module that lists Store apps fails there on some systems) in the folder with the file and run:
 
@@ -20,6 +33,10 @@ Download the files from GitHub (*Raw*, then save) onto that computer, or put the
   ```
 
 - Any Windows from XP on: [`Export-InstalledApps-Legacy.cmd`](https://raw.githubusercontent.com/ges4/bucket/main/bin/Export-InstalledApps-Legacy.cmd) and [`Export-InstalledApps-Legacy.vbs`](https://raw.githubusercontent.com/ges4/bucket/main/bin/Export-InstalledApps-Legacy.vbs) into the same folder; double-click the `.cmd`. On 64-bit Windows it starts the 64-bit `cscript`, so both registry views are read.
+
+Double-clicking a `.ps1` file does not run it: Windows opens it in the program set for `.ps1` (usually Notepad), and shows *Application not found* (*Приложение не найдено*) when that program is gone. Run it with the command above, or right-click it and choose *Run with PowerShell*.
+
+Messengers can rename the files on the way: VK, for one, appends `.txt` to `.cmd` and `.vbs` files, and a repeated download adds ` (1)` to the name. Rename them back to exactly `Export-InstalledApps-Legacy.cmd` and `Export-InstalledApps-Legacy.vbs`: the `.cmd` looks for the `.vbs` by that name. Sending them in a `.zip`, or using the line above, avoids this.
 
 Run them as the user whose programs you want: per-user programs and Store apps are those of the account that runs the script. No elevated shell is needed. Windows 11 may come without VBScript in later releases (Microsoft is phasing it out); use the PowerShell script there.
 
