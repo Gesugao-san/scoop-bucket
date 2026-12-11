@@ -151,7 +151,6 @@ Steam-launcher packages like [`PlanetSide-2`](docs/packages/planetside-2.md) and
 ## OS maintenance
 
 - [ ] **OOSU10**: O&O ShutUp10++ ([oo-software.com](https://www.oo-software.com/en/shutup10), freeware), single portable exe; settings exported as `.cfg`.
-- [ ] **Reset-Windows-Update-Tool**: [wureset.com](https://wureset.com/) (Manuel Gil). To check: the official download, needs administrator rights.
 - [ ] **NET-Version-Detector**: ASoft .NET Version Detector ([asoft.be](https://www.asoft.be/prod_netver.html), freeware).
 
 ## Hardware tools

@@ -588,6 +588,8 @@ scoop install gesu/Windows-Calculator   # Store app, per user
 | [`System-Informer-Canary`](docs/packages/system-informer-canary.md) | [winsiderss/si-builds](https://github.com/winsiderss/si-builds) | System Informer canary (pre-release) builds |
 | [`Shawl`](docs/packages/shawl.md) | [mtkennerly/shawl](https://github.com/mtkennerly/shawl) (MIT) | Runs any command as a Windows service; used by RustDesk-Server-Service |
 | [`DismPP`](docs/packages/dismpp.md) | [Chuyu-Team/Dism-Multi-language](https://github.com/Chuyu-Team/Dism-Multi-language) (MIT) | Dism++: Windows cleanup, updates, drivers, apps and image backup over the component store; portable |
+| [`Reset-Windows-Update-Tool`](docs/packages/reset-windows-update-tool.md)[`-11`](docs/packages/reset-windows-update-tool-11.md) | [ManuelGil/Reset-Windows-Update-Tool](https://github.com/ManuelGil/Reset-Windows-Update-Tool) (MIT, archived) | wureset: resets the Windows Update components, plus SFC, DISM and CHKDSK; compiled edition, portable |
+| [`Reset-Windows-Update-Tool-10`](docs/packages/reset-windows-update-tool-10.md) | [wureset-tools/script-wureset](https://github.com/wureset-tools/script-wureset) (MIT) | The same tool as one batch file, English only |
 | [`Chocolatey`](docs/packages/chocolatey.md) | [chocolatey.org](https://chocolatey.org) ([chocolatey/choco](https://github.com/chocolatey/choco), Apache-2.0) | Chocolatey package manager, installed or updated in %ProgramData%\chocolatey |
 | [`WinGet`](docs/packages/winget.md) | [microsoft/winget-cli](https://github.com/microsoft/winget-cli) (MIT) | Windows Package Manager: installs or updates App Installer, which provides winget |
 
@@ -604,6 +606,8 @@ scoop install gesu/System-Informer        # stable; install one of the two
 scoop install gesu/System-Informer-Canary # canary; install one of the two
 scoop install -g gesu/Shawl              # global for services
 scoop install gesu/DismPP             # runs elevated (UAC prompt)
+scoop install gesu/Reset-Windows-Update-Tool     # run as administrator
+scoop install gesu/Reset-Windows-Update-Tool-10  # batch edition; run as administrator
 scoop install -g gesu/Chocolatey         # global, elevated; leaves Chocolatey on uninstall
 scoop install gesu/WinGet                # for your account; leaves App Installer on uninstall
 scoop install gesu/gsudo                 # conflicts with main/gsudo; command gsudo, not sudo

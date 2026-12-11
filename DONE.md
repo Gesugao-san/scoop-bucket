@@ -2,6 +2,11 @@
 
 Entries moved out of [`TODO.md`](TODO.md): packages that were added, and entries that were dropped or replaced, newest first, each with what became of it.
 
+## 12 Dec 2026
+
+- [x] **Reset-Windows-Update-Tool**: [wureset.com](https://wureset.com/) (Manuel Gil). To check: the official download, needs administrator rights.
+  Added as [`Reset-Windows-Update-Tool-11`](docs/packages/reset-windows-update-tool-11.md) 11.1.0 (compiled, `Portable.zip`; upstream archived) and [`Reset-Windows-Update-Tool-10`](docs/packages/reset-windows-update-tool-10.md) 10.5.5 (the batch edition from wureset-tools/script-wureset), with the plain name as an alias of `-11`. Both need administrator rights at run time.
+
 ## 11 Dec 2026
 
 - [x] **`Samsung-Magician` does not update** (reported 11 Dec 2026; stuck at 9.0.2.500). Cause found: Samsung renamed the file, `Samsung_Magician_installer_Official_9.1.0.230.exe` (lower-case *installer*, uploaded 10 Dec 2026 under `SW/202612/20261210160815011/`), and the `checkver` regex matches only `Installer`. Fix: make the regex case-insensitive and take the file name into the URL (`$matchName`) instead of rebuilding it in `autoupdate`; then check that the 9.1 installer still unpacks the same way.
