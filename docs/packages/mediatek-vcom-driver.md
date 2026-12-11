@@ -13,6 +13,8 @@ The download is the cabinet from the Microsoft Update Catalog ("MediaTek PreLoad
 
 **mtkclient** ([`MTKClient`](mtkclient.md)) does not need it: it talks to BootROM and preloader through libusb, with [`UsbDk`](usbdk.md). With both installed, Windows gives the device this driver, and UsbDk still lets mtkclient reach it.
 
+[`Penumbra`](penumbra.md) (`antumbra`) uses this driver for the preloader and BROM ports and suggests this package; for its `linecode` (Kamakiri2) exploit it needs WinUSB from [`Zadig`](zadig.md) instead.
+
 ## Installing and removing
 
 **Global install only** (`scoop install -g`, elevated shell): drivers are for the whole machine. The package adds its INF files to the Windows driver store with `pnputil /add-driver … /install`, which also installs them on connected devices that match. It remembers which `oem<N>.inf` packages appeared, with their catalog names, in `persist\published-inf.txt`; `scoop uninstall -g` removes exactly those (`pnputil /delete-driver … /uninstall`), and never a copy that was in the driver store before. An update adds the new version and keeps the old package, as Windows does. [`DriverStore-Explorer`](driverstore-explorer.md) shows and removes old copies; the bucket's duplicate finder is described in [`Android-Drivers-All`](android-drivers-all.md).
