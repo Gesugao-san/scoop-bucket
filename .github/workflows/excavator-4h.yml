@@ -28,9 +28,6 @@ jobs:
   excavate:
     name: Excavate (Frequent tier)
     runs-on: windows-latest
-    env:
-      # Checkver scripts record a skipped package here; the last step fails the run if there is any.
-      CHECKVER_FAILURES: ${{ runner.temp }}/checkver-failures.txt
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,6 +39,11 @@ jobs:
         # and git reports no change for them, so auto-pr neither checks nor commits them.
         shell: pwsh
         run: ./bin/Watch-Tiers.ps1 -Hide -Tier Frequent
+      - name: Set up the list of skipped checkver scripts
+        # Checkver scripts record a skipped package in this file; the last step fails the run if there is any.
+        # Set through GITHUB_ENV: the runner context is not available in a job-level env.
+        shell: pwsh
+        run: '"CHECKVER_FAILURES=$(Join-Path $env:RUNNER_TEMP checkver-failures.txt)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8'
       - name: Remember where this run starts
         # The SHA256SUMS step below updates the manifests that changed since this commit.
         shell: pwsh
