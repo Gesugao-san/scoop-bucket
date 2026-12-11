@@ -82,6 +82,19 @@ How each Excavator sees only its own tier: its first step runs `Watch-Tiers.ps1 
 .\bin\Watch-Tiers.ps1 -Check                       # check the EOL packages now
 ```
 
+## Failing checkver scripts
+
+Scoop runs a manifest's `checkver.script` inside its own `checkver.ps1`, so an exception there (a timeout, a server error, a `throw`) stops checkver and with it the whole Excavator run: the updates already found are not written. Every checkver script that calls the network or can throw is therefore wrapped like this:
+
+```powershell
+# A failure is skipped and recorded, so it does not abort the whole Excavator run (docs/automation.md#failing-checkver-scripts).
+try {
+    <the script>
+} catch { Write-Warning "<App>: checkver failed, skipped: $($_.Exception.Message)"; if ($env:CHECKVER_FAILURES) { Add-Content -LiteralPath $env:CHECKVER_FAILURES -Value "<App>: $($_.Exception.Message)" } }
+```
+
+The failing package gets no match and is skipped; the rest of the run goes on, and its updates and `SHA256SUMS` are pushed. `Excavator 4h` and `Excavator 1d` set `CHECKVER_FAILURES` to a file in the runner's temp folder, and their last step, *Fail if a checkver script was skipped*, lists every skipped package as an error and in the run summary and fails the run, so a skip is still noticed. Run by hand (`.\bin\checkver.ps1`), the variable is unset and the script only warns. `Excavator 1mo` already turns checkver errors into warnings itself (`Watch-Tiers.ps1 -Check`). A new checkver script that reaches the network uses the same wrapper.
+
 ## Checking TLS
 
 [`bin/Test-Tls.ps1`](../bin/Test-Tls.ps1) collects every host the manifests use (homepage, downloads, `checkver`, `autoupdate`) and the mirrors in `mirrors.psd1`, and opens a TLS handshake to each one through Schannel, the same TLS stack Scoop downloads with. It sends no HTTP request and does not check revocation.

@@ -28,6 +28,9 @@ jobs:
   excavate:
     name: Excavate (Frequent tier)
     runs-on: windows-latest
+    env:
+      # Checkver scripts record a skipped package here; the last step fails the run if there is any.
+      CHECKVER_FAILURES: ${{ runner.temp }}/checkver-failures.txt
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -81,3 +84,14 @@ jobs:
           git pull --rebase origin $env:GITHUB_REF_NAME
           git push origin "HEAD:$env:GITHUB_REF_NAME"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Fail if a checkver script was skipped
+        # Checkver scripts catch their own errors so that one broken source does not stop the run: the updates
+        # found are pushed above. Each skipped package is recorded in CHECKVER_FAILURES; this step turns the run
+        # red afterwards, so a skip is still noticed (docs/automation.md#failing-checkver-scripts).
+        shell: pwsh
+        run: |
+          if (-not (Test-Path -LiteralPath $env:CHECKVER_FAILURES)) { Write-Host 'No checkver script failed.'; return }
+          $failures = @(Get-Content -LiteralPath $env:CHECKVER_FAILURES)
+          $failures | ForEach-Object { Write-Host "::error title=checkver skipped::$_" }
+          "### Skipped by a failing checkver script`n" + (($failures | ForEach-Object { "- $_" }) -join "`n") | Out-File $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          exit 1
