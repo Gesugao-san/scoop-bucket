@@ -13,6 +13,7 @@ GitHub Actions from Scoop's [BucketTemplate](https://github.com/ScoopInstaller/B
 | [`issues.yml`](../.github/workflows/issues.yml) | the owners new issues, or the `verify` label | Checks reports such as `app@1.2.3: hash check failed` and fixes the hash if it really changed ([see below](#issue-handler)) |
 | [`pull_request.yml`](../.github/workflows/pull_request.yml) | new PRs, `/verify` comments | Checks the changed manifests and posts the results |
 | [`iph-watch.yml`](../.github/workflows/iph-watch.yml) | every 4 hours at :30 (00:30 UTC, 04:30 …), or by hand | Checks a new EVE-IPH build with [`bin/Test-NetMetadata.ps1`](../bin/Test-NetMetadata.ps1) and opens a pull request with the update, or an issue when the check is red ([see below](#checking-eve-iph-builds)) |
+| [`adblock.yml`](../.github/workflows/adblock.yml) | by hand, or on pushes to `main` that change image-related files | Runs [`bin/check-adblock.py`](../bin/check-adblock.py) against Markdown images and hosted icons and screenshots ([see below](#checking-image-urls)) |
 
 The scheduled runs are spread over 00:00-00:50 UTC (03:00-03:50 Moscow time), daily ones first: TLS :00 (it can wait best, and :00 is the minute GitHub delays most), Excavator 1d :10, Excavator 4h :20 (then every 4 hours), EVE-IPH watch :30 (every 4 hours), Excavator 1mo :40 (the 1st), Hashes :50 (the 1st). GitHub often starts scheduled runs late, by minutes up to half an hour; the two Excavators that update share a concurrency group, so a late one waits for the other instead of racing it.
 
@@ -26,7 +27,7 @@ Notes:
 
 ## Running workflows by hand
 
-The three Excavators, TLS, Hashes and CI can be started from the [Actions tab](https://github.com/ges4/bucket/actions) (pick the workflow, then **Run workflow**) or with the [GitHub CLI](https://cli.github.com/):
+The three Excavators, TLS, Hashes, Adblock and CI can be started from the [Actions tab](https://github.com/ges4/bucket/actions) (pick the workflow, then **Run workflow**) or with the [GitHub CLI](https://cli.github.com/):
 
 ```powershell
 gh workflow run excavator-4h.yml -R ges4/bucket
@@ -39,10 +40,24 @@ gh workflow run tls.yml -R ges4/bucket -f app=PlanetSide-2*
 gh workflow run hashes.yml -R ges4/bucket
 gh workflow run hashes.yml -R ges4/bucket -f app=NetTime,Privoxy
 gh workflow run ci.yml -R ges4/bucket
+gh workflow run adblock.yml -R ges4/bucket
+gh workflow run adblock.yml -R ges4/bucket -f url=https://raw.githubusercontent.com/ges4/bucket/main/icons/windivert-alt.png
 gh run watch -R ges4/bucket
 ```
 
 `force` lists manifests that Excavator re-downloads and re-hashes even when the version is unchanged, for when upstream replaces a file without a new version number. `app` limits the TLS check to these manifests (comma-separated, wildcards allowed); in the Hashes run it names manifests to check whatever their hash source. `dry_run` makes the Excavator 1mo run only report: no change to `update-tiers.json`, no issues, no Excavator run. Each Excavator sees only the manifests of its own tier, so `force` works for those only: force a Daily package in Excavator 1d; for an EOL package, run Excavator 1mo or take it out of the EOL list. The issue and PR handlers have no manual run: they need the issue or PR that triggered them.
+
+## Checking image URLs
+
+The *Adblock* workflow runs the standard-library Python script [`bin/check-adblock.py`](../bin/check-adblock.py) on a Linux runner with network access. It checks every image shown in the bucket's Markdown and both GitHub raw URL forms of tracked icons and screenshots. A manual run also accepts one additional image URL through the optional `url` input; this can be used to check a proposed filename before committing it.
+
+The workflow runs on relevant pushes to `main`, not on a schedule. It has read-only repository permissions and makes no commits. The run summary counts checked, blocked and skipped entries, and the complete log is uploaded as `adblock-results` (kept 14 days). Exit code 1 means a matching blocking rule; exit code 2 means no list could be downloaded. If only some lists are unavailable, the run warns about incomplete coverage rather than claiming that all lists passed. The matcher approximates network filters, not every browser extension's behaviour.
+
+```powershell
+python bin/check-adblock.py
+gh workflow run adblock.yml -R ges4/bucket
+gh run list -R ges4/bucket --workflow adblock.yml
+```
 
 ## Update tiers
 

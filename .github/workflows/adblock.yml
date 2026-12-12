@@ -1,0 +1,80 @@
+name: Adblock
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Additional image URL to check (optional).'
+        required: false
+        default: ''
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/adblock.yml'
+      - 'bin/check-adblock.py'
+      - 'icons/**'
+      - 'screenshots/**'
+      - 'misc/**'
+      - 'README.md'
+      - 'docs/**/*.md'
+
+permissions:
+  contents: read
+
+jobs:
+  adblock:
+    name: Check image URLs
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check adblock filters
+        shell: bash
+        env:
+          EXTRA_URL: ${{ inputs.url }}
+        run: |
+          # Also check hosted icons and screenshots that Markdown only links to.
+          urls=()
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              *.png|*.svg|*.gif|*.webp|*.jpg|*.jpeg|*.ico)
+                urls+=("https://github.com/ges4/bucket/raw/main/$path")
+                urls+=("https://raw.githubusercontent.com/ges4/bucket/main/$path")
+                ;;
+            esac
+          done < <(git ls-files -z -- icons screenshots)
+          if [[ -n "$EXTRA_URL" ]]; then
+            urls+=("$EXTRA_URL")
+          fi
+
+          # Preserve the script's exit status through tee; skipped lists are visible.
+          set +e
+          python3 bin/check-adblock.py "${urls[@]}" 2>&1 | tee adblock-results.txt
+          status=${PIPESTATUS[0]}
+          set -e
+
+          {
+            echo "## Adblock check"
+            echo
+            echo "- Exit code: $status"
+            echo "- Checked URLs without matches: $(grep -c '^ok ' adblock-results.txt || true)"
+            echo "- Blocked URLs: $(grep -c '^BLOCKED ' adblock-results.txt || true)"
+            echo "- Skipped filter lists: $(grep -c '^skipped ' adblock-results.txt || true)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if grep -q '^skipped ' adblock-results.txt; then
+            echo "::warning::Some filter lists were unavailable; see the log for details."
+          fi
+          exit "$status"
+      - name: Upload check results
+        if: always() && hashFiles('adblock-results.txt') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: adblock-results
+          path: adblock-results.txt
+          retention-days: 14
