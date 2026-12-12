@@ -66,7 +66,7 @@ gh run list -R ges4/bucket --workflow adblock.yml
 
 The *VirusTotal* workflow runs [`bin/check-virustotal.py`](../bin/check-virustotal.py) with the [VirusTotal API v3](https://docs.virustotal.com/reference/overview). Create a repository Actions secret named `VIRUSTOTAL_API_KEY` with a [VirusTotal API key](https://www.virustotal.com/gui/my-apikey). Use the public API only for permitted non-commercial use; see its [limits and terms](https://docs.virustotal.com/reference/public-vs-premium-api).
 
-The workflow is manual only. The `app` input selects comma-separated manifest names or wildcards, `tier` selects an Excavator tier (`all` by default), and `max_requests` caps API requests, excluding cache hits (480 by default). It checks the committed `SHA256SUMS` snapshot, not fresh downloads or files installed by package hooks. Update the index first if manifests changed. The same hash is looked up once, even if several architectures or aliases share it. There are 16 seconds between API requests; the public API allows four requests per minute and 500 per day. A cold full run may take hours. The cap applies per run and is further restricted by the shared server-side quota budget described below. The workflow never downloads, executes, uploads or requests a new scan of a package.
+The workflow runs automatically by tier and also supports manual dispatch. The `app` input selects comma-separated manifest names or wildcards, `tier` selects an Excavator tier (`all` by default), and `max_requests` caps API requests, excluding cache hits (480 by default). It checks the committed `SHA256SUMS` snapshot, not fresh downloads or files installed by package hooks. Update the index first if manifests changed. The same hash is looked up once, even if several architectures or aliases share it. There are 16 seconds between API requests; the public API allows four requests per minute and 500 per day. A cold full run may take hours. The cap applies per run and is further restricted by the shared server-side quota budget described below. The workflow never downloads, executes, uploads or requests a new scan of a package.
 
 ```powershell
 gh workflow run virustotal.yml -R ges4/bucket -f app=MTKClient*
@@ -81,9 +81,25 @@ gh workflow run virustotal.yml -R ges4/bucket -f app=MTKClient* -f refresh=true
 
 The workflow checks out full history and calls `bin/Watch-Tiers.ps1 -Show` in read-only mode, using the same classification as [Excavator](#update-tiers). It does not hide manifests or change tier settings. The `app` and `tier` inputs intersect; a hash shared by several selected packages is looked up only once. If a matching indexed package has no classification or the selection is empty, the run fails before contacting the API. The report records the requested tier and each hash's selected tiers.
 
-With `tier=all`, new hashes precede expired detections, expired unknown hashes, and other expired reports. Within each group, Frequent precedes Daily and EOL, followed by oldest retrieval first. A shared hash uses the highest priority among its selected packages. Fresh cache hits still need no requests. The same rules apply within a single tier. Automatic triggers remain disabled until the quota endpoint and budget are verified on the public API account.
+With `tier=all`, new hashes precede expired detections, expired unknown hashes, and other expired reports. Within each group, Frequent precedes Daily and EOL, followed by oldest retrieval first. A shared hash uses the highest priority among its selected packages. Fresh cache hits still need no requests. The same rules apply within a single tier. The quota endpoint and budget were verified on the public API account; the scheduled checks below use the same classification and cache.
 
 For local use, add `--tier all|frequent|daily|eol` (requires PowerShell 7 and full git history). Omitting the flag retains the previous unclassified local mode.
+
+### Automatic schedule
+
+The workflow uses independent UTC cron triggers, offset from the matching Excavator runs rather than relying on an exact upstream completion time. Each automatic run selects all packages in its current tier, without forced refresh:
+
+| Tier | UTC schedule | File requests per run |
+|---|---|---:|
+| Frequent | 02:20, 06:20, 10:20, 14:20, 18:20, 22:20 | 40 |
+| Daily | 01:10 each day | 120 |
+| EOL | 03:40 on the first of each month | 40 |
+
+These caps allow at most 360 automatic file requests on a normal schedule day (400 on the first), before cache hits and the actual server-side quota restrictions. Manual runs keep their own per-run cap but share the same server quota and concurrency group. GitHub may delay scheduled jobs or replace a pending run in the group; an offset is not a guarantee that Excavator has finished. The next scheduled or manual run can retry deferred work. No new workflow privileges or upload/scan operations are needed.
+
+Scheduled runs use `--validate-index`: compare current selected manifests with their committed index entries by version, per-architecture file count and SHA-256 values where the manifest provides SHA-256. Skip missing or stale packages, list them under `index_issues` in the JSON report and fail the run after checking the remaining valid entries. Removed manifests are ignored in scheduled selection. For manifests using other hash algorithms, only version and count can be checked offline; their SHA-256 still depends on the verified index builder. This is not a download-integrity check. Empty tiers with no index issues are valid. Manual lookups continue to use the committed snapshot by default; opt into the guard with the `validate_index` workflow input or the local flags `--validate-index --tier all`. For a small manual smoke test, run `gh workflow run virustotal.yml -R ges4/bucket -f tier=eol -f validate_index=true -f max_requests=40`. Repair the index through the existing hash update process, never by accepting unchecked hashes.
+
+The VirusTotal workflow badge shows the latest main-branch run (manual or scheduled); VT coverage remains a separate metric.
 
 ### Shared API budget
 

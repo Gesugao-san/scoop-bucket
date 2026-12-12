@@ -1,7 +1,12 @@
 name: VirusTotal
 
-# Manual only: a full lookup can consume nearly a day's public API quota.
+# Offset from Excavator so that its separate SHA256SUMS commit usually lands first.
+# Scheduled budgets are intentionally smaller than the manual cap.
 on:
+  schedule:
+    - cron: '20 2,6,10,14,18,22 * * *' # Frequent, every 4 hours (UTC).
+    - cron: '10 1 * * *' # Daily.
+    - cron: '40 3 1 * *' # EOL.
   workflow_dispatch:
     inputs:
       app:
@@ -24,6 +29,11 @@ on:
         required: true
         default: '480'
         type: string
+      validate_index:
+        description: 'Skip stale or missing manifest index entries (always enabled on schedule).'
+        required: false
+        default: false
+        type: boolean
       refresh:
         description: 'Force fresh API lookups for the selected hashes.'
         required: false
@@ -67,9 +77,27 @@ jobs:
           TIER: ${{ inputs.tier }}
           MAX_REQUESTS: ${{ inputs.max_requests }}
           REFRESH: ${{ inputs.refresh }}
+          VALIDATE_INDEX: ${{ inputs.validate_index }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
         shell: bash
         run: |
-          args=(--app="$APPS" --tier="$TIER" --max-requests="$MAX_REQUESTS" --cache=.cache/virustotal/reports.json)
+          extra=()
+          if [[ "$EVENT" == schedule ]]; then
+            APPS='*'
+            REFRESH=false
+            VALIDATE_INDEX=true
+            case "$SCHEDULE" in
+              '20 2,6,10,14,18,22 * * *') TIER=frequent; MAX_REQUESTS=40 ;;
+              '10 1 * * *') TIER=daily; MAX_REQUESTS=120 ;;
+              '40 3 1 * *') TIER=eol; MAX_REQUESTS=40 ;;
+              *) echo '::error::Unrecognised VirusTotal schedule'; exit 2 ;;
+            esac
+          fi
+          if [[ "$VALIDATE_INDEX" == true ]]; then
+            extra+=(--validate-index)
+          fi
+          args=(--app="$APPS" --tier="$TIER" --max-requests="$MAX_REQUESTS" --cache=.cache/virustotal/reports.json "${extra[@]}")
           if [[ "$REFRESH" == true ]]; then
             args+=(--refresh)
           fi

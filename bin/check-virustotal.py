@@ -89,6 +89,62 @@ def select_hashes(path, patterns, *, tiers=None, tier='all'):
   return groups
 
 
+def current_hashes(path, bucket, patterns, tiers, tier):
+  """Skip stale or missing index entries without downloading any files."""
+  indexed = select_hashes(path, patterns)
+  files = {f.stem.casefold(): f for f in bucket.glob('*.json')}
+  selected = {name for name, value in tiers.items()
+              if (tier == 'all' or value == tier)
+              and any(fnmatchcase(name, pattern.casefold()) for pattern in patterns)}
+  by_app = {name: [] for name in selected}
+  for digest, names in indexed.items():
+    for name in names:
+      app = app_name(name)
+      if app in by_app:
+        by_app[app].append((digest, name))
+
+  groups = {}
+  issues = {}
+  for app, entries in sorted(by_app.items()):
+    try:
+      manifest = json.loads(files[app].read_text(encoding='utf-8-sig'))
+      version = str(manifest['version'])
+      counts = Counter()
+      expected = Counter()
+      nodes = [('', manifest), *manifest.get('architecture', {}).items()]
+      for arch, node in nodes:
+        if 'url' not in node or 'hash' not in node:
+          continue
+        urls, hashes = node['url'], node['hash']
+        urls = urls if isinstance(urls, list) else [urls]
+        hashes = hashes if isinstance(hashes, list) else [hashes]
+        for digest in hashes[:len(urls)]:
+          if not digest:
+            continue
+          counts[arch] += 1
+          value = digest.lower().removeprefix('sha256:')
+          if re.fullmatch(r'[0-9a-f]{64}', value):
+            expected[arch, value] += 1
+      actual_counts = Counter()
+      actual = Counter()
+      for digest, name in entries:
+        prefix, _, filename = name.partition('/')
+        if prefix.partition('@')[2] != version:
+          raise ValueError('Indexed version differs from manifest')
+        first, sep, _ = filename.partition('/')
+        arch = first if sep and first in ('32bit', '64bit', 'arm64') else ''
+        actual_counts[arch] += 1
+        actual[arch, digest] += 1
+      if counts != actual_counts or expected - actual:
+        raise ValueError('Indexed file counts or manifest SHA-256 hashes differ')
+      # Non-SHA-256 entries can only be checked for version and count offline.
+      for digest, name in entries:
+        groups.setdefault(digest, []).append(name)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+      issues[app] = str(exc)
+  return groups, issues
+
+
 def lookup(opener, key, digest):
   request = Request(API + digest, headers={'x-apikey': key, 'Accept': 'application/json'})
   try:
@@ -313,23 +369,30 @@ def main():
   parser.add_argument('--output', type=Path, default=Path('virustotal-results.json'))
   parser.add_argument('--cache', type=Path, help='Optional persistent JSON report cache')
   parser.add_argument('--refresh', action='store_true', help='Ignore cache freshness for selected hashes')
+  parser.add_argument('--validate-index', action='store_true', help='Skip stale or missing manifest index entries')
   args = parser.parse_args()
   if not 1 <= args.max_requests <= 480:
     parser.error('--max-requests must be between 1 and 480')
   patterns = [p.strip() for p in args.app.split(',') if p.strip()]
   if not patterns:
     parser.error('--app must select at least one package')
+  if args.validate_index and args.tier is None:
+    parser.error('--validate-index requires --tier')
   key = os.environ.get('VIRUSTOTAL_API_KEY', '').strip()
   if not key:
     print('VIRUSTOTAL_API_KEY is missing; configure the repository secret.', file=sys.stderr)
     return 2
+  issues = {}
   try:
     tiers = get_tiers() if args.tier is not None else None
-    groups = select_hashes(ROOT / 'SHA256SUMS', patterns, tiers=tiers, tier=args.tier or 'all')
+    if args.validate_index:
+      groups, issues = current_hashes(ROOT / 'SHA256SUMS', ROOT / 'bucket', patterns, tiers, args.tier)
+    else:
+      groups = select_hashes(ROOT / 'SHA256SUMS', patterns, tiers=tiers, tier=args.tier or 'all')
   except (OSError, ValueError, subprocess.SubprocessError) as exc:
     print(f'Tier or hash selection failed: {exc}', file=sys.stderr)
     return 2
-  if not groups:
+  if not groups and not args.validate_index:
     print('No matching SHA256SUMS entries for the selected app and tier.', file=sys.stderr)
     return 2
   cache = load_cache(args.cache)
@@ -339,10 +402,17 @@ def main():
                 quota=quota, user_id=os.environ.get('VIRUSTOTAL_USER_ID', '').strip() or None)
   sources = Counter(row['source'] for row in results)
   counts = Counter(row['status'] for row in results)
-  args.output.write_text(json.dumps({'source': 'SHA256SUMS', 'tier': args.tier, 'results': results, 'counts': counts, 'sources': sources, 'quota': quota.report()}, indent=2) + '\n', encoding='utf-8')
+  args.output.write_text(json.dumps({'source': 'SHA256SUMS', 'tier': args.tier, 'results': results, 'counts': counts, 'sources': sources, 'quota': quota.report(), 'index_issues': issues}, indent=2) + '\n', encoding='utf-8')
   summary = ['## VirusTotal report lookup', '', f"Tier: {args.tier or 'unclassified'}", f'Unique hashes: {len(results)}',
              f"API requests: {sources['api']}", f"Cache hits: {sources['cache']}",
              f"Not queried: {sources['none']}", '']
+  if args.validate_index:
+    summary.extend([f'Index issues: {len(issues)}', ''])
+    summary.extend(f'- {app}: {note}' for app, note in sorted(issues.items()))
+    if issues:
+      summary.extend(['', 'Affected packages were skipped; refresh SHA256SUMS before retrying.', ''])
+    if not groups and not issues:
+      summary.extend(['No indexed files in this tier.', ''])
   summary.extend([f'Quota checks: {quota.checks}', f'Request reserve: {QUOTA_RESERVE}'])
   if quota.snapshot:
     summary.extend(f'- {k}: {v["used"]}/{v["allowed"]} used at last quota check'
@@ -361,7 +431,9 @@ def main():
   if os.environ.get('GITHUB_STEP_SUMMARY'):
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as stream:
       stream.write('\n'.join(summary))
-  return exit_code(results)
+  if issues:
+    return 1
+  return exit_code(results) if results else 0
 
 
 if __name__ == '__main__':

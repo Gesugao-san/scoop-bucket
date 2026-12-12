@@ -199,6 +199,43 @@ class CacheTests(unittest.TestCase):
     self.assertEqual(lookup.call_count, 1)
     self.assertEqual(rows[1]['status'], 'NOT_CHECKED')
 
+  def test_scheduled_index_validation_skips_stale_and_missing_packages(self):
+    root = Path(self.directory.name)
+    bucket = root / 'bucket'
+    bucket.mkdir()
+    sums = root / 'SHA256SUMS'
+    sums.write_text(f'{A}  Good@1/64bit/a.zip\n{B}  Stale@1/b.zip\n{A}  Old@0/a.zip\n{A}  Removed@1/a.zip\n')
+    manifests = {
+      'Good': {'version': '1', 'architecture': {'64bit': {'url': 'a.zip', 'hash': 'sha256:' + A}}},
+      'Stale': {'version': '1', 'url': 'b.zip', 'hash': C},
+      'Old': {'version': '1', 'url': 'a.zip', 'hash': A},
+      'Missing': {'version': '1', 'url': 'a.zip', 'hash': A},
+      'Daily': {'version': '1', 'url': 'a.zip', 'hash': A},
+    }
+    for name, manifest in manifests.items():
+      (bucket / (name + '.json')).write_text(json.dumps(manifest), encoding='utf-8')
+    tiers = {name.lower(): 'frequent' for name in manifests}
+    tiers['daily'] = 'daily'
+    groups, issues = vt.current_hashes(sums, bucket, ['*'], tiers, 'frequent')
+    self.assertEqual(groups, {A: ['Good@1/64bit/a.zip']})
+    self.assertEqual(set(issues), {'stale', 'old', 'missing'})
+
+  def test_scheduled_index_validation_counts_non_sha256_and_shared_files(self):
+    root = Path(self.directory.name)
+    bucket = root / 'bucket'
+    bucket.mkdir()
+    sums = root / 'SHA256SUMS'
+    sums.write_text(f'{A}  Foo@1/a.zip\n{B}  Foo@1/b.zip\n{A}  Bar@1/c.zip\n')
+    (bucket / 'Foo.json').write_text(json.dumps({'version': '1', 'url': ['a.zip', 'b.zip'],
+                                                'hash': [A, 'sha1:' + 'b' * 40]}))
+    (bucket / 'Bar.json').write_text(json.dumps({'version': '1', 'url': 'c.zip', 'hash': A}))
+    tiers = {'foo': 'daily', 'bar': 'daily'}
+    groups, issues = vt.current_hashes(sums, bucket, ['*'], tiers, 'daily')
+    self.assertEqual(issues, {})
+    self.assertEqual(set(groups[A]), {'Foo@1/a.zip', 'Bar@1/c.zip'})
+    self.assertEqual(groups[B], ['Foo@1/b.zip'])
+    self.assertEqual(vt.current_hashes(sums, bucket, ['*'], tiers, 'eol'), ({}, {}))
+
   def test_exit_codes(self):
     for status in ('NO_DETECTIONS', 'NO_REPORT', 'DETECTED', 'ERROR', 'INCOMPLETE', 'NOT_CHECKED'):
       with self.subTest(status=status):
