@@ -52,7 +52,8 @@ def tier_statistics(eligible, aliases, tiers):
     apps = sorted(name for name in eligible if tiers[name.casefold()] == tier)
     meta = sorted(name for name in aliases if tiers[name.casefold()] == tier)
     result[tier] = {'manifests': len(apps) + len(meta), 'applications': len(apps),
-                    'aliases': len(meta), 'application_names': apps, 'alias_names': meta}
+                    'aliases': len(meta), 'application_names': apps, 'alias_names': meta,
+                    'application_percent': round(100 * len(apps) / len(eligible), 1) if eligible else None}
   return result
 
 
@@ -94,6 +95,13 @@ def calculate(bucket, *, deprecated=None, tiers=None):
           'missing_autoupdate': sorted(set(eligible) - set(autoupdate))}
 
 
+def inverse_ratio_color(count, total):
+  # Invert the coverage palette; ratios above 100% stay red.
+  if count is None or not total:
+    return '#9f9f9f'
+  return ratio_color(max(total - count, 0), total, 100 * (total - count) / total)
+
+
 def badges(report):
   result = {}
   for key, label, detail in [
@@ -104,8 +112,7 @@ def badges(report):
     result[key] = badge(label, str(count) if count is not None else 'unknown',
                         '#007ec6' if count is not None else '#9f9f9f', detail)
   count, total, percent = report['deprecated'], report['applications'], report['deprecated_percent']
-  # Invert the coverage palette; ratios above 100% stay red.
-  color = ratio_color(max(total - count, 0), total, 100 - percent) if percent is not None else '#9f9f9f'
+  color = inverse_ratio_color(count, total)
   detail = (f'{count}/{total} active applications ({percent:.1f}%)'
             if percent is not None else 'no active applications; ratio unknown')
   result['deprecated'] = badge('Deprecated', str(count), color, detail)
@@ -114,9 +121,16 @@ def badges(report):
     count = row['manifests'] if row is not None else None
     detail = (f"{row['applications']} applications, {row['aliases']} aliases"
               if row is not None else 'tier not calculated')
+    color = '#007ec6' if count is not None else '#9f9f9f'
+    if tier != 'frequent' and row is not None:
+      total = report['applications']
+      percent = row['application_percent']
+      color = inverse_ratio_color(row['applications'], total)
+      detail += (f"; {row['applications']}/{total} active applications ({percent:.1f}%)"
+                 if percent is not None else '; no active applications; ratio unknown')
     result[tier] = badge(tier.upper() if tier == 'eol' else tier.capitalize(),
                          str(count) if count is not None else 'unknown',
-                         ('#9a6700' if tier == 'eol' else '#007ec6') if count is not None else '#9f9f9f', detail)
+                         color, detail)
   for key, label in [('checkver', 'Checkver'), ('autoupdate', 'Autoupdate')]:
     count, total, percent = report[key], report['eligible'], report[key + '_percent']
     result[key] = badge(label, ratio_message(count, total, percent), ratio_color(count, total, percent),

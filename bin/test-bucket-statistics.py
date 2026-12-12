@@ -85,7 +85,8 @@ class StatisticsTests(unittest.TestCase):
       self.assertEqual(report['deprecated_names'], ['Old'])
       self.assertEqual(report['deprecated_percent'], 33.3)
       self.assertEqual(report['tiers']['frequent'], {'manifests': 2, 'applications': 1, 'aliases': 1,
-                                                    'application_names': ['A'], 'alias_names': ['Alias']})
+                                                    'application_names': ['A'], 'alias_names': ['Alias'],
+                                                    'application_percent': 33.3})
       self.assertEqual(report['tiers']['daily']['application_names'], ['B'])
       self.assertEqual(report['tiers']['eol']['application_names'], ['C'])
       self.assertEqual(sum(row['manifests'] for row in report['tiers'].values()), report['manifests'])
@@ -111,6 +112,32 @@ class StatisticsTests(unittest.TestCase):
           self.assertEqual(rects[1].get('fill'), color)
           if total:
             self.assertIn(f'{count}/{total} active applications', root.find('svg:title', ns).text)
+
+  def test_tier_badges_inverse_palette(self):
+    with tempfile.TemporaryDirectory() as directory:
+      bucket = Path(directory)
+      (bucket / 'A.json').write_text('{}', encoding='utf-8')
+      report = stats['calculate'](bucket)
+      ns = {'svg': 'http://www.w3.org/2000/svg'}
+      for count, total, color in [(0, 100, '#1a7f37'), (4, 287, '#2e7d32'),
+                                  (30, 100, '#9a6700'), (60, 100, '#bc4c00'),
+                                  (80, 100, '#d1242f'), (0, 0, '#9f9f9f')]:
+        report['applications'] = total
+        row = {'manifests': count + 5, 'applications': count, 'aliases': 5,
+               'application_percent': round(100 * count / total, 1) if total else None}
+        report['tiers'] = dict.fromkeys(('frequent', 'daily', 'eol'), row)
+        for tier, label in [('frequent', 'Frequent'), ('daily', 'Daily'), ('eol', 'EOL')]:
+          with self.subTest(tier=tier, count=count, total=total):
+            root = ElementTree.fromstring(stats['badges'](report)[tier])
+            self.assertEqual(root.get('aria-label'), f'{label}: {count + 5}')
+            self.assertEqual(root.findall('svg:g/svg:rect', ns)[1].get('fill'),
+                             '#007ec6' if tier == 'frequent' else color)
+            if tier != 'frequent' and total:
+              self.assertIn(f'{count}/{total} active applications', root.find('svg:title', ns).text)
+      report['tiers'] = dict.fromkeys(('frequent', 'daily', 'eol'))
+      for tier in report['tiers']:
+        root = ElementTree.fromstring(stats['badges'](report)[tier])
+        self.assertEqual(root.findall('svg:g/svg:rect', ns)[1].get('fill'), '#9f9f9f')
 
   def test_tier_validation_and_unknown(self):
     classify = stats['tier_statistics']
