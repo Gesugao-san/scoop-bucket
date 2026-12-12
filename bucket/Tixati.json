@@ -1,5 +1,5 @@
 {
-    "version": "3.44",
+    "version": "3.45",
     "description": "BitTorrent client with DHT, magnet links, encrypted chat channels, RSS feeds, I2P support and detailed peer and bandwidth views.",
     "homepage": "https://tixati.com",
     "license": {
@@ -13,12 +13,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://download.tixati.com/tixati-3.44-1.win64-standalone.zip",
-            "hash": "161686f70282d8a6f50d13b16352f99de6d525702628afef64c5bf9285cc2f77"
+            "url": "https://download.tixati.com/tixati-3.45-1.win64-standalone.zip",
+            "hash": "5825cc164665ca0d5bcdcca1533c17c87d13fc4b7a2581e7b96735c82143c499"
         },
         "32bit": {
-            "url": "https://download.tixati.com/tixati-3.44-1.win32-standalone.zip",
-            "hash": "e475df25da2f7f151467417164476388814f01ca99511ecf3d4ebdb45aa05aac"
+            "url": "https://download.tixati.com/tixati-3.45-1.win32-standalone.zip",
+            "hash": "95cbffd64b58266584ab2c14db957d453a57c982e8847d0b023efbaf4b114e0f"
         }
     },
     "extract_dir": "Tixati",
