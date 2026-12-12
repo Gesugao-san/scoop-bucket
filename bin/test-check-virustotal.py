@@ -137,6 +137,68 @@ class CacheTests(unittest.TestCase):
         vt.get_tiers()
     self.assertEqual(run.call_count, 1)
 
+  def test_quota_snapshot_and_shared_limits(self):
+    payload = {'data': {'api_requests_daily': {'user': {'allowed': 500, 'used': 450},
+                       'group': {'allowed': 500, 'used': 478, 'inherited_from': 'private'}},
+                       'api_requests_monthly': {'user': {'allowed': 15500, 'used': 100}}}}
+    snapshot = vt.quota_snapshot(payload)
+    self.assertNotIn('inherited_from', str(snapshot))
+    budget = vt.QuotaBudget()
+    with patch.object(vt, 'fetch_quota', return_value=snapshot):
+      budget.update(None, 'key')
+      self.assertEqual(budget.remaining, 2)
+      budget.remaining -= 1
+      budget.update(None, 'key')
+      self.assertEqual(budget.remaining, 1)
+
+  def test_quota_malformed_and_failure_redaction(self):
+    with self.assertRaises((ValueError, KeyError)):
+      vt.quota_snapshot({'data': {'api_requests_daily': {'user': {'allowed': True, 'used': 0}}}})
+    with patch('urllib.request.OpenerDirector.open', side_effect=HTTPError('secret-key', 403, '', {}, None)):
+      with self.assertRaisesRegex(ValueError, '^Quota lookup failed: HTTP 403$'):
+        vt.fetch_quota(vt.build_opener(vt.NoRedirect()), 'secret-key')
+
+  def test_quota_reserve_and_cached_results(self):
+    budget = vt.QuotaBudget()
+    snapshot = {'daily_user': {'allowed': 500, 'used': 479},
+                'monthly_user': {'allowed': 15500, 'used': 0}}
+    delays = []
+    with patch.object(vt, 'fetch_quota', return_value=snapshot) as fetch, patch.object(vt, 'lookup', return_value=(CLEAN, False)) as lookup, contextlib.redirect_stdout(io.StringIO()):
+      rows = vt.run({A: ['A'], B: ['B'], C: ['C']}, 'key', 480, None, sleep=delays.append,
+                    cache={C: entry(CLEAN)}, quota=budget)
+    self.assertEqual(fetch.call_count, 1)
+    self.assertEqual(lookup.call_count, 1)
+    self.assertEqual(delays, [16])
+    self.assertEqual([r['source'] for r in rows], ['api', 'none', 'cache'])
+    self.assertEqual(vt.exit_code(rows), 1)
+
+  def test_quota_failure_stops_network_but_not_cache(self):
+    budget = vt.QuotaBudget()
+    with patch.object(vt, 'fetch_quota', side_effect=ValueError('Quota lookup failed')) as fetch, patch.object(vt, 'lookup') as lookup, contextlib.redirect_stdout(io.StringIO()):
+      rows = vt.run({A: ['A'], B: ['B']}, 'key', 480, None, cache={B: entry(CLEAN)}, quota=budget)
+    self.assertEqual(fetch.call_count, 1)
+    lookup.assert_not_called()
+    self.assertEqual([r['source'] for r in rows], ['none', 'cache'])
+    self.assertEqual(budget.error, 'Quota lookup failed')
+
+  def test_all_cache_needs_no_quota_request(self):
+    budget = vt.QuotaBudget()
+    with patch.object(vt, 'fetch_quota') as fetch, patch.object(vt, 'lookup') as lookup, contextlib.redirect_stdout(io.StringIO()):
+      rows = vt.run({A: ['A']}, 'key', 480, None, cache={A: entry(CLEAN)}, quota=budget)
+    fetch.assert_not_called()
+    lookup.assert_not_called()
+    self.assertEqual(vt.exit_code(rows), 0)
+
+  def test_periodic_quota_check_can_reduce_budget(self):
+    budget = vt.QuotaBudget()
+    first = {'daily_user': {'allowed': 500, 'used': 0}, 'monthly_user': {'allowed': 15500, 'used': 0}}
+    second = {'daily_user': {'allowed': 500, 'used': 480}, 'monthly_user': {'allowed': 15500, 'used': 0}}
+    with patch.object(vt, 'QUOTA_INTERVAL', 1), patch.object(vt, 'fetch_quota', side_effect=[first, second]) as fetch, patch.object(vt, 'lookup', return_value=(CLEAN, False)) as lookup, contextlib.redirect_stdout(io.StringIO()):
+      rows = vt.run({A: ['A'], B: ['B']}, 'key', 480, None, sleep=lambda _: None, quota=budget)
+    self.assertEqual(fetch.call_count, 2)
+    self.assertEqual(lookup.call_count, 1)
+    self.assertEqual(rows[1]['status'], 'NOT_CHECKED')
+
   def test_exit_codes(self):
     for status in ('NO_DETECTIONS', 'NO_REPORT', 'DETECTED', 'ERROR', 'INCOMPLETE', 'NOT_CHECKED'):
       with self.subTest(status=status):

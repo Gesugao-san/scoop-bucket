@@ -62,6 +62,7 @@ jobs:
         id: lookup
         env:
           VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+          VIRUSTOTAL_USER_ID: ${{ secrets.VIRUSTOTAL_USER_ID }}
           APPS: ${{ inputs.app }}
           TIER: ${{ inputs.tier }}
           MAX_REQUESTS: ${{ inputs.max_requests }}

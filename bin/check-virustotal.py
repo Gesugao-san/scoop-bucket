@@ -17,6 +17,7 @@ import subprocess
 import sys
 import time
 from urllib.error import HTTPError, URLError
+from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +25,9 @@ API = 'https://www.virustotal.com/api/v3/files/'
 GUI = 'https://www.virustotal.com/gui/file/'
 CACHE_TTL = {'NO_DETECTIONS': 7 * 86400, 'DETECTED': 86400, 'NO_REPORT': 86400}
 TIER_RANK = {'frequent': 0, 'daily': 1, 'eol': 2}
+QUOTA_API = 'https://www.virustotal.com/api/v3/users/'
+QUOTA_RESERVE = 20
+QUOTA_INTERVAL = 20
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -154,12 +158,82 @@ def save_cache(path, cache):
   temporary.replace(path)
 
 
-def run(groups, key, limit, opener, sleep=time.sleep, *, cache=None, cache_path=None, refresh=False, tiers=None):
+def quota_snapshot(payload):
+  """Keep only numeric allowance and usage fields, never account identifiers."""
+  data = payload['data']
+  snapshot = {}
+  for period in ('daily', 'monthly', 'hourly'):
+    scopes = data.get(f'api_requests_{period}')
+    if scopes is None and period == 'hourly':
+      continue
+    if not isinstance(scopes, dict):
+      raise ValueError('Missing quota period')
+    for scope in ('user', 'group'):
+      entry = scopes.get(scope)
+      if entry is None:
+        continue
+      allowed, used = entry['allowed'], entry['used']
+      if any(type(n) is not int or n < 0 for n in (allowed, used)):
+        raise ValueError('Invalid quota counters')
+      snapshot[f'{period}_{scope}'] = {'allowed': allowed, 'used': used}
+    if not any(k.startswith(period + '_') for k in snapshot):
+      raise ValueError('Missing quota counters')
+  return snapshot
+
+
+def fetch_quota(opener, key, user_id=None):
+  # The documented endpoint accepts the API key as an ID. Never log the URL.
+  url = QUOTA_API + quote(user_id or key, safe='') + '/overall_quotas'
+  request = Request(url, headers={'x-apikey': key, 'Accept': 'application/json'})
+  try:
+    with opener.open(request, timeout=30) as response:
+      return quota_snapshot(json.load(response))
+  except HTTPError as exc:
+    raise ValueError(f'Quota lookup failed: HTTP {exc.code}') from None
+  except (OSError, ValueError, KeyError, TypeError, AttributeError):
+    raise ValueError('Quota lookup or parsing failed') from None
+
+
+class QuotaBudget:
+  """Conservative per-run budget based on current server-side counters."""
+
+  def __init__(self):
+    self.remaining = None
+    self.checks = 0
+    self.snapshot = {}
+    self.error = None
+
+  def update(self, opener, key, user_id=None):
+    self.checks += 1
+    try:
+      self.snapshot = fetch_quota(opener, key, user_id)
+      available = min(max(0, v['allowed'] - v['used'] -
+                          (QUOTA_RESERVE if k.startswith(('daily_', 'monthly_')) else 0))
+                      for k, v in self.snapshot.items())
+      # Do not regain budget from delayed counters or a reset during this run.
+      self.remaining = available if self.remaining is None else min(self.remaining, available)
+    except ValueError as exc:
+      self.error = str(exc)
+      self.remaining = 0
+
+  def report(self):
+    return {'checks': self.checks, 'reserve': QUOTA_RESERVE, 'snapshot': self.snapshot,
+            'remaining_budget': self.remaining, 'error': self.error}
+
+
+def run(groups, key, limit, opener, sleep=time.sleep, *, cache=None, cache_path=None, refresh=False, tiers=None, quota=None, user_id=None):
   cache = {} if cache is None else cache
   results = []
   stop = False
   requests = 0
   now = time.time()
+  network_calls = 0
+
+  def pace():
+    nonlocal network_calls
+    if network_calls:
+      sleep(16)
+    network_calls += 1
 
   def fresh(digest):
     entry = cache.get(digest)
@@ -193,16 +267,24 @@ def run(groups, key, limit, opener, sleep=time.sleep, *, cache=None, cache_path=
       report = {'status': 'NOT_CHECKED', 'note': 'API stopped or request limit reached'}
       source = 'none'
     else:
-      if requests:
-        sleep(16)
-      report, stop = lookup(opener, key, digest)
-      requests += 1
-      checked = int(time.time())
-      source = 'api'
-      if report['status'] in CACHE_TTL:
-        cache[digest] = {'checked_at': checked, 'report': report}
-        # Preserve successful lookups even when the run later fails or is interrupted.
-        save_cache(cache_path, cache)
+      if quota is not None and quota.remaining != 0 and requests % QUOTA_INTERVAL == 0:
+        pace()
+        quota.update(opener, key, user_id)
+      if quota is not None and quota.remaining == 0:
+        report = {'status': 'NOT_CHECKED', 'note': quota.error or 'Shared quota reserve reached'}
+        source = 'none'
+      else:
+        pace()
+        if quota is not None:
+          quota.remaining -= 1
+        report, stop = lookup(opener, key, digest)
+        requests += 1
+        checked = int(time.time())
+        source = 'api'
+        if report['status'] in CACHE_TTL:
+          cache[digest] = {'checked_at': checked, 'report': report}
+          # Preserve successful lookups even when the run later fails or is interrupted.
+          save_cache(cache_path, cache)
     row = {'sha256': digest, 'files': names, 'url': GUI + digest, 'source': source,
            'checked_at': datetime.fromtimestamp(checked, timezone.utc).isoformat() if checked else None,
            **report}
@@ -251,14 +333,25 @@ def main():
     print('No matching SHA256SUMS entries for the selected app and tier.', file=sys.stderr)
     return 2
   cache = load_cache(args.cache)
+  quota = QuotaBudget()
   results = run(groups, key, args.max_requests, build_opener(NoRedirect()),
-                cache=cache, cache_path=args.cache, refresh=args.refresh, tiers=tiers)
+                cache=cache, cache_path=args.cache, refresh=args.refresh, tiers=tiers,
+                quota=quota, user_id=os.environ.get('VIRUSTOTAL_USER_ID', '').strip() or None)
   sources = Counter(row['source'] for row in results)
   counts = Counter(row['status'] for row in results)
-  args.output.write_text(json.dumps({'source': 'SHA256SUMS', 'tier': args.tier, 'results': results, 'counts': counts, 'sources': sources}, indent=2) + '\n', encoding='utf-8')
+  args.output.write_text(json.dumps({'source': 'SHA256SUMS', 'tier': args.tier, 'results': results, 'counts': counts, 'sources': sources, 'quota': quota.report()}, indent=2) + '\n', encoding='utf-8')
   summary = ['## VirusTotal report lookup', '', f"Tier: {args.tier or 'unclassified'}", f'Unique hashes: {len(results)}',
              f"API requests: {sources['api']}", f"Cache hits: {sources['cache']}",
              f"Not queried: {sources['none']}", '']
+  summary.extend([f'Quota checks: {quota.checks}', f'Request reserve: {QUOTA_RESERVE}'])
+  if quota.snapshot:
+    summary.extend(f'- {k}: {v["used"]}/{v["allowed"]} used at last quota check'
+                   for k, v in sorted(quota.snapshot.items()))
+  if quota.remaining is not None:
+    summary.append(f'Conservative remaining budget: {quota.remaining}')
+  if quota.error:
+    summary.append(f'Quota error: {quota.error}')
+  summary.append('')
   summary.extend(f'- {status}: {count}' for status, count in sorted(counts.items()))
   if counts['NO_REPORT']:
     summary.extend(['', f"Warning: {counts['NO_REPORT']} unique hash(es) have no VirusTotal report.",
