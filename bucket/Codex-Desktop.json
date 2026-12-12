@@ -1,5 +1,5 @@
 {
-    "version": "26.1201.5006.0",
+    "version": "26.1209.2770.0",
     "description": "Codex app: OpenAI's desktop app for Codex agents (parallel threads, worktrees, review), Windows sandbox. The Microsoft Store package, installed from Microsoft's own Store delivery service.",
     "homepage": "https://developers.openai.com/codex/app/windows",
     "license": {
@@ -16,9 +16,7 @@
     ],
     "url": "https://raw.githubusercontent.com/ges4/bucket/7459aa8a609a302bb7bfbade260a5a944af78d1f/LICENSE",
     "hash": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
-    "pre_install": [
-        "if ($global) { error \"Store apps are installed per user: install without -g: scoop install $app\"; break }"
-    ],
+    "pre_install": "if ($global) { error \"Store apps are installed per user: install without -g: scoop install $app\"; break }",
     "installer": {
         "script": [
             "# scripts/common/StoreApp.ps1 asks the Store's delivery service (FE3) for this version, checks each file against",
