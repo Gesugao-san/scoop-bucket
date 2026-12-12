@@ -348,7 +348,7 @@
         "zapret-discord-youtube",
         "zapret-discord-youtube-rc"
       ],
-      "application_percent": 93.0
+      "application_percent": 93
     },
     "daily": {
       "manifests": 16,
@@ -1284,6 +1284,7 @@
       ]
     }
   },
+  "licenses": null,
   "checkver": 235,
   "autoupdate": 232,
   "checkver_percent": 81.9,

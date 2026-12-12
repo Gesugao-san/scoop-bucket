@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import runpy
 from architecture_metrics import ARCHITECTURES, summarize_architectures
+from license_metrics import summarize_licenses
 from metric_badge import badge, ratio_color, ratio_message
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,6 +92,7 @@ def calculate(bucket, *, deprecated=None, tiers=None):
           'deprecated_percent': round(100 * len(retired) / total, 1) if total else None,
           'tiers': tier_statistics(eligible, aliases, tiers),
           'architectures': summarize_architectures(applications),
+          'licenses': summarize_licenses(applications),
           'checkver': len(checkver), 'autoupdate': len(autoupdate),
           'checkver_percent': round(100 * len(checkver) / total, 1) if total else None,
           'autoupdate_percent': round(100 * len(autoupdate) / total, 1) if total else None,
@@ -144,6 +146,15 @@ def badges(report):
               if row is not None else 'architecture statistics not calculated')
     result[arch] = badge(label, str(count) if count is not None else 'unknown',
                          '#007ec6' if count is not None else '#9f9f9f', detail)
+  row = report['licenses']
+  total = report['applications']
+  count = row['floss'] if row is not None else None
+  percent = row['floss_percent'] if row is not None else None
+  detail = (f"{count}/{total} declared FLOSS; {row['proprietary']} proprietary/freeware; "
+            f"{row['source_available']} source-available; {row['mixed']} mixed; {row['unknown']} unknown"
+            if row is not None else 'licence statistics not calculated')
+  result['floss'] = badge('FLOSS', ratio_message(count, total, percent),
+                         ratio_color(count, total, percent), detail)
   for key, label in [('checkver', 'Checkver'), ('autoupdate', 'Autoupdate')]:
     count, total, percent = report[key], report['eligible'], report[key + '_percent']
     result[key] = badge(label, ratio_message(count, total, percent), ratio_color(count, total, percent),

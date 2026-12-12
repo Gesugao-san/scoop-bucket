@@ -13,6 +13,9 @@ on:
       - bin/Watch-Tiers.ps1
       - bin/check-virustotal.py
       - bin/metric_badge.py
+      - bin/license_metrics.py
+      - bin/license-policy.json
+      - bin/test-license-metrics.py
       - bin/architecture_metrics.py
       - bin/test-architecture-metrics.py
       - bin/bucket-statistics.py
@@ -51,11 +54,12 @@ jobs:
           for attempt in 1 2 3; do
             git fetch --no-tags origin main
             git reset --hard FETCH_HEAD
+            python3 bin/test-license-metrics.py
             python3 bin/test-architecture-metrics.py
             python3 bin/test-bucket-statistics.py
             python3 bin/test-vt-coverage.py
             python3 bin/bucket-statistics.py
-            git add -- misc/metrics/statistics.json misc/metrics/manifests.svg misc/metrics/applications.svg misc/metrics/aliases.svg misc/metrics/deprecated.svg misc/metrics/frequent.svg misc/metrics/daily.svg misc/metrics/eol.svg misc/metrics/x86.svg misc/metrics/x64.svg misc/metrics/arm64.svg misc/metrics/checkver.svg misc/metrics/autoupdate.svg
+            git add -- misc/metrics/statistics.json misc/metrics/manifests.svg misc/metrics/applications.svg misc/metrics/aliases.svg misc/metrics/deprecated.svg misc/metrics/frequent.svg misc/metrics/daily.svg misc/metrics/eol.svg misc/metrics/x86.svg misc/metrics/x64.svg misc/metrics/arm64.svg misc/metrics/floss.svg misc/metrics/checkver.svg misc/metrics/autoupdate.svg
             if git diff --cached --quiet; then
               exit 0
             fi
