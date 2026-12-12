@@ -2,15 +2,14 @@
 """Draws the alternative icons of the zapret packages and their components for UniGetUI.
 
 None of these upstreams has a usable logo: winws.exe carries a 32x32 broken padlock, winws2.exe a
-padlock-and-key picture of unknown origin, and WinDivert, WinDivert-hide, zapret-discord-youtube and
+padlock-and-key picture of unknown origin, and WinDivert-hide, zapret-discord-youtube and
 the Cygwin runtime package have none of their own (Cygwin's logo is the Cygwin project's). These are
 original vector drawings, no third-party logos or trademarks:
 
   zapret                  a broken padlock (in the spirit of winws.exe's icon, new artwork)
   zapret2                 the same padlock with a "2" badge
   zapret-discord-youtube  the padlock with a play triangle and a chat bubble badge
-  windivert               packets on a line, one diverted up through a filter box and back
-  windivert-hide          the same with a dark grey filter, the diverted path dotted, with a crossed-out eye badge
+  windivert-hide          a dark grey filter, a dotted diverted path and a crossed-out eye badge
   cygwin-runtime          a green library tile with a terminal prompt
 
 Writes, relative to the bucket root, for each <id> above:
@@ -131,10 +130,6 @@ def divert_diagram(line: str, path: str, box: str, dashed: bool) -> str:
     )
 
 
-def icon_windivert() -> str:
-    return svg(divert_diagram("#64748b", "#2563eb", "#1d4ed8", dashed=False))
-
-
 def icon_windivert_hide() -> str:
     # A crossed-out eye: an almond with a pupil, and a slash with a gap around it.
     eye = (
@@ -167,7 +162,6 @@ DRAWINGS = {
     "zapret": icon_zapret,
     "zapret2": icon_zapret2,
     "zapret-discord-youtube": icon_zapret_discord_youtube,
-    "windivert": icon_windivert,
     "windivert-hide": icon_windivert_hide,
     "cygwin-runtime": icon_cygwin_runtime,
 }
