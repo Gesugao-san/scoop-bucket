@@ -85,7 +85,17 @@ def run(groups, key, limit, opener, sleep=time.sleep):
     row = {'sha256': digest, 'files': names, 'url': GUI + digest, **report}
     results.append(row)
     print(f"{row['status']}: {', '.join(names)} | {row['url']}", flush=True)
+    if row['status'] == 'NO_REPORT' and os.environ.get('GITHUB_ACTIONS') == 'true':
+      message = f"No VirusTotal report for {', '.join(names)} | {row['url']}"
+      message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+      print(f'::warning title=VirusTotal report unavailable::{message}', flush=True)
   return results
+
+
+def exit_code(results):
+  """Unknown hashes are warnings; detections and failed checks remain errors."""
+  return 0 if results and all(row['status'] in ('NO_DETECTIONS', 'NO_REPORT')
+                              for row in results) else 1
 
 
 def main():
@@ -112,12 +122,15 @@ def main():
   args.output.write_text(json.dumps({'source': 'SHA256SUMS', 'results': results, 'counts': counts}, indent=2) + '\n', encoding='utf-8')
   summary = ['## VirusTotal report lookup', '', f'Unique hashes: {len(results)}', '']
   summary.extend(f'- {status}: {count}' for status, count in sorted(counts.items()))
+  if counts['NO_REPORT']:
+    summary.extend(['', f"Warning: {counts['NO_REPORT']} unique hash(es) have no VirusTotal report.",
+                    'These files are unknown, not cleared by the check.'])
   summary.extend(['', 'No file uploads or new scans. No detections does not prove safety.', ''])
   print('\n'.join(summary))
   if os.environ.get('GITHUB_STEP_SUMMARY'):
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as stream:
       stream.write('\n'.join(summary))
-  return 0 if all(row['status'] == 'NO_DETECTIONS' for row in results) else 1
+  return exit_code(results)
 
 
 if __name__ == '__main__':

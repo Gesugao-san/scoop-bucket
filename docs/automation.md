@@ -72,7 +72,7 @@ gh workflow run virustotal.yml -R ges4/bucket -f app=MTKClient*
 gh workflow run virustotal.yml -R ges4/bucket -f app='*'
 ```
 
-The run summary counts results; the `virustotal-results` artifact contains JSON with file names, hashes, report links, analysis dates and scanner counts (kept 14 days). `DETECTED` means at least one malicious or suspicious verdict and requires human review. `NO_REPORT` is an unknown hash, not a clean file. `INCOMPLETE`, `ERROR` and `NOT_CHECKED` mean the check did not establish a result. Authentication errors and quota exhaustion stop further requests. The run is green only when every selected hash has a usable report with no malicious or suspicious detections; false positives are possible and no detections is not a guarantee of safety. No manifests or hashes are changed.
+The run summary counts results; the `virustotal-results` artifact contains JSON with file names, hashes, report links, analysis dates and scanner counts (kept 14 days). `DETECTED` means at least one malicious or suspicious verdict and requires human review. `NO_REPORT` is an unknown hash, not a clean file. `INCOMPLETE`, `ERROR` and `NOT_CHECKED` mean the check did not establish a result. Authentication errors and quota exhaustion stop further requests. Unknown hashes (`NO_REPORT`) produce GitHub Actions warnings and remain visible in the summary and JSON report, but do not fail the run. The run fails on `DETECTED`, `INCOMPLETE`, `ERROR` or `NOT_CHECKED`. A green badge means the lookups completed without these failures, not that every file has an analysis report or is safe. False positives are possible. No manifests or hashes are changed.
 
 ## Update tiers
 
