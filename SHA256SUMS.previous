@@ -1,5 +1,7 @@
 4b7d9dc15b3609ac7c952edff6b26fc131dff531a864692903676a886ea9b5b2  Android-CLI@1.1.16919734/64bit/android-cli.exe
 3576c9fcc8a87648db3a5696a720eb2ac0bb1ed7dd30d21f1b9e0859d29505eb  Chocolate4U-Iran-v2ray-rules@202612081552/geoip.dat
+c71216e6ed774d3ffbc2d408d51f4ccea9d07e2d63a39ea058f82c54a17fec4e  Chocolate4U-Iran-v2ray-rules@202612081552/security.dat
+30c15ded7dc37567e2b052d35ced394b827a5ca55f318df4947f2220bb8d0821  Chocolate4U-Iran-v2ray-rules@202612081552/security-ip.dat
 1a7a5f6b1186174c60187cdb870485788c90e59aabc9bca2cbcce61ea0346c46  Chocolate4U-Iran-v2ray-rules@202612081552/Country.mmdb
 6d94afb59ec3edd62cd5ffbe428ae7c95fcce882522f771c20d217a13227de5e  Chocolate4U-Iran-v2ray-rules@202612081552/Country-lite.mmdb
 80fb9ec259ad611be77dc4795e8b7ce2b5452456810d2e8bd03f78e9e1abafcf  Chocolate4U-Iran-v2ray-rules@202612081552/Services.mmdb
@@ -8,8 +10,6 @@ f0d739d7c4f533aadb1348696523ab3ad04de802654a59ac4839bcf145db5b00  Chocolate4U-Ir
 b765fb01ab029a1a23aecd3c591cffedb3975c9836d3c4b6427f263ebb4af50e  Chocolate4U-Iran-v2ray-rules@202612081552/geoip-lite.dat
 36941cbc93c4d2a27c7cd0f802bd76e77943d3b4cfb24cd427c14f0880c8778a  Chocolate4U-Iran-v2ray-rules@202612081552/geosite-lite.dat
 f2eed31bc0e01195af2039524efeb333dbd778e99d471250b4140ed9badbdcbe  Chocolate4U-Iran-v2ray-rules@202612081552/geoip-services.dat
-c71216e6ed774d3ffbc2d408d51f4ccea9d07e2d63a39ea058f82c54a17fec4e  Chocolate4U-Iran-v2ray-rules@202612081552/security.dat
-30c15ded7dc37567e2b052d35ced394b827a5ca55f318df4947f2220bb8d0821  Chocolate4U-Iran-v2ray-rules@202612081552/security-ip.dat
 80e6fb7edc7adc550fb0845e47e0b260ab1b94bd7a32c12e501966723a0da6e2  Claude-Code@2.1.345/64bit/claude.exe
 90d5dbb0a8d3f822da7b17703a11161c9d65db2ec8578c3c2086622b744387de  Claude-Code@2.1.345/arm64/claude.exe
 ac6037c1ffd4c3e9e6bd5681453db41816f94aabf59ebfe84c65ed1186530c90  Codex@0.177.1/64bit/codex-package-x86_64-pc-windows-msvc.tar.gz

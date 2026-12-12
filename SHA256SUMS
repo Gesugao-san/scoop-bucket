@@ -8,6 +8,8 @@ f8026c1b7e78c80e8e85ddbbfe96f76cae6fc0bf3d09fb06a85c68aefadc8a6a  Borderless-Gam
 1ab75c8fdb88cfc8c05012ef21136f35e7c477bb58b7f69d7d3b4495179c5dc3  Bulk-Crap-Uninstaller@6.3.0/64bit/BCUninstaller_6.3.0_portable.7z
 1ab75c8fdb88cfc8c05012ef21136f35e7c477bb58b7f69d7d3b4495179c5dc3  Bulk-Crap-Uninstaller@6.3.0/arm64/BCUninstaller_6.3.0_portable.7z
 c0d28739b9d8f3dc17ed38d340b075e40d586afe20c89638fa652f14d116afe5  Chocolate4U-Iran-v2ray-rules@202612102006/geoip.dat
+517bbd0f9136bc3a6dbccab3292cf6b92e00e1e38c594f8eb7b86864615ba65c  Chocolate4U-Iran-v2ray-rules@202612102006/geosite.dat
+b765fb01ab029a1a23aecd3c591cffedb3975c9836d3c4b6427f263ebb4af50e  Chocolate4U-Iran-v2ray-rules@202612102006/geoip-lite.dat
 c3a5ef8be55573c744013c209f26ee7c520487734a21d3c6f2b2df1da2ca14e7  Chocolate4U-Iran-v2ray-rules@202612102006/geosite-lite.dat
 99ca1a259f2acc1b436c35cac6541d8d8546bd05f2b902d2167d037be54ee22f  Chocolate4U-Iran-v2ray-rules@202612102006/geoip-services.dat
 a07f80541f96d701f4454bb6b5a78c49292cfa588a0ea2f21d8c322babe08f8a  Chocolate4U-Iran-v2ray-rules@202612102006/security.dat
@@ -16,13 +18,12 @@ a07f80541f96d701f4454bb6b5a78c49292cfa588a0ea2f21d8c322babe08f8a  Chocolate4U-Ir
 4ab311cedf6017f9e7bbb5515dac48cb2badf10d247bb158c8e65e4aa722d67b  Chocolate4U-Iran-v2ray-rules@202612102006/Country-lite.mmdb
 8be952deddbc8bbe3502ecf24c942ee0f7f98ded33ea91aa6c198e7713bc7cae  Chocolate4U-Iran-v2ray-rules@202612102006/Services.mmdb
 a7cb763ad9e0dd6462660d9f9771df35dc86205ed9b280092107c097020ce25e  Chocolate4U-Iran-v2ray-rules@202612102006/Security-ip.mmdb
-517bbd0f9136bc3a6dbccab3292cf6b92e00e1e38c594f8eb7b86864615ba65c  Chocolate4U-Iran-v2ray-rules@202612102006/geosite.dat
-b765fb01ab029a1a23aecd3c591cffedb3975c9836d3c4b6427f263ebb4af50e  Chocolate4U-Iran-v2ray-rules@202612102006/geoip-lite.dat
 7748082cdfcf2dbb5f502261b18afc85003193894c60427d04b0ac7a8dfef7de  CKAN-NetFx@1.36.4/ckan.exe
 2b5ae365540766cd338e1b55bc82b696f7186d93a8bef647fa6825eaefa84656  CKAN@1.36.4/64bit/ckan-windows.exe
 04bb534359956e47bd24441143fa86687b55054b6fc4ed7951ae7428589a655a  Claude-Code@2.1.346/64bit/claude.exe
 7bd754eda3b3f11d2a35920055bfdfeea2b5b9d8a7dd9d3cbbc0e3313b0fe7fe  Claude-Code@2.1.346/arm64/claude.exe
 83b87f50bbe83b8192f3f19c2a6c69be12526a58adaf6dcbc6bb8a2d0e382582  Cline-Extension@4.1.28/saoudrizwan.claude-dev-4.1.28.vsix
+6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e  Codex-Desktop@26.1209.2770.0/LICENSE
 e3998128143b607e284d83064d700ed927c6993615d0124207054b93928a64db  Codex@0.177.3/64bit/codex-package-x86_64-pc-windows-msvc.tar.gz
 1c18df80213e31280a230e0e99025e48bc4036d7c26d1a25043cb8626855ba9c  Codex@0.177.3/arm64/codex-package-aarch64-pc-windows-msvc.tar.gz
 1601e47339d4eda19b6f4890a00cbbe7fd00a7e5d5c3b613b9b2c8d3eeb04d19  CopyQ@17.0.0/64bit/copyq-17.0.0.zip
@@ -263,6 +264,9 @@ ce62a2b8a9071c295eb7a8661854005caeca502a27d99fee377ebc5e775efa8b  RustDesk-Servi
 dca7952826f226cded9840240f47064acfa851dcfaadfb7d34db6cc46617b1d2  RustDesk@1.5.5/32bit/rustdesk-1.5.5-x86-sciter.exe
 ce62a2b8a9071c295eb7a8661854005caeca502a27d99fee377ebc5e775efa8b  RustDesk@1.5.5/64bit/rustdesk-1.5.5-x86_64.msi
 4c1484e1903835b13b853a111e0ac7d7a60965d2f5a658c5115d8270f18017c8  RustDesk@1.5.5/arm64/rustdesk-1.5.5-aarch64.msi
+fa448cc3839d6fbacb5ed1954c16f60c4d16e7e6476677a66fffb34dc91bd201  Rustup@1.29.3/32bit/rustup-init.exe
+38027d51d69a5d05493627a0634dbea52d6cd793c8f072d2373d3f4163eec7db  Rustup@1.29.3/64bit/rustup-init.exe
+407e0d72f81d26a01f9d032b8317908cbb2917ba22765474b682b41390792ad9  Rustup@1.29.3/arm64/rustup-init.exe
 645cc9f19e411645cc3d8c862359b8a41c8cc53c7b1c1d262c25caed67f46624  Samsung-Magician@9.0.2.500/Samsung_Magician_Installer_Official_9.0.2.500.exe
 7099efbcf059f880c4f48a5b2238f6f30482a8e75d0aa0c5424dda95f4a61924  Scratch@3.32.1/Scratch%203.32.1%20Setup.exe
 52c398b3fc544c5ee37530f6272f52913aec0ea1dc7666ee50de2ab78bf0df4e  ShareX@22.5.0/64bit/ShareX-22.5.0-portable-x64.zip
