@@ -24,6 +24,8 @@ f8026c1b7e78c80e8e85ddbbfe96f76cae6fc0bf3d09fb06a85c68aefadc8a6a  Borderless-Gam
 41f57d49c3c6811888d9633c569e40b4eb1f7e92b5e5336e3abd3af03187d77a  Bun@1.4.5/arm64/bun-windows-aarch64.zip
 6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e  Character-Map-UWP@2026.9.1.0/LICENSE
 c0d28739b9d8f3dc17ed38d340b075e40d586afe20c89638fa652f14d116afe5  Chocolate4U-Iran-v2ray-rules@202612102006/geoip.dat
+5ac67e7b4b4cf05bcdda9838e6fb3486842e06616cae75246a0dad3f019b48b5  Chocolate4U-Iran-v2ray-rules@202612102006/Country.mmdb
+4ab311cedf6017f9e7bbb5515dac48cb2badf10d247bb158c8e65e4aa722d67b  Chocolate4U-Iran-v2ray-rules@202612102006/Country-lite.mmdb
 8be952deddbc8bbe3502ecf24c942ee0f7f98ded33ea91aa6c198e7713bc7cae  Chocolate4U-Iran-v2ray-rules@202612102006/Services.mmdb
 a7cb763ad9e0dd6462660d9f9771df35dc86205ed9b280092107c097020ce25e  Chocolate4U-Iran-v2ray-rules@202612102006/Security-ip.mmdb
 517bbd0f9136bc3a6dbccab3292cf6b92e00e1e38c594f8eb7b86864615ba65c  Chocolate4U-Iran-v2ray-rules@202612102006/geosite.dat
@@ -32,8 +34,6 @@ c3a5ef8be55573c744013c209f26ee7c520487734a21d3c6f2b2df1da2ca14e7  Chocolate4U-Ir
 99ca1a259f2acc1b436c35cac6541d8d8546bd05f2b902d2167d037be54ee22f  Chocolate4U-Iran-v2ray-rules@202612102006/geoip-services.dat
 a07f80541f96d701f4454bb6b5a78c49292cfa588a0ea2f21d8c322babe08f8a  Chocolate4U-Iran-v2ray-rules@202612102006/security.dat
 2db70446f78fc326040e3149c2b5f8e99b2520201750b3d085a9f02011e8108f  Chocolate4U-Iran-v2ray-rules@202612102006/security-ip.dat
-5ac67e7b4b4cf05bcdda9838e6fb3486842e06616cae75246a0dad3f019b48b5  Chocolate4U-Iran-v2ray-rules@202612102006/Country.mmdb
-4ab311cedf6017f9e7bbb5515dac48cb2badf10d247bb158c8e65e4aa722d67b  Chocolate4U-Iran-v2ray-rules@202612102006/Country-lite.mmdb
 f86f99a18d236c2f99e6f67a20be7adc65c6c7756bf6cf3b43759e7ec0aa5839  Chocolatey@2.7.5/2.7.5
 7748082cdfcf2dbb5f502261b18afc85003193894c60427d04b0ac7a8dfef7de  CKAN-NetFx@1.36.4/ckan.exe
 2b5ae365540766cd338e1b55bc82b696f7186d93a8bef647fa6825eaefa84656  CKAN@1.36.4/64bit/ckan-windows.exe
@@ -480,8 +480,8 @@ bf0b51d651847bc6541be876d237460e425bc945572a0316dc20d35044d35d55  System-Informe
 3f3bbdf2aef4cda3f18bd1ee7f4357a96b995fd78d98e8fd0889fd3bb592b453  TinyWall@3.6.1/32bit/TinyWall_x86.msi
 3f3bbdf2aef4cda3f18bd1ee7f4357a96b995fd78d98e8fd0889fd3bb592b453  TinyWall@3.6.1/64bit/TinyWall_x86.msi
 3cc40d26cef85340584a647f387e615d7066738ebc8743dadb0908897721663a  TinyWall@3.6.1/arm64/TinyWall_arm64.msi
-e475df25da2f7f151467417164476388814f01ca99511ecf3d4ebdb45aa05aac  Tixati@3.44/32bit/tixati-3.44-1.win32-standalone.zip
-161686f70282d8a6f50d13b16352f99de6d525702628afef64c5bf9285cc2f77  Tixati@3.44/64bit/tixati-3.44-1.win64-standalone.zip
+95cbffd64b58266584ab2c14db957d453a57c982e8847d0b023efbaf4b114e0f  Tixati@3.45/32bit/tixati-3.45-1.win32-standalone.zip
+5825cc164665ca0d5bcdcca1533c17c87d13fc4b7a2581e7b96735c82143c499  Tixati@3.45/64bit/tixati-3.45-1.win64-standalone.zip
 5462aad07aec9bc42d0b438724ed4e266f2e0b9b22b0da55113724bd7c39af0e  Total-Registry@1.4/TotalReg.exe
 128d166290565cce09afa98bf7fe552baea094e3c51902321b1b6f272e71a1b3  TrueConf@8.5.6.81/32bit/trueconf_client_x86.msi
 0e1cbce9c34c3ffa1e6210733f2ee6bcf2578e3ddab30d1daf7d474116f30818  TrueConf@8.5.6.81/64bit/trueconf_client_x64.msi

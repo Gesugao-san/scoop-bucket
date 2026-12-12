@@ -1,5 +1,7 @@
 4b7d9dc15b3609ac7c952edff6b26fc131dff531a864692903676a886ea9b5b2  Android-CLI@1.1.16919734/64bit/android-cli.exe
 3576c9fcc8a87648db3a5696a720eb2ac0bb1ed7dd30d21f1b9e0859d29505eb  Chocolate4U-Iran-v2ray-rules@202612081552/geoip.dat
+f0d739d7c4f533aadb1348696523ab3ad04de802654a59ac4839bcf145db5b00  Chocolate4U-Iran-v2ray-rules@202612081552/geosite.dat
+b765fb01ab029a1a23aecd3c591cffedb3975c9836d3c4b6427f263ebb4af50e  Chocolate4U-Iran-v2ray-rules@202612081552/geoip-lite.dat
 36941cbc93c4d2a27c7cd0f802bd76e77943d3b4cfb24cd427c14f0880c8778a  Chocolate4U-Iran-v2ray-rules@202612081552/geosite-lite.dat
 f2eed31bc0e01195af2039524efeb333dbd778e99d471250b4140ed9badbdcbe  Chocolate4U-Iran-v2ray-rules@202612081552/geoip-services.dat
 c71216e6ed774d3ffbc2d408d51f4ccea9d07e2d63a39ea058f82c54a17fec4e  Chocolate4U-Iran-v2ray-rules@202612081552/security.dat
@@ -8,8 +10,6 @@ c71216e6ed774d3ffbc2d408d51f4ccea9d07e2d63a39ea058f82c54a17fec4e  Chocolate4U-Ir
 6d94afb59ec3edd62cd5ffbe428ae7c95fcce882522f771c20d217a13227de5e  Chocolate4U-Iran-v2ray-rules@202612081552/Country-lite.mmdb
 80fb9ec259ad611be77dc4795e8b7ce2b5452456810d2e8bd03f78e9e1abafcf  Chocolate4U-Iran-v2ray-rules@202612081552/Services.mmdb
 929d4e67d38204982863faec6c55d444eb6f4e21ba2bb7a1c7258d20eab2ca03  Chocolate4U-Iran-v2ray-rules@202612081552/Security-ip.mmdb
-f0d739d7c4f533aadb1348696523ab3ad04de802654a59ac4839bcf145db5b00  Chocolate4U-Iran-v2ray-rules@202612081552/geosite.dat
-b765fb01ab029a1a23aecd3c591cffedb3975c9836d3c4b6427f263ebb4af50e  Chocolate4U-Iran-v2ray-rules@202612081552/geoip-lite.dat
 80e6fb7edc7adc550fb0845e47e0b260ab1b94bd7a32c12e501966723a0da6e2  Claude-Code@2.1.345/64bit/claude.exe
 90d5dbb0a8d3f822da7b17703a11161c9d65db2ec8578c3c2086622b744387de  Claude-Code@2.1.345/arm64/claude.exe
 ac6037c1ffd4c3e9e6bd5681453db41816f94aabf59ebfe84c65ed1186530c90  Codex@0.177.1/64bit/codex-package-x86_64-pc-windows-msvc.tar.gz
@@ -101,6 +101,8 @@ f2ec09acc20e6e698b7bffea3abb41ce5c034a3090308a9de3d4415b146c9e1b  Sysinternals@2
 4df482afdd13c5ee9221ae580edba92a87f39b8eacd1a428ff93a55e457fece2  System-Informer-Canary@4.0.26344.2041/32bit/systeminformer-build-win32-bin.zip
 7e35983a2e701a5dd43ee304489e4608243c3c595a8f8b51a6adff83a5ce8c0c  System-Informer-Canary@4.0.26344.2041/64bit/systeminformer-build-win64-bin.zip
 2be1f8faf49d1ec450e252dab1a1b26513808479816ab8e8a46ae91b9e8ada3e  System-Informer-Canary@4.0.26344.2041/arm64/systeminformer-build-arm64-bin.zip
+e475df25da2f7f151467417164476388814f01ca99511ecf3d4ebdb45aa05aac  Tixati@3.44/32bit/tixati-3.44-1.win32-standalone.zip
+161686f70282d8a6f50d13b16352f99de6d525702628afef64c5bf9285cc2f77  Tixati@3.44/64bit/tixati-3.44-1.win64-standalone.zip
 e5b603efad3138900df44735e7b430bfd1bc5e34a265c7e92c01e444e848b211  Total-Registry@0.9.8/TotalReg.exe
 7b0117e6e20e9e349029c000a8a2715a52cf37c15b6bb697b2908e8bc7066cdf  VCRedist-14@14.52.37029.0/32bit/VC_redist.x86.exe
 9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9  VCRedist-14@14.52.37029.0/64bit/VC_redist.x64.exe
