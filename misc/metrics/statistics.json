@@ -1,5 +1,5 @@
 {
-  "snapshot_sha256": "8e0a6cf9be1df577e643d95bc8adcd28e4ac54be68f3a0c51f5858f7df55f976",
+  "snapshot_sha256": "36f0790662342b74c9093ddcb58ec25345a5949dbc1f9a961d74f13b656a55df",
   "manifests": 349,
   "applications": 287,
   "aliases": 62,
@@ -12,8 +12,8 @@
   "deprecated_percent": 0.7,
   "tiers": {
     "frequent": {
-      "manifests": 328,
-      "applications": 266,
+      "manifests": 329,
+      "applications": 267,
       "aliases": 62,
       "application_names": [
         "3X-UI",
@@ -215,6 +215,7 @@
         "Tabby",
         "Tftpd64",
         "TinyWall",
+        "Tixati",
         "Total-Registry",
         "TrueConf",
         "TurboWarp",
@@ -347,11 +348,11 @@
         "zapret-discord-youtube",
         "zapret-discord-youtube-rc"
       ],
-      "application_percent": 92.7
+      "application_percent": 93.0
     },
     "daily": {
-      "manifests": 17,
-      "applications": 17,
+      "manifests": 16,
+      "applications": 16,
       "aliases": 0,
       "application_names": [
         "Apple-Mobile-Drivers-Installer",
@@ -367,13 +368,12 @@
         "PlanetSide-2",
         "Privoxy",
         "Radmin-VPN",
-        "Tixati",
         "UltraDefrag",
         "WinMX",
         "x64dbg"
       ],
       "alias_names": [],
-      "application_percent": 5.9
+      "application_percent": 5.6
     },
     "eol": {
       "manifests": 4,
