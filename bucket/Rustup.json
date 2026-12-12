@@ -30,9 +30,7 @@
             "hash": "407e0d72f81d26a01f9d032b8317908cbb2917ba22765474b682b41390792ad9"
         }
     },
-    "pre_install": [
-        "if ($global) { error \"Rustup installs Rust for your account (%USERPROFILE%\\.cargo and .rustup); install it without -g: scoop install $app\"; break }"
-    ],
+    "pre_install": "if ($global) { error \"Rustup installs Rust for your account (%USERPROFILE%\\.cargo and .rustup); install it without -g: scoop install $app\"; break }",
     "installer": {
         "script": [
             "# rustup-init installs into CARGO_HOME and RUSTUP_HOME (default %USERPROFILE%\\.cargo and .rustup) and adds",
