@@ -65,12 +65,29 @@ gh run list -R ges4/bucket --workflow adblock.yml
 
 The *VirusTotal* workflow runs [`bin/check-virustotal.py`](../bin/check-virustotal.py) with the [VirusTotal API v3](https://docs.virustotal.com/reference/overview). Create a repository Actions secret named `VIRUSTOTAL_API_KEY` with a [VirusTotal API key](https://www.virustotal.com/gui/my-apikey). Use the public API only for permitted non-commercial use; see its [limits and terms](https://docs.virustotal.com/reference/public-vs-premium-api).
 
-The workflow is manual only. The `app` input selects comma-separated manifest names or wildcards, and `max_requests` caps unique lookups (480 by default). It checks the committed `SHA256SUMS` snapshot, not fresh downloads or files installed by package hooks. Update the index first if manifests changed. The same hash is looked up once, even if several architectures or aliases share it. There are 16 seconds between requests; the public API allows four requests per minute and 500 per day. A full run may take hours. The workflow never downloads, executes, uploads or requests a new scan of a package.
+The workflow is manual only. The `app` input selects comma-separated manifest names or wildcards, and `max_requests` caps API requests, excluding cache hits (480 by default). It checks the committed `SHA256SUMS` snapshot, not fresh downloads or files installed by package hooks. Update the index first if manifests changed. The same hash is looked up once, even if several architectures or aliases share it. There are 16 seconds between API requests; the public API allows four requests per minute and 500 per day. A cold full run may take hours. The cap applies per run, not to the total requests across a day or other clients. The workflow never downloads, executes, uploads or requests a new scan of a package.
 
 ```powershell
 gh workflow run virustotal.yml -R ges4/bucket -f app=MTKClient*
 gh workflow run virustotal.yml -R ges4/bucket -f app='*'
+gh workflow run virustotal.yml -R ges4/bucket -f app=MTKClient* -f refresh=true
 ```
+
+### Report cache
+
+On `main`, the workflow restores the latest GitHub Actions cache for `.cache/virustotal/reports.json` and saves a new snapshot after the lookup step, including when a check fails. No credentials or downloaded packages are stored in the cache. Other branches do not restore or save this shared cache. GitHub may evict caches (by default after seven days of inactivity), so the first run after eviction is cold. See [Dependency caching](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching).
+
+The cache is keyed by SHA-256, not package name or version. New hashes (not in the cache) go first, then the oldest expired reports; fresh cache hits need no API requests or delay. Freshness is measured since retrieval from VirusTotal, not the underlying scan date:
+
+| Status | Refresh after |
+|---|---|
+| `NO_DETECTIONS` | 7 days |
+| `NO_REPORT` | 24 hours |
+| `DETECTED` | 24 hours |
+
+Cached detections still fail the run and cached missing reports still warn. Failed and incomplete responses are not cached. If a stale report cannot be refreshed, the current result remains an error or `NOT_CHECKED` rather than silently passing on the old report. Valid API responses are saved atomically to the local cache after each lookup; persisting them across runners depends on the GitHub cache save step completing. The `refresh` input bypasses freshness for selected hashes without changing the quota limit. The summary distinguishes API requests, cache hits and unqueried hashes. The JSON report records each result's source and lookup time separately from the VirusTotal analysis date.
+
+For local use, the optional `--cache` flag takes a JSON path; keep it outside version control. Offline regression tests run with `python bin/test-check-virustotal.py`.
 
 The run summary counts results; the `virustotal-results` artifact contains JSON with file names, hashes, report links, analysis dates and scanner counts (kept 14 days). `DETECTED` means at least one malicious or suspicious verdict and requires human review. `NO_REPORT` is an unknown hash, not a clean file. `INCOMPLETE`, `ERROR` and `NOT_CHECKED` mean the check did not establish a result. Authentication errors and quota exhaustion stop further requests. Unknown hashes (`NO_REPORT`) produce GitHub Actions warnings and remain visible in the summary and JSON report, but do not fail the run. The run fails on `DETECTED`, `INCOMPLETE`, `ERROR` or `NOT_CHECKED`. A green badge means the lookups completed without these failures, not that every file has an analysis report or is safe. False positives are possible. No manifests or hashes are changed.
 

@@ -10,10 +10,15 @@ on:
         default: '*'
         type: string
       max_requests:
-        description: 'Maximum unique hash lookups (1-480).'
+        description: 'Maximum new API requests (1-480); cache hits do not count.'
         required: true
         default: '480'
         type: string
+      refresh:
+        description: 'Force fresh API lookups for the selected hashes.'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -32,12 +37,37 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Test report lookup and cache offline
+        run: python3 bin/test-check-virustotal.py
+      - name: Restore VirusTotal cache
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/virustotal/reports.json
+          key: virustotal-reports-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            virustotal-reports-v1-
       - name: Look up reports by SHA256
+        id: lookup
         env:
           VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
           APPS: ${{ inputs.app }}
           MAX_REQUESTS: ${{ inputs.max_requests }}
-        run: python3 bin/check-virustotal.py --app="$APPS" --max-requests="$MAX_REQUESTS"
+          REFRESH: ${{ inputs.refresh }}
+        shell: bash
+        run: |
+          args=(--app="$APPS" --max-requests="$MAX_REQUESTS" --cache=.cache/virustotal/reports.json)
+          if [[ "$REFRESH" == true ]]; then
+            args+=(--refresh)
+          fi
+          python3 bin/check-virustotal.py "${args[@]}"
+      - name: Save VirusTotal cache
+        # A run can fail after several successful lookups; keep those results too.
+        if: always() && github.ref == 'refs/heads/main' && steps.lookup.outcome != 'skipped' && hashFiles('.cache/virustotal/reports.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/virustotal/reports.json
+          key: virustotal-reports-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload report
         if: always() && hashFiles('virustotal-results.json') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
