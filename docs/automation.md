@@ -161,7 +161,7 @@ Each full run of the *TLS* workflow uploads its results as the artifact `tls-res
 
 ## Checking hashes
 
-The live Hashes log identifies the manifest field (including architecture) and the file position when a field contains multiple URLs, so identical download addresses can still be distinguished.
+The live Hashes log appends the architecture and, for multiple URLs in one field, the file position to the manifest name (for example `7zip [arm64, file 1/2]`). Single non-architecture downloads have no suffix. The result table still identifies the original manifest field.
 
 Upstream sometimes replaces a released file under the same name and version: a rebuild, a re-signed binary (Google did it four times with Platform-Tools, see [`platform-tools`](packages/platform-tools.md)). Scoop's `checkver` re-hashes a manifest only when its version changes, so the manifest keeps the old hash and `scoop install` stops with *Hash check failed*. [`bin/Test-Hashes.ps1`](../bin/Test-Hashes.ps1) splits the manifests by where `autoupdate` takes the hash from, and each kind is watched in its own way:
 

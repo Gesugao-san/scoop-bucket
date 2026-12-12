@@ -181,10 +181,10 @@ function Get-SelectedManifest {
   Returns each download URL of a manifest with the hash the manifest gives for it.
 #>
 function Get-HashedUrl($Manifest) {
-  $nodes = @([pscustomobject]@{ Field = 'url'; Node = $Manifest })
+  $nodes = @([pscustomobject]@{ Field = 'url'; Architecture = ''; Node = $Manifest })
   if (Test-Property $Manifest 'architecture') {
     foreach ($arch in $Manifest.architecture.PSObject.Properties) {
-      $nodes += [pscustomobject]@{ Field = "url ($($arch.Name))"; Node = $arch.Value }
+      $nodes += [pscustomobject]@{ Field = "url ($($arch.Name))"; Architecture = $arch.Name; Node = $arch.Value }
     }
   }
   foreach ($entry in $nodes) {
@@ -193,7 +193,10 @@ function Get-HashedUrl($Manifest) {
     $hashes = @($entry.Node.hash)
     for ($i = 0; $i -lt $urls.Count; $i++) {
       $hash = if ($i -lt $hashes.Count) { $hashes[$i] } else { $null }
-      $label = if ($urls.Count -gt 1) { "$($entry.Field), file $($i + 1)/$($urls.Count)" } else { $entry.Field }
+      $parts = @()
+      if ($entry.Architecture) { $parts += $entry.Architecture }
+      if ($urls.Count -gt 1) { $parts += "file $($i + 1)/$($urls.Count)" }
+      $label = if ($parts.Count) { " [$($parts -join ', ')]" } else { '' }
       [pscustomobject]@{ Field = $entry.Field; Label = $label; Url = $urls[$i]; Hash = $hash }
     }
   }
@@ -275,7 +278,7 @@ function Invoke-HashCheck($Selected) {
     if ((Test-Property $item.Manifest 'version') -and $item.Manifest.version -eq 'nightly') { continue }
     foreach ($entry in @(Get-HashedUrl $item.Manifest)) {
       if (-not $entry.Hash) { continue }
-      Write-Host "$($item.Name) [$($entry.Label)]: $($entry.Url)"
+      Write-Host "$($item.Name)$($entry.Label): $($entry.Url)"
       Test-UrlHash $item.Name $entry
     }
   }
@@ -426,7 +429,7 @@ function Get-Sha256([string] $Name, $Entry) {
   $expected = ConvertFrom-ScoopHash $Entry.Hash
   if ($expected.Algorithm -eq 'SHA256') { return $expected.Value }
 
-  Write-Host "$Name [$($Entry.Label)]: downloading $($Entry.Url) (the manifest has $($expected.Algorithm))"
+  Write-Host "$Name$($Entry.Label): downloading $($Entry.Url) (the manifest has $($expected.Algorithm))"
   $file = Join-Path ([IO.Path]::GetTempPath()) ('gesu-sum-' + [guid]::NewGuid().ToString('N'))
   try {
     $downloadError = Save-Url $Entry.Url $file
