@@ -1,6 +1,6 @@
 ---
 name: scoop-bucket-add
-description: Add a program to the gesu Scoop bucket (ges4/bucket): source research, manifest conventions, shortcuts, persist, conflict checks, autoupdate, testing and a UniGetUI icon.
+description: "Add a program to the gesu Scoop bucket (ges4/bucket): source research, manifest conventions, shortcuts, persist, conflict checks, autoupdate, testing and a UniGetUI icon."
 ---
 
 # Adding a program to the gesu Scoop bucket
