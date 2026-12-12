@@ -18,9 +18,7 @@
         "",
         "'MiCommunityTool' in Scoop Apps runs miapply and keeps the window open."
     ],
-    "depends": [
-        "uv"
-    ],
+    "depends": "uv",
     "url": "https://files.pythonhosted.org/packages/source/m/miapply/miapply-1.0.2.tar.gz",
     "hash": "46bb8c87547439513db112187497c9e73d62bb4aedeb9e15b77d526fffbdae22",
     "extract_dir": "miapply-1.0.2",
