@@ -46,5 +46,24 @@ class CoverageTests(unittest.TestCase):
     ElementTree.fromstring(vt['svg'](result))
 
 
+  def test_color_thresholds(self):
+    for count, color in [(0, '#d1242f'), (24, '#d1242f'), (25, '#bc4c00'),
+                         (49, '#bc4c00'), (50, '#9a6700'), (74, '#9a6700'),
+                         (75, '#2e7d32'), (99, '#2e7d32'), (100, '#1a7f37')]:
+      with self.subTest(count=count):
+        report = {'total': 100, 'covered': count, 'coverage_percent': float(count)}
+        self.assertEqual(vt['coverage_color'](report), color)
+        self.assertIn(color, vt['svg'](report))
+    self.assertEqual(vt['coverage_color']({'coverage_percent': None}), '#9f9f9f')
+    self.assertEqual(vt['coverage_color']({'total': 10000, 'covered': 9999,
+                                          'coverage_percent': 100.0}), '#2e7d32')
+
+  def test_badge_width_follows_message(self):
+    short = ElementTree.fromstring(vt['svg']({'total': 100, 'covered': 1, 'coverage_percent': 1.0}))
+    long = ElementTree.fromstring(vt['svg']({'total': 100, 'covered': 100, 'coverage_percent': 100.0}))
+    self.assertEqual(short.attrib['height'], '20')
+    self.assertLess(int(short.attrib['width']), int(long.attrib['width']))
+
+
 if __name__ == '__main__':
   unittest.main()
