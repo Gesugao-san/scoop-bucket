@@ -1,0 +1,72 @@
+name: VT coverage
+
+# Read-only with respect to VirusTotal: this workflow never uses the API key.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 1 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - SHA256SUMS
+      - bin/vt-coverage.py
+      - bin/test-vt-coverage.py
+      - bin/check-virustotal.py
+      - .github/workflows/vt-coverage.yml
+  workflow_run:
+    workflows: [VirusTotal, Excavator 4h, Excavator 1d, Excavator 1mo, Hashes]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vt-coverage
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Never check out a triggering run's ref or download its artifacts.
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Restore VirusTotal cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/virustotal/reports.json
+          key: vt-coverage-readonly-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            virustotal-reports-v1-
+      - name: Test, calculate and publish coverage
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            # Recalculate against the newest index if an Excavator push races us.
+            git fetch --no-tags origin main
+            git reset --hard FETCH_HEAD
+            python3 bin/test-vt-coverage.py
+            python3 bin/test-check-virustotal.py
+            python3 bin/vt-coverage.py
+            git add -- misc/metrics/vt-coverage.svg misc/metrics/vt-coverage.json
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m '(chore): Update VT coverage'
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::Unable to publish VT coverage after three attempts'
+          exit 1
