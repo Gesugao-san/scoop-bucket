@@ -193,7 +193,8 @@ function Get-HashedUrl($Manifest) {
     $hashes = @($entry.Node.hash)
     for ($i = 0; $i -lt $urls.Count; $i++) {
       $hash = if ($i -lt $hashes.Count) { $hashes[$i] } else { $null }
-      [pscustomobject]@{ Field = $entry.Field; Url = $urls[$i]; Hash = $hash }
+      $label = if ($urls.Count -gt 1) { "$($entry.Field), file $($i + 1)/$($urls.Count)" } else { $entry.Field }
+      [pscustomobject]@{ Field = $entry.Field; Label = $label; Url = $urls[$i]; Hash = $hash }
     }
   }
 }
@@ -274,7 +275,7 @@ function Invoke-HashCheck($Selected) {
     if ((Test-Property $item.Manifest 'version') -and $item.Manifest.version -eq 'nightly') { continue }
     foreach ($entry in @(Get-HashedUrl $item.Manifest)) {
       if (-not $entry.Hash) { continue }
-      Write-Host "$($item.Name): $($entry.Url)"
+      Write-Host "$($item.Name) [$($entry.Label)]: $($entry.Url)"
       Test-UrlHash $item.Name $entry
     }
   }
@@ -425,7 +426,7 @@ function Get-Sha256([string] $Name, $Entry) {
   $expected = ConvertFrom-ScoopHash $Entry.Hash
   if ($expected.Algorithm -eq 'SHA256') { return $expected.Value }
 
-  Write-Host "${Name}: downloading $($Entry.Url) (the manifest has $($expected.Algorithm))"
+  Write-Host "$Name [$($Entry.Label)]: downloading $($Entry.Url) (the manifest has $($expected.Algorithm))"
   $file = Join-Path ([IO.Path]::GetTempPath()) ('gesu-sum-' + [guid]::NewGuid().ToString('N'))
   try {
     $downloadError = Save-Url $Entry.Url $file

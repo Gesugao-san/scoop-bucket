@@ -1,0 +1,47 @@
+name: VirusTotal
+
+# Manual only: a full lookup can consume nearly a day's public API quota.
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'Manifest names, comma-separated, wildcards allowed. Use * for all.'
+        required: true
+        default: '*'
+        type: string
+      max_requests:
+        description: 'Maximum unique hash lookups (1-480).'
+        required: true
+        default: '480'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: virustotal
+  cancel-in-progress: false
+
+jobs:
+  virustotal:
+    name: Look up VirusTotal reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Look up reports by SHA256
+        env:
+          VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+          APPS: ${{ inputs.app }}
+          MAX_REQUESTS: ${{ inputs.max_requests }}
+        run: python3 bin/check-virustotal.py --app="$APPS" --max-requests="$MAX_REQUESTS"
+      - name: Upload report
+        if: always() && hashFiles('virustotal-results.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: virustotal-results
+          path: virustotal-results.json
+          retention-days: 14

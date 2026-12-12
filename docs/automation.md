@@ -14,6 +14,7 @@ GitHub Actions from Scoop's [BucketTemplate](https://github.com/ScoopInstaller/B
 | [`pull_request.yml`](../.github/workflows/pull_request.yml) | new PRs, `/verify` comments | Checks the changed manifests and posts the results |
 | [`iph-watch.yml`](../.github/workflows/iph-watch.yml) | every 4 hours at :30 (00:30 UTC, 04:30 …), or by hand | Checks a new EVE-IPH build with [`bin/Test-NetMetadata.ps1`](../bin/Test-NetMetadata.ps1) and opens a pull request with the update, or an issue when the check is red ([see below](#checking-eve-iph-builds)) |
 | [`adblock.yml`](../.github/workflows/adblock.yml) | by hand, or on pushes to `main` that change image-related files | Runs [`bin/check-adblock.py`](../bin/check-adblock.py) against Markdown images and hosted icons and screenshots ([see below](#checking-image-urls)) |
+| [`virustotal.yml`](../.github/workflows/virustotal.yml) | by hand | Looks up existing VirusTotal reports for unique SHA-256 hashes in `SHA256SUMS` ([see below](#checking-virustotal)) |
 
 The scheduled runs are spread over 00:00-00:50 UTC (03:00-03:50 Moscow time), daily ones first: TLS :00 (it can wait best, and :00 is the minute GitHub delays most), Excavator 1d :10, Excavator 4h :20 (then every 4 hours), EVE-IPH watch :30 (every 4 hours), Excavator 1mo :40 (the 1st), Hashes :50 (the 1st). GitHub often starts scheduled runs late, by minutes up to half an hour; the two Excavators that update share a concurrency group, so a late one waits for the other instead of racing it.
 
@@ -27,7 +28,7 @@ Notes:
 
 ## Running workflows by hand
 
-The three Excavators, TLS, Hashes, Adblock and CI can be started from the [Actions tab](https://github.com/ges4/bucket/actions) (pick the workflow, then **Run workflow**) or with the [GitHub CLI](https://cli.github.com/):
+The three Excavators, TLS, Hashes, Adblock, VirusTotal and CI can be started from the [Actions tab](https://github.com/ges4/bucket/actions) (pick the workflow, then **Run workflow**) or with the [GitHub CLI](https://cli.github.com/):
 
 ```powershell
 gh workflow run excavator-4h.yml -R ges4/bucket
@@ -42,6 +43,7 @@ gh workflow run hashes.yml -R ges4/bucket -f app=NetTime,Privoxy
 gh workflow run ci.yml -R ges4/bucket
 gh workflow run adblock.yml -R ges4/bucket
 gh workflow run adblock.yml -R ges4/bucket -f url=https://raw.githubusercontent.com/ges4/bucket/main/icons/windivert-alt.png
+gh workflow run virustotal.yml -R ges4/bucket -f app=MTKClient*
 gh run watch -R ges4/bucket
 ```
 
@@ -58,6 +60,19 @@ python bin/check-adblock.py
 gh workflow run adblock.yml -R ges4/bucket
 gh run list -R ges4/bucket --workflow adblock.yml
 ```
+
+## Checking VirusTotal
+
+The *VirusTotal* workflow runs [`bin/check-virustotal.py`](../bin/check-virustotal.py) with the [VirusTotal API v3](https://docs.virustotal.com/reference/overview). Create a repository Actions secret named `VIRUSTOTAL_API_KEY` with a [VirusTotal API key](https://www.virustotal.com/gui/my-apikey). Use the public API only for permitted non-commercial use; see its [limits and terms](https://docs.virustotal.com/reference/public-vs-premium-api).
+
+The workflow is manual only. The `app` input selects comma-separated manifest names or wildcards, and `max_requests` caps unique lookups (480 by default). It checks the committed `SHA256SUMS` snapshot, not fresh downloads or files installed by package hooks. Update the index first if manifests changed. The same hash is looked up once, even if several architectures or aliases share it. There are 16 seconds between requests; the public API allows four requests per minute and 500 per day. A full run may take hours. The workflow never downloads, executes, uploads or requests a new scan of a package.
+
+```powershell
+gh workflow run virustotal.yml -R ges4/bucket -f app=MTKClient*
+gh workflow run virustotal.yml -R ges4/bucket -f app='*'
+```
+
+The run summary counts results; the `virustotal-results` artifact contains JSON with file names, hashes, report links, analysis dates and scanner counts (kept 14 days). `DETECTED` means at least one malicious or suspicious verdict and requires human review. `NO_REPORT` is an unknown hash, not a clean file. `INCOMPLETE`, `ERROR` and `NOT_CHECKED` mean the check did not establish a result. Authentication errors and quota exhaustion stop further requests. The run is green only when every selected hash has a usable report with no malicious or suspicious detections; false positives are possible and no detections is not a guarantee of safety. No manifests or hashes are changed.
 
 ## Update tiers
 
@@ -145,6 +160,8 @@ Each full run of the *TLS* workflow uploads its results as the artifact `tls-res
 `MITM` means that both runs got a certificate, but its chain ends in another root. Only the root is compared: intermediates change often (Let's Encrypt picks one of several at random). A CDN that serves other certificates in other regions gives the same picture, so look at the root named in the note before you panic: an antivirus or a proxy is usually easy to recognise by name. A host that fails only at home gets the note *fails only here*: it is blocked or filtered on the way. Russian filtering (TSPU) blocks or slows connections rather than replacing certificates, so it shows up this way, not as `MITM`.
 
 ## Checking hashes
+
+The live Hashes log identifies the manifest field (including architecture) and the file position when a field contains multiple URLs, so identical download addresses can still be distinguished.
 
 Upstream sometimes replaces a released file under the same name and version: a rebuild, a re-signed binary (Google did it four times with Platform-Tools, see [`platform-tools`](packages/platform-tools.md)). Scoop's `checkver` re-hashes a manifest only when its version changes, so the manifest keeps the old hash and `scoop install` stops with *Hash check failed*. [`bin/Test-Hashes.ps1`](../bin/Test-Hashes.ps1) splits the manifests by where `autoupdate` takes the hash from, and each kind is watched in its own way:
 
