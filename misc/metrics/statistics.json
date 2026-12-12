@@ -1284,6 +1284,7 @@
       ]
     }
   },
+  "licenses": null,
   "checkver": 235,
   "autoupdate": 232,
   "checkver_percent": 81.9,

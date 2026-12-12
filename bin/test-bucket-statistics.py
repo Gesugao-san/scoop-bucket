@@ -165,6 +165,25 @@ class StatisticsTests(unittest.TestCase):
       svg = ElementTree.fromstring(stats['badges'](report)['x64'])
       self.assertEqual(svg.get('aria-label'), 'x64: 1')
 
+  def test_floss_excludes_aliases_and_keeps_unknown(self):
+    with tempfile.TemporaryDirectory() as directory:
+      bucket = Path(directory)
+      samples = {
+        'A': {'license': {'identifier': 'MIT'}},
+        'B': {'license': 'Freeware'},
+        'C': {'license': 'Unknown'},
+        'Alias': {'license': 'MIT', 'depends': 'gesu/A',
+                  'url': 'https://raw.githubusercontent.com/ges4/bucket/' + 'a' * 40 + '/LICENSE'},
+      }
+      for name, manifest in samples.items():
+        (bucket / f'{name}.json').write_text(json.dumps(manifest), encoding='utf-8')
+      report = stats['calculate'](bucket)
+      self.assertEqual(report['licenses']['floss_names'], ['A'])
+      self.assertEqual(report['licenses']['unknown_names'], ['C'])
+      self.assertEqual(report['licenses']['floss_percent'], 33.3)
+      svg = ElementTree.fromstring(stats['badges'](report)['floss'])
+      self.assertEqual(svg.get('aria-label'), 'FLOSS: 33.3%')
+
   def test_empty_and_invalid_input(self):
     with tempfile.TemporaryDirectory() as directory:
       bucket = Path(directory)
