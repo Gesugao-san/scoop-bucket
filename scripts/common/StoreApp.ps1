@@ -162,12 +162,21 @@ function Save-Fe3Package($Package) {
 
 <#
 .SYNOPSIS
-  Lists the frameworks a bundle needs for one architecture: Name and MinVersion from its AppxManifest.xml.
+  Lists the frameworks a package needs for one architecture: Name and MinVersion from its AppxManifest.xml.
+.DESCRIPTION
+  A plain .msix/.appx has AppxManifest.xml at its root; a bundle has it inside the package for that architecture.
 #>
 function Get-BundleDependency([string] $Bundle, [string] $Arch) {
   Add-Type -AssemblyName System.IO.Compression.FileSystem
   $zip = [IO.Compression.ZipFile]::OpenRead($Bundle)
   try {
+    $own = $zip.GetEntry('AppxManifest.xml')
+    if ($own) {
+      $reader = New-Object IO.StreamReader($own.Open())
+      [xml] $manifest = $reader.ReadToEnd()
+      $reader.Dispose()
+      return $manifest.Package.Dependencies.PackageDependency | ForEach-Object { [pscustomobject]@{ Name = $_.Name; MinVersion = [version] $_.MinVersion } }
+    }
     $inner = $zip.Entries | Where-Object { $_.Name -match "_$Arch\.(msix|appx)$" } | Select-Object -First 1
     if (!$inner) { $inner = $zip.Entries | Where-Object { $_.Name -match "\.(msix|appx)$" -and $_.Name -notmatch 'language|scale' } | Select-Object -First 1 }
     $stream = New-Object IO.MemoryStream
@@ -182,11 +191,20 @@ function Get-BundleDependency([string] $Bundle, [string] $Arch) {
 
 $all = @(Get-Fe3Package)
 if (!$all) { throw 'FE3 listed no packages: the Store delivery service changed or is unreachable.' }
-$bundles = $all | Where-Object { $_.Name -eq $Name -and $_.Inner.Count }
-$withVersion = $bundles | ForEach-Object {
-  $inner = $_.Inner | Select-Object -First 1
-  $_ | Add-Member -NotePropertyName AppVersion -NotePropertyValue ([version] ($inner -split '_')[1]) -PassThru
+# An app ships either as a bundle (the app version is that of the packages inside) or, since some apps
+# dropped bundles (OpenAI.Codex in December 2026), as one plain package per architecture.
+$bundles = @($all | Where-Object { $_.Name -eq $Name -and $_.Inner.Count })
+$withVersion = if ($bundles) {
+  $bundles | ForEach-Object {
+    $inner = $_.Inner | Select-Object -First 1
+    $_ | Add-Member -NotePropertyName AppVersion -NotePropertyValue ([version] ($inner -split '_')[1]) -PassThru
+  }
+} else {
+  $all | Where-Object { $_.Name -eq $Name -and $_.Arch -ne 'neutral' } | ForEach-Object {
+    $_ | Add-Member -NotePropertyName AppVersion -NotePropertyValue $_.Version -PassThru
+  }
 }
+if (!$withVersion) { throw "FE3 lists packages, but none named ${Name}: the app's name or category changed." }
 
 if ($Latest) {
   ($withVersion | Sort-Object AppVersion -Descending | Select-Object -First 1).AppVersion.ToString()
@@ -198,7 +216,7 @@ if ($env:PROCESSOR_ARCHITEW6432) { $arch = @{ 'AMD64' = 'x64'; 'ARM64' = 'arm64'
 $installed = Get-AppxPackage -Name $Name | Where-Object { !$_.IsFramework } | Sort-Object Version -Descending | Select-Object -First 1
 if ($installed -and [version] $installed.Version -ge [version] $Version) { "$Name $($installed.Version) is already installed: nothing to do."; return }
 
-$bundle = $withVersion | Where-Object { $_.AppVersion -eq [version] $Version } | Select-Object -First 1
+$bundle = $withVersion | Where-Object { $_.AppVersion -eq [version] $Version -and ($_.Inner.Count -or $_.Arch -eq $arch) } | Select-Object -First 1
 if (!$bundle) { throw "FE3 does not offer $Name $Version (newest: $(($withVersion | Sort-Object AppVersion -Descending | Select-Object -First 1).AppVersion))." }
 
 New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
