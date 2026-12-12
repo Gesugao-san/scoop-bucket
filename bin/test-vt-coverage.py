@@ -72,6 +72,12 @@ class CoverageTests(unittest.TestCase):
     self.assertEqual(overlay.get('width'), root.get('width'))
     self.assertEqual(overlay.get('height'), root.get('height'))
 
+  def test_badge_label_background_is_nearly_black(self):
+    root = ElementTree.fromstring(vt['svg']({'total': 100, 'covered': 1, 'coverage_percent': 1.0}))
+    ns = {'svg': 'http://www.w3.org/2000/svg'}
+    label = root.find(".//svg:g[@clip-path='url(#r)']/svg:rect", ns)
+    self.assertEqual(label.get('fill'), '#1b1b1b')
+
   def test_badge_width_follows_message(self):
     short = ElementTree.fromstring(vt['svg']({'total': 100, 'covered': 1, 'coverage_percent': 1.0}))
     long = ElementTree.fromstring(vt['svg']({'total': 100, 'covered': 100, 'coverage_percent': 100.0}))

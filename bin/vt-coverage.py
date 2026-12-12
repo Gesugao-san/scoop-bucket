@@ -94,7 +94,7 @@ def svg(report):
           '  <linearGradient id="s" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity=".18"/>'
           '<stop offset="100%" stop-color="#000" stop-opacity=".16"/></linearGradient>\n'
           '  <g clip-path="url(#r)">\n'
-          f'    <rect width="{left}" height="20" fill="#555"/>\n'
+          f'    <rect width="{left}" height="20" fill="#1b1b1b"/>\n'
           f'    <rect x="{left}" width="{right}" height="20" fill="{color}"/>\n'
           f'    <rect width="{width}" height="20" fill="url(#s)"/>\n'
           '  </g>\n'
