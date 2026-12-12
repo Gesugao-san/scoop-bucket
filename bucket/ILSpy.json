@@ -1,0 +1,77 @@
+{
+    "version": "11.2.0.10050",
+    "description": "ILSpy: open-source .NET assembly browser and decompiler (C#, IL, ReadyToRun), with BAML decompilation, search, analyzer and project export.",
+    "homepage": "https://github.com/icsharpcode/ILSpy",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/icsharpcode/ILSpy/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "Needs the .NET 10 runtime: scoop install -g gesu/DotNet-Desktop-10 (elevated; it is global-only, so it is suggested,",
+        "not a dependency). Installing ILSpy warns if no .NET 10 or newer runtime is found.",
+        "",
+        "Portable mode: ILSpy.xml next to ILSpy.exe makes ILSpy keep its settings there instead of %APPDATA%\\ICSharpCode.",
+        "ILSpy.xml is persisted; its sidecars ILSpy.Layout.json and ILSpy.Bookmarks.json are copied to the persist folder on",
+        "update and uninstall. On the first install, settings from %APPDATA%\\ICSharpCode are copied in (the originals stay)."
+    ],
+    "suggest": {
+        ".NET 10 runtime": "gesu/DotNet-Desktop-10",
+        "Command-line decompiler": "gesu/ILSpyCmd"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/icsharpcode/ILSpy/releases/download/v11.2/ILSpy_windows_11.2.0.10050-x64.zip",
+            "hash": "828cf2796e35ffb2f3b56e9736a4c8a711520dde3f781a7bf47cb460c17db980"
+        },
+        "arm64": {
+            "url": "https://github.com/icsharpcode/ILSpy/releases/download/v11.2/ILSpy_windows_11.2.0.10050-arm64.zip",
+            "hash": "b668e18e47bbe5319c5a78c5aa606b1d57f317440cee556ecbb95f8f14f35b2e"
+        }
+    },
+    "pre_install": [
+        "# ILSpy and ilspycmd need the .NET 10 runtime (or newer; roll-forward to the next major is allowed).",
+        "$rt = @(\"$env:ProgramFiles\\dotnet\\shared\\Microsoft.NETCore.App\\*\") | Get-Item -ErrorAction SilentlyContinue | Where-Object { [version]($_.Name -replace '-.*') -ge [version]'10.0' }",
+        "if (!$rt) { warn \"$app needs the .NET 10 runtime, which was not found in %ProgramFiles%\\dotnet. Install it from an elevated shell: scoop install -g gesu/DotNet-Desktop-10\" }",
+        "# First install: take the settings of a standalone ILSpy from %APPDATA%\\ICSharpCode (copies; the originals stay).",
+        "$old = \"$env:APPDATA\\ICSharpCode\"",
+        "if (!(Test-Path \"$persist_dir\\ILSpy.xml\") -and (Test-Path \"$old\\ILSpy.xml\")) {",
+        "    New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "    foreach ($f in 'ILSpy.xml', 'ILSpy.Layout.json', 'ILSpy.Bookmarks.json') { if (Test-Path \"$old\\$f\") { Copy-Item \"$old\\$f\" \"$persist_dir\\$f\" } }",
+        "    info 'Copied the ILSpy settings from %APPDATA%\\ICSharpCode.'",
+        "}",
+        "# A missing persisted file would become a folder: ILSpy.xml must exist, and an empty <ILSpy /> root is what ILSpy starts from.",
+        "if (!(Test-Path \"$persist_dir\\ILSpy.xml\")) { Set-Content -LiteralPath \"$dir\\ILSpy.xml\" -Value '<?xml version=\"1.0\" encoding=\"utf-8\"?><ILSpy />' -Encoding UTF8 }",
+        "# The JSON sidecars are copied rather than persisted: ILSpy writes them only when there is something to save.",
+        "foreach ($f in 'ILSpy.Layout.json', 'ILSpy.Bookmarks.json') { if (Test-Path \"$persist_dir\\$f\") { Copy-Item \"$persist_dir\\$f\" \"$dir\\$f\" -Force } }"
+    ],
+    "pre_uninstall": [
+        "foreach ($f in 'ILSpy.Layout.json', 'ILSpy.Bookmarks.json') {",
+        "    if (!(Test-Path \"$dir\\$f\")) { continue }",
+        "    New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "    Copy-Item \"$dir\\$f\" \"$persist_dir\\$f\" -Force",
+        "}"
+    ],
+    "bin": "ILSpy.exe",
+    "shortcuts": [
+        [
+            "ILSpy.exe",
+            "ILSpy"
+        ]
+    ],
+    "persist": "ILSpy.xml",
+    "checkver": {
+        "github": "https://api.github.com/repos/icsharpcode/ILSpy/releases",
+        "jsonpath": "$..assets[?(@.browser_download_url =~ /ILSpy_windows_(?:[\\d.]+)-x64\\.zip$/i)].browser_download_url",
+        "regex": "download/v(?<tag>[\\d.]+)/ILSpy_windows_([\\d.]+)-x64\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/icsharpcode/ILSpy/releases/download/v$matchTag/ILSpy_windows_$version-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/icsharpcode/ILSpy/releases/download/v$matchTag/ILSpy_windows_$version-arm64.zip"
+            }
+        }
+    }
+}
