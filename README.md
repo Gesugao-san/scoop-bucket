@@ -746,6 +746,8 @@ scoop install gesu/RenderDoc      # conflicts with extras/renderdoc
 | [`Dependencies`](docs/packages/dependencies.md) | [lucasg/Dependencies](https://github.com/lucasg/Dependencies) (MIT) | Modern Dependency Walker: DLL load problems, API sets, WinSxS, .NET; GUI and CLI |
 | [`Dependency-Walker`](docs/packages/dependency-walker.md) | [dependencywalker.com](https://www.dependencywalker.com/) (freeware) | Classic DLL dependency viewer (2006); right on XP and Vista, many false errors on Windows 7 and later |
 | [`Explorer-Suite`](docs/packages/explorer-suite.md) | [ntcore.com](https://ntcore.com/explorer-suite/) (freeware) | CFF Explorer (PE and .NET editor), PE Detective, Signature Explorer, Task Explorer; portable, from NTCore's setup |
+| [`ILSpy`](docs/packages/ilspy.md) | [icsharpcode/ILSpy](https://github.com/icsharpcode/ILSpy) (MIT) | .NET assembly browser and decompiler; needs .NET 10 |
+| [`ILSpyCmd`](docs/packages/ilspycmd.md) | [icsharpcode/ILSpy](https://github.com/icsharpcode/ILSpy/tree/master/ICSharpCode.ILSpyCmd) (MIT) | ILSpy's command-line decompiler, native build from NuGet |
 | [`dnSpyEx`](docs/packages/dnspyex.md) | [dnSpyEx/dnSpy](https://github.com/dnSpyEx/dnSpy) | .NET and Unity debugger, decompiler and assembly editor |
 
 ```powershell
@@ -755,6 +757,8 @@ scoop install gesu/x96dbg   # alias of x64dbg
 scoop install gesu/Dependencies   # conflicts with extras/dependencies; needs .NET Framework 4.6.2
 scoop install gesu/Dependency-Walker   # for Windows 7 and later, prefer Dependencies
 scoop install gesu/Explorer-Suite
+scoop install gesu/ILSpy    # conflicts with extras/ilspy; needs .NET 10 (gesu/DotNet-Desktop-10)
+scoop install gesu/ILSpyCmd # ilspycmd, native, no runtime needed
 scoop install gesu/dnSpyEx
 ```
 

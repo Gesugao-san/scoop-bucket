@@ -108,6 +108,10 @@ d0061a1e4253d2cc6e0fa62cf43bf5c9b9303f84426aaa7d3ea4099c6bb48c98  Halloy@2026.10
 5923d03f405335d990ab0099f9ce9b0a1c729a6c77171498c24908f770961137  Horizon-Launcher@0.2.109/64bit/horizon-launcher-windows-x64.zip
 b9adffda30e5c81a26f8d606c01f4334113945250573ed63c858eb06566923d2  Horizon-Launcher@0.2.109/arm64/horizon-launcher-windows-arm64.zip
 e43e3eb688df47307f3b769cac460cb743d8709368f4f8bb27d93afe7dc731aa  iloader@2.4.3/64bit/iloader-windows-x64.exe
+828cf2796e35ffb2f3b56e9736a4c8a711520dde3f781a7bf47cb460c17db980  ILSpy@11.2.0.10050/64bit/ILSpy_windows_11.2.0.10050-x64.zip
+b668e18e47bbe5319c5a78c5aa606b1d57f317440cee556ecbb95f8f14f35b2e  ILSpy@11.2.0.10050/arm64/ILSpy_windows_11.2.0.10050-arm64.zip
+b67478eb22fedff149c37e7dd4512d716c5e1dbe7425a591ae8cf8eb773da158  ILSpyCmd@11.2.0.10050/64bit/ilspycmd.win-x64.11.2.0.10050.nupkg
+b67478eb22fedff149c37e7dd4512d716c5e1dbe7425a591ae8cf8eb773da158  ILSpyCmd@11.2.0.10050/arm64/ilspycmd.win-x64.11.2.0.10050.nupkg
 185d8461ce1f8c61952eef4799d83b6edf3f6606ddbc77a5f834dd9ab5b88d1e  Impactor@2.7.3/32bit/Impactor-windows-x86-portable.exe
 e0ed0fd796650d824d3fe21924982a2ba79c0307922f07b71d75cb8abfec70a4  Impactor@2.7.3/32bit/plumesign-windows-x86.exe
 ebf939f8c8e74b4cd693d2f9871db4b8304f12396181fdd17404a127427b9923  Impactor@2.7.3/64bit/Impactor-windows-x86_64-portable.exe
