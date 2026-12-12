@@ -1,8 +1,30 @@
 {
   "snapshot_sha256": "8e0a6cf9be1df577e643d95bc8adcd28e4ac54be68f3a0c51f5858f7df55f976",
   "manifests": 349,
+  "applications": 287,
   "aliases": 62,
+  "deprecated": 2,
   "eligible": 287,
+  "deprecated_names": [
+    "MTKClient-Release",
+    "Universal-ADB-Driver"
+  ],
+  "tiers": {
+    "frequent": null,
+    "daily": null,
+    "eol": {
+      "manifests": 4,
+      "applications": 4,
+      "aliases": 0,
+      "application_names": [
+        "KSP-Mod-Admin",
+        "NetFx-4",
+        "Regshot",
+        "XiaoMiTool-V2"
+      ],
+      "alias_names": []
+    }
+  },
   "checkver": 235,
   "autoupdate": 232,
   "checkver_percent": 81.9,

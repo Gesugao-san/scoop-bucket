@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 from metric_badge import badge, ratio_color, ratio_message
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +35,28 @@ def is_alias(manifest):
                       'post_uninstall', 'checkver', 'autoupdate')))
 
 
-def calculate(bucket):
+TIER_NAMES = ('frequent', 'daily', 'eol')
+
+
+def tier_statistics(eligible, aliases, tiers):
+  if tiers is None:
+    return {tier: None for tier in TIER_NAMES}
+  names = eligible + aliases
+  keys = {name.casefold() for name in names}
+  if len(keys) != len(names) or set(tiers) != keys:
+    raise ValueError('Tier classifications do not match active manifests')
+  if any(tier not in TIER_NAMES for tier in tiers.values()):
+    raise ValueError('Unknown Excavator tier')
+  result = {}
+  for tier in TIER_NAMES:
+    apps = sorted(name for name in eligible if tiers[name.casefold()] == tier)
+    meta = sorted(name for name in aliases if tiers[name.casefold()] == tier)
+    result[tier] = {'manifests': len(apps) + len(meta), 'applications': len(apps),
+                    'aliases': len(meta), 'application_names': apps, 'alias_names': meta}
+  return result
+
+
+def calculate(bucket, *, deprecated=None, tiers=None):
   paths = sorted(bucket.glob('*.json'))
   if not paths:
     raise ValueError('No manifests found')
@@ -57,8 +79,12 @@ def calculate(bucket):
       if isinstance(manifest.get('autoupdate'), dict) and manifest['autoupdate']:
         autoupdate.append(name)
   total = len(eligible)
+  deprecated = bucket.parent / 'deprecated' if deprecated is None else deprecated
+  retired = sorted(path.stem for path in deprecated.glob('*.json') if path.is_file())
   return {'snapshot_sha256': digest.hexdigest(), 'manifests': len(paths),
-          'aliases': len(aliases), 'eligible': total,
+          'applications': total, 'aliases': len(aliases), 'deprecated': len(retired),
+          'eligible': total, 'deprecated_names': retired,
+          'tiers': tier_statistics(eligible, aliases, tiers),
           'checkver': len(checkver), 'autoupdate': len(autoupdate),
           'checkver_percent': round(100 * len(checkver) / total, 1) if total else None,
           'autoupdate_percent': round(100 * len(autoupdate) / total, 1) if total else None,
@@ -69,10 +95,22 @@ def calculate(bucket):
 
 def badges(report):
   result = {}
-  for key, label in [('manifests', 'Manifests'), ('aliases', 'Aliases')]:
+  for key, label, detail in [
+      ('manifests', 'Manifests', 'all active manifests'),
+      ('applications', 'Applications', 'active non-alias manifests'),
+      ('aliases', 'Aliases', 'active dependency-only metapackages'),
+      ('deprecated', 'Deprecated', 'retired manifests outside the active bucket')]:
     count = report[key]
     result[key] = badge(label, str(count) if count is not None else 'unknown',
-                        '#007ec6' if count is not None else '#9f9f9f', 'active bucket manifests')
+                        ('#9a6700' if key == 'deprecated' else '#007ec6') if count is not None else '#9f9f9f', detail)
+  for tier in TIER_NAMES:
+    row = report['tiers'][tier]
+    count = row['manifests'] if row is not None else None
+    detail = (f"{row['applications']} applications, {row['aliases']} aliases"
+              if row is not None else 'tier not calculated')
+    result[tier] = badge(tier.upper() if tier == 'eol' else tier.capitalize(),
+                         str(count) if count is not None else 'unknown',
+                         ('#9a6700' if tier == 'eol' else '#007ec6') if count is not None else '#9f9f9f', detail)
   for key, label in [('checkver', 'Checkver'), ('autoupdate', 'Autoupdate')]:
     count, total, percent = report[key], report['eligible'], report[key + '_percent']
     result[key] = badge(label, ratio_message(count, total, percent), ratio_color(count, total, percent),
@@ -85,7 +123,13 @@ def main():
   parser.add_argument('--bucket', type=Path, default=ROOT / 'bucket')
   parser.add_argument('--output-dir', type=Path, default=ROOT / 'misc/metrics')
   args = parser.parse_args()
-  report = calculate(args.bucket)
+  # Reuse the same read-only classification as VirusTotal and Excavator.
+  # Alternate fixture directories cannot be classified from this checkout.
+  tiers = None
+  if args.bucket.resolve() == ROOT / 'bucket':
+    vt = runpy.run_path(str(ROOT / 'bin/check-virustotal.py'))
+    tiers = vt['get_tiers']()
+  report = calculate(args.bucket, tiers=tiers)
   args.output_dir.mkdir(parents=True, exist_ok=True)
   for key, value in badges(report).items():
     (args.output_dir / f'{key}.svg').write_text(value, encoding='utf-8')

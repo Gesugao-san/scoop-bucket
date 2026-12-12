@@ -8,6 +8,10 @@ on:
     branches: [main]
     paths:
       - 'bucket/**'
+      - 'deprecated/**'
+      - update-tiers.json
+      - bin/Watch-Tiers.ps1
+      - bin/check-virustotal.py
       - bin/metric_badge.py
       - bin/bucket-statistics.py
       - bin/test-bucket-statistics.py
@@ -28,7 +32,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -36,6 +40,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          fetch-depth: 0 # Watch-Tiers needs full version history.
       - name: Test, calculate and publish statistics
         shell: bash
         run: |
@@ -47,7 +52,7 @@ jobs:
             python3 bin/test-bucket-statistics.py
             python3 bin/test-vt-coverage.py
             python3 bin/bucket-statistics.py
-            git add -- misc/metrics/statistics.json misc/metrics/manifests.svg misc/metrics/aliases.svg misc/metrics/checkver.svg misc/metrics/autoupdate.svg
+            git add -- misc/metrics/statistics.json misc/metrics/manifests.svg misc/metrics/applications.svg misc/metrics/aliases.svg misc/metrics/deprecated.svg misc/metrics/frequent.svg misc/metrics/daily.svg misc/metrics/eol.svg misc/metrics/checkver.svg misc/metrics/autoupdate.svg
             if git diff --cached --quiet; then
               exit 0
             fi

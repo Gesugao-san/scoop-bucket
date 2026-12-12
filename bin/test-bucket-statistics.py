@@ -69,6 +69,36 @@ class StatisticsTests(unittest.TestCase):
       self.assertEqual(report['checkver_percent'], 100.0)
       self.assertEqual(report['autoupdate_percent'], 100.0)
 
+  def test_deprecated_and_tier_breakdown(self):
+    with tempfile.TemporaryDirectory() as directory:
+      root = Path(directory)
+      bucket, deprecated = root / 'bucket', root / 'deprecated'
+      bucket.mkdir()
+      deprecated.mkdir()
+      alias = {'depends': 'gesu/A', 'url': 'https://raw.githubusercontent.com/ges4/bucket/' + 'a' * 40 + '/LICENSE'}
+      for name, manifest in {'A': {}, 'B': {}, 'C': {}, 'Alias': alias}.items():
+        (bucket / f'{name}.json').write_text(json.dumps(manifest), encoding='utf-8')
+      (deprecated / 'Old.json').write_text('{}', encoding='utf-8')
+      (deprecated / 'README.md').write_text('Not a manifest', encoding='utf-8')
+      report = stats['calculate'](bucket, tiers={'a': 'frequent', 'alias': 'frequent', 'b': 'daily', 'c': 'eol'})
+      self.assertEqual([report[k] for k in ('manifests', 'applications', 'aliases', 'deprecated')], [4, 3, 1, 1])
+      self.assertEqual(report['deprecated_names'], ['Old'])
+      self.assertEqual(report['tiers']['frequent'], {'manifests': 2, 'applications': 1, 'aliases': 1,
+                                                    'application_names': ['A'], 'alias_names': ['Alias']})
+      self.assertEqual(report['tiers']['daily']['application_names'], ['B'])
+      self.assertEqual(report['tiers']['eol']['application_names'], ['C'])
+      self.assertEqual(sum(row['manifests'] for row in report['tiers'].values()), report['manifests'])
+      for svg in stats['badges'](report).values():
+        ElementTree.fromstring(svg)
+
+  def test_tier_validation_and_unknown(self):
+    classify = stats['tier_statistics']
+    self.assertEqual(classify(['A'], [], None), {'frequent': None, 'daily': None, 'eol': None})
+    for mapping in ({}, {'a': 'daily', 'old': 'eol'}, {'a': 'invalid'}):
+      with self.subTest(mapping=mapping), self.assertRaises(ValueError):
+        classify(['A'], [], mapping)
+    self.assertEqual(classify(['A'], [], {'a': 'daily'})['eol']['manifests'], 0)
+
   def test_empty_and_invalid_input(self):
     with tempfile.TemporaryDirectory() as directory:
       bucket = Path(directory)
