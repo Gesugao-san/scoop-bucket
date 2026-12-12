@@ -2,7 +2,7 @@
   <title>VT coverage: 1.1% (5/462 known reports)</title>
   <!-- GitHub Octicons mark, MIT; copyright (c) 2026 GitHub Inc. See licenses/octicons.txt. -->
   <clipPath id="r"><rect width="136" height="20" rx="3"/></clipPath>
-  <linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-opacity=".08"/></linearGradient>
+  <linearGradient id="s" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#000" stop-opacity=".16"/></linearGradient>
   <g clip-path="url(#r)">
     <rect width="96" height="20" fill="#555"/>
     <rect x="96" width="40" height="20" fill="#d1242f"/>

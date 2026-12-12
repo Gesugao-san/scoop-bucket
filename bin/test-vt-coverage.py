@@ -58,6 +58,20 @@ class CoverageTests(unittest.TestCase):
     self.assertEqual(vt['coverage_color']({'total': 10000, 'covered': 9999,
                                           'coverage_percent': 100.0}), '#2e7d32')
 
+  def test_badge_gradient_is_vertical_and_contrasting(self):
+    root = ElementTree.fromstring(vt['svg']({'total': 100, 'covered': 1, 'coverage_percent': 1.0}))
+    ns = {'svg': 'http://www.w3.org/2000/svg'}
+    gradient = root.find('svg:linearGradient', ns)
+    self.assertEqual([gradient.get(k) for k in ('x1', 'y1', 'x2', 'y2')],
+                     ['0%', '0%', '0%', '100%'])
+    stops = gradient.findall('svg:stop', ns)
+    self.assertEqual([s.get('stop-color') for s in stops], ['#fff', '#000'])
+    self.assertEqual([s.get('offset') for s in stops], ['0%', '100%'])
+    self.assertEqual([float(s.get('stop-opacity')) for s in stops], [.18, .16])
+    overlay = root.find(".//svg:rect[@fill='url(#s)']", ns)
+    self.assertEqual(overlay.get('width'), root.get('width'))
+    self.assertEqual(overlay.get('height'), root.get('height'))
+
   def test_badge_width_follows_message(self):
     short = ElementTree.fromstring(vt['svg']({'total': 100, 'covered': 1, 'coverage_percent': 1.0}))
     long = ElementTree.fromstring(vt['svg']({'total': 100, 'covered': 100, 'coverage_percent': 100.0}))
