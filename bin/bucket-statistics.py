@@ -9,16 +9,29 @@ import re
 from metric_badge import badge, ratio_color, ratio_message
 
 ROOT = Path(__file__).resolve().parents[1]
-DUMMY = re.compile(r'https://raw\.githubusercontent\.com/ges4/bucket/[0-9a-f]{40}/LICENSE', re.I)
+DUMMY = re.compile(r'https://raw\.githubusercontent\.com/ges4/bucket/[0-9a-f]{40}/'
+                   r'(?:LICENSE|docs/packages/[a-z0-9._-]+\.md#/README\.md)', re.I)
+GLOBAL_GUARD = re.compile(r'if\s*\(\s*!\s*\$global\s*\)\s*\{\s*error\s+"'
+                          r'(?:[^"$`\r\n]|\$app)*"\s*;\s*break\s*\}', re.I)
+
+
+def guard_only(hook):
+  # The existing global-install guard refuses a local install; it installs nothing.
+  if not hook:
+    return True
+  if isinstance(hook, list) and len(hook) == 1:
+    hook = hook[0]
+  return isinstance(hook, str) and bool(GLOBAL_GUARD.fullmatch(hook.strip()))
 
 
 def is_alias(manifest):
-  # The bucket's metapackages only download its pinned LICENSE and depend on another package.
+  # Dependency-only packages may have a pinned LICENSE or README placeholder.
   return (bool(manifest.get('depends')) and isinstance(manifest.get('url'), str)
           and bool(DUMMY.fullmatch(manifest['url']))
+          and guard_only(manifest.get('pre_install'))
           and not any(manifest.get(k) for k in ('architecture', 'bin', 'shortcuts', 'persist',
-                      'installer', 'uninstaller', 'pre_install', 'post_install',
-                      'pre_uninstall', 'post_uninstall', 'checkver', 'autoupdate')))
+                      'installer', 'uninstaller', 'post_install', 'pre_uninstall',
+                      'post_uninstall', 'checkver', 'autoupdate')))
 
 
 def calculate(bucket):

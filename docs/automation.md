@@ -286,7 +286,7 @@ For a manifest whose hash comes from upstream there is usually nothing to do: Ex
 [`statistics.yml`](../.github/workflows/statistics.yml) runs [`bin/bucket-statistics.py`](../bin/bucket-statistics.py) without network requests or credentials other than the repository's publishing token. It reads JSON files directly in `bucket/`; `deprecated/` is out of scope. The [JSON report](../misc/metrics/statistics.json) identifies the manifest snapshot by a deterministic SHA-256 digest of file names and contents, and lists aliases and packages missing update configuration.
 
 - **Manifests:** all active JSON manifest files, including aliases and separate release channels; not a count of distinct upstream projects.
-- **Aliases:** dependency-only metapackages using the bucket's pinned LICENSE as their sole download, with no installation or update configuration, following [Aliases](conventions.md#aliases).
+- **Aliases:** dependency-only metapackages using the bucket's pinned LICENSE or a pinned package documentation file renamed to README.md as their sole download, following [Aliases](conventions.md#aliases). The standard global-install refusal guard in `pre_install` is allowed, but actual install hooks, installers, executables/shortcuts and update configuration exclude a package from this category. This count includes both single-target aliases and dependency bundles.
 - **Checkver:** percentage of non-alias manifests with a non-empty string or object in `checkver`.
 - **Autoupdate:** percentage of the same denominator with both configured `checkver` and a non-empty `autoupdate` object.
 
