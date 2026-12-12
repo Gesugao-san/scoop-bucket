@@ -384,3 +384,53 @@ Goal: Edge and the WebView2 Runtime kept current by Scoop instead of MicrosoftEd
 ## Upstream fixes
 
 - [ ] **BCU icons for Scoop apps**: Bulk Crap Uninstaller takes a Scoop app's icon only from shortcut targets that are `.ico` or `.exe` (`source/UninstallTools/Factory/ScoopFactory.cs`), so the 66 packages here whose shortcut opens a `.cmd` micro-launcher get the console icon, and the fourth shortcut field (icon) is ignored. Suggest a small PR to [Klocman/Bulk-Crap-Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller): also try `x[3]` of each shortcut before its target. Show the diff and text before opening it.
+
+## Bucket automation and README badges
+
+Planned on 12 Dec 2026. Extend the existing CI, Excavator (4h, 1d, 1mo), TLS, Hashes, Adblock and VirusTotal checks (see [Automation](docs/automation.md)). These are proposals, not implemented checks or measured results.
+
+### Implementation order
+
+Suggested priorities and effort: 1. Authenticode (medium); 2. Links (low); 3. Statistics (low); 4. Dependencies (low); 5. Vulnerabilities (high); 6. Script Analysis (medium); 7. Install (high); 8. Mirrors (medium); 9. ClamAV (medium); 10. OpenSSF Scorecard (medium). The remaining checks can follow or be grouped with these.
+
+### Security and supply-chain checks
+
+- [ ] **Authenticode** (`authenticode.yml`): inspect signatures of downloaded EXE, DLL and MSI files and, where practical, binaries inside archives. Record signature status, signer, certificate chain and timestamp; compare with an approved publisher baseline. Report changed publishers, invalid signatures and unexpectedly unsigned releases separately; legitimately unsigned packages need explicit exceptions, not a blanket failure. Do not execute downloads. Decide how to handle catalogue signatures, revocation, expired certificates and certificate rotation.
+- [ ] **OSV / Vulnerabilities** (`vulnerabilities.yml`): map each package and exact version to a reliable upstream identity and query OSV (and other suitable advisory sources where OSV has no coverage). Handle Windows software, forks, bundled dependencies and aliases explicitly; report known findings, unknown identities and unsupported ecosystems separately. Never equate zero returned advisories with absence of vulnerabilities.
+- [ ] **ClamAV** (`clamav.yml`): scan downloads and safely extracted contents using current signatures; report signature database age, detection, skipped files and scan errors. Cache results by SHA-256 and scanner/signature version; establish bandwidth and archive limits and false-positive review.
+- [ ] **Secrets** (`secrets.yml`): run Gitleaks or equivalent against repository changes and periodically against history; redact findings and avoid exposing any secret in reports or artifacts.
+- [ ] **OpenSSF Scorecard** (`scorecard.yml`): evaluate repository development and security practices, publish the actual score and link to findings. Check current integration requirements and permissions; do not present this as a score of the packaged binaries.
+- [ ] **Script Analysis** (`script-analysis.yml`): run PSScriptAnalyzer on repository PowerShell scripts and parsed PowerShell hooks in manifests (`pre_install`, `post_install`, installers, uninstallers, `checkver.script`, etc.). Add rules for risky patterns and document reviewed exceptions; do not run the hooks merely to analyse them.
+- [ ] **YARA** (`yara.yml` or shared scan workflow): use a maintained, licensed rule set to scan files, with versioned rules, safe archive handling and per-hash caching. Triage matches rather than declaring every match malicious.
+- [ ] **Improve VirusTotal reporting**: cache lookups by SHA-256 with report dates and a refresh policy; prioritise new and changed hashes to stay within the public API quota. Reuse shared hashes; do not upload files or request new scans automatically. Distinguish detections, no report, errors, incomplete and unchecked results. Publish coverage separately from workflow status (see Statistics below).
+
+### Package quality and availability
+
+- [ ] **Links** (`links.yml`): check HTTP status, redirects, expected content type and obvious error pages for manifest and documentation URLs. Use HEAD only when supported, otherwise a bounded GET; retry transient failures and rate limits. Distinguish download/checkver failures from informational homepage failures and regional/network restrictions. Complements TLS, which only checks the handshake.
+- [ ] **Install** (`install.yml`): test selected changed packages in disposable clean Windows environments, check exit status, installed files, shims and shortcuts. Start with a safe allowlist; isolate untrusted installers, use no repository secrets and minimal permissions, and define exclusions for drivers, reboot-dependent packages, interactive installers and large downloads. Expand coverage gradually.
+- [ ] **Uninstall**: test removal, shortcuts, shims, registry entries, services, tasks and documented user-data retention in the same disposable environments; expose an independent result if useful.
+- [ ] **Update**: test old-to-new version transitions, persistence, shortcuts and expected configuration migration; do not conflate an Excavator manifest update with an actual install/update test.
+- [ ] **Dependencies** (`dependencies.yml`): validate dependency names, qualified external buckets and architecture applicability; detect cycles and missing targets; handle aliases, optional suggestions and intentionally external dependencies.
+- [ ] **Documentation**: check that manifest names, package pages, README entries, aliases, install commands and local links agree; exclude documented special cases. Detect missing pages and stale references.
+- [ ] **Icons**: check expected UniGetUI icon names, PNG dimensions, image validity and the source/licence records in [Icons and screenshots](docs/icons.md); account for aliases and intentional upstream icons. Keep Adblock URL checks separate.
+- [ ] **Mirrors** (`mirrors.yml`): verify availability, expected content and hashes of configured mirrors against the original manifest; distinguish temporary unavailability and geo-specific behaviour from mismatches. Do not accept changed hashes automatically.
+- [ ] **Archive Integrity**: verify archive readability, expected extraction layout and safe paths; cap decompression, nesting, file counts and resource usage. Reuse downloads from hash/signature/scanner jobs when safe rather than downloading everything repeatedly.
+
+### Dynamic bucket statistics
+
+- [ ] **Statistics** (`statistics.yml`): generate machine-readable metrics from the current manifests, update-tier configuration, git history and check reports; publish SVG badges or [Shields.io endpoint](https://shields.io/endpoint) JSON. Refresh on relevant changes and on a suitable schedule; avoid commit/workflow loops. Document metric definitions, scope, snapshot timestamp and unknown/stale results. Provide the full report behind the badges.
+  - [ ] **Manifests**: count JSON manifests in `bucket/`; distinguish aliases/metapackages from distinct applications where useful.
+  - [ ] **Autoupdate**: percentage with usable `checkver` and `autoupdate`; define denominator and show fixed/manual/alias exceptions.
+  - [ ] **Up to date**: percentage confirmed current by successful, recent upstream checks; disclose skipped, failed, unknown and stale checks instead of treating them as current.
+  - [ ] **FLOSS**: percentage of packages with verified free/open-source licences; keep proprietary, mixed, source-available and unknown licences separate, and define alias counting.
+  - [ ] **x86**, **x64**, **ARM64**: counts of packages supporting each architecture; resolve top-level downloads and architecture overrides, neutral packages and unknown support; counts can overlap.
+  - [ ] **VT coverage**: percentage of unique current downloadable SHA-256 hashes with existing VirusTotal reports; show denominator, report age and unknown/error/unchecked counts. A report is not necessarily a clean verdict; a green workflow is not complete coverage. Use the current `SHA256SUMS` snapshot and identify stale or missing entries.
+  - [ ] **EOL**: count manifests in the bucket's EOL update tier from `update-tiers.json`; distinguish this scheduling classification from upstream end-of-support.
+  - [ ] **Deprecated**: count retired manifests in `deprecated/`.
+  - [ ] **Last update**: time since the last actual manifest version change, not the most recent documentation or statistics commit.
+
+### Standard GitHub badges and presentation
+
+- [ ] **Repository metadata**: consider dynamic Shields.io badges for License (Unlicense, bucket-owned files only), Stars, Forks, Contributors, Last commit, Issues, Pull requests, Repo size and Created. Verify that each endpoint works and links to the relevant repository page; use a static creation date only if verified and no suitable dynamic endpoint exists.
+- [ ] **README layout**: keep the existing Scoop and UniGetUI install badges and workflow badges, group new badges by automation, security, quality and statistics/architectures/licence. Link each check to its report or workflow. Prefer a compact header and put detailed or less useful metrics in a dedicated section or documentation. Do not use mock scores, coverage percentages or passing badges as real results; pending, stale, skipped and failed checks must remain distinguishable.
+- [ ] **Shared workflow design**: choose event triggers and cadences by cost and risk, reuse verified downloads and hash-keyed results, use least-privilege permissions and isolated runners, publish actionable summaries and bounded-retention artifacts. Separate infrastructure failures from package findings, document exceptions and review findings before changing manifests. Check any new badge image URLs with the existing Adblock checker; document the workflows and badge semantics in [Automation](docs/automation.md). No individual check or aggregate badge is a guarantee of software safety.
