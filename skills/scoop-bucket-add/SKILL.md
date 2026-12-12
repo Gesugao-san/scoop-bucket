@@ -114,4 +114,11 @@ Without Windows, do steps 1 to 6 by hand as far as possible: parse the JSON, req
   - maintenance not tied to one manifest: `(chore): <short description>`.
 
   One manifest per commit, with its package page, README row, icon and scripts. The body stays detailed: what changed and why, the choices made and what was checked, wrapped at about 72 characters, then the attribution lines. Otherwise follow the user's own rules for commits; never push without their explicit consent, except a commit that changes only `TODO.md`, which is pushed at once without asking.
+- **AI co-authorship:** every new commit made with an AI assistant must end with the appropriate `Co-authored-by` trailer, separated from the commit body by a blank line. Keep the maintainer as the author. For OpenAI-assisted commits in this bucket (ChatGPT or Codex), use the maintainer's chosen attribution convention:
+
+  ```text
+  Co-authored-by: Codex <noreply@openai.com>
+  ```
+
+  For Claude-assisted commits, use `Co-authored-by: Claude <noreply@anthropic.com>`. Other assistants should use their own accurate attribution. Do not duplicate trailers or attribute work to an assistant that did not contribute. Co-authorship is distinct from cryptographic commit signing and does not guarantee a Verified badge or a linked GitHub profile. Apply this rule to future commits only, including documentation, research, scripts and skill changes; do not amend, rebase or force-push existing history to retrofit attribution.
 - Summarise: what was added, which choices were made, what the user should check on Windows, and whether an icon pull request is pending.
