@@ -21,7 +21,7 @@
         "Git": "main/git"
     },
     "url": "https://github.com/microsoft/vcpkg/archive/refs/tags/2026.10.16.zip",
-    "hash": "bed0a592eb3a63e0454e66e8f0ae81a568cca800a893f61cc8161c26dd9e6219",
+    "hash": "4b78b9c84f6df2ea271e322c5354b29a28d4172212e41894bb6af61b932665ce",
     "extract_dir": "vcpkg-2026.10.16",
     "pre_install": [
         "# Manifest mode needs the registry's Git history: make this folder a checkout of the tag, with .git in persist.",
@@ -94,13 +94,9 @@
             "[IO.File]::WriteAllText(\"$dir\\vcpkg.cmd\", ($lines -join \"`r`n\") + \"`r`n\")"
         ]
     },
-    "post_install": [
-        "& \"$dir\\vcpkg.exe\" integrate install | Out-Null"
-    ],
+    "post_install": "& \"$dir\\vcpkg.exe\" integrate install | Out-Null",
     "uninstaller": {
-        "script": [
-            "if ($cmd -eq 'uninstall' -and (Test-Path -LiteralPath \"$dir\\vcpkg.exe\")) { & \"$dir\\vcpkg.exe\" integrate remove | Out-Null }"
-        ]
+        "script": "if ($cmd -eq 'uninstall' -and (Test-Path -LiteralPath \"$dir\\vcpkg.exe\")) { & \"$dir\\vcpkg.exe\" integrate remove | Out-Null }"
     },
     "bin": "vcpkg.exe",
     "shortcuts": [
