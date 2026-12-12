@@ -288,6 +288,7 @@ scoop install gesu/TrueConf
 | [`Fopnu`](docs/packages/fopnu.md) | [fopnu.com](https://www.fopnu.com) (Tixati Software, freeware) | Decentralized file sharing from Tixati's author |
 | [`DarkMX`](docs/packages/darkmx.md) | [darkmx.app](https://darkmx.app) (Tixati Software, freeware) | Anonymous file sharing and chat over Tor |
 | [`WinMX`](docs/packages/winmx.md) | [WinMX Community Patch](https://patch.winmxconex.com) ([WinMXWorld](https://www.winmxworld.com)) | WinMX 3.54 with the community patch |
+| [`MonoTorrent-Samples`](docs/packages/monotorrent-samples.md) | [alanmcgovern/monotorrent](https://github.com/alanmcgovern/monotorrent) (MIT) | MonoTorrent's console BitTorrent client, tracker and DHT samples, built at install time |
 | [`LocalSend`](docs/packages/localsend.md) | [localsend.org](https://localsend.org/) ([localsend/localsend](https://github.com/localsend/localsend), Apache-2.0) | Send files and text to nearby devices over the LAN, an open-source AirDrop; portable, settings in persist |
 
 ```powershell
@@ -295,6 +296,7 @@ scoop install gesu/Tixati
 scoop install gesu/Fopnu
 scoop install gesu/DarkMX
 scoop install gesu/WinMX   # setup wizard, elevated shell
+scoop install gesu/MonoTorrent-Samples   # built at install; needs the .NET SDK (gesu/DotNet-SDK-10)
 scoop install gesu/LocalSend   # conflicts with extras/localsend
 ```
 
@@ -453,12 +455,14 @@ scoop install -g gesu/RustDesk-Server-Service   # global, elevated shell; instea
 | [`dnslookup`](docs/packages/dnslookup.md) | [ameshkov/dnslookup](https://github.com/ameshkov/dnslookup) | One DNS query over any protocol, including DoH, DoT, DoQ, DNSCrypt |
 | [`q-DNS`](docs/packages/q-dns.md) | [natesales/q](https://github.com/natesales/q) | DNS client with DoT, DoH, DoQ, ODoH and DNSCrypt (command `qdns`) |
 | [`OpenSSL-Light`](docs/packages/openssl-light.md) | [slproweb.com](https://slproweb.com/products/Win32OpenSSL.html) (Shining Light Productions; OpenSSL, Apache-2.0) | The `openssl` command: keys, certificates, TLS checks |
+| [`Mono.Nat`](docs/packages/mono.nat.md) | [alanmcgovern/Mono.Nat](https://github.com/alanmcgovern/Mono.Nat) (MIT) | Finds UPnP and NAT-PMP routers and tests a port mapping; sample of the library, built at install time |
 
 ```powershell
 scoop install gesu/doggo
 scoop install gesu/dnslookup
 scoop install gesu/q-DNS           # command qdns, not q
 scoop install gesu/OpenSSL-Light   # conflicts with main/openssl*
+scoop install gesu/Mono.Nat   # built at install; needs the .NET SDK (gesu/DotNet-SDK-10); maps a test port
 ```
 
 #### Scanning and capture
