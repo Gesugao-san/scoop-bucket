@@ -65,19 +65,30 @@ gh run list -R ges4/bucket --workflow adblock.yml
 
 The *VirusTotal* workflow runs [`bin/check-virustotal.py`](../bin/check-virustotal.py) with the [VirusTotal API v3](https://docs.virustotal.com/reference/overview). Create a repository Actions secret named `VIRUSTOTAL_API_KEY` with a [VirusTotal API key](https://www.virustotal.com/gui/my-apikey). Use the public API only for permitted non-commercial use; see its [limits and terms](https://docs.virustotal.com/reference/public-vs-premium-api).
 
-The workflow is manual only. The `app` input selects comma-separated manifest names or wildcards, and `max_requests` caps API requests, excluding cache hits (480 by default). It checks the committed `SHA256SUMS` snapshot, not fresh downloads or files installed by package hooks. Update the index first if manifests changed. The same hash is looked up once, even if several architectures or aliases share it. There are 16 seconds between API requests; the public API allows four requests per minute and 500 per day. A cold full run may take hours. The cap applies per run, not to the total requests across a day or other clients. The workflow never downloads, executes, uploads or requests a new scan of a package.
+The workflow is manual only. The `app` input selects comma-separated manifest names or wildcards, `tier` selects an Excavator tier (`all` by default), and `max_requests` caps API requests, excluding cache hits (480 by default). It checks the committed `SHA256SUMS` snapshot, not fresh downloads or files installed by package hooks. Update the index first if manifests changed. The same hash is looked up once, even if several architectures or aliases share it. There are 16 seconds between API requests; the public API allows four requests per minute and 500 per day. A cold full run may take hours. The cap applies per run, not to the total requests across a day or other clients. The workflow never downloads, executes, uploads or requests a new scan of a package.
 
 ```powershell
 gh workflow run virustotal.yml -R ges4/bucket -f app=MTKClient*
 gh workflow run virustotal.yml -R ges4/bucket -f app='*'
+gh workflow run virustotal.yml -R ges4/bucket -f tier=frequent
+gh workflow run virustotal.yml -R ges4/bucket -f tier=daily
+gh workflow run virustotal.yml -R ges4/bucket -f tier=eol
 gh workflow run virustotal.yml -R ges4/bucket -f app=MTKClient* -f refresh=true
 ```
+
+### Excavator tiers
+
+The workflow checks out full history and calls `bin/Watch-Tiers.ps1 -Show` in read-only mode, using the same classification as [Excavator](#update-tiers). It does not hide manifests or change tier settings. The `app` and `tier` inputs intersect; a hash shared by several selected packages is looked up only once. If a matching indexed package has no classification or the selection is empty, the run fails before contacting the API. The report records the requested tier and each hash's selected tiers.
+
+With `tier=all`, new hashes precede expired detections, expired unknown hashes, and other expired reports. Within each group, Frequent precedes Daily and EOL, followed by oldest retrieval first. A shared hash uses the highest priority among its selected packages. Fresh cache hits still need no requests. The same rules apply within a single tier. No automatic triggers are enabled until a shared daily quota budget is implemented.
+
+For local use, add `--tier all|frequent|daily|eol` (requires PowerShell 7 and full git history). Omitting the flag retains the previous unclassified local mode.
 
 ### Report cache
 
 On `main`, the workflow restores the latest GitHub Actions cache for `.cache/virustotal/reports.json` and saves a new snapshot after the lookup step, including when a check fails. No credentials or downloaded packages are stored in the cache. Other branches do not restore or save this shared cache. GitHub may evict caches (by default after seven days of inactivity), so the first run after eviction is cold. See [Dependency caching](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching).
 
-The cache is keyed by SHA-256, not package name or version. New hashes (not in the cache) go first, then the oldest expired reports; fresh cache hits need no API requests or delay. Freshness is measured since retrieval from VirusTotal, not the underlying scan date:
+The cache is keyed by SHA-256, not package name or version. New hashes (not in the cache) go first, followed by expired reports in the priority order described above; fresh cache hits need no API requests or delay. Freshness is measured since retrieval from VirusTotal, not the underlying scan date:
 
 | Status | Refresh after |
 |---|---|

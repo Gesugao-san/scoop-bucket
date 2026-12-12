@@ -36,10 +36,10 @@ class CacheTests(unittest.TestCase):
     self.clock.start()
     self.addCleanup(self.clock.stop)
 
-  def check(self, groups, cache, responses=(), limit=480, refresh=False):
+  def check(self, groups, cache, responses=(), limit=480, refresh=False, tiers=None):
     with patch.object(vt, 'lookup', side_effect=responses) as lookup, contextlib.redirect_stdout(io.StringIO()) as log:
       rows = vt.run(groups, 'test-key', limit, None, sleep=lambda _: None,
-                    cache=cache, cache_path=self.path, refresh=refresh)
+                    cache=cache, cache_path=self.path, refresh=refresh, tiers=tiers)
     return rows, [call.args[2] for call in lookup.call_args_list], log.getvalue()
 
   def test_fresh_results_skip_api_and_keep_detection(self):
@@ -95,6 +95,47 @@ class CacheTests(unittest.TestCase):
     sums = Path(self.directory.name) / 'SHA256SUMS'
     sums.write_text(f'{A}  MTKClient@1/64bit/a.zip\n{A}  MTKClient@1/arm64/a.zip\n{B}  Other@1/a.zip\n')
     self.assertEqual(vt.select_hashes(sums, ['mtk*']), {A: ['MTKClient@1/64bit/a.zip', 'MTKClient@1/arm64/a.zip']})
+
+  def test_tier_selection_intersects_patterns_and_shares_hashes(self):
+    sums = Path(self.directory.name) / 'SHA256SUMS'
+    sums.write_text(f'{A}  Foo@1/64bit/a.zip\n{A}  Bar@1/arm64/a.zip\n{B}  Baz@1/b.zip\n')
+    tiers = vt.parse_tiers([{'Name': 'Foo', 'Tier': 'Frequent'}, {'Name': 'Bar', 'Tier': 'EOL'},
+                           {'Name': 'Baz', 'Tier': 'Daily'}])
+    self.assertEqual(vt.select_hashes(sums, ['*'], tiers=tiers, tier='eol'), {A: ['Bar@1/arm64/a.zip']})
+    self.assertEqual(vt.select_hashes(sums, ['b*'], tiers=tiers, tier='daily'), {B: ['Baz@1/b.zip']})
+    self.assertEqual(len(vt.select_hashes(sums, ['*'], tiers=tiers)[A]), 2)
+    self.assertEqual(vt.select_hashes(sums, ['Foo'], tiers=tiers, tier='daily'), {})
+    with self.assertRaises(ValueError):
+      vt.select_hashes(sums, ['*'], tiers={'foo': 'frequent'}, tier='eol')
+
+  def test_invalid_tier_data(self):
+    for data in ([], {}, [{'Name': 'A', 'Tier': 'other'}],
+                 [{'Name': 'A', 'Tier': 'Daily'}, {'Name': 'a', 'Tier': 'EOL'}]):
+      with self.subTest(data=data), self.assertRaises(ValueError):
+        vt.parse_tiers(data)
+
+  def test_priority_uses_risk_then_highest_selected_tier(self):
+    D, E, F = ('d' * 64, 'e' * 64, 'f' * 64)
+    groups = {A: ['slow@1/a'], B: ['fast@1/b', 'slow@1/b'], C: ['daily@1/c'],
+              D: ['slow@1/d'], E: ['slow@1/e'], F: ['slow@1/f']}
+    tiers = {'slow': 'eol', 'fast': 'frequent', 'daily': 'daily'}
+    cache = {A: entry(CLEAN, 9 * 86400), B: entry(CLEAN, 7 * 86400), C: entry(CLEAN, 8 * 86400),
+             D: entry(DETECTED, 86400), E: entry(UNKNOWN, 172800)}
+    rows, calls, _ = self.check(groups, cache, [(CLEAN, False)] * 6, tiers=tiers)
+    self.assertEqual(calls, [F, D, E, B, C, A])
+    self.assertEqual(rows[3]['tiers'], ['frequent', 'eol'])
+
+  def test_classifier_uses_existing_script_and_rejects_shallow_history(self):
+    import subprocess
+    outputs = [subprocess.CompletedProcess([], 0, stdout='false\n'),
+               subprocess.CompletedProcess([], 0, stdout='[{"Name":"Foo","Tier":"Daily"}]')]
+    with patch.object(vt.subprocess, 'run', side_effect=outputs) as run:
+      self.assertEqual(vt.get_tiers(), {'foo': 'daily'})
+    self.assertIn('Watch-Tiers.ps1', run.call_args.args[0][-1])
+    with patch.object(vt.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, stdout='true\n')) as run:
+      with self.assertRaises(ValueError):
+        vt.get_tiers()
+    self.assertEqual(run.call_count, 1)
 
   def test_exit_codes(self):
     for status in ('NO_DETECTIONS', 'NO_REPORT', 'DETECTED', 'ERROR', 'INCOMPLETE', 'NOT_CHECKED'):

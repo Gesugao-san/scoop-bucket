@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import time
 from urllib.error import HTTPError, URLError
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 API = 'https://www.virustotal.com/api/v3/files/'
 GUI = 'https://www.virustotal.com/gui/file/'
 CACHE_TTL = {'NO_DETECTIONS': 7 * 86400, 'DETECTED': 86400, 'NO_REPORT': 86400}
+TIER_RANK = {'frequent': 0, 'daily': 1, 'eol': 2}
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -31,7 +33,39 @@ class NoRedirect(HTTPRedirectHandler):
     return None
 
 
-def select_hashes(path, patterns):
+def app_name(name):
+  return name.split('/', 1)[0].split('@', 1)[0].casefold()
+
+
+def parse_tiers(data):
+  if not isinstance(data, list) or not data:
+    raise ValueError('Watch-Tiers returned no manifest classifications')
+  tiers = {}
+  for row in data:
+    if not isinstance(row, dict):
+      raise ValueError('Invalid tier record')
+    name, tier = row.get('Name'), row.get('Tier')
+    if not isinstance(name, str) or not name or not isinstance(tier, str) or tier.casefold() not in TIER_RANK:
+      raise ValueError('Invalid manifest name or tier')
+    name = name.casefold()
+    if name in tiers:
+      raise ValueError(f'Duplicate tier for {name}')
+    tiers[name] = tier.casefold()
+  return tiers
+
+
+def get_tiers():
+  shallow = subprocess.run(['git', 'rev-parse', '--is-shallow-repository'], cwd=ROOT,
+                           check=True, capture_output=True, text=True)
+  if shallow.stdout.strip() != 'false':
+    raise ValueError('Tier classification requires full git history')
+  command = "$ErrorActionPreference = 'Stop'; ConvertTo-Json -InputObject @(& './bin/Watch-Tiers.ps1' -Show | Select-Object Name,Tier) -Compress"
+  result = subprocess.run(['pwsh', '-NoLogo', '-NoProfile', '-NonInteractive', '-Command', command],
+                          cwd=ROOT, check=True, capture_output=True, encoding='utf-8')
+  return parse_tiers(json.loads(result.stdout))
+
+
+def select_hashes(path, patterns, *, tiers=None, tier='all'):
   groups = {}
   for line in path.read_text(encoding='utf-8-sig').splitlines():
     if not line.strip():
@@ -40,9 +74,14 @@ def select_hashes(path, patterns):
     if not match:
       raise ValueError('Malformed SHA256SUMS entry')
     digest, name = match.groups()
-    app = name.split('/', 1)[0].split('@', 1)[0]
-    if any(fnmatchcase(app.casefold(), pattern.casefold()) for pattern in patterns):
-      groups.setdefault(digest.lower(), []).append(name)
+    app = app_name(name)
+    if not any(fnmatchcase(app, pattern.casefold()) for pattern in patterns):
+      continue
+    if tiers is not None and app not in tiers:
+      raise ValueError(f'No tier for {app}; update SHA256SUMS and check the tier list')
+    if tier != 'all' and (tiers is None or tiers[app] != tier):
+      continue
+    groups.setdefault(digest.lower(), []).append(name)
   return groups
 
 
@@ -115,7 +154,7 @@ def save_cache(path, cache):
   temporary.replace(path)
 
 
-def run(groups, key, limit, opener, sleep=time.sleep, *, cache=None, cache_path=None, refresh=False):
+def run(groups, key, limit, opener, sleep=time.sleep, *, cache=None, cache_path=None, refresh=False, tiers=None):
   cache = {} if cache is None else cache
   results = []
   stop = False
@@ -127,11 +166,21 @@ def run(groups, key, limit, opener, sleep=time.sleep, *, cache=None, cache_path=
     return (not refresh and entry is not None and
             0 <= now - entry['checked_at'] < CACHE_TTL[entry['report']['status']])
 
-  # New hashes first, then oldest expired reports, then fresh cache hits.
+  def rank(digest):
+    if tiers is None:
+      return 0
+    return min(TIER_RANK[tiers[app_name(name)]] for name in groups[digest])
+
+  # New hashes, expired detections, expired unknowns, then other expired reports.
+  # Within each class use the highest selected package tier, then oldest lookup.
   def priority(digest):
     if digest not in cache:
-      return (0, 0)
-    return (2 if fresh(digest) else 1, cache[digest]['checked_at'])
+      return (0, rank(digest), 0)
+    entry = cache[digest]
+    category = (4 if fresh(digest) else
+                1 if entry['report']['status'] == 'DETECTED' else
+                2 if entry['report']['status'] == 'NO_REPORT' else 3)
+    return (category, rank(digest), entry['checked_at'])
 
   for digest in sorted(groups, key=priority):
     names = groups[digest]
@@ -157,6 +206,8 @@ def run(groups, key, limit, opener, sleep=time.sleep, *, cache=None, cache_path=
     row = {'sha256': digest, 'files': names, 'url': GUI + digest, 'source': source,
            'checked_at': datetime.fromtimestamp(checked, timezone.utc).isoformat() if checked else None,
            **report}
+    if tiers is not None:
+      row['tiers'] = sorted({tiers[app_name(name)] for name in names}, key=TIER_RANK.__getitem__)
     results.append(row)
     print(f"{row['status']} [{source}]: {', '.join(names)} | {row['url']}", flush=True)
     if row['status'] == 'NO_REPORT' and os.environ.get('GITHUB_ACTIONS') == 'true':
@@ -175,6 +226,7 @@ def exit_code(results):
 def main():
   parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
   parser.add_argument('--app', default='*', help='Comma-separated manifest names or wildcards')
+  parser.add_argument('--tier', choices=('all', *TIER_RANK), help='Use Excavator tiers (requires pwsh and full git history)')
   parser.add_argument('--max-requests', type=int, default=480)
   parser.add_argument('--output', type=Path, default=Path('virustotal-results.json'))
   parser.add_argument('--cache', type=Path, help='Optional persistent JSON report cache')
@@ -189,17 +241,22 @@ def main():
   if not key:
     print('VIRUSTOTAL_API_KEY is missing; configure the repository secret.', file=sys.stderr)
     return 2
-  groups = select_hashes(ROOT / 'SHA256SUMS', patterns)
+  try:
+    tiers = get_tiers() if args.tier is not None else None
+    groups = select_hashes(ROOT / 'SHA256SUMS', patterns, tiers=tiers, tier=args.tier or 'all')
+  except (OSError, ValueError, subprocess.SubprocessError) as exc:
+    print(f'Tier or hash selection failed: {exc}', file=sys.stderr)
+    return 2
   if not groups:
-    print('No matching SHA256SUMS entries.', file=sys.stderr)
+    print('No matching SHA256SUMS entries for the selected app and tier.', file=sys.stderr)
     return 2
   cache = load_cache(args.cache)
   results = run(groups, key, args.max_requests, build_opener(NoRedirect()),
-                cache=cache, cache_path=args.cache, refresh=args.refresh)
+                cache=cache, cache_path=args.cache, refresh=args.refresh, tiers=tiers)
   sources = Counter(row['source'] for row in results)
   counts = Counter(row['status'] for row in results)
-  args.output.write_text(json.dumps({'source': 'SHA256SUMS', 'results': results, 'counts': counts, 'sources': sources}, indent=2) + '\n', encoding='utf-8')
-  summary = ['## VirusTotal report lookup', '', f'Unique hashes: {len(results)}',
+  args.output.write_text(json.dumps({'source': 'SHA256SUMS', 'tier': args.tier, 'results': results, 'counts': counts, 'sources': sources}, indent=2) + '\n', encoding='utf-8')
+  summary = ['## VirusTotal report lookup', '', f"Tier: {args.tier or 'unclassified'}", f'Unique hashes: {len(results)}',
              f"API requests: {sources['api']}", f"Cache hits: {sources['cache']}",
              f"Not queried: {sources['none']}", '']
   summary.extend(f'- {status}: {count}' for status, count in sorted(counts.items()))

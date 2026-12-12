@@ -9,6 +9,16 @@ on:
         required: true
         default: '*'
         type: string
+      tier:
+        description: 'Select the Excavator update tier.'
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - frequent
+          - daily
+          - eol
       max_requests:
         description: 'Maximum new API requests (1-480); cache hits do not count.'
         required: true
@@ -37,6 +47,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # Watch-Tiers needs full version history.
       - name: Test report lookup and cache offline
         run: python3 bin/test-check-virustotal.py
       - name: Restore VirusTotal cache
@@ -52,11 +63,12 @@ jobs:
         env:
           VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
           APPS: ${{ inputs.app }}
+          TIER: ${{ inputs.tier }}
           MAX_REQUESTS: ${{ inputs.max_requests }}
           REFRESH: ${{ inputs.refresh }}
         shell: bash
         run: |
-          args=(--app="$APPS" --max-requests="$MAX_REQUESTS" --cache=.cache/virustotal/reports.json)
+          args=(--app="$APPS" --tier="$TIER" --max-requests="$MAX_REQUESTS" --cache=.cache/virustotal/reports.json)
           if [[ "$REFRESH" == true ]]; then
             args+=(--refresh)
           fi
