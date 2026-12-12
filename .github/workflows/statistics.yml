@@ -1,0 +1,61 @@
+name: Statistics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 1 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'bucket/**'
+      - bin/metric_badge.py
+      - bin/bucket-statistics.py
+      - bin/test-bucket-statistics.py
+      - .github/workflows/statistics.yml
+  workflow_run:
+    workflows: [Excavator 4h, Excavator 1d, Excavator 1mo]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: statistics
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Test, calculate and publish statistics
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin main
+            git reset --hard FETCH_HEAD
+            python3 bin/test-bucket-statistics.py
+            python3 bin/test-vt-coverage.py
+            python3 bin/bucket-statistics.py
+            git add -- misc/metrics/statistics.json misc/metrics/manifests.svg misc/metrics/aliases.svg misc/metrics/checkver.svg misc/metrics/autoupdate.svg
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m '(chore): Update bucket statistics'
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::Unable to publish statistics after three attempts'
+          exit 1

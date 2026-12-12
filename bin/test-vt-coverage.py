@@ -69,14 +69,17 @@ class CoverageTests(unittest.TestCase):
     self.assertEqual([s.get('offset') for s in stops], ['0%', '100%'])
     self.assertEqual([float(s.get('stop-opacity')) for s in stops], [.18, .16])
     overlay = root.find(".//svg:rect[@fill='url(#s)']", ns)
-    self.assertEqual(overlay.get('width'), root.get('width'))
+    self.assertEqual(int(overlay.get('x')) + int(overlay.get('width')), int(root.get('width')))
     self.assertEqual(overlay.get('height'), root.get('height'))
 
-  def test_badge_label_background_is_nearly_black(self):
+  def test_badge_label_background_matches_sample(self):
     root = ElementTree.fromstring(vt['svg']({'total': 100, 'covered': 1, 'coverage_percent': 1.0}))
     ns = {'svg': 'http://www.w3.org/2000/svg'}
     label = root.find(".//svg:g[@clip-path='url(#r)']/svg:rect", ns)
-    self.assertEqual(label.get('fill'), '#1b1b1b')
+    self.assertEqual(label.get('fill'), 'url(#label)')
+    gradient = root.find("svg:linearGradient[@id='label']", ns)
+    self.assertEqual([s.get('stop-color') for s in gradient],
+                     ['#434b51', '#33393e', '#262c31'])
 
   def test_badge_width_follows_message(self):
     short = ElementTree.fromstring(vt['svg']({'total': 100, 'covered': 1, 'coverage_percent': 1.0}))

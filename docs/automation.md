@@ -16,6 +16,7 @@ GitHub Actions from Scoop's [BucketTemplate](https://github.com/ScoopInstaller/B
 | [`adblock.yml`](../.github/workflows/adblock.yml) | by hand, or on pushes to `main` that change image-related files | Runs [`bin/check-adblock.py`](../bin/check-adblock.py) against Markdown images and hosted icons and screenshots ([see below](#checking-image-urls)) |
 | [`virustotal.yml`](../.github/workflows/virustotal.yml) | by hand | Looks up existing VirusTotal reports for unique SHA-256 hashes in `SHA256SUMS` ([see below](#checking-virustotal)) |
 | [`vt-coverage.yml`](../.github/workflows/vt-coverage.yml) | after VirusTotal, Excavator and Hashes runs on main, on relevant pushes, daily at 01:15 UTC, or by hand | Publishes the cached VirusTotal report coverage badge and aggregate report without API requests ([see below](#vt-coverage)) |
+| [`statistics.yml`](../.github/workflows/statistics.yml) | on manifest or statistics script changes, after Excavator on main, daily at 01:25 UTC, or by hand | Publishes manifest counts and update configuration coverage ([see below](#bucket-statistics)) |
 
 The scheduled runs are spread over 00:00-00:50 UTC (03:00-03:50 Moscow time), daily ones first: TLS :00 (it can wait best, and :00 is the minute GitHub delays most), Excavator 1d :10, Excavator 4h :20 (then every 4 hours), EVE-IPH watch :30 (every 4 hours), Excavator 1mo :40 (the 1st), Hashes :50 (the 1st). GitHub often starts scheduled runs late, by minutes up to half an hour; the two Excavators that update share a concurrency group, so a late one waits for the other instead of racing it.
 
@@ -279,3 +280,14 @@ For a manifest whose hash comes from upstream there is usually nothing to do: Ex
 ./scripts/eve-iph/Watch-Upstream.ps1                 # report only
 ./scripts/eve-iph/Watch-Upstream.ps1 -Commit <sha>   # check a given LatestFiles commit
 ```
+
+## Bucket statistics
+
+[`statistics.yml`](../.github/workflows/statistics.yml) runs [`bin/bucket-statistics.py`](../bin/bucket-statistics.py) without network requests or credentials other than the repository's publishing token. It reads JSON files directly in `bucket/`; `deprecated/` is out of scope. The [JSON report](../misc/metrics/statistics.json) identifies the manifest snapshot by a deterministic SHA-256 digest of file names and contents, and lists aliases and packages missing update configuration.
+
+- **Manifests:** all active JSON manifest files, including aliases and separate release channels; not a count of distinct upstream projects.
+- **Aliases:** dependency-only metapackages using the bucket's pinned LICENSE as their sole download, with no installation or update configuration, following [Aliases](conventions.md#aliases).
+- **Checkver:** percentage of non-alias manifests with a non-empty string or object in `checkver`.
+- **Autoupdate:** percentage of the same denominator with both configured `checkver` and a non-empty `autoupdate` object.
+
+Manual and fixed-version packages remain in the denominator. The percentages describe configuration presence, not successful execution or current upstream versions. No eligible manifests means unknown, not zero. Before the first full calculation, unmeasured values are unknown. Both this workflow and VT coverage use [`bin/metric_badge.py`](../bin/metric_badge.py), with a label gradient sampled from the maintainer's GitHub Actions screenshot. Generated output changes only when the data changes; the workflow retries concurrent pushes and does not trigger on its own outputs. Run `python bin/test-bucket-statistics.py` for offline regression tests.

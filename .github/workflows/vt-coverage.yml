@@ -10,6 +10,7 @@ on:
       - main
     paths:
       - SHA256SUMS
+      - bin/metric_badge.py
       - bin/vt-coverage.py
       - bin/test-vt-coverage.py
       - bin/check-virustotal.py

@@ -1,0 +1,14 @@
+{
+  "snapshot_sha256": null,
+  "manifests": 349,
+  "aliases": null,
+  "eligible": null,
+  "checkver": null,
+  "autoupdate": null,
+  "checkver_percent": null,
+  "autoupdate_percent": null,
+  "alias_names": null,
+  "missing_checkver": null,
+  "missing_autoupdate": null,
+  "source_commit": "c73e7e91e8918c9a6512044bffcfc01d8e8cc558"
+}
