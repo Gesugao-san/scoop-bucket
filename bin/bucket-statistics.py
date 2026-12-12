@@ -84,6 +84,7 @@ def calculate(bucket, *, deprecated=None, tiers=None):
   return {'snapshot_sha256': digest.hexdigest(), 'manifests': len(paths),
           'applications': total, 'aliases': len(aliases), 'deprecated': len(retired),
           'eligible': total, 'deprecated_names': retired,
+          'deprecated_percent': round(100 * len(retired) / total, 1) if total else None,
           'tiers': tier_statistics(eligible, aliases, tiers),
           'checkver': len(checkver), 'autoupdate': len(autoupdate),
           'checkver_percent': round(100 * len(checkver) / total, 1) if total else None,
@@ -98,11 +99,16 @@ def badges(report):
   for key, label, detail in [
       ('manifests', 'Manifests', 'all active manifests'),
       ('applications', 'Applications', 'active non-alias manifests'),
-      ('aliases', 'Aliases', 'active dependency-only metapackages'),
-      ('deprecated', 'Deprecated', 'retired manifests outside the active bucket')]:
+      ('aliases', 'Aliases', 'active dependency-only metapackages')]:
     count = report[key]
     result[key] = badge(label, str(count) if count is not None else 'unknown',
-                        ('#9a6700' if key == 'deprecated' else '#007ec6') if count is not None else '#9f9f9f', detail)
+                        '#007ec6' if count is not None else '#9f9f9f', detail)
+  count, total, percent = report['deprecated'], report['applications'], report['deprecated_percent']
+  # Invert the coverage palette; ratios above 100% stay red.
+  color = ratio_color(max(total - count, 0), total, 100 - percent) if percent is not None else '#9f9f9f'
+  detail = (f'{count}/{total} active applications ({percent:.1f}%)'
+            if percent is not None else 'no active applications; ratio unknown')
+  result['deprecated'] = badge('Deprecated', str(count), color, detail)
   for tier in TIER_NAMES:
     row = report['tiers'][tier]
     count = row['manifests'] if row is not None else None

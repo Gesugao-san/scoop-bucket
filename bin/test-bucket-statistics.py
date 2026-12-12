@@ -83,6 +83,7 @@ class StatisticsTests(unittest.TestCase):
       report = stats['calculate'](bucket, tiers={'a': 'frequent', 'alias': 'frequent', 'b': 'daily', 'c': 'eol'})
       self.assertEqual([report[k] for k in ('manifests', 'applications', 'aliases', 'deprecated')], [4, 3, 1, 1])
       self.assertEqual(report['deprecated_names'], ['Old'])
+      self.assertEqual(report['deprecated_percent'], 33.3)
       self.assertEqual(report['tiers']['frequent'], {'manifests': 2, 'applications': 1, 'aliases': 1,
                                                     'application_names': ['A'], 'alias_names': ['Alias']})
       self.assertEqual(report['tiers']['daily']['application_names'], ['B'])
@@ -90,6 +91,26 @@ class StatisticsTests(unittest.TestCase):
       self.assertEqual(sum(row['manifests'] for row in report['tiers'].values()), report['manifests'])
       for svg in stats['badges'](report).values():
         ElementTree.fromstring(svg)
+
+  def test_deprecated_badge_inverse_palette(self):
+    with tempfile.TemporaryDirectory() as directory:
+      bucket = Path(directory)
+      (bucket / 'A.json').write_text('{}', encoding='utf-8')
+      report = stats['calculate'](bucket)
+      ns = {'svg': 'http://www.w3.org/2000/svg'}
+      for count, total, color in [(0, 100, '#1a7f37'), (2, 287, '#2e7d32'),
+                                  (30, 100, '#9a6700'), (60, 100, '#bc4c00'),
+                                  (80, 100, '#d1242f'), (101, 100, '#d1242f'),
+                                  (0, 0, '#9f9f9f')]:
+        with self.subTest(count=count, total=total):
+          report.update(deprecated=count, applications=total,
+                        deprecated_percent=round(100 * count / total, 1) if total else None)
+          root = ElementTree.fromstring(stats['badges'](report)['deprecated'])
+          self.assertEqual(root.get('aria-label'), f'Deprecated: {count}')
+          rects = root.findall('svg:g/svg:rect', ns)
+          self.assertEqual(rects[1].get('fill'), color)
+          if total:
+            self.assertIn(f'{count}/{total} active applications', root.find('svg:title', ns).text)
 
   def test_tier_validation_and_unknown(self):
     classify = stats['tier_statistics']

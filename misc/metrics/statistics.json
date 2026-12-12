@@ -9,6 +9,7 @@
     "MTKClient-Release",
     "Universal-ADB-Driver"
   ],
+  "deprecated_percent": 0.7,
   "tiers": {
     "frequent": {
       "manifests": 328,
