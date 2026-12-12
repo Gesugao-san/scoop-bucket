@@ -11,6 +11,8 @@
 
 [![Frequent](misc/metrics/frequent.svg)](misc/metrics/statistics.json) [![Daily](misc/metrics/daily.svg)](misc/metrics/statistics.json) [![EOL](misc/metrics/eol.svg)](misc/metrics/statistics.json)
 
+[![x86](misc/metrics/x86.svg)](misc/metrics/statistics.json) [![x64](misc/metrics/x64.svg)](misc/metrics/statistics.json) [![ARM64](misc/metrics/arm64.svg)](misc/metrics/statistics.json)
+
 Personal [Scoop](https://scoop.sh) [bucket](https://github.com/ScoopInstaller/Scoop/wiki/Buckets) by [ges4](https://github.com/ges4), automated by [CI](https://github.com/ges4/bucket/tree/main/.github/workflows) and by [Claude](https://claude.ai): GitHub [Actions](https://github.com/features/actions) keep manifests up to date and check them (see [Automation](docs/automation.md)), and Claude researches, writes and maintains the packages with the [skill](skills/scoop-bucket-add/SKILL.md) kept here.
 
 Breaking changes (renamed or removed packages and what to do about them) are listed in the [CHANGELOG](CHANGELOG.md).

@@ -389,6 +389,11 @@
       "application_percent": 1.4
     }
   },
+  "architectures": {
+    "x86": null,
+    "x64": null,
+    "arm64": null
+  },
   "checkver": 235,
   "autoupdate": 232,
   "checkver_percent": 81.9,

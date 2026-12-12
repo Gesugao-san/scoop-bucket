@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import runpy
+from architecture_metrics import ARCHITECTURES, summarize_architectures
 from metric_badge import badge, ratio_color, ratio_message
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,7 @@ def calculate(bucket, *, deprecated=None, tiers=None):
     raise ValueError('No manifests found')
   digest = hashlib.sha256()
   aliases, eligible, checkver, autoupdate = [], [], [], []
+  applications = {}
   for path in paths:
     data = path.read_bytes()
     digest.update(path.name.encode('utf-8') + b'\0' + hashlib.sha256(data).digest())
@@ -74,6 +76,7 @@ def calculate(bucket, *, deprecated=None, tiers=None):
       aliases.append(name)
       continue
     eligible.append(name)
+    applications[name] = manifest
     cv = manifest.get('checkver')
     if isinstance(cv, (str, dict)) and bool(cv.strip() if isinstance(cv, str) else cv):
       checkver.append(name)
@@ -87,6 +90,7 @@ def calculate(bucket, *, deprecated=None, tiers=None):
           'eligible': total, 'deprecated_names': retired,
           'deprecated_percent': round(100 * len(retired) / total, 1) if total else None,
           'tiers': tier_statistics(eligible, aliases, tiers),
+          'architectures': summarize_architectures(applications),
           'checkver': len(checkver), 'autoupdate': len(autoupdate),
           'checkver_percent': round(100 * len(checkver) / total, 1) if total else None,
           'autoupdate_percent': round(100 * len(autoupdate) / total, 1) if total else None,
@@ -131,6 +135,15 @@ def badges(report):
     result[tier] = badge(tier.upper() if tier == 'eol' else tier.capitalize(),
                          str(count) if count is not None else 'unknown',
                          color, detail)
+  for arch in ARCHITECTURES:
+    row = report['architectures'][arch]
+    label = 'ARM64' if arch == 'arm64' else arch
+    count = row['declared'] if row is not None else None
+    detail = (f"{count} explicitly configured; {row['unknown']} unknown; "
+              f"{row['not_declared']} not declared; excludes aliases and emulation"
+              if row is not None else 'architecture statistics not calculated')
+    result[arch] = badge(label, str(count) if count is not None else 'unknown',
+                         '#007ec6' if count is not None else '#9f9f9f', detail)
   for key, label in [('checkver', 'Checkver'), ('autoupdate', 'Autoupdate')]:
     count, total, percent = report[key], report['eligible'], report[key + '_percent']
     result[key] = badge(label, ratio_message(count, total, percent), ratio_color(count, total, percent),

@@ -147,6 +147,24 @@ class StatisticsTests(unittest.TestCase):
         classify(['A'], [], mapping)
     self.assertEqual(classify(['A'], [], {'a': 'daily'})['eol']['manifests'], 0)
 
+  def test_architecture_counts_exclude_aliases(self):
+    with tempfile.TemporaryDirectory() as directory:
+      bucket = Path(directory)
+      samples = {
+        'A': {'architecture': {'64bit': {'url': 'app.zip'}}},
+        'B': {'url': 'shared.zip'},
+        'Alias': {'depends': 'gesu/A', 'url': 'https://raw.githubusercontent.com/ges4/bucket/' + 'a' * 40 + '/LICENSE'},
+      }
+      for name, manifest in samples.items():
+        (bucket / f'{name}.json').write_text(json.dumps(manifest), encoding='utf-8')
+      report = stats['calculate'](bucket)
+      row = report['architectures']['x64']
+      self.assertEqual(row['declared_names'], ['A'])
+      self.assertEqual(row['unknown_names'], ['B'])
+      self.assertEqual(row['declared'] + row['unknown'] + row['not_declared'], report['applications'])
+      svg = ElementTree.fromstring(stats['badges'](report)['x64'])
+      self.assertEqual(svg.get('aria-label'), 'x64: 1')
+
   def test_empty_and_invalid_input(self):
     with tempfile.TemporaryDirectory() as directory:
       bucket = Path(directory)
